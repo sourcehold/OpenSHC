@@ -1188,17 +1188,8 @@ namespace UI {
                             } else {
                                 targetArea
                                     = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
-                                // Match-driven: a test that falls away (two identical arms); keeps the cursor-tile loop
-                                // below in the register region before it (0 stays in ebx across the loop head)
-                                if (targetUnitID > 12345678) {
-                                    id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                } else {
-                                    id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                }
+                                id = DAT_UnitsState.selectionContainsCombatUnit(1);
                                 selectionArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
-                                // Match-driven: no code; selectionArea is stored to its stack slot here, in front of
-                                // the push for the siege engine check, as in the original
-                                _ReadWriteBarrier();
                                 if (DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)) {
                                     if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                             DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea, 1)) {

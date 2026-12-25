@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_UnitSelectionAndControls (0x004348D0)
 
-- Score: **99.0%**
+- Score: **99.7%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp`
 
 ## Status line
 
-Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Two identical arms around the combat unit query in front of the loop keep its zero in ebx across the loop head, a barrier before the break of the hit-box loop changes the predecessor order of the cursorState test block, so the wallAttackRange block gets a region of its own and reloads the unit ID from its slot as the original; three on cursorState around siegeUnitSelectedUnk = TRUE put it in the original's stack slot; the height sum is written in the original's operand order. Structure as the original in the unit compile. a barrier at the end of the unit control 22 arm keeps its call argument 1 in the constant register as the original. Left: a register swap in a store block behind the loop and register-only swaps
+Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. a barrier before the break of the hit-box loop changes the predecessor order of the cursorState test block, so the wallAttackRange block gets a region of its own and reloads the unit ID from its slot as the original; three on cursorState around siegeUnitSelectedUnk = TRUE put it in the original's stack slot; the height sum is written in the original's operand order. Structure as the original in the unit compile. a barrier at the end of the unit control 22 arm keeps its call argument 1 in the constant register as the original. Left: register-only swaps
 
 ## Reproduce
 
@@ -294,3 +294,13 @@ joins group 6 (new at the mode-22 range test); skipping that predecessor puts it
 constant-1 piece keeps ebp. The barrier gives the fall-through edge its own block (predecessor order), the same lever as
 the one at ~676. Ruled out: the other skip choices in rounds 5-7, the barrier in a new else only (2828, delta 1). Real
 rows 4 -> 3 (left: the register swap at ~1204; ~1302 and 2659 are filter rows). Padding unchanged.
+
+### Store block at ~1204 (2026-12-25, 99.0 -> 99.7, subagent, scratch folder `ag_usc7`)
+
+Removed the two targetUnitID arms around `id = selectionContainsCombatUnit(1)` (~1193; the loop-head zero stays right,
+the later barriers took that over) and the barrier behind `selectionArea = ...` (identical code without the arms). Cause
+(color_probe + cdb force_legal.py): after the round-3 split the targetArea and selectionArea pieces can each use one
+register and the higher key gets it; targetArea's key was +6 (def) -3 -3 (the two arm blocks crossed unused) -5 (the
+separate 1198 block) +6 (use) = 1 against 16. Without the arms targetArea takes ebp as the original. Other arm placements
+lose structure (delta 5-16). Padding 266 -> 272 (shifts 2-10 keep Lobby and DisplayMap). Left: register-only scratch
+swaps (ecx/edx) and a register-only order block; no real row in the unit compile apart from filter rows.
