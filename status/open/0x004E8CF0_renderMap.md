@@ -1,11 +1,11 @@
 # renderMap (0x004E8CF0)
 
-- Score: **99.0%**
+- Score: **99.1%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
 
 ## Status line
 
-one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable; a test on unitID with two identical arms around the fire, disease and blast height choice gives the first entity loop the original's registers and the view height and unit ID their slots, a barrier in front of the tree picture makes the tree part read the ground offset from memory, and the two ballistas are separate equal cases (the original's constants); the height store of the flat view in both editor arms (merged behind the editor test, so the zero keeps esi as in the original); left: four sums with the two offsets in the other order, and register/order differences in the tree call arguments
+one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable; a test on unitID with two identical arms around the fire, disease and blast height choice gives the first entity loop the original's registers and the view height and unit ID their slots, a barrier in front of the tree picture makes the tree part read the ground offset from memory, and the two ballistas are separate equal cases (the original's constants); the height store of the flat view in both editor arms (merged behind the editor test, so the zero keeps esi as in the original); two tests with identical arms at the sea constants read the tile offset early, so the three pictures subtract the ground offset first as in the original; left: register/order differences in the tree call arguments
 
 ## Reproduce
 
@@ -382,3 +382,16 @@ region trace shows no PEDGE/SEDGE split at the 185/186 edge in any round, so the
 (InitialSplitPoints, BlockSplits, or a ColMakeSplitPoint caller at 10b146c4 / 10c25368), not from region borders.
 Next: stage 8 with OPENSHC_USES_NTH 9-14 to find the round, then trace the ColMakeSplitPoint caller at lines 535-537
 (IAS lines are file line - 108). The sums and the tree call arguments were not reached.
+
+### Three tile-offset sums flipped (2026-12-25, 99.0 -> 99.1, subagent, scratch folder `ag_rm13`)
+
+The three sums share one compiler temporary for the tile offset (`imh[DAT_GmImageAddressToBeRendered].tileOffset`),
+id 0x1d69. c2 numbers it while building its hash table: hash-phase start (0x1b00) plus the number of entries hashed
+before the expression's first appearance (617); the first appearance anywhere in the function takes the slot. The
+sums flip when the id falls at 0x00-0x75 within its block of 0x400. Two tests with identical arms around the sea
+branch's `YOffset = 0` / `RowsLeft = 8` read the expression early (id 0x1c08); the arms merge after allocation, no code
+is left. 3771 instructions, delta 0, kind 0.9973 -> 0.9979, sd rows 39 -> 32. Sensitive: one merged test gives 0x1c07
+and flips the hitboxYOffset / drawY sums near line 1673. No effect: named tile-offset locals, unused reads (dropped
+before hashing). Leave code: arms with loads, RMWs, calls or barriers; extra `imh` fields (dead `shl`); ~100 dead
+locals (delta 7). Left: the tree call's argument order (original loads originX early into edx, ours late into eax),
+display-only rows (masks, `[ebp*4-4+G]`, `0xbfff`). Probes `tid.py`, `m.sh`, `ta.py`, `tb.py`, `tp.py`, `wr.py` in `ag_rm13`.

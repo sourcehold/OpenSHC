@@ -330,8 +330,22 @@ namespace Rendering {
                                 int seaRandom = (int)(short)DAT_TileMapState.RandomLayer[layerTileIndex];
                                 INT_00ed314c = seaRandom & 0xf;
                                 INT_00ed315c = seaRandom & 0x7f;
-                                DAT_RenderMap_YOffset = 0;
-                                DAT_RenderMap_RowsLeft = 8;
+                                // Match-driven: both tests have identical arms, which MSVC merges after register
+                                // allocation (no code is left). Read here first, the tile offset gets its compiler
+                                // temporary early, so the three pictures below subtract the ground offset first.
+                                if (DAT_TileMapState.ShowHiLayer[layerTileIndex]
+                                        + (DAT_TileMapState.WallGFXLayer[layerTileIndex] >> 10)
+                                        + DAT_TileMapState.WallGFXLayer[layerTileIndex]
+                                    != 0) {
+                                    DAT_RenderMap_YOffset = 0;
+                                } else {
+                                    DAT_RenderMap_YOffset = 0;
+                                }
+                                if (DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].tileOffset + 7 == 0) {
+                                    DAT_RenderMap_RowsLeft = 8;
+                                } else {
+                                    DAT_RenderMap_RowsLeft = 8;
+                                }
                                 if ((DAT_TileMapState.Logic2Layer[layerTileIndex] & Map::LogicHelpers::L2_PLATEAU_HIGH)
                                     != 0) {
                                     INT_00ed3154 = (DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
