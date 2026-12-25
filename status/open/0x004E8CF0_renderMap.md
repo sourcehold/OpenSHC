@@ -417,3 +417,7 @@ display-only rows (masks, `[ebp*4-4+G]`, `0xbfff`). Probes `tid.py`, `m.sh`, `ta
   operand order of the cliff sum.
 - Tree call, still open: without the `_ReadWriteBarrier()` in front of the tree block the call matches but for the
   ground offset, which then sits in ebp from the entity loop on.
+- Tree call, solved (99.32 -> 99.93): the barrier in front of the tree block caused the difference. The offset only has
+  to be forgotten on the paths that leave the second entity loop without a call, so the barriers now sit in front of its
+  first three breaks. The test around `ownerIsPaletteIndex = 1` is gone and the crow call still matches.
+- Left: `movsx` / `mov` / `test` at the bottom of the unit loop use eax, the original edx.

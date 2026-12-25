@@ -1878,14 +1878,21 @@ namespace Rendering {
                     if (entityID != 0) {
                         do {
                             entityStep++;
-                            if (entityStep >= 10)
-                                break;
-                            if (DAT_EntityState.entityArray[entityID].tile != layerTileIndex) {
-                                DAT_TileMapState.EntityLayerLT25[layerTileIndex] = '\0';
+                            // Match-driven: the barriers in front of the breaks emit no code; they make the tree below
+                            // read the ground offset from memory, as the original does.
+                            if (entityStep >= 10) {
+                                _ReadWriteBarrier();
                                 break;
                             }
-                            if (DAT_EntityState.entityArray[entityID].logicalState == 0)
+                            if (DAT_EntityState.entityArray[entityID].tile != layerTileIndex) {
+                                DAT_TileMapState.EntityLayerLT25[layerTileIndex] = '\0';
+                                _ReadWriteBarrier();
                                 break;
+                            }
+                            if (DAT_EntityState.entityArray[entityID].logicalState == 0) {
+                                _ReadWriteBarrier();
+                                break;
+                            }
                             if (DAT_EntityState.entityArray[entityID].graphicType2 != 0) {
                                 DAT_CurrentlyRenderedSpriteID = (GmIDInt)DAT_EntityState.entityArray[entityID].gmID;
                                 DAT_RenderedUnitOwner = DAT_EntityState.entityArray[entityID].renderColorPlayerID;
@@ -1985,22 +1992,13 @@ namespace Rendering {
                         } while (entityID != 0);
                     }
                     if ((organismID != 0) && (organismID < 2000)) {
-                        // Match-driven: the original reads the ground offset from memory here.
-                        _ReadWriteBarrier();
                         DAT_CurrentlyRenderedSpriteID = (GmIDInt)DAT_LandscapeState.trees[organismID].treeGmID;
                         int treeImage = GMFirstPictureIndex[DAT_CurrentlyRenderedSpriteID] - 1
                             + DAT_LandscapeState.trees[organismID].spriteFrame;
                         if (0 < DAT_CurrentlyRenderedSpriteID && treeImage != 0
                             && DAT_LandscapeState.trees[organismID].spriteFrame != 0) {
                             DAT_RenderedUnitOwner = DAT_LandscapeState.trees[organismID].appleTreeColorVariation;
-                            if ((((DAT_RenderMap_DrawSomeY - DAT_LandscapeState.trees[organismID].gmOriginY)
-                                     - DAT_RenderMap_YOffset)
-                                    + 6)
-                                == 0) {
-                                DAT_TextureRenderCoreObject.ownerIsPaletteIndex = 1;
-                            } else {
-                                DAT_TextureRenderCoreObject.ownerIsPaletteIndex = 1;
-                            }
+                            DAT_TextureRenderCoreObject.ownerIsPaletteIndex = 1;
                             // renders trees
                             DAT_TextureRenderCoreObject.renderUnitAnimation(
                                 (DAT_RenderMap_DrawSomeX - DAT_LandscapeState.trees[organismID].gmOriginX) + 14,
