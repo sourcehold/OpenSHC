@@ -18,4 +18,13 @@
 #define HEADER_INLINE
 #endif
 
+// The section for constants that nothing reads and the original does not have, but the compiler emits. In the Original
+// preset the linker drops them: it takes no section named .debug into the exe. With /DEBUG that name gives an exe
+// mt.exe cannot add the manifest to, so in other builds they go to the end of .rdata, where they move nothing.
+#ifdef OPENSHC_ORIGINAL_LAYOUT
+#define UNUSED_CONSTANTS_SECTION ".debug$z"
+#else
+#define UNUSED_CONSTANTS_SECTION ".edata$z"
+#endif
+
 #endif // COMPILE_MACROS

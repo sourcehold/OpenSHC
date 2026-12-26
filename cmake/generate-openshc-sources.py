@@ -7,7 +7,11 @@
 
 Lists every src/OpenSHC/**/*.cpp, one path per line relative to the repository root, in link order: the order of
 the lowest address among each file's markers (FUNCTION, SYNTHETIC, STUB, ...), so the linker lays the functions out
-in the original's order. Files without a marker, the definitions of globals, go last in path order.
+in the original's order. A FOLDED marker names the one address the original's linker kept for several identical
+functions (an empty destructor beside a constructor is folded into Global::DoNothing), which says nothing about where
+the rest of the file lies, so it only counts in a file that has no other marker. Files without a marker, the
+definitions of globals, go last in path order. LIBRARY_SOURCES are not listed: CMakeLists.txt builds them into
+libraries, as the original's code from a library comes after the game's.
 
 The order also keeps the dynamic initializers of the globals in the original's order, which matters: initializers
 run in link order, and later ones use what earlier ones set up (GameSynchronyState's constructor fills the face
@@ -22,7 +26,21 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_DIR = 'src/OpenSHC'
-MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)', re.M)
+MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)( FOLDED)?', re.M)
+# Miles' MSS_auto_cleanup and its atexit function, which the original takes from mss32.lib (CMakeLists.txt: mssauto)
+LIBRARY_SOURCES = {'src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp', 'src/OpenSHC/Audio/mss/AIL_shutdown_proxy.cpp'}
+# Files whose place the markers do not give: (address, rank), where files of the same address go by rank (0 for all
+# others). OS.cpp and OSAfterWrite.cpp have no code, only the runtime functions the game calls, each an /include: in the
+# original's address order. Listed at the original's first caller of one of them (MenuView_MainMenu_DoEveryFrame), the
+# runtime takes them in that order after the maths helpers the code before needs, as the original has them. By their
+# LIBRARY markers they would come after all the game's code, and the runtime would take them later and among the rest.
+# The files of unused functions (docs/wiki/import-order.md) go where the original's linker met their imports.
+LINK_PLACE = {
+    'src/OpenSHC/OS/OS.cpp': (0x00424DA0, -3),
+    'src/OpenSHC/OS/UnusedImports.cpp': (0x00424DA0, -2),
+    'src/OpenSHC/OS/OSAfterWrite.cpp': (0x00424DA0, -1),
+    'src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp': (0x00467B40, 1),
+}
 
 
 def find_sources():
@@ -31,14 +49,18 @@ def find_sources():
         for name in files:
             if name.endswith('.cpp'):
                 sources.append(os.path.relpath(os.path.join(directory, name), ROOT).replace(os.sep, '/'))
-    return sorted(sources)
+    return sorted(source for source in sources if source not in LIBRARY_SOURCES)
 
 
 def address_key(source):
-    """The lowest marker address of the file, after every address when it has none; ties in path order."""
+    """The lowest marker address of the file (its LINK_PLACE if it has one), after every address when it has none;
+    ties in path order."""
+    if source in LINK_PLACE:
+        return LINK_PLACE[source] + (source,)
     with open(os.path.join(ROOT, source), encoding='utf-8') as f:
-        addresses = [int(a, 16) for a in MARKER.findall(f.read())]
-    return (min(addresses) if addresses else 1 << 32, source)
+        markers = MARKER.findall(f.read())
+    addresses = [int(a, 16) for a, folded in markers if not folded] or [int(a, 16) for a, folded in markers]
+    return (min(addresses) if addresses else 1 << 32, 0, source)
 
 
 def main(argv):
