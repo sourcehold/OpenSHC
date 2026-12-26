@@ -250,8 +250,7 @@ target_precompile_headers(mssauto PRIVATE ${PCH_FILE})
 # the system libraries, as its documentation asks: it defines the __imp__ pointers of the 15 kernel32 and user32
 # functions that the game and the runtime call and unicows.dll covers, so they are not imported but resolved on the
 # first call, and its code comes first, right after the game's (src/OpenSHC/OS/RuntimeLibrary.cpp).
-set(CMAKE_C_STANDARD_LIBRARIES "")
-set(CMAKE_CXX_STANDARD_LIBRARIES "")
+# CMake adds its own standard libraries behind these. All of them are in the list, so they change nothing.
 target_link_libraries(OpenSHC.exe PRIVATE unicows shfolder wsock32 winmm ddraw dplayx pklib kernel32 user32 gdi32
     winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid binkw32 Mss32 mssauto)
 
@@ -394,7 +393,7 @@ target_link_directories(OpenSHC.dll PRIVATE
 )
 target_link_libraries(OpenSHC.dll PRIVATE ucp3 lua)
 
-# The libraries the game's code needs, as the exe has them; the standard libraries are not added by default (see the exe)
+# The libraries the game's code needs, as the exe has them
 target_link_libraries(OpenSHC.dll PRIVATE shfolder wsock32 winmm ddraw dplayx pklib kernel32 user32 gdi32 winspool
     comdlg32 advapi32 shell32 ole32 oleaut32 uuid binkw32 Mss32)
 
