@@ -15,5 +15,5 @@
 
 namespace OpenSHC {
 
-extern _GUID GUID_IID_IDirectPlay4A;
+extern _GUID const GUID_IID_IDirectPlay4A;
 } // namespace OpenSHC

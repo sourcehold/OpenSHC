@@ -15,5 +15,5 @@
 
 namespace OpenSHC {
 
-extern _GUID GUID_CLSID_DirectPlayLobby;
+extern _GUID const GUID_CLSID_DirectPlayLobby;
 } // namespace OpenSHC

@@ -3,15 +3,15 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Globals/LIB_00df37e0.hpp'
+  path: 'OpenSHC/Globals/UNK_Unused_00ee0fc0.hpp'
 */
 
 #pragma once
 
-// GLOBAL: STRONGHOLDCRUSADER 0x00DF37E0
-// OpenSHC::LIB_00df37e0
+// GLOBAL: STRONGHOLDCRUSADER 0x00EE0FC0
+// OpenSHC::UNK_Unused_00ee0fc0
 
 namespace OpenSHC {
 
-extern undefined4 LIB_00df37e0;
+extern byte UNK_Unused_00ee0fc0[4];
 } // namespace OpenSHC

@@ -48,7 +48,7 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_InGameMenu_MainButtons(int param_1);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int param_1);
+            void __cdecl MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand();
 
         } // namespace InGameMenu
     } // namespace MenuItems
