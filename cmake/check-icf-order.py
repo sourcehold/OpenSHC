@@ -5,8 +5,10 @@
     python cmake/check-icf-order.py --write-source SOURCE COUNT
 
 When the linker folds identical functions (ICF) it keeps one of the copies, and its code lies where that copy was
-emitted. Which one it keeps does not depend on the objects' order but on the number of symbols in the link: linking
-more unreferenced functions, which /OPT:REF then drops, changes the choice. cmake/icf-order.txt says where the original
+emitted. It sorts all functions of the link, also those /OPT:REF drops, with the C runtime's qsort by whether they are
+referenced, their number of relocations, their size and checksums, and keeps the first of the identical ones. That sort
+is not stable, so the order of equal functions depends on how many functions there are and on where they lie: linking
+more unreferenced functions changes the choice. cmake/icf-order.txt says where the original
 keeps them, as `SYMBOL after|before SYMBOL` lines checked against MAP, and cmake/icf-padding.txt how many such functions
 the build adds (the third form writes them to SOURCE, CMake's generated icf-padding.cpp).
 

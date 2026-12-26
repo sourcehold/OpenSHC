@@ -279,22 +279,23 @@ if(CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
     target_sources(OpenSHC.exe PRIVATE "${CMAKE_BINARY_DIR}/data-order.cpp")
     set_source_files_properties("${CMAKE_BINARY_DIR}/data-order.cpp" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
-    # The import address table and the runtime's security cookie lie where the original has them when the linker meets
-    # their symbols in the original's order: cmake/import-order.txt names them, and /include asks for them first.
-    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/import-order.txt")
-    file(STRINGS "${CMAKE_SOURCE_DIR}/cmake/import-order.txt" IMPORT_ORDER REGEX "^[^#]")
-    list(TRANSFORM IMPORT_ORDER PREPEND "/include:")
-    list(JOIN IMPORT_ORDER "\n" IMPORT_ORDER)
-    file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/import-order.rsp" CONTENT "@IMPORT_ORDER@\n" @ONLY)
-    target_link_options(OpenSHC.exe PRIVATE "@${CMAKE_BINARY_DIR}/import-order.rsp")
-    set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS "${CMAKE_BINARY_DIR}/import-order.rsp")
+    # The runtime's security cookie lies where the original has it when the linker meets the runtime's symbols in the
+    # original's order: cmake/link-symbol-order.txt names them, and /include asks for them first.
+    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/link-symbol-order.txt")
+    file(STRINGS "${CMAKE_SOURCE_DIR}/cmake/link-symbol-order.txt" LINK_SYMBOL_ORDER REGEX "^[^#]")
+    list(TRANSFORM LINK_SYMBOL_ORDER PREPEND "/include:")
+    list(JOIN LINK_SYMBOL_ORDER "\n" LINK_SYMBOL_ORDER)
+    file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/link-symbol-order.rsp" CONTENT "@LINK_SYMBOL_ORDER@\n" @ONLY)
+    target_link_options(OpenSHC.exe PRIVATE "@${CMAKE_BINARY_DIR}/link-symbol-order.rsp")
+    set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS "${CMAKE_BINARY_DIR}/link-symbol-order.rsp")
 endif()
 
 # Which of two identical functions the linker keeps when it folds them (ICF), and so where their code lies, depends on
-# how many symbols the link has. cmake/icf-padding.txt gives a number of unreferenced functions (/OPT:REF drops them
-# again) that makes the linker keep the copies cmake/icf-order.txt asks for. cmake/check-icf-order.py checks those after
-# the link and lists the wrong ones; its --search looks for a number that makes them all right. The number is the one
-# for the Original preset, whose link is the original's; other options make other choices.
+# every function of the link: it sorts them with an unstable sort and keeps the first of equal ones.
+# cmake/icf-padding.txt gives a number of unreferenced functions (/OPT:REF drops them again) that makes the linker keep
+# the copies cmake/icf-order.txt asks for. cmake/check-icf-order.py checks those after the link and lists the wrong
+# ones; its --search looks for a number that makes them all right. The number is the one for the Original preset, whose
+# link is the original's; other options make other choices.
 file_add_depends("${CMAKE_SOURCE_DIR}/cmake/icf-padding.txt")
 file(STRINGS "${CMAKE_SOURCE_DIR}/cmake/icf-padding.txt" ICF_PADDING REGEX "^[0-9]+$" LIMIT_COUNT 1)
 set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
@@ -305,6 +306,9 @@ set_source_files_properties("${ICF_PADDING_SOURCE}" PROPERTIES SKIP_PRECOMPILE_H
 set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS
     "${CMAKE_SOURCE_DIR}/cmake/icf-order.txt" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py")
 if(CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT OPENSHC_COMPATIBILITY)
+    # Functions that nothing calls but whose imports give the import address table the original's order
+    # (docs/wiki/import-order.md)
+    target_compile_definitions(OpenSHC.exe PRIVATE OPENSHC_ORIGINAL_IMPORT_ORDER)
     # The original has a checksum in its header.
     target_link_options(OpenSHC.exe PRIVATE "/RELEASE")
     add_custom_command(TARGET OpenSHC.exe POST_BUILD

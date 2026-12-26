@@ -29,11 +29,18 @@ SOURCE_DIR = 'src/OpenSHC'
 MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)( FOLDED)?', re.M)
 # Miles' MSS_auto_cleanup and its atexit function, which the original takes from mss32.lib (CMakeLists.txt: mssauto)
 LIBRARY_SOURCES = {'src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp', 'src/OpenSHC/Audio/mss/AIL_shutdown_proxy.cpp'}
-# OS.cpp has no code, only the runtime functions the game calls, each an /include: in the original's address order.
-# Listed at the original's first caller of one of them (MenuView_MainMenu_DoEveryFrame), the runtime takes them in
-# that order after the maths helpers the code before needs, as the original has them. By its LIBRARY markers it would
-# come after all the game's code, and the runtime would take them later and among the rest.
-LINK_ADDRESS = {'src/OpenSHC/OS/OS.cpp': 0x00424DA0}
+# Files whose place the markers do not give: (address, rank), where files of the same address go by rank (0 for all
+# others). OS.cpp and OSAfterWrite.cpp have no code, only the runtime functions the game calls, each an /include: in the
+# original's address order. Listed at the original's first caller of one of them (MenuView_MainMenu_DoEveryFrame), the
+# runtime takes them in that order after the maths helpers the code before needs, as the original has them. By their
+# LIBRARY markers they would come after all the game's code, and the runtime would take them later and among the rest.
+# The files of unused functions (docs/wiki/import-order.md) go where the original's linker met their imports.
+LINK_PLACE = {
+    'src/OpenSHC/OS/OS.cpp': (0x00424DA0, -3),
+    'src/OpenSHC/OS/UnusedImports.cpp': (0x00424DA0, -2),
+    'src/OpenSHC/OS/OSAfterWrite.cpp': (0x00424DA0, -1),
+    'src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp': (0x00467B40, 1),
+}
 
 
 def find_sources():
@@ -46,14 +53,14 @@ def find_sources():
 
 
 def address_key(source):
-    """The lowest marker address of the file (its LINK_ADDRESS if it has one), after every address when it has none;
+    """The lowest marker address of the file (its LINK_PLACE if it has one), after every address when it has none;
     ties in path order."""
-    if source in LINK_ADDRESS:
-        return (LINK_ADDRESS[source], source)
+    if source in LINK_PLACE:
+        return LINK_PLACE[source] + (source,)
     with open(os.path.join(ROOT, source), encoding='utf-8') as f:
         markers = MARKER.findall(f.read())
     addresses = [int(a, 16) for a, folded in markers if not folded] or [int(a, 16) for a, folded in markers]
-    return (min(addresses) if addresses else 1 << 32, source)
+    return (min(addresses) if addresses else 1 << 32, 0, source)
 
 
 def main(argv):

@@ -15,6 +15,9 @@
 // addresses. The runtime functions the game reaches through the compiler's code or the C++ library's inline code (the
 // cookie check, operator new, the exception handler, the 64-bit division, the stream functions) have a bare /include
 // at their place among them, so that they are taken in the original's order too.
+//
+// OSAfterWrite.cpp has the ones behind _write: the original's linker met one more runtime function in between
+// (UnusedImports.cpp), and it takes all /include directives of an object before the object's own references.
 
 // The DLL build runs inside the original exe, whose runtime holds the heap, the open files and the locks, so its OS
 // functions are the exe's: each jumps to the runtime function at the address of its LIBRARY entry above, which passes
@@ -195,73 +198,6 @@
 // _write
 #pragma comment(linker, "/alternatename:?_ucrt_write@OS@OpenSHC@@YAHHPBXI@Z=__write")
 #pragma comment(linker, "/include:__write")
-
-// LIBRARY: STRONGHOLDCRUSADER 0x00582050
-// memcpy
-#pragma comment(linker, "/alternatename:?_memcpy@OS@OpenSHC@@YAPAXPAX0I@Z=_memcpy")
-#pragma comment(linker, "/include:_memcpy")
-
-// LIBRARY: STRONGHOLDCRUSADER 0x005824CD
-// toupper
-#pragma comment(linker, "/alternatename:?__toupper@OS@OpenSHC@@YAHH@Z=_toupper")
-#pragma comment(linker, "/include:_toupper")
-
-#pragma comment(linker, "/include:__invalid_parameter_noinfo")
-
-#pragma comment(linker, "/include:??2@YAPAXI@Z")
-
-#pragma comment(linker, "/include:__CxxThrowException@8")
-
-// LIBRARY: STRONGHOLDCRUSADER 0x005826FB
-// _tell
-#pragma comment(linker, "/alternatename:?_ucrt_tell@OS@OpenSHC@@YAHH@Z=__tell")
-#pragma comment(linker, "/include:__tell")
-
-// LIBRARY: STRONGHOLDCRUSADER 0x0058277E
-// _lseek
-#pragma comment(linker, "/alternatename:?_ucrt_lseek@OS@OpenSHC@@YAHHJK@Z=__lseek")
-#pragma comment(linker, "/include:__lseek")
-
-#pragma comment(linker, "/include:___CxxFrameHandler3")
-
-#pragma comment(linker, "/include:__alldiv")
-
-#pragma comment(linker, "/include:__allmul")
-
-#pragma comment(linker, "/include:_fgetc")
-
-#pragma comment(linker, "/include:_fputc")
-
-#pragma comment(linker, "/include:_ungetc")
-
-#pragma comment(linker, "/include:_fflush")
-
-#pragma comment(linker, "/include:_setvbuf")
-
-#pragma comment(linker, "/include:_fgetpos")
-
-#pragma comment(linker, "/include:_fsetpos")
-
-#pragma comment(linker, "/include:__chkstk")
-
-// LIBRARY: STRONGHOLDCRUSADER 0x005835BB
-// _strnicmp
-#pragma comment(linker, "/alternatename:?__strnicmp@OS@OpenSHC@@YAHPBD0I@Z=__strnicmp")
-#pragma comment(linker, "/include:__strnicmp")
-
-#pragma comment(linker, "/include:_atol")
-
-#pragma comment(linker, "/include:_strncpy")
-
-// LIBRARY: STRONGHOLDCRUSADER 0x00583760
-// memmove
-#pragma comment(linker, "/alternatename:?_memmove@OS@OpenSHC@@YAPAXPAX0I@Z=_memmove")
-#pragma comment(linker, "/include:_memmove")
-
-// LIBRARY: STRONGHOLDCRUSADER 0x00583D55
-// exit
-#pragma comment(linker, "/alternatename:?_exit@OS@OpenSHC@@YAXH@Z=_exit")
-#pragma comment(linker, "/include:_exit")
 
 #endif
 

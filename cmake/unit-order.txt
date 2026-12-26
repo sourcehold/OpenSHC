@@ -24,6 +24,7 @@ unit without-pch
     src/OpenSHC/UI/Drawing/WindowAndDirectDraw/Constructor_WindowAndDirectDraw.cpp
     src/OpenSHC/UI/Drawing/WindowAndDirectDraw/createWindow.cpp
     src/OpenSHC/UI/Drawing/WindowAndDirectDraw/getDeviceCapsAndSetup.cpp
+    src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp
     src/OpenSHC/UI/Drawing/EnumDisplayModesCallback.cpp
     src/OpenSHC/UI/Drawing/WindowAndDirectDraw/Destructor_WindowAndDirectDraw.cpp
     src/OpenSHC/UI/Drawing/WindowAndDirectDraw/releaseSurfacesAndDirectDraw.cpp

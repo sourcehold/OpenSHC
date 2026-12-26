@@ -390,6 +390,8 @@ src/OpenSHC/UI/MenuViews/General/DrawOuterMenuBorder.cpp
 src/OpenSHC/UI/MenuViews/MainMenu/MenuView_MainMenu_Prepare.cpp
 src/OpenSHC/UI/MenuViews/MainMenu/MenuView_MainMenu_DoInitial.cpp
 src/OpenSHC/OS/OS.cpp
+src/OpenSHC/OS/UnusedImports.cpp
+src/OpenSHC/OS/OSAfterWrite.cpp
 src/OpenSHC/UI/MenuViews/MainMenu/MenuView_MainMenu_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuItems/MainMenu/MenuItemRenderFunction_MainMenu_Main.cpp
 src/OpenSHC/UI/MenuItems/MainMenu/MenuItemActionHandler_MainMenu_Main.cpp
@@ -1024,6 +1026,7 @@ src/OpenSHC/UI/Drawing/InitializeColors.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/Constructor_WindowAndDirectDraw.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/createWindow.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/getDeviceCapsAndSetup.cpp
+src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp
 src/OpenSHC/UI/Drawing/EnumDisplayModesCallback.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/releaseSurfacesAndDirectDraw.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/finalizeDirectDrawShutdown.cpp

@@ -14,7 +14,10 @@ ALLOW = set(
         'src/OpenSHC/IO/LowLevelMemory/fillMemory_setMemoryToValue.cpp',
         'src/OpenSHC/IO/ResourceManager/paths.cpp',
         'src/OpenSHC/OS/OS.cpp',
+        'src/OpenSHC/OS/OSAfterWrite.cpp',
+        'src/OpenSHC/OS/UnusedImports.cpp',
         'src/OpenSHC/Text/TextEditorState/helpToken.cpp',
+        'src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp',
     ]
 )
 

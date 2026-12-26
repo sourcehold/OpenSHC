@@ -1,4 +1,4 @@
 # The number of unreferenced functions linked into OpenSHC.exe so that the linker keeps the copies cmake/icf-order.txt
 # asks for in the Original preset (see CMakeLists.txt).
 # cmake/check-icf-order.py --search finds it and writes it here.
-0
+4716

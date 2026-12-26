@@ -13,7 +13,10 @@ extras = [
     'src/OpenSHC/IO/ReadSkMasters2.cpp',
     'src/OpenSHC/Map/Units/UnitsState/ComputeDamageFearFactorBonus.cpp',
     'src/OpenSHC/OS/OS.cpp',
+    'src/OpenSHC/OS/OSAfterWrite.cpp',
+    'src/OpenSHC/OS/UnusedImports.cpp',
     'src/OpenSHC/Text/TextEditorState/helpToken.cpp',
+    'src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp',
     'src/OpenSHC/UI/Drawing/TextureRenderCore/checkGfxResourceExists.cpp',
 ]
 print('== extras, case-insensitive hit in expected? ==')

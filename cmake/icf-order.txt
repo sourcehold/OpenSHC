@@ -43,3 +43,8 @@ __fpclear before __cfltcvt_init
 # CompareStringW's and LCMapStringW's (0x0057CEE6). The original keeps GetLocaleInfoW's and LCMapStringW's copies.
 _GodotFailGetLocaleInfoW@16 before _GodotFailGetProcAddress@8
 _GodotFailLCMapStringW@24 after _GodotFailIsValidCodePage@4
+
+# The runtime's __init_collate, __init_dummy and _matherr are one `xor eax, eax; ret` (0x005923F1); the original keeps
+# __init_collate's, in front of strcat_s.
+___init_collate after ___init_monetary
+___init_collate before _strcat_s
