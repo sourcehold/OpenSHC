@@ -1,4 +1,4 @@
-from typing import Dict, List
+from typing import List
 from skink.architecture.enums import Enum, EnumResult
 from skink.export.project.project import BasicDataTypeResult, DatatypeDatabasePlan, DefineddataDatabasePlan, FunctionDatabasePlan, Project, SymbolsDatabasePlan
 from skink.export.project.collection import ExportedContentCollection, ExportContents
@@ -13,11 +13,12 @@ from skink.sarif.datatypes.UnionResult import UnionResult
 from skink.sarif.BasicResult import BasicResult
 from skink.sarif.datatypes.TypedefResult import AdditionalTypedefProperties, Message, TypedefProperties, TypedefResult
 import logging
+import re
 
 from skink.export.classes.collect import collect_classes, collect_namespaced_functions
-from skink.export.enums.enumfamilies import EnumFamily, collect_enum_families
+from skink.export.enums.enumfamilies import collect_enum_families
 import pathlib
-from skink.export.styles.style3.exporter import Exporter, BinaryContext, TransformationRules, FileRules
+from skink.export.styles.style3.exporter import Exporter, BinaryContext, FunctionOverride, TransformationRules, FileRules
 from skink.utils.unique import unique
 from skink.architecture.lifecycles import build_lifecycles_from_project
 
@@ -92,10 +93,14 @@ objs: List[BasicResult] = unique(project.find_all_by_location(location="/_HoldSt
 logging.log(logging.INFO, "finding all by location: finished")
 
 
+NO_LIFECYCLE_IN_ARRAY = (
+  "No constructor or destructor: {} holds an array of these, and its constructor and destructor are empty in the "
+  "original (folded into Constructor_Empty and DoNothing). Declaring one, even an empty inline one, makes MSVC build "
+  "and destroy the array with the runtime's vector iterators, which the original does not link.")
+
 bc = BinaryContext(hash="3BB0A8C1", abbreviation="SHC", reccmp_binary="STRONGHOLDCRUSADER")
 exporter = Exporter(binary_context=bc,
                     transformation_rules=TransformationRules(use_regex = True, regex={"_HoldStrong": "OpenSHC"}),
-                    expose_original_methods=True,
                     file_rules = FileRules(one_file_per_function=True, one_file_per_method=True),
                     includes_remapping=[(".*DirectDraw/.*", "ddraw.h"),
                                         (".*/Mss32/.*", "Mss32.h"),
@@ -181,7 +186,24 @@ namespace UI {
                     },
                     lifecycles=lifecycles,
                     omit_synthetic_functions=args.omit_synthetic_functions,
-                    constructed_instance_comment="Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.")
+                    # The original's code and data are all reimplemented: nothing is resolved to an address anymore
+                    resolvers=False,
+                    const_globals=lambda address: address < 0x005b6000, # .rdata: the GUIDs
+                    aggregate_classes={
+                      "_HoldStrong::Text::FontSizeClass": NO_LIFECYCLE_IN_ARRAY.format("TextManager"),
+                      "_HoldStrong::Game::ScenarioEvents::InGameEventUnionVersion": NO_LIFECYCLE_IN_ARRAY.format("MapPropertiesState"),
+                      # Initialized with braces, which C++98 only allows without constructors
+                      "_HoldStrong::UI::MenuItem": "",
+                      "_HoldStrong::UI::Drawing::ButtonGmData": "",
+                    },
+                    function_overrides={
+                      0x0047C5D0: FunctionOverride(parameter_types={0: "GUID const*", 1: "GUID const*"}), # isEqualGUID
+                      0x0057F8EE: FunctionOverride(suffix="throw()"), # __stricmp
+                      0x005824CD: FunctionOverride(suffix="throw()"), # __toupper
+                      0x00583D55: FunctionOverride(prefix="__declspec(noreturn)"), # _exit
+                    },
+                    # Ghidra has the menu item callbacks as (int, ...), as some are called with more arguments
+                    omit_varargs=lambda f: f.f.properties.additionalProperties.namespace.startswith("_HoldStrong::UI"))
 
 collection = ExportedContentCollection(ignore_duplicates=True)
 
@@ -198,23 +220,20 @@ enum_families, enum_orphans = collect_enum_families(objs)
 enum_families_dict = {f.name: f for f in enum_families}
 enum_family_names = [f.name for f in enum_families]
 
-def is_symbol_addr_in_useful_range(addr, include_code = True):
-  if include_code:
-    if addr >= 0x00401000 and addr < 0x0059e000:
-      return True
-  if addr == 0x00618250:
-    return False
+def is_symbol_addr_in_useful_range(addr):
+  if addr in (0x005b6000, 0x00618250, 0x00b38688):
+    return True
+  if addr == 0x00b941c0:
+    return False # +Infinity double, a constant of the compiler
+  if addr >= 0x00df37e0 and addr < 0x00df37f0:
+    return False # variables of the runtime library
   if addr < 0x005a6e20:
     return False
   if addr == 0x005ac12c:
     return True
   if addr >= 0x005a6f00 and addr < 0x005b6004:
     return False
-  if addr == 0x00B941C0:
-    return True # +Infinity double
-  if addr >= 0x00b93208 and addr < 0x00b94220:
-    return False
-  if addr >= 0x00b94228 and addr < 0x00b95780:
+  if addr >= 0x00b93208 and addr < 0x00b95780:
     return False
   if addr >= 0x00b383f0 and addr < 0x00b3868c:
     return False
@@ -222,75 +241,9 @@ def is_symbol_addr_in_useful_range(addr, include_code = True):
     return False
   return True
 
-def typedefFunc(loc: str, name: str, prefix: str):
-  if loc.startswith("/OpenSHC/"):
-    if name.endswith("Int"):
-      return "/", "int", ""
-    if name.endswith("Short"):
-      return "/", "short", ""
-    if name.endswith("Byte"):
-      return "/", "byte", ""
-  if name.startswith("IDirectPlay4A"):
-    return "/", name.replace("IDirectPlay4A", "IDirectPlay4"), "struct "
-  if name.startswith("IDirectPlay4"):
-    return "/", name, "struct "
-    
-  return loc, name, prefix
+data_addresses = list((addr, symb, ddr) for addr, symb, ddr, dt, isClass in project.find_global_primary_symbol_defined_data_pairs_by_address() if is_symbol_addr_in_useful_range(addr))
 
-all_addresses = list((addr, symb, ddr, dt, isClass) for addr, symb, ddr, dt, isClass in project.find_global_primary_symbol_defined_data_pairs_by_address() if is_symbol_addr_in_useful_range(addr, include_code=True))
-data_addresses = list((addr, symb, ddr, dt, isClass) for addr, symb, ddr, dt, isClass in all_addresses if is_symbol_addr_in_useful_range(addr, include_code=False))
-
-asm = exporter.export_symbols_as_assembly(data_addresses,
-      destination="symbols/data.asm", 
-      typedefs={
-        ('/OpenSHC/WindowsHelper/Enums', 'BOOLEnum'): ('/', 'int', ""),
-        ('/winnt', 'LARGE_INTEGER'): ('/', '_LARGE_INTEGER', "union "),
-        ('/winnt', '_LARGE_INTEGER'): ('/', '_LARGE_INTEGER', "union "),
-        ('/ntddk_32', 'LARGE_INTEGER'): ('/', '_LARGE_INTEGER', "union "),
-        ('/ntddk_32', '_LARGE_INTEGER'): ('/', '_LARGE_INTEGER', "union "),
-        ('/dplay', 'IDirectPlay4A'): ("/", "IDirectPlay4", "struct "),
-        ('/dplay', 'IDirectPlay4'): ("/", "IDirectPlay4", "struct "),
-        ('/dplay', 'IDirectPlay4A *'): ("/", "IDirectPlay4 *", "struct "),
-        ('/dplay', 'IDirectPlay4 *'): ("/", "IDirectPlay4 *", "struct "),
-        ('/', "GUID"): ('/', "_GUID", "struct "),
-        ('/', "_GUID"): ('/', "_GUID", "struct "),
-        ('/guiddef', "GUID"): ('/', "_GUID", "struct "),
-        ('/guiddef', "_GUID"): ('/', "_GUID", "struct "),
-      },
-      typedef_func=typedefFunc)
-collection.add(asm)
-
-# collection.write_to_disk(pathlib.Path(args.output_dir), overwrite_all=args.overwrite_all, no_touch_warning="THIS FILE IS AUTO GENERATED\n  Communicate changes to the dev team (e.g. via a Pull Request).\n  Changes get lost otherwise.")
-
-enum_family_lookup: Dict[str, EnumFamily] = {}
-for fam in enum_families:
- for child in fam.children:
-  n = child.properties.additionalProperties.name
-  if n in enum_family_lookup:
-    print(f"duplicate: {n}")
-  enum_family_lookup[n] = fam
- 
-def fix_enum_type_symbol(dt: BasicDataTypeResult | None):
-  if not dt:
-    return ""
-  if dt.message.text == "DT.Enum":
-    n = dt.properties.additionalProperties.name
-    if n == "BOOLEnum":
-      return "int"
-    if n in enum_family_lookup:
-      size = dt.properties.additionalProperties.size
-      if size == 4:
-        return "int"
-      elif size == 2: 
-        return "short"
-      elif size == 1:
-        return "char"
-      else:
-        raise Exception(size)
-  return ""
-
-
-for c in exporter.export_symbols(((addr, symbol, ddr, fix_enum_type_symbol(dt)) for addr, symbol, ddr, dt, isClass in data_addresses), destination="OpenSHC/Globals", namespace="OpenSHC"):
+for c in exporter.export_symbols(((addr, symbol, ddr, "") for addr, symbol, ddr in data_addresses), destination="OpenSHC/Globals", namespace="OpenSHC"):
   collection.add(c)
 
 if args.export_helpers:
@@ -299,10 +252,7 @@ if args.export_helpers:
 for cls in clsses:
   collection.add(*exporter.export_class(cls, export_bodies=args.export_cpp))
 for ns in namespaced_functions:
-  reimplementation_unifier = None
-  if ns.name == "OS":
-    reimplementation_unifier = "REIMPLEMENTED_CRT"
-  collection.add(*exporter.export_namespace(ns, export_bodies=args.export_cpp, reimplementation_unifier=reimplementation_unifier))
+  collection.add(*exporter.export_namespace(ns, export_bodies=args.export_cpp))
 
 addressables = []
 for addr, addressable in project.db_function.items():
@@ -368,10 +318,44 @@ def write_injected_header(destination: pathlib.Path, name: str):
   destination.parent.mkdir(parents=True, exist_ok=True)
   destination.write_bytes((pathlib.Path(__file__).parent / "injected-headers" / name).read_bytes())
 
+TOWER_RUINS_COMMENT = """\
+// fixme: the cost rows of the two ruins below also hold the price of the tower mangonel and the tower
+// fixme: ballista (50 gold). placeBuilding charges a building's cost row for every placement, also for the
+// fixme: ruin a collapsing tower leaves, so losing a lookout or perimeter tower costs its owner 50 gold.
+"""
+
+PLAYER_COLOR_COLORS = """\
+// The table of the neutral colour (0) and those of the eight player colours. In the original the players'
+// tables, DAT_MiniMapPlayerColorColorsFrom1, are a global of their own right behind this one, which code
+// reads through this member as well; cmake/data-order.txt places them so. Builds that do not order the
+// data have to hold all nine here.
+#ifdef OPENSHC_ORIGINAL_DATA_ORDER
+ushort PlayerColorColors[1][4][2]; // 0x000001EC length: 16
+#else
+ushort PlayerColorColors[9][4][2]; // 0x000001EC length: 144
+#endif
+"""
+
+def patch_header(path: pathlib.Path, pattern: str, replacement: str):
+  """Replaces the one match of pattern; {0} in the replacement is the matched text."""
+  content = path.read_bytes().decode("utf-8").replace("\r\n", "\n")
+  content, count = re.subn(pattern, lambda m: replacement.replace("{0}", m[0]), content, flags=re.MULTILINE)
+  if count != 1:
+    logging.warning(f"patch matches {count} times instead of once in {path}: {pattern}")
+  path.write_bytes(content.encode("utf-8"))
+
 def write_patches(output_dir: pathlib.Path):
-  path = (output_dir / "OpenSHC" / "OS.hpp")
-  content = path.read_bytes().replace(b"void __cdecl _exit(", b"__declspec(noreturn) void __cdecl _exit(")
-  path.write_bytes(content)
+  # Unsigned in Ghidra, but compared as an int
+  patch_header(output_dir / "OpenSHC/Text/TextAlignment.hpp", r"\bTTA_RIGHT = 4294967295\b", "TTA_RIGHT = -1")
+
+  patch_header(output_dir / "OpenSHC/Map/Buildings/BuildingType.hpp",
+               r"\bBT_TOWER1_DESTROYED = ", TOWER_RUINS_COMMENT + "{0}")
+
+  # In the original the tables of the eight player colours are a global of their own behind the struct, which only
+  # builds that order the data like the original can have
+  minimap = output_dir / "OpenSHC/UI/MiniMap/MiniMapDefinedData.hpp"
+  patch_header(minimap, r"^.*\bPlayerColorColors\s*\[1\].*$", PLAYER_COLOR_COLORS)
+  patch_header(minimap, r"^[ \t]*static_assert_cpp98_obj\(.*$", "#ifdef OPENSHC_ORIGINAL_DATA_ORDER\n{0}\n#endif")
 
   write_injected_header(output_dir / "OpenSHC/Map/Navigation/PathFindingState/" / "LinkageNeighbourAsm.hpp", "LinkageNeighbourAsm.hpp")
 

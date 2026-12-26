@@ -64,12 +64,13 @@ if ($DryRun) {
 } else {
     
     Write-Output "Backing up or deleting existing hpp files"
-    # Backup or delete existing hpp files
+    # Backup or delete existing hpp files, except the ones that do not come from Ghidra
     $hppFiles = Get-ChildItem -File -Recurse "$OutputDir\OpenSHC\*.hpp" |
         Where-Object {$_.Name -ne "string-literals.hpp"} |
         Where-Object {$_.Name -ne "string-macros.hpp"} |
         Where-Object {$_.Name -ne "wstring-literals.hpp"} |
-        Where-Object {$_.Name -ne "wstring-macros.hpp"}
+        Where-Object {$_.Name -ne "wstring-macros.hpp"} |
+        Where-Object {$_.Name -notlike "*Constants.hpp"}
     if ($MakeBackup) {
         $hppFiles | Backup-Item -Move $true
     } else {

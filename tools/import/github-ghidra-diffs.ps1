@@ -106,6 +106,7 @@ function Read-Header([string]$Text) {
     $pad = $null
     $buf = ""
     $inComment = $false
+    $globalAddress = $null
 
     foreach ($line in $Text -split "`n") {
         $t = $line.Trim()
@@ -115,6 +116,7 @@ function Read-Header([string]$Text) {
         $idx = $t.IndexOf("//")
         $code = if ($idx -ge 0) { $t.Substring(0, $idx).TrimEnd() } else { $t }
         $comment = if ($idx -ge 0) { $t.Substring($idx) } else { "" }
+        if ($comment -match '^// GLOBAL: \w+ 0x([0-9A-Fa-f]+)') { $globalAddress = $Matches[1].ToUpper() }
         if ($code -eq "") { continue }
 
         if ($null -eq $cur) {
@@ -137,6 +139,12 @@ function Read-Header([string]$Text) {
                 $e = Get-Entity $model "global" ("0x" + $Matches[2].ToUpper())
                 $e.Items["name"] = $Matches[3]
                 $e.Items["type"] = $Matches[1]
+                continue
+            }
+            if ($globalAddress -and $stmt -match '^extern (.+?) ?(\w+)((?:\[\d+\])*);$') {
+                $e = Get-Entity $model "global" "0x$globalAddress"
+                $e.Items["name"] = $Matches[2]
+                $e.Items["type"] = $Matches[1] + $Matches[3]
                 continue
             }
             if ($stmt -match '^typedef ([^()]+) (\w+);$') {
