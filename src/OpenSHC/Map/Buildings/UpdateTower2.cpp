@@ -23,7 +23,9 @@ namespace Map {
         // assignment via a local stack pointer is required for a closer match
         int* displayOwnerFlagPtr = &DAT_BuildingsState.buildings[buildingID].displayOwnerFlag;
         *displayOwnerFlagPtr = 1;
-        DAT_BuildingsState.buildings[buildingID].animationFrame = 0;
+        // through a pointer, like the flag above: the scheduler then keeps the x load below behind this store
+        int* animationFramePtr = &DAT_BuildingsState.buildings[buildingID].animationFrame;
+        *animationFramePtr = 0;
         short* someXPtr = &DAT_BuildingsState.buildings[buildingID].defensePointX;
         *someXPtr = DAT_BuildingsState.buildings[buildingID].x + 1;
         DAT_BuildingsState.buildings[buildingID].defensePointY = DAT_BuildingsState.buildings[buildingID].y + 1;

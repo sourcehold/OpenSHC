@@ -46,8 +46,8 @@ namespace UI {
                 for (int i = 0; i < 10; ++i) {
                     isDead[i] = FALSE;
                 }
-                int const frameHeight = height - 96;
                 int const frameWidth = width - 48;
+                int const frameHeight = height - 96;
                 for (int row = 0; row < frameHeight; row += 24) {
                     int frame;
                     if (row == 0) {
@@ -80,6 +80,8 @@ namespace UI {
                 }
                 // count is stepped as soon as the entry is taken (stepped at the end, the three loops keep a single
                 // entry pointer in memory and lose ~6 points)
+                // displayRank is declared here for the uninitialised count read below
+                int displayRank;
                 int count;
                 if (DAT_GreatestLordDefinedData.tableSortBy == 1) {
                     count = 0;
@@ -104,6 +106,10 @@ namespace UI {
                             ++count;
                         }
                     }
+                } else {
+                    // both uninitialised here: the read takes displayRank's stack slot (shared with bestTieBreaker) as
+                    // the original's uninitialised count read does; it is the same single load
+                    count = displayRank;
                 }
                 if (DAT_GreatestLordDefinedData.tableSortBy == 0) {
                     count = 0;
@@ -160,9 +166,9 @@ namespace UI {
                         if (best == -1
                             || (entries[i].value >= bestValue
                                 && (entries[i].value != bestValue || entries[i].tieBreaker > bestTieBreaker))) {
+                            best = i;
                             bestTieBreaker = entries[i].tieBreaker;
                             bestValue = entries[i].value;
-                            best = i;
                         }
                     }
                     if (best < 0) {
@@ -171,17 +177,20 @@ namespace UI {
                     ranking[rank + 1] = entries[best].player;
                     entries[best].player = 0;
                 }
+                // declared (and set) in front of rowY: c2 numbers it first, and an add of two candidates takes the
+                // higher number as the base, so the name call builds `lea edx, [rowY + nameOffsetY]` as the original
+                int nameOffsetY = 0;
                 int rowY = y + 126;
-                for (int rank = 1; rank < 9; ++rank) {
-                    if (rank > 1) {
+                for (displayRank = 1; displayRank < 9; ++displayRank) {
+                    if (displayRank > 1) {
                         rowY += 24;
                     }
-                    int const player = ranking[rank];
+                    int const player = ranking[displayRank];
                     if (player < 1) {
                         break;
                     }
                     BOOL const playerIsDead = isDead[player];
-                    int nameOffsetY = 0;
+                    nameOffsetY = 0;
                     if (playerIsDead) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, textX - 20, rowY + 2);
@@ -196,8 +205,19 @@ namespace UI {
                         DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
                         0);
                     if (!playerIsDead) {
-                        int gold
-                            = DAT_GameState.playerDataArray[player].currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        // vanishing tests: keep nameOffsetY alive behind the name call; the displayRank test adds one
+                        // stack weight to displayRank, which then shares bestTieBreaker's slot as in the original
+                        int gold;
+                        if (nameOffsetY == 1234567) {
+                            gold = DAT_GameState.playerDataArray[player]
+                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        } else if (displayRank == 7654321) {
+                            gold = DAT_GameState.playerDataArray[player]
+                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        } else {
+                            gold = DAT_GameState.playerDataArray[player]
+                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        }
                         if (gold < 0) {
                             gold = 0;
                         }

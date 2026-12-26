@@ -9,6 +9,7 @@
 #include "OpenSHC/Rendering/Enums/ViewportConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
+#include "OpenSHC/Globals/DAT_MiniMapColorByLogicBit.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -132,7 +133,7 @@ namespace UI {
                     // The colour of the first table entry sharing a bit with the flags; a 0 entry ends it.
                     // First test on entryBits, the loop's on the table (swapped, both swap their operands).
                     bool hasEntry = true;
-                    entryBits = DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].integer;
+                    entryBits = DAT_MiniMapColorByLogicBit[entry].integer;
                     if (!(entryBits & logic)) {
                         // A do-while (a while loop swaps the operands of one of the two tests; a for loop with a
                         // break at its end adds two instructions).
@@ -142,11 +143,11 @@ namespace UI {
                                 break;
                             }
                             ++entry;
-                            entryBits = DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].integer;
-                        } while (!(DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].integer & logic));
+                            entryBits = DAT_MiniMapColorByLogicBit[entry].integer;
+                        } while (!(DAT_MiniMapColorByLogicBit[entry].integer & logic));
                     }
                     if (hasEntry) {
-                        color = DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].colorModeSpecificValue[isRGB565];
+                        color = DAT_MiniMapColorByLogicBit[entry].colorModeSpecificValue[isRGB565];
                     } else {
                         color = 0;
                     }

@@ -452,7 +452,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage += 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 23),
-                        (char*)s__005a5339, (char*)s__005a5339);
+                        (char*)S__005A5339, (char*)S__005A5339);
                     missionWon = true;
                 }
             }

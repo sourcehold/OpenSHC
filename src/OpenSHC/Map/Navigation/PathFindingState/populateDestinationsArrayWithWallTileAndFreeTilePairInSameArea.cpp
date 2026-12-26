@@ -17,6 +17,9 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
@@ -142,6 +145,9 @@ namespace Map {
                         }
                     }
                     this->searchQueue.readIndex++;
+                    // Match-driven: the barrier makes the reload of readIndex a block temporary (one scratch
+                    // rotation step), not a candidate, so the third pass takes ecx for its index temporary
+                    _ReadWriteBarrier();
                 } while (this->searchQueue.readIndex < this->searchQueue.writeIndex);
             }
             for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;

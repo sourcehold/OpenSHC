@@ -33,20 +33,19 @@ namespace AI {
 
             int amount;
             if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic == OpenSHC::AI::Trading::AIRTC_WOOD) {
-                amount = this->aics[aicIndex].maxWood;
+                amount = this->aics[aicIndex].maxWood + variance;
             } else if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic == OpenSHC::AI::Trading::AIRTC_FOOD) {
-                amount = this->aics[aicIndex].maxFood;
+                amount = this->aics[aicIndex].maxFood + variance;
             } else if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic == OpenSHC::AI::Trading::AIRTC_STONE) {
-                amount = this->aics[aicIndex].maxStone;
+                amount = this->aics[aicIndex].maxStone + variance;
             } else if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic
                 == OpenSHC::AI::Trading::AIRTC_WEAPONS) {
-                amount = this->aics[aicIndex].maxEquipment;
+                amount = this->aics[aicIndex].maxEquipment + variance;
             } else if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic == OpenSHC::AI::Trading::AIRTC_ALE) {
-                amount = this->aics[aicIndex].maxBeer;
+                amount = this->aics[aicIndex].maxBeer + variance;
             } else {
-                amount = this->aics[aicIndex].maxResourceOther;
+                amount = this->aics[aicIndex].maxResourceOther + variance;
             }
-            amount += variance;
 
             if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0
                 && DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] < AEXG_LOW_GOLD) {

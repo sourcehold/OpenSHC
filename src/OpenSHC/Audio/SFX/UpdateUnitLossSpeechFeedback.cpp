@@ -134,8 +134,9 @@ namespace Audio {
                         int maxLossesOfEnemy = 0;
                         for (int i = 1; i < 9; ++i) {
                             int summaryEnemyUnitLosses = 0;
-                            for (int j = 1; j < 10; ++j) {
-                                summaryEnemyUnitLosses += Dat_UnitValueLossesHistoryPerEnemyPlayer[i][j];
+                            // counted from 0: with j from 1 to 9 the player's sum above starts with the last counter
+                            for (int j = 0; j < 9; ++j) {
+                                summaryEnemyUnitLosses += Dat_UnitValueLossesHistoryPerEnemyPlayer[i][j + 1];
                             }
                             if (summaryEnemyUnitLosses > maxLossesOfEnemy) {
                                 maxLossesOfEnemy = summaryEnemyUnitLosses;
@@ -176,54 +177,6 @@ namespace Audio {
                 DAT_DestroyedBuildingsCountHistory[i] = DAT_DestroyedBuildingsCountHistory[i - 1];
             }
             DAT_DestroyedBuildingsCountHistory[0] = 0;
-        }
-
-        // FUNCTION: STRONGHOLDCRUSADER 0x0044AAB0
-        int UpdateUnitLossSpeechFeedback_RelativeValueForGenie(int larger, int smaller)
-        {
-            if (larger < 1) {
-                larger = 1;
-            }
-            if (smaller < 1) {
-                smaller = 1;
-            }
-            if (larger > smaller) {
-                int ratioPercent = (larger * 100) / smaller;
-                if (ratioPercent < 150) {
-                    return 0;
-                }
-                if (ratioPercent < 170) {
-                    return 1;
-                }
-                if (ratioPercent < 190) {
-                    return 2;
-                }
-                if (ratioPercent < 210) {
-                    return 3;
-                }
-                if (ratioPercent < 230) {
-                    return 4;
-                }
-                if (ratioPercent < 250) {
-                    return 5;
-                }
-                if (ratioPercent < 270) {
-                    return 6;
-                }
-                return 7;
-            } else {
-                int ratioPercent = (smaller * 100) / larger;
-                if (ratioPercent < 150) {
-                    return 0;
-                }
-                if (ratioPercent < 190) {
-                    return -1;
-                }
-                if (ratioPercent < 240) {
-                    return -2;
-                }
-                return -3;
-            }
         }
 
     }

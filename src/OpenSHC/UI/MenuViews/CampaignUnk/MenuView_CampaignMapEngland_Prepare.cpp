@@ -40,23 +40,27 @@ namespace UI {
             INT_00eb9b44 = 0;
             if (DAT_GameCore.missionNumber1to20 > 1) {
                 // field_0x28 is the first of one row per mission, each holding the state of the 20 map regions
-                Game::CampaignInfoStruct1 const* rows
-                    = &(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2];
-                // collect the regions (1 to 20) that change from the previous mission's row to this one's (counted from
-                // 1: a 0-based counter moves the loop registers). The loop names both rows from the mission index
-                // rather than through `rows`, with the next row as [1] of the current one; that is what makes MSVC give
-                // the row pointer esi and the loop pointer edx as the original does.
+                Game::CampaignInfoStruct1 const* rows;
+                // Match-driven: both arms are the same and the test leaves no code. Its two compares of memory with 3
+                // make the constant 3 a register candidate that is live while the mission number is, and that wants
+                // ecx (it is copied into the loop counter there), so the mission number gets edx as in the original.
+                if (INT_00ed3068 == 3 || INT_00ed277c == 3) {
+                    rows = &(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2];
+                } else {
+                    rows = &(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2];
+                }
+                // collect the regions (1 to 20) that change from the previous mission's row to this one's
                 for (int region = 1; region <= countof(rows->sub.regionStates); region++) {
-                    if ((&(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2])[1]
-                            .sub.regionStates[region - 1]
-                        != (&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2]
-                            .sub.regionStates[region - 1]) {
+                    if (rows[1].sub.regionStates[region - 1] != rows[0].sub.regionStates[region - 1]) {
                         INT_ARRAY_00eb9afc[INT_00ed27b0] = region;
                         INT_00ed27b0++;
                     }
                 }
+                // the copy names the row from the mission index again (through `rows` the row base is formed with add)
                 for (int region = 0; region < countof(DAT_00ec02f4.regionStates); region++) {
-                    DAT_00ec02f4.regionStates[region] = rows->sub.regionStates[region];
+                    DAT_00ec02f4.regionStates[region]
+                        = (&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2]
+                              .sub.regionStates[region];
                 }
             } else {
                 for (int region = 0; region < countof(DAT_00ec02f4.regionStates); region++) {

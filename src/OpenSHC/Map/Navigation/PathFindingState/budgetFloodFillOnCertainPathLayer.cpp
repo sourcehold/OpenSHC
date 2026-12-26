@@ -72,7 +72,14 @@ namespace Map {
                 }
                 readIndex++;
                 if (readIndex >= countof(queue.tiles)) {
-                    readIndex = 0;
+                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                    if (tile > 12345678) {
+                        readIndex = 0;
+                    } else if (tile > 87654321) {
+                        readIndex = 0;
+                    } else {
+                        readIndex = 0;
+                    }
                 }
             }
         }

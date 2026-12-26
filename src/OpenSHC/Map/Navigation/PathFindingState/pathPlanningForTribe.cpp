@@ -2,7 +2,6 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
@@ -52,13 +51,14 @@ namespace Map {
             this->searchQueue.currentDistance = 1;
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
-            int const _startTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
-            this->searchQueue.tilesQueue[0] = _startTile;
-            DAT_TileMapState.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
+            uint _tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+            int const _startTile = _tile; // _tile is used again for the tile taken from the queue
+            this->searchQueue.tilesQueue[0] = _tile;
+            DAT_TileMapState.CertainPathLayer[_tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             // collect the tiles within 10 steps that the tribe can reach
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
                     break;
                 }
@@ -110,10 +110,12 @@ namespace Map {
                     _startHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(
                         DAT_TileMapState.BuildingLayer[_startTile]);
                 }
-                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                int _height = DAT_TileMapState.HeightLayer[_tile];
-                if ((DAT_TileMapState.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                    _height += DAT_BuildingsState.getBuildingHeightForBuildingID(DAT_TileMapState.BuildingLayer[_tile]);
+                int _height = DAT_TileMapState.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
+                if ((DAT_TileMapState.LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
+                        & L_KEEP_NON_MANOR_HOUSE)
+                    != 0) {
+                    _height += DAT_BuildingsState.getBuildingHeightForBuildingID(
+                        DAT_TileMapState.BuildingLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]);
                 }
                 int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
                 int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
@@ -139,11 +141,13 @@ namespace Map {
                         _startHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(
                             DAT_TileMapState.BuildingLayer[_startTile]);
                     }
-                    int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    int _height = DAT_TileMapState.HeightLayer[_tile];
-                    if ((DAT_TileMapState.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                        _height
-                            += DAT_BuildingsState.getBuildingHeightForBuildingID(DAT_TileMapState.BuildingLayer[_tile]);
+                    int _height
+                        = DAT_TileMapState.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
+                    if ((DAT_TileMapState.LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
+                            & L_KEEP_NON_MANOR_HOUSE)
+                        != 0) {
+                        _height += DAT_BuildingsState.getBuildingHeightForBuildingID(
+                            DAT_TileMapState.BuildingLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]);
                     }
                     int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
                     int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);

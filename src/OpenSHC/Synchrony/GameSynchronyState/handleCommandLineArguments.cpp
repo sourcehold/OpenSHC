@@ -103,7 +103,7 @@ namespace Synchrony {
                         char const targetCharacter = words[1][colon];
                         this->connectTarget[colon] = targetCharacter;
                         if (targetCharacter == ':') {
-                            this->connectPort = atol(words[1] + colon + 1);
+                            this->connectPort = atoi(words[1] + colon + 1);
                             break;
                         }
                     }
@@ -116,7 +116,7 @@ namespace Synchrony {
                 } else if (OS::__stricmp(s__host_005a74dc, words[0]) == 0) {
                     this->useTCPIP = TRUE;
                     this->willHost = 1;
-                    this->connectPort = atol(words[1]);
+                    this->connectPort = atoi(words[1]);
                     if (this->connectPort != 0) {
                         DAT_UserTextHandlerState.resetToTextIndex(6);
                         DAT_UserTextHandlerState.copyIntoTextArray(wordCopies[1]);

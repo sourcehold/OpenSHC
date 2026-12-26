@@ -34,7 +34,10 @@ namespace Map {
             int _playerID = this->units[unitID].owner;
             int _siegeKind = OpenSHC::Map::Entities::ET_NONE;
             int _searchRange = SHAR_HEIGHT_MARGIN;
+            uint _heightAtTarget = 0;
+            uint _defaultHeightAtTarget = 0;
             BOOLEnum _isFireBallista = FALSE;
+            // every siege engine sets its own search range, also where it is the one set above
             switch (this->units[unitID].unitType) {
             case OpenSHC::Map::Units::UT_S_CATAPULT:
                 _siegeKind = OpenSHC::Map::Entities::ET_CATAPULT;
@@ -50,6 +53,7 @@ namespace Map {
                 break;
             case OpenSHC::Map::Units::UT_S_TREBUCHET:
                 _siegeKind = OpenSHC::Map::Entities::ET_TREBUCHET;
+                _searchRange = SHAR_HEIGHT_MARGIN;
                 if (this->units[unitID].stoneAmmunition <= 0) {
                     if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && DAT_GameSynchronyState.isAIPlayer(_playerID)) {
@@ -60,18 +64,21 @@ namespace Map {
                 }
                 break;
             case OpenSHC::Map::Units::UT_S_MANGONEL:
+                _siegeKind = OpenSHC::Map::Entities::ET_MANGONEL;
+                _searchRange = SHAR_HEIGHT_MARGIN;
+                break;
             case OpenSHC::Map::Units::UT_S_BALLISTA:
                 _siegeKind = OpenSHC::Map::Entities::ET_MANGONEL;
+                _searchRange = SHAR_HEIGHT_MARGIN;
                 break;
             case OpenSHC::Map::Units::UT_S_FBALLISTA:
                 _siegeKind = OpenSHC::Map::Entities::ET_FIREBALLISTA;
+                _searchRange = SHAR_HEIGHT_MARGIN;
                 _isFireBallista = TRUE;
             }
-            uint _defaultHeightAtTarget = 0;
-            uint _heightAtTarget = 0;
             if (this->units[unitID].targetSearchCooldown > 0) {
-                _defaultHeightAtTarget = DAT_TileMapState.DefaultHeightLayer[this->units[unitID].targetSearchCooldown];
                 _heightAtTarget = DAT_TileMapState.HeightLayer[this->units[unitID].targetSearchCooldown];
+                _defaultHeightAtTarget = DAT_TileMapState.DefaultHeightLayer[this->units[unitID].targetSearchCooldown];
             }
             int _shootAtMicroX;
             int _shootAtMicroY;
@@ -107,15 +114,16 @@ namespace Map {
                                          & LogicHelpers::WO_OWNER_MASK)
                             + 1]) {
                 _shootAtZ = (int)(_heightAtTarget - _defaultHeightAtTarget) / 2 + _defaultHeightAtTarget;
-                _shootAtMicroY
-                    = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[this->units[unitID].targetSearchCooldown]
-                    * 8;
+                // x before y: the original computes the wall tile's y * 8 last
                 _shootAtMicroX
                     = (this->units[unitID].targetSearchCooldown
                           - DAT_ViewportRenderState
                               .translationMatrix[DAT_ViewportRenderState
                                       .tileTranslationMatrix_YComponent[this->units[unitID].targetSearchCooldown]]
                               .addXgetTile)
+                    * 8;
+                _shootAtMicroY
+                    = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[this->units[unitID].targetSearchCooldown]
                     * 8;
             } else {
                 DAT_PathFindingState.ALG_TargetTile = 0;
@@ -135,18 +143,18 @@ namespace Map {
                     _searchFlags = SHAR_OTHER_RANGE;
                 }
                 int _attackFacingDirection = this->units[unitID].attackFacingDirection;
-                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+                    DAT_PathFindingState.findBestAttackTargetTileWithHeightAndOwner(_searchFlags, this->units[unitID].x,
+                        this->units[unitID].y, this->units[unitID].facingDirection + _attackFacingDirection & 7,
+                        _searchRange, _attackFacingDirection, this->units[unitID].siegeTargetPlayerID,
+                        _maxTargetDistance, _isFireBallista);
+                } else {
                     DAT_PathFindingState.findBestAttackTargetTileWithHeightAndOwner(_searchFlags, this->units[unitID].x,
                         this->units[unitID].y, this->units[unitID].facingDirection + _attackFacingDirection & 7,
                         _searchRange, _attackFacingDirection, this->units[unitID].siegeTargetPlayerID,
                         DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].minHackPathCost
                             + SHAR_ZONE_DISTANCE_MARGIN,
                         _isFireBallista);
-                } else {
-                    DAT_PathFindingState.findBestAttackTargetTileWithHeightAndOwner(_searchFlags, this->units[unitID].x,
-                        this->units[unitID].y, this->units[unitID].facingDirection + _attackFacingDirection & 7,
-                        _searchRange, _attackFacingDirection, this->units[unitID].siegeTargetPlayerID,
-                        _maxTargetDistance, _isFireBallista);
                 }
                 if (DAT_PathFindingState.ALG_TargetTile == 0) {
                     ++this->units[unitID].attackFacingDirection;

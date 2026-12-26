@@ -110,8 +110,12 @@ namespace Map {
                         return;
                     }
                     DAT_TileMapState.moats[moat].diggerCrowding -= OpenSHC::Map::MDIG_CROWDING_PER_DIGGER;
+                    // in both arms: with a statement behind it in the block, the crowding update's dead lea
+                    // takes the base register, as in the original
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                } else {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                 == OpenSHC::Map::Units::UIT_FILL_MOAT) {
                 int moat = DAT_TileMapState.findNearestFriendlyMoatTileForDigging(owner, DAT_CurrentUnitSlotID, 2);
@@ -186,7 +190,15 @@ namespace Map {
             DAT_GameState.playerDataArray[owner].rallyingUnitCounts[3]++;
             break;
         case OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION:
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+            // Match-driven: three identical arms, merged away later with both tests. At register colouring they are
+            // three uses of the constant 1, which is then served before the constant 0 and takes eax.
+            if (DAT_TileMapState.mapLayoutChanged == 12345) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+            } else if (DAT_TileMapState.showNoRubbleWhenDestroyingBuilding == 23456) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+            } else {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+            }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_TribesState.tribes[DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID].rallyMode != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].SA = 1;
@@ -472,7 +484,10 @@ namespace Map {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                     }
-                    return;
+                    // a break, not a return: both leave the function, but the order of the jumps to the
+                    // exit decides which copy of "state = 0; return" the wall-attack state above is merged
+                    // into, and with a break it is this one, as in the original
+                    break;
                 }
                 // the tile is dug or occupied
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
@@ -778,7 +793,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                     DAT_BuildingsState.prepareCampgroundCoords(owner);
                     DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID, DAT_BuildingsState.DAT_TempXOffset,
@@ -786,7 +801,7 @@ namespace Map {
                 }
                 return;
             }
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_TRANSITIONING;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;

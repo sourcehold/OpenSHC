@@ -23,7 +23,6 @@
 #include "OpenSHC/Globals/DAT_HusbandUnitType.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
 #include "OpenSHC/Globals/DAT_RenderedUnitOwner.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -38,6 +37,21 @@ namespace UI {
     using OpenSHC::Rendering::Colors::BGR24;
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
+    // Copies of two TextManager functions, which the original has inlined at the calls below that use these.
+    inline static void renderGroupText(OpenSHC::DE::SHCDE::eTextSections group, int index, int x, int y,
+        TextAlignment alignment, uint color, int fontSize, BOOLEnum keepOffsetX, int blendStrength)
+    {
+        DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(group, index), x, y,
+            alignment, color, fontSize, keepOffsetX, blendStrength);
+    }
+
+    inline static void renderGroupMultilineText(OpenSHC::DE::SHCDE::eTextSections group, int index, int x, int y,
+        int maxWidth, uint color, int fontSize, int blendStrength)
+    {
+        DAT_TextManagerObject.renderMultilineText(DAT_TextManagerObject.getTextStringInGroupAtOffset(group, index), x,
+            y, maxWidth, color, fontSize, blendStrength);
+    }
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0043C1E0
     void BuildingMenus::RenderBuildingMenu_ChapelAndChurch()
@@ -104,39 +118,27 @@ namespace UI {
         if (DAT_GameState.mapAndTime.month != INT_0061824c) {
             INT_0061824c = DAT_GameState.mapAndTime.month;
             DAT_00b9843c = DAT_UnitsState.chooseHusbandAndWife((int*)&DAT_HusbandID, (int*)&DAT_WifeID);
-            if (DAT_00b9843c == 0) {
-                int blendStrength = 0;
-                BOOLEnum keepOffsetX = FALSE;
-                int fontSize = 18;
-                BGR24 color = 0;
-                TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-                int noticeY = DAT_MenuHandlerState.y + 517;
-                int noticeX = DAT_MenuHandlerState.x + 175;
-                // "No Wedding this month"
-                DAT_TextManagerObject.renderTextToScreen(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MARRIAGE, 34), noticeX,
-                    noticeY, alignment, color, fontSize, keepOffsetX, blendStrength);
-                return;
-            }
-            DAT_HusbandUnitType = (UnitTypeInt)(short)DAT_UnitsState.units[DAT_HusbandID].unitType;
-            DAT_WifeUnitType = (UnitTypeInt)(short)DAT_UnitsState.units[DAT_WifeID].unitType;
-            switch (DAT_WifeUnitType) {
-            case OpenSHC::Map::Units::UT_BREWER:
-                ++DAT_00b98428;
-                if (DAT_00b98428 > 9) {
-                    DAT_00b98428 = 0;
-                }
-                break;
-            case OpenSHC::Map::Units::UT_TANNER:
-                ++DAT_00b9842c;
-                if (DAT_00b9842c > 9) {
-                    DAT_00b9842c = 0;
-                }
-                break;
-            default:
-                ++DAT_00b98430;
-                if (DAT_00b98430 > 9) {
-                    DAT_00b98430 = 0;
+            if (DAT_00b9843c != 0) {
+                DAT_HusbandUnitType = (UnitTypeInt)(short)DAT_UnitsState.units[DAT_HusbandID].unitType;
+                DAT_WifeUnitType = (UnitTypeInt)(short)DAT_UnitsState.units[DAT_WifeID].unitType;
+                switch (DAT_WifeUnitType) {
+                case OpenSHC::Map::Units::UT_BREWER:
+                    ++DAT_00b98428;
+                    if (DAT_00b98428 > 9) {
+                        DAT_00b98428 = 0;
+                    }
+                    break;
+                case OpenSHC::Map::Units::UT_TANNER:
+                    ++DAT_00b9842c;
+                    if (DAT_00b9842c > 9) {
+                        DAT_00b9842c = 0;
+                    }
+                    break;
+                default:
+                    ++DAT_00b98430;
+                    if (DAT_00b98430 > 9) {
+                        DAT_00b98430 = 0;
+                    }
                 }
             }
         }
@@ -158,14 +160,11 @@ namespace UI {
                 // the wedding text: TEXT_MARRIAGE 1-10 for a brewer's, 12-21 for a tanner's and 23-32 for any other
                 // wedding ("Who would have thought it ever possible.", "A dangerous liaison, I'd say.", ...)
                 switch (DAT_WifeUnitType) {
-                case OpenSHC::Map::Units::UT_BREWER: {
-                    int textY = DAT_MenuHandlerState.y + 559;
-                    int textX = DAT_MenuHandlerState.x + 180;
-                    DAT_TextManagerObject.renderMultilineText(DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                                                                  OpenSHC::DE::SHCDE::TEXT_MARRIAGE, DAT_00b98428 + 1),
-                        textX, textY, maxWidth, color, fontSize, blendStrength);
+                case OpenSHC::Map::Units::UT_BREWER:
+                    renderGroupMultilineText(OpenSHC::DE::SHCDE::TEXT_MARRIAGE, DAT_00b98428 + 1,
+                        DAT_MenuHandlerState.x + 180, DAT_MenuHandlerState.y + 559, maxWidth, color, fontSize,
+                        blendStrength);
                     break;
-                }
                 case OpenSHC::Map::Units::UT_TANNER:
                     DAT_TextManagerObject.renderMultilineTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_MARRIAGE,
                         DAT_00b9842c + 12, DAT_MenuHandlerState.x + 180, DAT_MenuHandlerState.y + 559, 350, 0, 18, 0);
@@ -176,53 +175,38 @@ namespace UI {
                 }
                 // the couple's portraits and names
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                DAT_CurrentlyRenderedSpriteID = DAT_UnitsState.getPeasantGmID(DAT_HusbandID);
+                // each sprite ID waits in a local: the original stores the owner first
+                int const husbandGm = DAT_UnitsState.getPeasantGmID(DAT_HusbandID);
                 DAT_RenderedUnitOwner = 0;
+                DAT_CurrentlyRenderedSpriteID = husbandGm;
                 DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID, 3,
                     DAT_MenuHandlerState.x + 130, DAT_MenuHandlerState.y + 452);
-                DAT_CurrentlyRenderedSpriteID = DAT_UnitsState.getPeasantGmID(DAT_WifeID);
+                int const wifeGm = DAT_UnitsState.getPeasantGmID(DAT_WifeID);
                 DAT_RenderedUnitOwner = 0;
+                DAT_CurrentlyRenderedSpriteID = wifeGm;
                 DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID, 3,
                     DAT_MenuHandlerState.x + 145, DAT_MenuHandlerState.y + 477);
-                int unitID = DAT_HusbandID;
-                char name = DAT_UnitsState.units[DAT_HusbandID].firstNameIndex;
+                int const husbandID = DAT_HusbandID;
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                if (name > 0) {
-                    int nameBlendStrength = 0;
-                    BOOLEnum keepOffsetX = FALSE;
-                    int nameFontSize = 18;
-                    BGR24 nameColor = 0;
-                    TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-                    int nameY = DAT_MenuHandlerState.y + 492;
-                    int nameX = DAT_MenuHandlerState.x + 215;
-                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                                                                 OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, name),
-                        nameX, nameY, alignment, nameColor, nameFontSize, keepOffsetX, nameBlendStrength);
-                    name = DAT_UnitsState.units[unitID].rng1_to_70;
-                    if (name != 0) {
+                if (DAT_UnitsState.units[husbandID].firstNameIndex > 0) {
+                    renderGroupText(OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES,
+                        DAT_UnitsState.units[husbandID].firstNameIndex, DAT_MenuHandlerState.x + 215,
+                        DAT_MenuHandlerState.y + 492, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+                    if (DAT_UnitsState.units[husbandID].rng1_to_70 != 0) {
                         DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES,
-                            name, DAT_MenuHandlerState.x + 220, DAT_MenuHandlerState.y + 492, OpenSHC::Text::TTA_LEFT,
-                            0, 18, TRUE);
+                            DAT_UnitsState.units[husbandID].rng1_to_70, DAT_MenuHandlerState.x + 220,
+                            DAT_MenuHandlerState.y + 492, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
                     }
                 }
-                unitID = DAT_WifeID;
-                name = DAT_UnitsState.units[DAT_WifeID].firstNameIndex;
-                if (name > 0) {
-                    int nameBlendStrength = 0;
-                    BOOLEnum keepOffsetX = FALSE;
-                    int nameFontSize = 18;
-                    BGR24 nameColor = 0;
-                    TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-                    int nameY = DAT_MenuHandlerState.y + 517;
-                    int nameX = DAT_MenuHandlerState.x + 230;
-                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                                                                 OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, name),
-                        nameX, nameY, alignment, nameColor, nameFontSize, keepOffsetX, nameBlendStrength);
-                    name = DAT_UnitsState.units[unitID].rng1_to_70;
-                    if (name != 0) {
+                int const wifeID = DAT_WifeID;
+                if (DAT_UnitsState.units[wifeID].firstNameIndex > 0) {
+                    renderGroupText(OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, DAT_UnitsState.units[wifeID].firstNameIndex,
+                        DAT_MenuHandlerState.x + 230, DAT_MenuHandlerState.y + 517, OpenSHC::Text::TTA_LEFT, 0, 18,
+                        FALSE, 0);
+                    if (DAT_UnitsState.units[wifeID].rng1_to_70 != 0) {
                         DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES,
-                            name, DAT_MenuHandlerState.x + 235, DAT_MenuHandlerState.y + 517, OpenSHC::Text::TTA_LEFT,
-                            0, 18, TRUE);
+                            DAT_UnitsState.units[wifeID].rng1_to_70, DAT_MenuHandlerState.x + 235,
+                            DAT_MenuHandlerState.y + 517, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
                     }
                 }
                 // a wedding is on: don't show "No Wedding this month"

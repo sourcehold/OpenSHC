@@ -29,7 +29,7 @@
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
 #include "OpenSHC/Globals/DAT_TextEditorState.hpp"
@@ -75,24 +75,24 @@ namespace UI {
                     || DAT_GameCore.activeMenuTab.tabType > OpenSHC::UI::Enums::BASMTT_STATUS_RELIGION)) {
                 int const buildingID = DAT_BuildingsState.menuSelectedBuildingID;
                 BuildingTypeShort const* const type = &DAT_BuildingsState.buildings[buildingID].buildingType;
-                if (DAT_RenderingDefinedData.BuildingHelpArray[DAT_BuildingsState.buildings[buildingID].buildingType]
+                if (DAT_RenderingDefinedData2.BuildingHelpArray[DAT_BuildingsState.buildings[buildingID].buildingType]
                         != 0
-                    && DAT_TextEditorState.loadAndParseHelpFile(DAT_RenderingDefinedData
+                    && DAT_TextEditorState.loadAndParseHelpFile(DAT_RenderingDefinedData2
                             .BuildingHelpArray[DAT_BuildingsState.buildings[buildingID].buildingType])) {
                     DAT_BuildingsState.menuBuildingHelpName
-                        = (undefined4)DAT_RenderingDefinedData.BuildingHelpArray[*type];
+                        = (undefined4)DAT_RenderingDefinedData2.BuildingHelpArray[*type];
                 }
-                if (DAT_RenderingDefinedData.BuildingTgxSketchArray[*type] != 0) {
+                if (DAT_RenderingDefinedData2.BuildingTgxSketchArray[*type] != 0) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
-                    DAT_TextureRenderCoreObject.loadGfxFile(DAT_RenderingDefinedData.BuildingTgxSketchArray[*type]);
+                    DAT_TextureRenderCoreObject.loadGfxFile(DAT_RenderingDefinedData2.BuildingTgxSketchArray[*type]);
                     DAT_00b96108 = 1;
                 }
-                if (DAT_RenderingDefinedData.BuildingBikArray[*type] != 0) {
+                if (DAT_RenderingDefinedData2.BuildingBikArray[*type] != 0) {
                     DAT_ResourceManager.resolveResourceFileName(
-                        OpenSHC::IO::FRT_BINKS, DAT_RenderingDefinedData.BuildingBikArray[*type]);
+                        OpenSHC::IO::FRT_BINKS, DAT_RenderingDefinedData2.BuildingBikArray[*type]);
                     if (DAT_ResourceManager.doesFileOfActiveResourceExist() && !DAT_GameCore.isBinkVideoPlaying) {
                         DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik
-                            = DAT_RenderingDefinedData.BuildingBikArray[*type];
+                            = DAT_RenderingDefinedData2.BuildingBikArray[*type];
                         DAT_BinkControlState.playBINK(0, DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik, 1, 0,
                             DAT_MenuHandlerState.x + 571, DAT_MenuHandlerState.y + 465, 1);
                         DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying = TRUE;
@@ -217,13 +217,13 @@ namespace UI {
                 if (DAT_GameState.mapAndTime.drunkenManStatus >= 32) {
                     DAT_GameState.mapAndTime.drunkenManStatus = 0;
                 }
-                if (DAT_RenderingDefinedData.ChimpTgxArray[unitType] != 0) {
+                if (DAT_RenderingDefinedData2.ChimpTgxArray[unitType] != 0) {
                     DAT_ResourceManager.resolveResourceFileName(
-                        OpenSHC::IO::FRT_GFX, DAT_RenderingDefinedData.ChimpTgxArray[unitType]);
+                        OpenSHC::IO::FRT_GFX, DAT_RenderingDefinedData2.ChimpTgxArray[unitType]);
                     if (DAT_ResourceManager.doesFileOfActiveResourceExist()) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         DAT_TextureRenderCoreObject.loadGfxFile(
-                            DAT_RenderingDefinedData.ChimpTgxArray[DAT_UnitsState.units[unitID].unitType]);
+                            DAT_RenderingDefinedData2.ChimpTgxArray[DAT_UnitsState.units[unitID].unitType]);
                     } else {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "chimp00_null.tgx"
@@ -231,19 +231,19 @@ namespace UI {
                     }
                 }
                 DAT_TextureRenderCoreObject.loadGfxFile(
-                    DAT_RenderingDefinedData.ChimpTgxSketchArray[DAT_UnitsState.units[unitID].unitType]);
-                if (DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType] != 0
+                    DAT_RenderingDefinedData2.ChimpTgxSketchArray[DAT_UnitsState.units[unitID].unitType]);
+                if (DAT_RenderingDefinedData2.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType] != 0
                     && DAT_TextEditorState.loadAndParseHelpFile(
-                        DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType])) {
+                        DAT_RenderingDefinedData2.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType])) {
                     DAT_BuildingsState.menuBuildingHelpName
-                        = (undefined4)(DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType]);
+                        = (undefined4)(DAT_RenderingDefinedData2.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType]);
                 }
-                if (DAT_RenderingDefinedData.ChimpBikArray[DAT_UnitsState.units[unitID].unitType] != 0) {
+                if (DAT_RenderingDefinedData2.ChimpBikArray[DAT_UnitsState.units[unitID].unitType] != 0) {
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_BINKS,
-                        DAT_RenderingDefinedData.ChimpBikArray[DAT_UnitsState.units[unitID].unitType]);
+                        DAT_RenderingDefinedData2.ChimpBikArray[DAT_UnitsState.units[unitID].unitType]);
                     if (DAT_ResourceManager.doesFileOfActiveResourceExist() && !DAT_GameCore.isBinkVideoPlaying) {
                         DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik
-                            = DAT_RenderingDefinedData.ChimpBikArray[DAT_UnitsState.units[unitID].unitType];
+                            = DAT_RenderingDefinedData2.ChimpBikArray[DAT_UnitsState.units[unitID].unitType];
                         DAT_BinkControlState.playBINK(0, DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik, 1, 0,
                             DAT_MenuHandlerState.x + 571, DAT_MenuHandlerState.y + 465, 1);
                         DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying = TRUE;

@@ -14,7 +14,6 @@
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
-#include "OpenSHC/Globals/MSVC_SecurityCookie.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -24,7 +23,6 @@ namespace Map {
         void TroopValueState::renderAttackInfoDebugOverlay(int x, int y, int width, int height)
         {
             char textBuffer[1000];
-            uint const securityCookie = MSVC_SecurityCookie ^ (uint)textBuffer;
             int const column1X = x + 2;
             DAT_TextManagerObject.renderTextToScreen(
                 s_Biggest_zone__005abb48, column1X, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);

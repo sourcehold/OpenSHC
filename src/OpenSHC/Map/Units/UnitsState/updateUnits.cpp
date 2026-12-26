@@ -511,17 +511,24 @@ namespace Map {
                         } else {
                             *_movementRunUpTime = 0;
                         }
-                        int const _moved = this->processUnitMove(
-                            DAT_CurrentUnitSlotID, this->units[DAT_CurrentUnitSlotID].stateBasedSpeed);
-                        if (_moved != 0) {
-                            int const _slot = DAT_CurrentUnitSlotID;
-                            if (this->units[_slot].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
-                                && this->units[_slot].disappearFadeAlphaCountdown != 0
-                                && this->units[_slot].fadeType == 0) {
-                                // the global here, not _slot (_slot here loses the match)
+                        if (this->processUnitMove(
+                                DAT_CurrentUnitSlotID, this->units[DAT_CurrentUnitSlotID].stateBasedSpeed)
+                            != 0) {
+                            if (this->units[DAT_CurrentUnitSlotID].state.generic
+                                    == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
+                                && this->units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown != 0
+                                && this->units[DAT_CurrentUnitSlotID].fadeType == 0) {
                                 this->units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                             }
-                            ++this->units[_slot].loopFrame16;
+                            // match-driven: the step in two identical arms, merged again by MSVC after register
+                            // allocation. The original reads a second field of the unit here: it leaves the unit's
+                            // address behind (a dead lea) where the steps below leave the counter's address. A test of
+                            // any field of the unit gives that code, so which one it was is not known.
+                            if (this->units[DAT_CurrentUnitSlotID].stateBasedSpeed != 0) {
+                                ++this->units[DAT_CurrentUnitSlotID].loopFrame16;
+                            } else {
+                                ++this->units[DAT_CurrentUnitSlotID].loopFrame16;
+                            }
                             if (this->units[DAT_CurrentUnitSlotID].loopFrame16 >= 16) {
                                 this->units[DAT_CurrentUnitSlotID].loopFrame16 = 0;
                             }

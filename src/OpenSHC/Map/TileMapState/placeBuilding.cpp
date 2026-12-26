@@ -57,6 +57,7 @@ namespace Map {
         int playerID, int x, int y, MappersEnum cbt, int buildingSize, int buildingOrientation)
     {
         MappersEnum command = (MappersEnum)(short)cbt;
+        int pitchDitchID = 0;
         if (this->skipPlacementCheck == 0) {
             if (buildingOrientation == MO_NONE) {
                 this->DAT_TempBuildingRotation = 0;
@@ -69,17 +70,23 @@ namespace Map {
             }
         }
         this->skipPlacementCheck = 0;
-        int pitchDitchID = 0;
 
-        BuildingType buildingType
-            = (BuildingType)(ushort)DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(command);
-        short shortType = buildingType;
+        // the parameter is reused for the building type (it lives in the parameter's stack home)
+        cbt = (MappersEnum)(ushort)DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(command);
+        short shortType = (short)cbt;
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
             if (OpenSHC::UI::Tutorial::Tutorial_IsActionAllowed(2, shortType) == FALSE) {
                 OpenSHC::UI::Tutorial::SetTutorialHintActiveWithTimestamp();
                 return;
             }
-            OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(7, (BuildingType)shortType);
+            // match-driven: identical arms of an arbitrary test, merged again after register allocation. The extra
+            // block lowers the colouring key of the zero (live across it unused) below command's, so that command
+            // keeps ebx across checkBuildingCanBePlacedHere and the zero stays in a scratch register.
+            if (this->constructionTileCount == 77) {
+                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(7, (BuildingType)shortType);
+            } else {
+                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(7, (BuildingType)shortType);
+            }
         }
 
         int index = 0;
@@ -168,8 +175,9 @@ namespace Map {
             DAT_TileMapState.mapLayoutChanged = 1;
         } while (index < this->constructionTileCount);
 
-        int highest = 0;
+        // lowest first: the two stores tie in the scheduler, which then keeps this order (the original's)
         int lowest = 1000;
+        int highest = 0;
         index = 0;
         do {
             this->getBuildingSizeIndexMappingData(index, buildingSize);
@@ -192,82 +200,86 @@ namespace Map {
 
         switch (shortType) {
         case OpenSHC::Map::Buildings::BT_RUINS:
-            this->stampBuildingOntoTileMap(playerID, x, y, buildingType, command - OpenSHC::Map::M_MAPPER_RUINS1,
+            this->stampBuildingOntoTileMap(playerID, x, y, (BuildingType)cbt, command - OpenSHC::Map::M_MAPPER_RUINS1,
                 buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_GARDEN:
-            this->placePositiveFearfactor(playerID, x, y, buildingType, command - OpenSHC::Map::M_MAPPER_GARDEN1,
+            this->placePositiveFearfactor(playerID, x, y, (BuildingType)cbt, command - OpenSHC::Map::M_MAPPER_GARDEN1,
                 buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_CESSPIT:
-            this->placePositiveFearfactor(playerID, x, y, buildingType, command - OpenSHC::Map::M_MAPPER_CESS_PIT1,
+            this->placePositiveFearfactor(playerID, x, y, (BuildingType)cbt, command - OpenSHC::Map::M_MAPPER_CESS_PIT1,
                 buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_STATUE:
-            this->placePositiveFearfactor(playerID, x, y, buildingType, command - OpenSHC::Map::M_MAPPER_STATUE1,
+            this->placePositiveFearfactor(playerID, x, y, (BuildingType)cbt, command - OpenSHC::Map::M_MAPPER_STATUE1,
                 buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_SHRINE:
-            this->placePositiveFearfactor(playerID, x, y, buildingType, command - OpenSHC::Map::M_MAPPER_SHRINE1,
+            this->placePositiveFearfactor(playerID, x, y, (BuildingType)cbt, command - OpenSHC::Map::M_MAPPER_SHRINE1,
                 buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_POND:
-            this->placePositiveFearfactor(playerID, x, y, buildingType, command - OpenSHC::Map::M_MAPPER_POND1,
+            this->placePositiveFearfactor(playerID, x, y, (BuildingType)cbt, command - OpenSHC::Map::M_MAPPER_POND1,
                 buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_STOCKPILE:
-            this->placeStockpile(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeStockpile(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_QUARRY:
-            this->placeQuarry(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeQuarry(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_WHEATFARM:
-            this->placeWheatfarm(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeWheatfarm(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_HOPFARM:
-            this->placeHopfarm(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeHopfarm(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_DAIRYFARM:
-            this->placeDairyfarm(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeDairyfarm(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_APPLEFARM:
-            this->placeApplefarm(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeApplefarm(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_MERCENARYPOST:
         case OpenSHC::Map::Buildings::BT_BARRACKS:
-            this->placeBarracks(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeBarracks(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_ENGINEERSGUILD:
-            this->placeEngineersguild(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeEngineersguild(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_TUNNELERSGUILD:
-            this->placeTunnelersguild(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeTunnelersguild(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_OILSMELTER:
-            this->placeOilsmelter(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeOilsmelter(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_MANORHOUSE:
         case OpenSHC::Map::Buildings::BT_STONEKEEP:
         case OpenSHC::Map::Buildings::BT_STRONGHOLD:
         case OpenSHC::Map::Buildings::BT_KEEPFOUR:
         case OpenSHC::Map::Buildings::BT_KEEPFIVE:
-            this->placeKeep(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeKeep(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_TOWER1:
         case OpenSHC::Map::Buildings::BT_TOWER2:
         case OpenSHC::Map::Buildings::BT_TOWER3:
         case OpenSHC::Map::Buildings::BT_TOWER4:
         case OpenSHC::Map::Buildings::BT_TOWER5:
-            this->placeTower(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeTower(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
-            this->placeGatehouseLarge(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeGatehouseLarge(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
-            this->placeGatehouseSmall(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeGatehouseSmall(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_DRAWBRIDGE:
-            this->placeDrawbridge(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeDrawbridge(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_FIREBALLISTA:
         case OpenSHC::Map::Buildings::BT_CATAPULT:
@@ -275,19 +287,21 @@ namespace Map {
         case OpenSHC::Map::Buildings::BT_SIEGE_TOWER:
         case OpenSHC::Map::Buildings::BT_BATTERING_RAM:
         case OpenSHC::Map::Buildings::BT_SHIELD:
-            this->placeSiegeTent(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeSiegeTent(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_KILLINGPIT:
-            this->placeKillingPit(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeKillingPit(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_PITCHDITCH:
             pitchDitchID = this->placePitchDitch(playerID, x, y);
             break;
         case OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED:
-            this->placeSiegetowerPlaced(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeSiegetowerPlaced(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         default:
-            this->placeWorkshopOrHovel(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
+            this->placeWorkshopOrHovel(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_WOODGATE1:
             break;

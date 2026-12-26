@@ -14,20 +14,25 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC990
     int AICState::smallestTribeOfUnitType(int playerID, AIVUnitType unitType)
     {
-        int smallestTribeID = 0;
         if (DAT_GameState.playerDataArray[playerID].aiType == AITA_NULL) {
             return 0;
         }
 
+        int smallestTribeID = 0;
         int i = 0;
         int aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
         int smallestIndex = 0;
         int count = DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount[unitType];
         int smallestSize = 1000;
         // the wall patrol units are limited to the AIC's number of patrol groups
-        if (count > this->aics[aicIndex].defWallPatrolGroups
-            && (unitType == AIVUT_SPEARMAN || unitType == AIVUT_MACEMAN || unitType == AIVUT_HORSE_ARCHER)) {
-            count = this->aics[aicIndex].defWallPatrolGroups;
+        if (count > this->aics[aicIndex].defWallPatrolGroups) {
+            if (unitType == AIVUT_SPEARMAN) {
+                count = this->aics[aicIndex].defWallPatrolGroups;
+            } else if (unitType == AIVUT_MACEMAN) {
+                count = this->aics[aicIndex].defWallPatrolGroups;
+            } else if (unitType == AIVUT_HORSE_ARCHER) {
+                count = this->aics[aicIndex].defWallPatrolGroups;
+            }
         }
 
         int offset = DAT_SkirmishDefinedData.AITribeIDOffsetForAIVUnitType[unitType];

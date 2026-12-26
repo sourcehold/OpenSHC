@@ -33,19 +33,22 @@ namespace Map {
             int cursorValue;
             short (*rallyPoint)[2];
             int tile;
-            // The original keeps `this` in a stack slot and reloads it for the getSpecificUnitFromTribe call. A plain
-            // `this` there takes a register from the unit index, so the pointer lives in a local that is read back
-            // through a volatile cast.
-            TribesState* self = this;
+            // Initialised here (a dead store, no code) so that `y` is referenced before the rally index: the
+            // compiler orders the terms of the flag-frame sum by the first reference of their variables, latest
+            // first, and the original adds the rally index before y.
+            int y = 0;
             short const isRallying = this->tribes[tribeID].rallyMode;
             /*
               Three nested tests, not one chain: the original has three separate forward
               jumps (0x523a53, 0x523a62, 0x523a7d). The player ID is loaded first and the
-              tribe's owner compared to it (`mov esi, [..]`, `cmp [ebp + 0x2c], esi`), and
-              the starting index is a branch rather than a `setl`
+              tribe's owner compared to it (`mov esi, [..]`, `cmp [ebp + 0x2c], esi`): the
+              volatile read makes the player ID the loaded operand, a plain compare of the two
+              fields loads its left side and gives `cmp esi, [ebp + 0x2c]` or loads the owner.
+              The starting index is a branch rather than a `setl`
               (`test ax, ax`, `jge`, `mov esi, 1`).
              */
-            if (isRallying && DAT_GameSynchronyState.currentPlayerSlotID == this->tribes[tribeID].owner) {
+            if (isRallying
+                && this->tribes[tribeID].owner == *(int volatile*)&DAT_GameSynchronyState.currentPlayerSlotID) {
                 int rallyIndex = 0;
                 if (isRallying < 0) {
                     rallyIndex = 1;
@@ -54,7 +57,7 @@ namespace Map {
                     rallyPoint = this->tribes[tribeID].rallyPointArray + rallyIndex;
                     // do-while behind the guard: a for-loop changes the code
                     do {
-                        int const y = (*rallyPoint)[1];
+                        y = (*rallyPoint)[1];
                         int const x = (*rallyPoint)[0];
                         // spawn the rally point flag (the cast keeps the frame counter signed for the % 10)
                         DAT_ViewportRenderState.createFloatingLayerElement(IO::Graphics::GID_FLOATS_NEW,
@@ -66,7 +69,7 @@ namespace Map {
                 }
             }
             for (int index = 0; index < this->tribes[tribeID].size;) {
-                int const unitID = (*(TribesState* volatile*)&self)->getSpecificUnitFromTribe(tribeID, index);
+                int const unitID = this->getSpecificUnitFromTribe(tribeID, index);
                 index++;
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].isHidden == 0
@@ -153,7 +156,18 @@ namespace Map {
                                 == DAT_UnitsState.units[unitID]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)
                             && (DAT_UnitsState.units[targetUnitID].logicalState == Map::Units::ULS_NORMAL)) {
-                            DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1;
+                            // Three identical arms of two arbitrary tests, merged again by the compiler after
+                            // register allocation (the tests leave no code): the constant 1 gets two more blocks
+                            // that store it, so that the 1 and not the unit index keeps edi through the loop body
+                            // and the index and `this` live in their stack slots as in the original. Two arms are
+                            // merged before allocation and change nothing.
+                            if (DAT_TileMapState.cursorOverlayAnimationFrame == 3) {
+                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1;
+                            } else if (DAT_TileMapState.flagAnimationFrame == 11) {
+                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1;
+                            } else {
+                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1;
+                            }
                         }
                     } else if (targetingType == Map::Units::UIT_ATTACK_BUILDING) {
                         short const buildingID = DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID;

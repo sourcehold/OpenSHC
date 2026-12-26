@@ -25,7 +25,8 @@ namespace Map {
             int const size = DAT_BuildingsState.buildings[buildingID].widthOrHeight;
             int const half = size / 2;
             if (DAT_BuildingsState.buildings[buildingID].buildingVariation == 80) {
-                int const row = DAT_BuildingsState.buildings[buildingID].y + half;
+                int const y = DAT_BuildingsState.buildings[buildingID].y;
+                int const row = y + half;
                 int const xEnd = size + x;
                 GatePhaseByte const phase = DAT_BuildingsState.buildings[buildingID].gatePhase;
                 BOOLEnum blocked;
@@ -36,7 +37,17 @@ namespace Map {
                 }
                 int tile = DAT_ViewportRenderState.translationMatrix[row].addXgetTile + x - 1;
                 int height = DAT_TileMapState.HeightLayer[tile];
-                int otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
+                int otherHeight;
+                // Match-driven: two tests that fall away (three identical arms) keep y alive past the row sum, so the
+                // row is formed with lea in another register as in the original; the byte-sized first test limits y
+                // to a byte register, which puts it in ebx as in the original
+                if ((char)y == 77) {
+                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
+                } else if (y > 87654321) {
+                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
+                } else {
+                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
+                }
                 if (DAT_TileMapState.LogicLayer[tile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                             | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
@@ -57,8 +68,12 @@ namespace Map {
                 } else {
                     blocked = FALSE;
                 }
-                tile = DAT_ViewportRenderState.translationMatrix[row].addXgetTile + xEnd;
-                height = DAT_TileMapState.HeightLayer[tile];
+                // `half + y`, not `row`: the original reloads the translation row for the second pair. Read twice, the
+                // tile sum is a common subexpression of its own: the row is loaded into a temporary and the tile formed
+                // with lea (`lea eax, [edx + edi]`), as in the original
+                height = DAT_TileMapState
+                             .HeightLayer[DAT_ViewportRenderState.translationMatrix[half + y].addXgetTile + xEnd];
+                tile = DAT_ViewportRenderState.translationMatrix[half + y].addXgetTile + xEnd;
                 otherHeight = DAT_TileMapState.DefaultHeightLayer[tile - 1];
                 if (DAT_TileMapState.LogicLayer[tile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
@@ -69,7 +84,14 @@ namespace Map {
                     blocked = TRUE;
                 }
                 if (blocked) {
-                    DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
+                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                    if (blocked > 12345678) {
+                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
+                    } else if (blocked > 87654321) {
+                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
+                    } else {
+                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
+                    }
                     DAT_TileMapState.PathLinkageLayer[tile - 1] &= ~4;
                 } else {
                     DAT_TileMapState.PathLinkageLayer[tile] |= 0x40;

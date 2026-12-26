@@ -23,8 +23,8 @@ namespace Map {
             // from the pitch call on (with one shared tail our compiler cross-jumps from the stone call). In the
             // building branch the type is read from the field at every use: the compiler keeps one value for the
             // five cost rows and reads the field again through its kept address for the siege call, as the original
-            // does. What still differs there is the allocation: the original holds that address in ecx and spills
-            // the iron and pitch shares, we spill the address and hold the wood share in ecx.
+            // does. The five shares are declared in the cost row's order, which is the order the original computes
+            // them in.
             if (returnPercentage == 0) {
                 return;
             }
@@ -112,6 +112,10 @@ namespace Map {
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredWood
                     * percentage / 100;
+                int const stone
+                    = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
+                          .requiredStone_0x4
+                    * percentage / 100;
                 int const iron
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredIron_0x8
@@ -120,17 +124,21 @@ namespace Map {
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredPitch_0xc
                     * percentage / 100;
-                int const stone
-                    = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
-                          .requiredStone_0x4
-                    * percentage / 100;
                 int const gold
                     = DAT_BuildingsState.buildingCosts[this->buildings[buildingIDORIfNegResourceType].buildingType]
                           .requiredGold
                     * percentage / 100;
                 // The siege mode adjusts copies, which the original stores before testing the mode
-                int siegeStone = stone;
-                int siegeGold = gold;
+                int siegeStone;
+                int siegeGold;
+                // match-driven: identical arms of an arbitrary test, so that wood outranks stone for a register
+                if (wood == 0) {
+                    siegeStone = stone;
+                    siegeGold = gold;
+                } else {
+                    siegeStone = stone;
+                    siegeGold = gold;
+                }
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                     this->resourceGainForKillingPitAndPitchDitch(
                         (BuildingType)this->buildings[buildingIDORIfNegResourceType].buildingType, &siegeStone,

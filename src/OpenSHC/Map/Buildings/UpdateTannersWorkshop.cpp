@@ -30,6 +30,8 @@ namespace Map {
     void Buildings::UpdateTannersWorkshop()
     {
         BOOLEnum animationDone = FALSE;
+        BOOLEnum fadeIn = FALSE;
+        short fadeStrength = 0;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x1c2 = 1;
@@ -61,22 +63,29 @@ namespace Map {
 
         // Most of the animation tables are declared byte, but the original reads them signed
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 0) {
-            short const index = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
-            char const frame = DAT_GameSynchronyState.currentGameMode == 0
-                ? (char)DAT_BuildingDefinedData.AnimTannerSolitary[index]
-                : (char)DAT_BuildingDefinedData.AnimTanner[index];
-            if (frame <= 0) {
-                animationDone = TRUE;
+            if (DAT_GameSynchronyState.currentGameMode == 0) {
+                char const frame
+                    = (char)DAT_BuildingDefinedData
+                          .AnimTannerSolitary[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                if (frame <= 0) {
+                    animationDone = TRUE;
+                } else {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+                }
             } else {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+                char const frame = (char)DAT_BuildingDefinedData
+                                       .AnimTanner[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                if (frame <= 0) {
+                    animationDone = TRUE;
+                } else {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+                }
             }
-            if (index == 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                // assignment via a local stack pointer is required for a closer match
-                short* renderBlendStrengthPtr
-                    = &DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
-                *renderBlendStrengthPtr -= 1;
+            } else {
+                // One fade-out for states 0, 7 and 9: the original has it once, in state 9
+                goto fadeOut;
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 1
             || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 3
@@ -115,15 +124,8 @@ namespace Map {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 12;
                 }
             }
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 2) {
-            char const frame = DAT_BuildingDefinedData
-                                   .AnimTanner3[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
-            if (frame <= 0) {
-                animationDone = TRUE;
-            } else {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
-            }
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 4) {
+        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 2
+            || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 4) {
             char const frame = DAT_BuildingDefinedData
                                    .AnimTanner3[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
             if (frame <= 0) {
@@ -135,11 +137,12 @@ namespace Map {
             char const frame = DAT_BuildingDefinedData
                                    .AnimTanner4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
             if (frame <= 0) {
-                goto doneWithBlend;
+                animationDone = TRUE;
+            } else {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
             }
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength
-                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            fadeStrength = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            fadeIn = TRUE;
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 7) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0
                 && (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 15
@@ -169,48 +172,64 @@ namespace Map {
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+            } else {
+                goto fadeOut;
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 8) {
             char const frame = (char)DAT_BuildingDefinedData
                                    .AnimTanner5[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
             if (frame <= 0) {
-                goto doneWithBlend;
-            }
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 25;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength
-                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 9) {
-            int const index = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
-            char const frame = DAT_GameSynchronyState.currentGameMode == 0
-                ? (char)DAT_BuildingDefinedData.AnimTannerSolitary4[index]
-                : (char)DAT_BuildingDefinedData.AnimTanner6[index];
-            if (frame <= 0) {
                 animationDone = TRUE;
             } else {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 51;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 25;
+            }
+            fadeStrength = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            fadeIn = TRUE;
+        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 9) {
+            if (DAT_GameSynchronyState.currentGameMode == 0) {
+                char const frame
+                    = (char)DAT_BuildingDefinedData
+                          .AnimTannerSolitary4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                if (frame <= 0) {
+                    animationDone = TRUE;
+                } else {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 51;
+                }
+            } else {
+                char const frame = (char)DAT_BuildingDefinedData
+                                       .AnimTanner6[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                if (frame <= 0) {
+                    animationDone = TRUE;
+                } else {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 51;
+                }
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+            } else {
+            fadeOut:
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+                }
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 10) {
             if (DAT_GameSynchronyState.currentGameMode == 0) {
                 char const frame = (char)DAT_BuildingDefinedData
                                        .AnimTanner7[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
-                if (frame > 0) {
+                if (frame <= 0) {
+                    animationDone = TRUE;
+                } else {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 51;
-                    goto blend;
                 }
+            } else {
+                animationDone = TRUE;
             }
-        // states 6, 8 and 10 share this tail, as the original does; written out per state: 26.2% -> 25.8%
-        doneWithBlend:
-            animationDone = TRUE;
-        blend:
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength
-                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            fadeStrength = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            fadeIn = TRUE;
+        }
+        // States 6, 8 and 10 fade in with their animation; the original has this store once, behind all states
+        if (fadeIn) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = fadeStrength;
         }
         if (animationDone) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;

@@ -11,7 +11,6 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -20,18 +19,16 @@
 namespace OpenSHC {
 namespace AI {
 
-    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3320
-    void AICState::updateAIStrengthState(int playerID, BOOLEnum isMonthlyUpdate)
+    void AICState::updateAIStrengthState(int playerID, bool isMonthlyUpdate)
     {
         int _aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (_aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
 
-        // the weekly update only runs on the extreme trail; the original tests the low byte of the flag only
-        if ((char)isMonthlyUpdate == FALSE) {
+        // the weekly update only runs on the extreme trail
+        if (!isMonthlyUpdate) {
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
                 return;
             }
@@ -109,6 +106,8 @@ namespace AI {
                 .recruitProbRaidDefault)[DAT_GameState.playerDataArray[playerID].aiStrengthFeeling];
         int _totalRecruitProb = _recruitProbAttack + _recruitProbRaid + _recruitProbDefensive;
 
+        // as in the original, not set when all three probabilities are 0 (each AI of the game has 100 in total). It
+        // then reads what the stack slot holds, there isMonthlyUpdate: weekly defensive, monthly raiding
         AIRecruitUnitChoiceInt _aiRecruitUnitChoice;
         if (_totalRecruitProb != 0) {
             int _random = SEC_RNG.currentNumber2 % _totalRecruitProb;
@@ -123,9 +122,6 @@ namespace AI {
             } else {
                 _aiRecruitUnitChoice = OpenSHC::AI::AIRUC_ATTACKING;
             }
-        } else {
-            // with no recruit probabilities the flag itself is taken as the choice: weekly defensive, monthly raiding
-            _aiRecruitUnitChoice = isMonthlyUpdate;
         }
 
         if (_aiRecruitUnitChoice == OpenSHC::AI::AIRUC_RAIDING) {
@@ -143,7 +139,7 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState = _aiRecruitUnitChoice;
         }
 
-        if ((char)isMonthlyUpdate == FALSE) {
+        if (!isMonthlyUpdate) {
             return;
         }
 

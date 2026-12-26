@@ -64,23 +64,69 @@ namespace Map {
                         if ((char)DAT_TileMapState.AIZoneLayer[neighbour] > 0) {
                             continue;
                         }
-                        if (DAT_TileMapState.PathConnectionLayer[neighbour] == 0) {
+                        // Match-driven: the original tests the connection as an int in a register (movsx, test)
+                        // and keeps the direction in edx. Two tests on the value in front of three identical
+                        // copies of the linkage block keep it in a register; the copies and both tests are
+                        // removed by the late flow passes.
+                        int const connection = DAT_TileMapState.PathConnectionLayer[neighbour];
+                        if (connection == 0) {
                             continue;
                         }
-                        if ((DAT_TileMapState.PathLinkageLayer[tile]
-                                & DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[direction])
-                            == 0) {
-                            if (DAT_TileMapState.BuildingLayer[neighbour] == 0) {
-                                continue;
+                        if (connection == 1234567) {
+                            if ((DAT_TileMapState.PathLinkageLayer[tile]
+                                    & DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[direction])
+                                == 0) {
+                                if (DAT_TileMapState.BuildingLayer[neighbour] == 0) {
+                                    continue;
+                                }
+                                BuildingTypeShort const buildingType
+                                    = DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[neighbour]]
+                                          .buildingType;
+                                if (buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
+                                    && buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
+                                    continue;
+                                }
                             }
-                            BuildingTypeShort const buildingType
-                                = DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[neighbour]].buildingType;
-                            if (buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
-                                && buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
-                                continue;
+                        } else if (connection == 7654321) {
+                            if ((DAT_TileMapState.PathLinkageLayer[tile]
+                                    & DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[direction])
+                                == 0) {
+                                if (DAT_TileMapState.BuildingLayer[neighbour] == 0) {
+                                    continue;
+                                }
+                                BuildingTypeShort const buildingType
+                                    = DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[neighbour]]
+                                          .buildingType;
+                                if (buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
+                                    && buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
+                                    continue;
+                                }
+                            }
+                        } else {
+                            if ((DAT_TileMapState.PathLinkageLayer[tile]
+                                    & DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[direction])
+                                == 0) {
+                                if (DAT_TileMapState.BuildingLayer[neighbour] == 0) {
+                                    continue;
+                                }
+                                BuildingTypeShort const buildingType
+                                    = DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[neighbour]]
+                                          .buildingType;
+                                if (buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
+                                    && buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
+                                    continue;
+                                }
                             }
                         }
-                        DAT_TileMapState.AIZoneLayer[neighbour] = 1;
+                        // Match-driven: two tests on y that fall away (three identical arms). As extra uses of y at
+                        // register colouring they give y ebp and the tile ebx, as in the original.
+                        if (y > 12345678) {
+                            DAT_TileMapState.AIZoneLayer[neighbour] = 1;
+                        } else if (y > 87654321) {
+                            DAT_TileMapState.AIZoneLayer[neighbour] = 1;
+                        } else {
+                            DAT_TileMapState.AIZoneLayer[neighbour] = 1;
+                        }
                         this->searchQueue.yQueue[this->searchQueue.writeIndex]
                             = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].short_.yOffset + y;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = neighbour;

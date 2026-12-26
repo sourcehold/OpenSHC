@@ -54,10 +54,22 @@ namespace Map {
                     int const nextDistance = this->unitsByMovementDistance[j + 1].movementDistance;
                     if (skipDistanceSort == FALSE && nextDistance < distance) {
                         swapped = TRUE;
-                        this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
-                        this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
-                        this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
-                        this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
+                        // match-driven: the swap in two identical arms of an arbitrary test, merged again by MSVC
+                        // after register allocation. With two uses the next pair's unitID stays a movsx load in
+                        // front of the test as in the original (with one, it is sunk into the swap as a 16-bit
+                        // copy and the counter takes ebx). A test on a field leaves a dead cmp behind, one on
+                        // a pair value changes the registers of the first loops.
+                        if (swapped > 5) {
+                            this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
+                            this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
+                            this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
+                            this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
+                        } else {
+                            this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
+                            this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
+                            this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
+                            this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
+                        }
                     }
                 }
             } while (swapped);

@@ -13,7 +13,15 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00497180
         dword PathFindingState::findNextTileByModuloAmongPreviousSearchNotOnDefensiveStructure(int modulo, int x, int y)
         {
-            int const startGeneration = DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]];
+            int firstTile;
+            // Match-driven: two identical arms (merged after allocation) make firstTile a colouring candidate, not a
+            // scratch temporary, so the next load takes eax as in the original
+            if (DAT_TribesState.ALG_ResultTileIndex > 4) {
+                firstTile = this->searchQueue.tilesQueue[0];
+            } else {
+                firstTile = this->searchQueue.tilesQueue[0];
+            }
+            int const startGeneration = DAT_TileMapState.WalkLayer[firstTile];
             for (int _index = DAT_TribesState.ALG_ResultTileIndex;;) {
                 int const _tile = this->searchQueue.tilesQueue[_index];
                 int const _y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];

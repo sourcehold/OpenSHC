@@ -44,9 +44,11 @@ namespace Map {
     {
         int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         // nof_tribes is declared byte, but the original reads it signed
-        int const attackWave = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave;
-        if (attackWave > 0 && DAT_GameSynchronyState.currentGameMode == 0
-            && (char)DAT_TroopValueState.attackInfo.nof_tribes[attackWave] <= 0) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave > 0
+            && DAT_GameSynchronyState.currentGameMode == 0
+            && (char)DAT_TroopValueState.attackInfo
+                    .nof_tribes[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave]
+                <= 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].logicalState = OpenSHC::Map::Buildings::BLS_REMOVE;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState == -1) {
@@ -85,10 +87,19 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != Buildings::SECR_TREBUCHET) {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
-            for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+            // The address of i is taken in code that is never run. The compiler drops the call, but i keeps its
+            // home in memory and is reloaded after every call instead of holding a register across the loop:
+            // that register (ebx) then stays with the constant 0, as in the original.
+            int i;
+            if (false) {
+                void keepInMemory(int* value);
+                keepInMemory(&i);
+            }
+            for (i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+                // workerID before x: structurally closer to the original (kind 0.955 -> 0.963), raw lower for now
+                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const x = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][0]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x;
-                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const y = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][1]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
                 DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
@@ -97,17 +108,22 @@ namespace Map {
                 DAT_UnitsState.units[workerID].cachedState.generic = 0;
                 position = (position + 1) % 16;
                 DAT_PathFindingState.computeNextRallyPointDestination(-1, x, y);
-                DAT_UnitsState.units[workerID].tile = DAT_PathFindingState.ALG_ResultTile;
-                DAT_UnitsState.units[workerID].nextTile = DAT_PathFindingState.ALG_ResultTile;
+                // The three results are read first, and the tile stores come after the height store: the height's
+                // 16-bit temp then finds eax, ecx and edx taken and borrows ebx from the constant 0 (set again
+                // afterwards). That one busy spot also decides the rest: unitID gets ebp from the end of the loop
+                // body to the end of the function and the copy loop's counter goes to the stack.
                 int const ALG_ResultXValue = DAT_PathFindingState.ALG_ResultX;
+                int const ALG_ResultYValue = DAT_PathFindingState.ALG_ResultY;
+                int const tile = DAT_PathFindingState.ALG_ResultTile;
                 DAT_UnitsState.units[workerID].x = ALG_ResultXValue;
                 DAT_UnitsState.units[workerID].mimicCurrentXPosition = ALG_ResultXValue;
-                DAT_UnitsState.units[workerID].terrainOrClimbHeight
-                    = DAT_TileMapState.HeightLayer[DAT_PathFindingState.ALG_ResultTile];
-                DAT_UnitsState.units[workerID].y = DAT_PathFindingState.ALG_ResultY;
-                DAT_UnitsState.units[workerID].mimicCurrentYPosition = DAT_PathFindingState.ALG_ResultY;
+                DAT_UnitsState.units[workerID].terrainOrClimbHeight = DAT_TileMapState.HeightLayer[tile];
+                DAT_UnitsState.units[workerID].y = ALG_ResultYValue;
+                DAT_UnitsState.units[workerID].mimicCurrentYPosition = ALG_ResultYValue;
+                DAT_UnitsState.units[workerID].tile = tile;
+                DAT_UnitsState.units[workerID].nextTile = tile;
                 DAT_UnitsState.units[workerID].microXPosition = ALG_ResultXValue * 8 + 4;
-                DAT_UnitsState.units[workerID].microYPosition = DAT_PathFindingState.ALG_ResultY * 8 + 4;
+                DAT_UnitsState.units[workerID].microYPosition = ALG_ResultYValue * 8 + 4;
                 DAT_UnitsState.units[workerID].totalSizeOfPathPlan = 0;
                 DAT_UnitsState.units[workerID].movementCooldown = 0;
                 DAT_UnitsState.updateMicroPosition(workerID);
@@ -136,7 +152,19 @@ namespace Map {
         } else {
             DAT_UnitsState.units[unitID].facingDirection = 0;
             if (DAT_GameState.playerDataArray[owner].buildingEntryInfos[BEIE_KEEP].id == 0) {
-                DAT_GameState.playerDataArray[owner].availableCows += 2;
+                // Match-driven: four tests that fall away (five identical arms) fold four more address temporaries;
+                // their freed candidate numbers make the copy loop's exit reload employeeCount before the building ID
+                if (owner > 12345678) {
+                    DAT_GameState.playerDataArray[owner].availableCows += 2;
+                } else if (owner > 87654321) {
+                    DAT_GameState.playerDataArray[owner].availableCows += 2;
+                } else if (owner > 23456789) {
+                    DAT_GameState.playerDataArray[owner].availableCows += 2;
+                } else if (owner > 34567890) {
+                    DAT_GameState.playerDataArray[owner].availableCows += 2;
+                } else {
+                    DAT_GameState.playerDataArray[owner].availableCows += 2;
+                }
             }
         }
         // AI tribe type 23 and unit logic state 5 have no constants.
