@@ -1,4 +1,4 @@
-# Where the original keeps the code of functions that /OPT:ICF folds with an identical one: each line says that a
+# Where the original keeps the code of functions that the linker folds with an identical one: each line says that a
 # symbol of the map lies after or before another, which only holds when the linker keeps the right copy. Checked by
 # cmake/check-icf-order.py after the link. Syntax: SYMBOL after|before SYMBOL. A line whose symbols are not both in
 # the map (a partial build) is skipped.
@@ -16,6 +16,10 @@
 # basic_streambuf::sync (0x00472750) is folded with showmanyc; the original keeps sync's copy, after setbuf.
 ?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ after ?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEPAV12@PADH@Z
 
+# basic_streambuf::imbue and TileMapState::noop1 are one function; the original keeps noop1's copy (0x004F70D0).
+?noop1@TileMapState@Map@OpenSHC@@QAEXI@Z after ?toggleFlatView@TileMapState@Map@OpenSHC@@QAEXH@Z
+?noop1@TileMapState@Map@OpenSHC@@QAEXI@Z before ?setMapRotation@TileMapState@Map@OpenSHC@@QAEXI@Z
+
 # The destructors of locale::facet, codecvt_base and ctype_base are one function (0x00467720); the original keeps a
 # copy between facet::_Decref and locale::~locale.
 ??1ctype_base@std@@UAE@XZ after ?_Decref@facet@locale@std@@QAEPAV123@XZ
@@ -25,3 +29,17 @@
 # keeps runtime_error's copy, after its what.
 ??_Gruntime_error@std@@UAEPAXI@Z after ?what@runtime_error@std@@UBEPBDXZ
 ??_Gruntime_error@std@@UAEPAXI@Z before ??1_Locinfo@std@@QAE@XZ
+
+# The destructors of runtime_error and ios_base::failure are one function too (0x00476A10); the original keeps
+# failure's copy, after the constructors.
+??1failure@ios_base@std@@UAE@XZ after ??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+??1failure@ios_base@std@@UAE@XZ before ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+
+# The runtime's empty _fpclear and _initp_misc_winxfltr are one `ret` (0x0057EC72); the original keeps _fpclear's, in
+# front of _cfltcvt_init.
+__fpclear before __cfltcvt_init
+
+# unicows.lib's stubs that only fail: GetLocaleInfoW's and GetStringTypeW's are one function (0x0057CE5D), and
+# CompareStringW's and LCMapStringW's (0x0057CEE6). The original keeps GetLocaleInfoW's and LCMapStringW's copies.
+_GodotFailGetLocaleInfoW@16 before _GodotFailGetProcAddress@8
+_GodotFailLCMapStringW@24 after _GodotFailIsValidCodePage@4

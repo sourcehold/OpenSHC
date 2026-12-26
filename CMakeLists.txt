@@ -55,16 +55,19 @@ set(CMAKE_CXX_FLAGS_RELEASE "/O2 /Ob1 /D \"NDEBUG\"")
 set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "/Zi /O2 /Ob1 /D \"NDEBUG\"")
 set(CMAKE_CXX_FLAGS_MINSIZEREL "/Os /D \"NDEBUG\"")
 
-# The original was linked with /OPT:REF and /OPT:ICF. /OPT:REF: it holds only the jmp thunks of the imports it calls
-# without __declspec(dllimport) (eight) and only the runtime library functions something calls; /debug alone implies
-# /OPT:NOREF, which keeps a thunk for every import and every unreferenced CRT function. /OPT:ICF: its identical
-# functions share one address (every empty destructor, DoNothing and the empty constructors), and the dynamic
-# initializers and atexit destructors that use them only match when ours do too.
+# The original was linked without /debug and without /OPT options, so with the linker's defaults. Those drop
+# unreferenced functions (it holds only the jmp thunks of the imports it calls without __declspec(dllimport), eight,
+# and only the runtime library functions something calls) and fold identical ones (every empty destructor, DoNothing
+# and the empty constructors share one address, and the dynamic initializers and atexit destructors that use them only
+# match when ours do too). /debug switches the first off, and /OPT:REF switches both on again. Do not add /OPT:ICF: it
+# folds more than the default does, also the exception handlers' unwind code, which the original has unfolded.
+# /debug also puts a debug directory into .rdata, which moves what follows it, so only the Original preset gives the
+# original's data addresses. RelWithDebInfo has the pdb that reccmp needs.
 set(CMAKE_EXE_LINKER_FLAGS "/machine:I386")
 set(CMAKE_EXE_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
-set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no /OPT:REF /OPT:ICF")
-set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug /OPT:REF /OPT:ICF")
-set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no /OPT:REF /OPT:ICF")
+set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no /OPT:REF")
+set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug /OPT:REF")
+set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no /OPT:REF")
 
 set(CMAKE_STATIC_LINKER_FLAGS "/machine:I386")
 
@@ -201,7 +204,8 @@ endif()
 # Changes that are not in the original but let the game run on current Windows, such as the 32-bit display on
 # Windows 8 and later in initializeDirectDraw. The code keeps the original in the #else branch of each
 # #ifdef OPENSHC_COMPATIBILITY, so builds compared with the original leave the option off. It is off by default only in
-# RelWithDebInfo builds, which are what reccmp measures; Debug and Release builds are for running the game.
+# RelWithDebInfo builds, which are what reccmp measures, and in the Original preset; Debug and Release builds are for
+# running the game.
 if(CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
     set(OPENSHC_COMPATIBILITY_DEFAULT OFF)
 else()
@@ -256,11 +260,41 @@ add_custom_command(TARGET OpenSHC.exe POST_BUILD
         "${CMAKE_SOURCE_DIR}" "${EXE_MAP}" "$<TARGET_FILE:OpenSHC.exe>"
     VERBATIM)
 
-# Which of two identical functions /OPT:ICF keeps, and so where their code lies, depends on how many symbols the link
-# has. cmake/icf-padding.txt gives a number of unreferenced functions (/OPT:REF drops them again) that makes the
-# linker keep the copies cmake/icf-order.txt asks for. cmake/check-icf-order.py checks those after the link, and when
-# one is wrong it relinks with other numbers, writes the first that works into cmake/icf-padding.txt and fails the
-# build, so the next one links with it.
+# The globals lie in the original's address order: cmake/data-order.txt lists them for the linker's /ORDER option, which
+# places sections of single symbols (the globals are __declspec(selectany) for this). Debug builds link incrementally,
+# which /ORDER would turn off, so they keep the linker's own order. OPENSHC_ORIGINAL_DATA_ORDER tells the code that
+# neighbours in the original are neighbours here (MiniMapDefinedData.hpp). The generated data-order.cpp asks for every
+# listed global with /include, because /OPT:REF drops the sections of globals no function refers to, and with them the
+# initializers of those that have one.
+if(CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
+    target_compile_definitions(OpenSHC.exe PRIVATE OPENSHC_ORIGINAL_DATA_ORDER)
+    target_link_options(OpenSHC.exe PRIVATE "/ORDER:@${CMAKE_SOURCE_DIR}/cmake/data-order.txt")
+    set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS "${CMAKE_SOURCE_DIR}/cmake/data-order.txt")
+    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-order.txt")
+    file(STRINGS "${CMAKE_SOURCE_DIR}/cmake/data-order.txt" DATA_ORDER REGEX "^[?].*@OpenSHC@@3")
+    list(TRANSFORM DATA_ORDER REPLACE "^(.+)$" "#pragma comment(linker, \"/include:\\1\")")
+    list(JOIN DATA_ORDER "\n" DATA_ORDER)
+    file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/data-order.cpp" CONTENT
+        "// Generated by CMakeLists.txt from cmake/data-order.txt. Do not edit.\n@DATA_ORDER@\n" @ONLY)
+    target_sources(OpenSHC.exe PRIVATE "${CMAKE_BINARY_DIR}/data-order.cpp")
+    set_source_files_properties("${CMAKE_BINARY_DIR}/data-order.cpp" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+
+    # The import address table and the runtime's security cookie lie where the original has them when the linker meets
+    # their symbols in the original's order: cmake/import-order.txt names them, and /include asks for them first.
+    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/import-order.txt")
+    file(STRINGS "${CMAKE_SOURCE_DIR}/cmake/import-order.txt" IMPORT_ORDER REGEX "^[^#]")
+    list(TRANSFORM IMPORT_ORDER PREPEND "/include:")
+    list(JOIN IMPORT_ORDER "\n" IMPORT_ORDER)
+    file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/import-order.rsp" CONTENT "@IMPORT_ORDER@\n" @ONLY)
+    target_link_options(OpenSHC.exe PRIVATE "@${CMAKE_BINARY_DIR}/import-order.rsp")
+    set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS "${CMAKE_BINARY_DIR}/import-order.rsp")
+endif()
+
+# Which of two identical functions the linker keeps when it folds them (ICF), and so where their code lies, depends on
+# how many symbols the link has. cmake/icf-padding.txt gives a number of unreferenced functions (/OPT:REF drops them
+# again) that makes the linker keep the copies cmake/icf-order.txt asks for. cmake/check-icf-order.py checks those after
+# the link and lists the wrong ones; its --search looks for a number that makes them all right. The number is the one
+# for the Original preset, whose link is the original's; other options make other choices.
 file_add_depends("${CMAKE_SOURCE_DIR}/cmake/icf-padding.txt")
 file(STRINGS "${CMAKE_SOURCE_DIR}/cmake/icf-padding.txt" ICF_PADDING REGEX "^[0-9]+$" LIMIT_COUNT 1)
 set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
@@ -270,17 +304,21 @@ target_sources(OpenSHC.exe PRIVATE "${ICF_PADDING_SOURCE}")
 set_source_files_properties("${ICF_PADDING_SOURCE}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS
     "${CMAKE_SOURCE_DIR}/cmake/icf-order.txt" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py")
-add_custom_command(TARGET OpenSHC.exe POST_BUILD
-    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py"
-        "${CMAKE_SOURCE_DIR}" "${CMAKE_BINARY_DIR}" "${EXE_MAP}" "$<TARGET_FILE:OpenSHC.exe>"
-    VERBATIM)
+if(CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT OPENSHC_COMPATIBILITY)
+    # The original has a checksum in its header.
+    target_link_options(OpenSHC.exe PRIVATE "/RELEASE")
+    add_custom_command(TARGET OpenSHC.exe POST_BUILD
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py"
+            "${CMAKE_SOURCE_DIR}" "${EXE_MAP}"
+        VERBATIM)
+endif()
 
 # The exe's resources. cmake/make-exe-resources.py writes src/resources/OpenSHC.ico as the icon group 101, which
 # Explorer shows for the exe and WinMain gives the game window, into a .res file the linker takes as an object. The
 # exe also needs the original's other resources: MouseState::loadAndSetCursor loads the static cursors 104, 105 and 114
 # from its own module, and without them the game shows no cursor. So when the original executable is there, the script
 # copies every resource of it but the icons and the manifest (cursors, dialogs, version info), and no game data is
-# committed.
+# committed. The Original preset takes the original's icons as well, which gives it the original's .rsrc section.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(EXE_ICON "${CMAKE_SOURCE_DIR}/src/resources/OpenSHC.ico")
 set(EXE_RESOURCES "${CMAKE_BINARY_DIR}/exe-resources.res")
@@ -291,9 +329,14 @@ else()
     set(ORIGINAL_EXE_ARGUMENT)
     message(WARNING "${ORIGINAL_EXE} not found: OpenSHC.exe is built without the original's resources (no cursor)")
 endif()
+if(EXISTS "${ORIGINAL_EXE}" AND CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT OPENSHC_COMPATIBILITY)
+    set(EXE_RESOURCES_ARGUMENTS --original "${ORIGINAL_EXE}")
+else()
+    set(EXE_RESOURCES_ARGUMENTS "${EXE_ICON}" ${ORIGINAL_EXE_ARGUMENT})
+endif()
 add_custom_command(OUTPUT "${EXE_RESOURCES}"
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/make-exe-resources.py"
-        "${EXE_RESOURCES}" "${EXE_ICON}" ${ORIGINAL_EXE_ARGUMENT}
+        "${EXE_RESOURCES}" ${EXE_RESOURCES_ARGUMENTS}
     DEPENDS "${CMAKE_SOURCE_DIR}/cmake/make-exe-resources.py" "${EXE_ICON}" ${ORIGINAL_EXE_ARGUMENT}
     COMMENT "Writing the resources of OpenSHC.exe"
     VERBATIM)

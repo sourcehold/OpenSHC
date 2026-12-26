@@ -1,20 +1,24 @@
-"""Check that /OPT:ICF kept the copies of folded functions that the original keeps, and find a padding that does.
+"""Check that the linker kept the copies of folded functions that the original keeps, and find a padding that does.
 
-    python cmake/check-icf-order.py ROOT BUILD MAP EXE
+    python cmake/check-icf-order.py ROOT MAP
+    python cmake/check-icf-order.py --search ROOT BUILD [--from N] [--to N] [--jobs N]
     python cmake/check-icf-order.py --write-source SOURCE COUNT
 
-Called by CMakeLists.txt after OpenSHC.exe is linked. When the linker folds identical functions (/OPT:ICF) it keeps
-one of the copies, and its code lies where that copy was emitted. Which one it keeps does not depend on the objects'
-order but on the number of symbols in the link: linking more unreferenced functions, which /OPT:REF then drops,
-changes the choice. cmake/icf-order.txt says where the original keeps them, as `SYMBOL after|before SYMBOL` lines
-checked against MAP, and cmake/icf-padding.txt how many such functions the build adds (the second form writes them
-to SOURCE, CMake's generated icf-padding.cpp).
+When the linker folds identical functions (ICF) it keeps one of the copies, and its code lies where that copy was
+emitted. Which one it keeps does not depend on the objects' order but on the number of symbols in the link: linking
+more unreferenced functions, which /OPT:REF then drops, changes the choice. cmake/icf-order.txt says where the original
+keeps them, as `SYMBOL after|before SYMBOL` lines checked against MAP, and cmake/icf-padding.txt how many such functions
+the build adds (the third form writes them to SOURCE, CMake's generated icf-padding.cpp).
 
-When a line does not hold, the link is repeated outside the build with 0, 1, 2, ... padding functions, each compiled
-with the build's own command line, until one satisfies every line. That number goes into cmake/icf-padding.txt, EXE
-is deleted and the check exits 1, so the next build compiles that padding and links the same result. When no number
-up to MAX_PADDING works, the lines that fail are listed and the build goes on.
+The first form is what CMakeLists.txt runs after OpenSHC.exe is linked. It lists the lines that do not hold, and the
+build goes on: a wrong copy moves the code around it by a few bytes but does not change it.
+
+--search repeats BUILD's link outside the build with FROM, FROM + 1, ... padding functions, JOBS at a time, until one
+number satisfies every line. It writes that number into cmake/icf-padding.txt of ROOT, and the next build links with it.
+Every line holds for about half of the numbers, so one in a few thousand satisfies all of them, and any change of a
+source can change the choice again: search last, when the code is final. Build first: it links BUILD's objects.
 """
+import argparse
 import io
 import json
 import os
@@ -23,8 +27,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 
-MAX_PADDING = 200
 SYMBOL = re.compile(r'^\s*[0-9a-fA-F]{4}:[0-9a-fA-F]{8}\s+(\S+)\s+([0-9a-fA-F]{8})\s')
 PADDING_OBJECT = 'icf-padding.cpp.obj'
 
@@ -84,7 +88,9 @@ def failures(rules, map_path):
 
 
 class Relinker(object):
-    """The build's compile of icf-padding.cpp and its link of the exe, redirected into a scratch folder."""
+    """The build's compile of icf-padding.cpp and its link of the exe, redirected into a scratch folder.
+
+    Several can run at a time, each with a folder of its own."""
 
     def __init__(self, build, scratch):
         self.build, self.scratch = build, scratch
@@ -102,58 +108,88 @@ class Relinker(object):
             io.open(copy, 'w', encoding='utf-8').write(text)
             link = link.replace('@' + rsp, '@' + copy)
         for key, ext in (('out', 'exe'), ('implib', 'lib'), ('pdb', 'pdb'), ('MAP', 'map')):
-            flags = re.sub(r'/%s:\S+' % key, lambda m, k=key, e=ext: '/%s:%s' % (k, os.path.join(scratch, 'relink.' + e)),
-                           flags)
+            path = os.path.join(scratch, 'relink.' + ext)
+            flags = re.sub(r'/%s:\S+' % key, lambda m, k=key, p=path: '/%s:%s' % (k, p), flags)
         self.map = os.path.join(scratch, 'relink.map')
         self.link = link + ' ' + flags.strip()
         entry = [e for e in json.load(io.open(os.path.join(build, 'compile_commands.json'), encoding='utf-8'))
                  if e['file'].replace('\\', '/').endswith('/icf-padding.cpp')][0]
-        self.source = entry['file']
-        self.compile = re.sub(r'/Fo\S+', lambda m: '/Fo' + self.object, entry['command'])
+        self.source = os.path.join(scratch, 'icf-padding.cpp')
+        self.compile = entry['command']
+        for option, path in (('/Fo', self.object), ('/Fd', scratch + os.sep), ('-c ', self.source)):
+            self.compile = re.sub(option + r'\S+', lambda m, o=option, p=path: o + p, self.compile)
 
     def run(self, count):
         write_source(self.source, count)
         for command in (self.compile, self.link):
             r = subprocess.run(command, cwd=self.build, shell=True, capture_output=True, text=True, errors='replace')
             if r.returncode:
-                sys.exit('check-icf-order: %s\n%s%s' % (command[:200], r.stdout[-2000:], r.stderr[-2000:]))
+                raise RuntimeError('%s\n%s%s' % (command[:200], r.stdout[-2000:], r.stderr[-2000:]))
         return self.map
+
+
+def search(root, build, first, last, jobs):
+    rules = read_order(root)
+    counts, lock, found, errors = iter(range(first, last + 1)), threading.Lock(), [], []
+
+    def work(scratch):
+        try:
+            os.makedirs(scratch)
+            relinker = Relinker(build, scratch)
+            while True:
+                with lock:
+                    count = None if found or errors else next(counts, None)
+                if count is None:
+                    return
+                bad = failures(rules, relinker.run(count))
+                with lock:
+                    print('%d: %d wrong' % (count, len(bad)))
+                    sys.stdout.flush()
+                    if not bad:
+                        found.append(count)
+        except Exception as error:
+            errors.append(error)
+
+    folder = tempfile.mkdtemp(prefix='icf-order-')
+    try:
+        threads = [threading.Thread(target=work, args=(os.path.join(folder, str(i)),)) for i in range(jobs)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+    if found:
+        write_padding(root, min(found))
+        print('check-icf-order: %d padding functions keep every copy in place; cmake/icf-padding.txt now says so, '
+              'build again' % min(found))
+        return 0
+    print('check-icf-order: %s' % (errors[0] if errors else
+                                   'no number from %d to %d keeps every copy in place' % (first, last)))
+    return 1
 
 
 def main():
     if sys.argv[1] == '--write-source':
         write_source(sys.argv[2], int(sys.argv[3] or 0))
         return 0
-    root, build, map_path, exe = sys.argv[1:5]
-    rules = read_order(root)
-    bad = failures(rules, map_path)
-    if not bad:
-        return 0
-    current = read_padding(root)
-    print('check-icf-order: with %d padding functions the linker keeps the wrong copy:' % current)
-    for line in bad:
-        print('    ' + line)
-    scratch = tempfile.mkdtemp(prefix='icf-order-')
-    relinker = Relinker(build, scratch)
-    backup = os.path.join(scratch, 'icf-padding.cpp.orig')
-    shutil.copy2(relinker.source, backup)
-    try:
-        for count in range(MAX_PADDING + 1):
-            if count == current:
-                continue
-            if not failures(rules, relinker.run(count)):
-                write_padding(root, count)
-                if os.path.exists(exe):
-                    os.remove(exe)
-                print('check-icf-order: %d padding functions keep every copy in place; cmake/icf-padding.txt now says '
-                      'so, build again' % count)
-                return 1
-        shutil.copy2(backup, relinker.source)
-        print('check-icf-order: no padding up to %d keeps every copy in place; the lines above stay wrong'
-              % MAX_PADDING)
-        return 0
-    finally:
-        shutil.rmtree(scratch, ignore_errors=True)
+    if sys.argv[1] == '--search':
+        parser = argparse.ArgumentParser(prog='check-icf-order.py --search')
+        parser.add_argument('root')
+        parser.add_argument('build')
+        parser.add_argument('--from', dest='first', type=int, default=0)
+        parser.add_argument('--to', dest='last', type=int, default=10000)
+        parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
+        a = parser.parse_args(sys.argv[2:])
+        return search(os.path.abspath(a.root), os.path.abspath(a.build), a.first, a.last, a.jobs)
+    root, map_path = sys.argv[1:3]
+    bad = failures(read_order(root), map_path)
+    if bad:
+        print('check-icf-order: with %d padding functions the linker keeps %d wrong copies (cmake/check-icf-order.py '
+              '--search finds another number):' % (read_padding(root), len(bad)))
+        for line in bad:
+            print('    ' + line)
+    return 0
 
 
 if __name__ == '__main__':
