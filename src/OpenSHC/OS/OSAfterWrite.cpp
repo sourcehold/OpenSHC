@@ -13,7 +13,10 @@
 #pragma comment(linker, "/alternatename:?__toupper@OS@OpenSHC@@YAHH@Z=_toupper")
 #pragma comment(linker, "/include:_toupper")
 
+// The debug runtime does not have it
+#ifndef _DEBUG
 #pragma comment(linker, "/include:__invalid_parameter_noinfo")
+#endif
 
 #pragma comment(linker, "/include:??2@YAPAXI@Z")
 

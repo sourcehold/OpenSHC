@@ -395,3 +395,12 @@ __declspec(naked) void __cdecl operator delete(void* _Memory) { OS_EXE_JUMP(SHC_
 __declspec(naked) void __cdecl operator delete[](void* _Memory) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580E9C) }
 
 #endif
+
+#ifdef _DEBUG
+
+// Some functions take the address of a local in an `if (false)`, so that it lies in memory as in the original. The
+// optimised builds drop the call; the Debug build (/Od) keeps it and needs a function to link.
+void keepInMemory(int*) {}
+void keepInMemory(short* const*) {}
+
+#endif

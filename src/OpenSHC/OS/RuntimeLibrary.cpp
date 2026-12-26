@@ -1222,10 +1222,6 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x00588628 SYMBOL
 // __checkTOS_withFB
 
-// locale0.obj
-// LIBRARY: STRONGHOLDCRUSADER 0x00588639 SYMBOL
-// ??2@YAPAXIPAX@Z
-
 // common.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0058863E SYMBOL
 // __fast_exit
@@ -2364,7 +2360,8 @@
 // __ehhandler$?_Init@locale@std@@CAPAV_Locimp@12@XZ
 
 // The dynamic initializers of two of the C++ library's static objects, among the game's own, and the atexit
-// destructors they register. Both images place them 0xCF0 apart. (Each of xlock.obj and iosptrs.obj also has a
+// destructors they register. In the original they lie 0xAD8 (0x0059CCFC to 0x0059D7D4) and 0xACA (0x0059CD1E to
+// 0x0059D7E8) apart. (Each of xlock.obj and iosptrs.obj also has a
 // ??__Einitlocks@std@@YAXXZ, at 0x0059CCE6 and 0x0059CD08 in the original: one name for two functions.)
 // locale0.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0059CCFC SYMBOL

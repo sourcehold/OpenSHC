@@ -64,7 +64,8 @@ set(CMAKE_CXX_FLAGS_MINSIZEREL "/Os /D \"NDEBUG\"")
 # /debug also puts a debug directory into .rdata, which moves what follows it, so only the Original preset gives the
 # original's data addresses. RelWithDebInfo has the pdb that reccmp needs.
 set(CMAKE_EXE_LINKER_FLAGS "/machine:I386")
-set(CMAKE_EXE_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
+# Debug: not incremental, because link.exe 8.00.50727.762 ends an incremental link of the exe with LNK1000.
+set(CMAKE_EXE_LINKER_FLAGS_DEBUG "/incremental:no /debug")
 set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no /OPT:REF")
 set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug /OPT:REF")
 set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no /OPT:REF")
@@ -265,8 +266,8 @@ add_custom_command(TARGET OpenSHC.exe POST_BUILD
     VERBATIM)
 
 # The globals lie in the original's address order: cmake/data-order.txt lists them for the linker's /ORDER option, which
-# places sections of single symbols (the globals are __declspec(selectany) for this). Debug builds link incrementally,
-# which /ORDER would turn off, so they keep the linker's own order. OPENSHC_ORIGINAL_DATA_ORDER tells the code that
+# places sections of single symbols (the globals are __declspec(selectany) for this). Debug builds keep the
+# linker's own order. OPENSHC_ORIGINAL_DATA_ORDER tells the code that
 # neighbours in the original are neighbours here (MiniMapDefinedData.hpp). The generated data-order.cpp asks for every
 # listed global with /include, because /OPT:REF drops the sections of globals no function refers to, and with them the
 # initializers of those that have one.
