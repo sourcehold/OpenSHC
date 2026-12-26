@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Rendering::MapRenderDefinedData DAT_MapRenderDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Rendering::MapRenderDefinedData DAT_MapRenderDefinedData = {
     { 0 }, // padding_0x0
     { 0, 2, 2, 3, 2, 2, 2, 3, 2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 1, 1, 2, 1, 2, 2, 3, 3, 3, 3, 2, 2, 1, 1,
         1, 1, 0, 0, 0, 0, 0, 0, 0, 2, 2, 1, 2, -1, 2, -1, 2, -1, -1, -1, -1, -1, 1, 1, 2, 2, 2, 2, -1, -1, -1, -1, 0, 0,

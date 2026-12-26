@@ -3,6 +3,6 @@
 namespace OpenSHC {
 
 // In its own file: cmake/data-visibility.txt compiles it in one unit with the functions that must see it.
-OpenSHC::IO::Helpers::ColorUnion COL_MAGENTA;
+__declspec(selectany) OpenSHC::IO::Helpers::ColorUnion COL_MAGENTA;
 
 } // namespace OpenSHC

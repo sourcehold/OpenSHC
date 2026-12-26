@@ -6,7 +6,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Synchrony::ProtocolDefinedData DAT_ProtocolDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Synchrony::ProtocolDefinedData DAT_ProtocolDefinedData = {
     { 0 }, // padding_0x0
     { { -5, 2 }, { -7, 3 }, { -10, 4 }, { -15, 5 }, { -24, 6 }, { -40, 10 }, { -100, 20 }, { -200, 30 }, { -500, 50 },
         { -800, 80 }, { -1200, 120 }, { -1000000000, 500 } }, // field_0x4
