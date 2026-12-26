@@ -1,10 +1,10 @@
 // Two functions that nothing calls. The linker drops them (/OPT:REF), but not without a trace: it sorts the import
 // address table with an unstable sort over every import it met, also those it drops, so each one moves the others.
 // The original's order of its KERNEL32 and other imports only comes out with the imports these functions bring in. Only
-// the Original preset has them (OPENSHC_ORIGINAL_IMPORT_ORDER, CMakeLists.txt).
+// the Original preset has them (OPENSHC_ORIGINAL_LAYOUT, CMakeLists.txt).
 // docs/wiki/import-order.md has the rule and the evidence.
 
-#if defined(OPEN_SHC_EXE) && defined(OPENSHC_ORIGINAL_IMPORT_ORDER)
+#if defined(OPEN_SHC_EXE) && defined(OPENSHC_ORIGINAL_LAYOUT)
 
 #include <direct.h>
 

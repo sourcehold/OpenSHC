@@ -214,6 +214,10 @@ endif()
 option(OPENSHC_COMPATIBILITY "Build the changes that let the game run on current Windows" ${OPENSHC_COMPATIBILITY_DEFAULT})
 if(OPENSHC_COMPATIBILITY)
     add_compile_definitions(OPENSHC_COMPATIBILITY)
+elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
+    # The Original preset: functions that nothing calls but whose imports give the import address table the original's
+    # order (docs/wiki/import-order.md), and constants the original does not have dropped (src/precomp/CompileMacros.h)
+    add_compile_definitions(OPENSHC_ORIGINAL_LAYOUT)
 endif()
 
 
@@ -306,9 +310,6 @@ set_source_files_properties("${ICF_PADDING_SOURCE}" PROPERTIES SKIP_PRECOMPILE_H
 set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS
     "${CMAKE_SOURCE_DIR}/cmake/icf-order.txt" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py")
 if(CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT OPENSHC_COMPATIBILITY)
-    # Functions that nothing calls but whose imports give the import address table the original's order
-    # (docs/wiki/import-order.md)
-    target_compile_definitions(OpenSHC.exe PRIVATE OPENSHC_ORIGINAL_IMPORT_ORDER)
     # The original has a checksum in its header.
     target_link_options(OpenSHC.exe PRIVATE "/RELEASE")
     add_custom_command(TARGET OpenSHC.exe POST_BUILD

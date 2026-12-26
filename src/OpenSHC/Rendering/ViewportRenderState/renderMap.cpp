@@ -106,8 +106,8 @@ namespace Rendering {
 
     // Match-driven: with a constant of this file the operands of the hit point bars' additions keep the original's order
     // (they turn around with the literal itself, and with a pointer of string-literals.hpp). The compiler keeps the
-    // unused constant; it goes to the end of .rdata, like _bad_alloc_Message (pch.h), and moves nothing there.
-    __declspec(allocate(".edata$z")) static char const* const braceClose = S_BRACE_CLOSE_005A2778;
+    // unused constant; it goes where _bad_alloc_Message does (pch.h) and moves nothing.
+    __declspec(allocate(UNUSED_CONSTANTS_SECTION)) static char const* const braceClose = S_BRACE_CLOSE_005A2778;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8CF0
     void ViewportRenderState::renderMap()

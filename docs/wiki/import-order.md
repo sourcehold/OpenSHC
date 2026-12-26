@@ -34,7 +34,7 @@ missing. Three unused functions account for all of them:
 Only the name of the DLL counts for the sort, so any import of the same DLL gives the same result, and the exe cannot
 tell which one it was.
 
-The two files are empty except in the `Original` preset, which defines `OPENSHC_ORIGINAL_IMPORT_ORDER`. Their place in
+The two files are empty except in the `Original` preset, which defines `OPENSHC_ORIGINAL_LAYOUT`. Their place in
 `cmake/openshc-sources.txt` matters, and so does the split of the runtime functions between `OS.cpp` and
 `OSAfterWrite.cpp`: the linker reads all `/include` directives of an object before the object's own references, so
 `_chdir` can only come between two of them when they are in different files.
