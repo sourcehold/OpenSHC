@@ -184,21 +184,21 @@ unsigned int PKEXPORT implode(
     return CMP_NO_ERROR;
 }
 
-extern int pad1_0, pad1_1, pad1_2, pad1_3, pad1_4, pad1_5, pad1_6, pad1_7, pad1_8, pad1_9;
+extern int pad1_0, pad1_1, pad1_2, pad1_3, pad1_4, pad1_5, pad1_6, pad1_7, pad1_8, pad1_9, pad1_10, pad1_11;
 
 void WriteCmpData(TCmpStruct *pWork)
 {
     unsigned int phase = 0;
-    unsigned char *input_data = pWork->work_buff + pWork->dsize_bytes + 0x204;
-    unsigned int bytes_loaded;
     unsigned int nBytesToRead;
-    unsigned int input_data_ended = 0;
-    unsigned int total_loaded;
     unsigned int rep_length;
-    unsigned char *input_data_end;
-    unsigned int save_rep_length;
-    unsigned int save_distance;
+    unsigned int total_loaded;
     unsigned int bytes_to_load;
+    unsigned int save_rep_length;
+    unsigned int input_data_ended = 0;
+    unsigned int bytes_loaded;
+    unsigned char *input_data = pWork->work_buff + pWork->dsize_bytes + 0x204;
+    unsigned int save_distance;
+    unsigned char *input_data_end;
 
     pWork->out_buff[0] = (char)pWork->ctype;
     pWork->out_buff[1] = (char)pWork->dsize_bits;
@@ -263,7 +263,11 @@ void WriteCmpData(TCmpStruct *pWork)
                     if (rep_length < 2)
                         break;
                     if (rep_length == 2 && pWork->distance >= 0x100)
-                        break;
+                    {
+                        OutputBits(pWork, pWork->nChBits[*input_data], pWork->nChCodes[*input_data]);
+                        input_data++;
+                        goto __Next;
+                    }
                     goto __FlushRepetition;
                 }
 
@@ -329,18 +333,23 @@ __Exit:
     pWork->write_buf(pWork->out_buff, &pWork->out_bytes, pWork->param);
 }
 
+extern int pad2_0, pad2_1, pad2_2, pad2_3, pad2_4, pad2_5, pad2_6, pad2_7, pad2_8, pad2_9, pad2_10, pad2_11, pad2_12,
+    pad2_13, pad2_14, pad2_15, pad2_16, pad2_17, pad2_18, pad2_19, pad2_20, pad2_21, pad2_22, pad2_23, pad2_24,
+    pad2_25, pad2_26, pad2_27, pad2_28;
+
 int FindRep(TCmpStruct *pWork, unsigned char *input_data)
 {
     int rep_length = 1;
     int equal_byte_count;
+    unsigned char *prev_rep_end;
     int rep_length2;
+    unsigned char *prev_repetition;
     int hash;
     short offs_in_rep;
     unsigned char *repetition_limit;
+    unsigned char *next_repetition;
     unsigned char *input_data_ptr;
-    unsigned char *prev_repetition;
     unsigned int min_phash_offs;
-    unsigned char *prev_rep_end;
     unsigned int phash_offs_index;
     short di_val;
 
@@ -433,17 +442,17 @@ __Found:
         do
         {
             phash_offs_index++;
-            prev_repetition = pWork->work_buff + pWork->phash_offs[phash_offs_index];
-            if (prev_repetition >= repetition_limit)
+            next_repetition = pWork->work_buff + pWork->phash_offs[phash_offs_index];
+            if (next_repetition >= repetition_limit)
                 return rep_length;
-        } while (prev_repetition + rep_length2 < prev_rep_end);
+        } while (next_repetition + rep_length2 < prev_rep_end);
 
-        if (prev_repetition[rep_length - 2] == input_data[rep_length - 2])
+        if (next_repetition[rep_length - 2] == input_data[rep_length - 2])
         {
-            if (prev_repetition + rep_length2 != prev_rep_end)
+            if (next_repetition + rep_length2 != prev_rep_end)
             {
                 rep_length2 = 0;
-                prev_rep_end = prev_repetition;
+                prev_rep_end = next_repetition;
             }
         }
         else
@@ -451,13 +460,14 @@ __Found:
             do
             {
                 phash_offs_index++;
-                prev_repetition = pWork->work_buff + pWork->phash_offs[phash_offs_index];
-                if (prev_repetition >= repetition_limit)
+                next_repetition = pWork->work_buff + pWork->phash_offs[phash_offs_index];
+                if (next_repetition >= repetition_limit)
                     return rep_length;
-            } while (prev_repetition[rep_length - 2] != input_data[rep_length - 2] || *input_data != *prev_repetition);
+            } while (next_repetition[rep_length - 2] != input_data[rep_length - 2]
+                     || *input_data != *next_repetition);
 
             rep_length2 = 2;
-            prev_rep_end = prev_repetition + 2;
+            prev_rep_end = next_repetition + 2;
         }
 
         while (input_data[rep_length2] == *prev_rep_end)
@@ -469,12 +479,12 @@ __Found:
 
         if (rep_length2 >= rep_length)
         {
-            pWork->distance = input_data - prev_repetition - 1;
+            pWork->distance = input_data - next_repetition - 1;
             if (rep_length2 > rep_length)
             {
-                rep_length = rep_length2;
                 if (rep_length2 == 0x204)
                     return rep_length2;
+                rep_length = rep_length2;
                 do
                 {
                     if (input_data[offs_in_rep] != input_data[di_val])
@@ -492,7 +502,9 @@ __Found:
     }
 }
 
-extern int pad2_0, pad2_1, pad2_2, pad2_3, pad2_4, pad2_5, pad2_6, pad2_7, pad2_8;
+extern int pad3_0, pad3_1, pad3_2, pad3_3, pad3_4, pad3_5, pad3_6, pad3_7, pad3_8, pad3_9, pad3_10, pad3_11, pad3_12,
+    pad3_13, pad3_14, pad3_15, pad3_16, pad3_17, pad3_18, pad3_19, pad3_20, pad3_21, pad3_22, pad3_23, pad3_24,
+    pad3_25, pad3_26, pad3_27;
 
 void OutputBits(TCmpStruct *pWork, unsigned int nbits, unsigned long bit_buff)
 {
@@ -570,7 +582,8 @@ void FlushBuf(TCmpStruct *pWork)
         pWork->out_buff[pWork->out_bytes] = save_ch2;
 }
 
-extern int pad3_0, pad3_1;
+extern int pad4_0, pad4_1, pad4_2, pad4_3, pad4_4, pad4_5, pad4_6, pad4_7, pad4_8, pad4_9, pad4_10, pad4_11, pad4_12,
+    pad4_13, pad4_14, pad4_15, pad4_16, pad4_17, pad4_18, pad4_19;
 
 void SortBuffer(TCmpStruct *pWork, unsigned char *buffer_begin, unsigned char *buffer_end)
 {
@@ -578,13 +591,11 @@ void SortBuffer(TCmpStruct *pWork, unsigned char *buffer_begin, unsigned char *b
     unsigned char *buffer_ptr;
     unsigned short total_sum = 0;
     unsigned long *pdw;
-    unsigned int n;
 
     pdw = (unsigned long *)pWork->phash_to_index;
-    n = ((unsigned int)((char *)&pWork->phash_to_index_end - (char *)pdw) + 3) >> 2;
     do
         *pdw++ = 0;
-    while (--n);
+    while (pdw < (unsigned long *)&pWork->phash_to_index_end);
 
     buffer_ptr = buffer_begin;
     do
@@ -600,11 +611,12 @@ void SortBuffer(TCmpStruct *pWork, unsigned char *buffer_begin, unsigned char *b
         *phash_to_index++ = total_sum;
     } while (phash_to_index < &pWork->phash_to_index_end);
 
-    buffer_end--;
+    buffer_ptr = buffer_end;
+    buffer_ptr--;
     do
     {
-        phash_to_index = &pWork->phash_to_index[buffer_end[0] * 4 + buffer_end[1] * 5];
-        pWork->phash_offs[--*phash_to_index] = (unsigned short)(buffer_end - pWork->work_buff);
-        buffer_end--;
-    } while (buffer_end >= buffer_begin);
+        phash_to_index = &pWork->phash_to_index[buffer_ptr[0] * 4 + buffer_ptr[1] * 5];
+        pWork->phash_offs[--*phash_to_index] = (unsigned short)(buffer_ptr - pWork->work_buff);
+        buffer_ptr--;
+    } while (buffer_ptr >= buffer_begin);
 }

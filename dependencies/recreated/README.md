@@ -48,9 +48,7 @@ Visual C++ 2.0 chooses registers, operand order and the stack layout partly by h
 before a function, so the files declare unused `padN_*` externs in front of some functions. The game
 includes the same `pklib.h`, which declares no tables.
 
-Every function has the original's size and offset. Three still differ in a few instructions: `WriteCmpData` and
-`FindRep` compare some operands the other way round, and `SortBuffer` places a `lea` and its last loop compare
-elsewhere. No source form or pad count tried gives the original's form for these.
+Every function has the original's machine code, size and offset.
 
 `lib/pklib.lib` is built with:
 
