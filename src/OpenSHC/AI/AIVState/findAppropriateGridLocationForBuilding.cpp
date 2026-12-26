@@ -18,17 +18,20 @@ namespace AI {
         this->heatMapYArray[0] = gridY;
         this->buildingApproriateGridXPosition = -1;
         this->buildingAppropriateGridYPosition = -1;
-        if (gridX > 79 || gridY > 79 || this->heatMaps[gridX][gridY].isOutsideMap) {
+        // the start cell first, then the cell of each round. Declared inside the loop only, the match is lost
+        uint x = gridX;
+        uint y = gridY;
+        if (x > 79 || y > 79 || this->heatMaps[x][y].isOutsideMap) {
             return;
         }
         ++this->mapExtraInfo.algorithmIterationNumber;
-        this->heatMaps[gridX][gridY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
-        this->heatMaps[gridX][gridY].searchDistance = this->visitCount;
+        this->heatMaps[x][y].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
+        this->heatMaps[x][y].searchDistance = this->visitCount;
 
         while (this->algAIndex != this->algBIndex) {
             int freeCount = 0;
-            int const x = this->heatMapXArray[this->algAIndex];
-            int const y = this->heatMapYArray[this->algAIndex];
+            x = this->heatMapXArray[this->algAIndex];
+            y = this->heatMapYArray[this->algAIndex];
             if (!this->heatMaps[x][y].tilesNotPartOfLargestAreaCount) {
                 freeCount = 1;
             }

@@ -147,9 +147,22 @@ namespace Map {
                     }
                 }
                 // expand along the arc: 1 direction on even distances, 3 on odd ones
-                // the byte cast is the original's byte read (movzx) of currentDistance
-                int arcCount = ((signed char)this->searchQueue.currentDistance & 1) * 2 | 1;
+                // The original reads the low byte sign-extended (movsx), masks it, loads the direction with the count
+                // still in eax and stores the count last. The count is computed in three identical arms behind two
+                // tests on the byte, which fall away late: the read and the mask are then in different blocks when
+                // the compiler would narrow the read to movzx, and a value set in several places is not moved down
+                // to its only use.
+                int const lowByte = (signed char)this->searchQueue.currentDistance;
+                int count;
+                if (lowByte > 12345678) {
+                    count = (lowByte & 1) * 2 | 1;
+                } else if (lowByte > 87654321) {
+                    count = (lowByte & 1) * 2 | 1;
+                } else {
+                    count = (lowByte & 1) * 2 | 1;
+                }
                 int* pArcDirection = DAT_ClimbLogicDefinedData.directionAndNeighbours[direction];
+                int arcCount = count;
                 // do-while with the step in the condition: a for-loop tests arcCount once more before the first pass,
                 // an index loop or a step at the top of the body changes the loop as well
                 do {

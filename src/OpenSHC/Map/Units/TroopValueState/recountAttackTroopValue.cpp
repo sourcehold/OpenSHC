@@ -25,16 +25,17 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FB90
         void TroopValueState::recountAttackTroopValue(BOOLEnum recountNow)
         {
-            // recounts every TRCT_INTERVAL-th call, or now
-            int counter;
+            // recounts every TRCT_INTERVAL-th call, or now. The counter is incremented in memory and the fill comes
+            // first: the original loads the constant 1 into a register for this increment and calls the fill right
+            // after zeroing the counter
             if (recountNow) {
-                counter = TRCT_INTERVAL;
-            } else {
-                counter = DAT_TroopValueState.attackInfo.troopRecountCounter;
+                DAT_TroopValueState.attackInfo.troopRecountCounter = TRCT_INTERVAL;
             }
-            DAT_TroopValueState.attackInfo.troopRecountCounter = counter + 1;
+            DAT_TroopValueState.attackInfo.troopRecountCounter++;
             if (DAT_TroopValueState.attackInfo.troopRecountCounter >= TRCT_INTERVAL) {
                 DAT_TroopValueState.attackInfo.troopRecountCounter = 0;
+                DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.aiTribeSizesPerTribeType),
+                    0, DAT_TroopValueState.attackInfo.aiTribeSizesPerTribeType);
                 DAT_TroopValueState.attackInfo.attackForceTooWeak = FALSE;
                 DAT_TroopValueState.attackInfo.size = 0;
                 DAT_TroopValueState.attackInfo.aiTroops = 0;
@@ -47,8 +48,6 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.catapults = 0;
                 DAT_TroopValueState.attackInfo.knights = 0;
                 DAT_TroopValueState.attackInfo.ranged = 0;
-                DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.aiTribeSizesPerTribeType),
-                    0, DAT_TroopValueState.attackInfo.aiTribeSizesPerTribeType);
                 for (int tribeID = 1; tribeID < countof(DAT_TribesState.tribes); ++tribeID) {
                     if (DAT_TribesState.tribes[tribeID].tribeState != Map::Enums::TS_UNUSED) {
                         BOOLEnum const fullIDIsMinus1
@@ -103,12 +102,17 @@ namespace Map {
                                         DAT_TroopValueState.attackInfo.knights++;
                                     } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_HOPS_FARMER_UNK) {
                                         DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore++;
-                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARCHERS
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_CROSSBOWMEN
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_ARCHER
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_HORSE_ARCHER
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_SLINGER
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_FIRETHROWER) {
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARCHERS) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_CROSSBOWMEN) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_ARCHER) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_HORSE_ARCHER) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_SLINGER) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_FIRETHROWER) {
                                         DAT_TroopValueState.attackInfo.ranged++;
                                     }
                                 }

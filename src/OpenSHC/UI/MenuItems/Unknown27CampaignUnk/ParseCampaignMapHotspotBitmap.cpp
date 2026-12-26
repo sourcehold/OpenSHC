@@ -81,30 +81,35 @@ namespace UI {
                         // One variable for the pixel under test, read again inside the run; the run's colour is its
                         // copy.
                         byte pixel = line[x];
-                        if (pixel != 0 && pixel >= 21 && pixel <= 40) {
-                            byte const colour = pixel;
-                            int width = 1;
-                            int const start = x;
-                            for (; x < 800; ++x, ++width) {
-                                pixel = line[x];
-                                if (pixel == 0) {
-                                    break;
-                                }
-                                if (pixel > 20) {
-                                    if (pixel != colour) {
+                        // x steps in each arm: one step after both swaps the file handle's and the row start's slots
+                        if (pixel != 0) {
+                            if (pixel >= 21 && pixel <= 40) {
+                                byte const colour = pixel;
+                                int width = 1;
+                                int const start = x;
+                                for (; x < 800; ++x, ++width) {
+                                    pixel = line[x];
+                                    if (pixel == 0) {
                                         break;
                                     }
-                                } else {
-                                    DAT_ARRAY_00ed26d0[pixel].y = row;
-                                    DAT_ARRAY_00ed26d0[pixel].x = x;
+                                    if (pixel > 20) {
+                                        if (pixel != colour) {
+                                            break;
+                                        }
+                                    } else {
+                                        DAT_ARRAY_00ed26d0[pixel].y = row;
+                                        DAT_ARRAY_00ed26d0[pixel].x = x;
+                                    }
                                 }
+                                DAT_ARRAY_00ec0840[row].type[count] = 40 - colour;
+                                DAT_ARRAY_00ec0840[row].x[count] = start;
+                                DAT_ARRAY_00ec0840[row].width[count] = width;
+                                ++count;
                             }
-                            DAT_ARRAY_00ec0840[row].type[count] = 40 - colour;
-                            DAT_ARRAY_00ec0840[row].x[count] = start;
-                            DAT_ARRAY_00ec0840[row].width[count] = width;
-                            ++count;
+                            ++x;
+                        } else {
+                            ++x;
                         }
-                        ++x;
                         if (x >= 800 || count >= 12) {
                             break;
                         }

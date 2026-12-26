@@ -69,7 +69,6 @@
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
-#include "OpenSHC/Globals/MSVC_SecurityCookie.hpp"
 
 #ifndef WM_MOUSEWHEEL
 #define WM_MOUSEWHEEL 0x020A // WinUser.h gates this behind _WIN32_WINNT >= 0x0400
@@ -94,12 +93,8 @@ using UI::Enums::MenuModalType;
 using UI::Enums::MenuViewType;
 using WindowsHelper::Enums::BOOLEnum;
 
-/*
-  This is the WindowProc   LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
-  https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms633573(v=vs.85)      It handles input and
-  is in theory the main communication point with the OS. SHC however also   gathers input data using other C functions.
-  - TheRedDaemon   decompilerscript: committed: 2025-01-30 21:57:43.216000
- */
+// The window procedure (WindowProc of the Windows API): it handles input and is in theory the main communication
+// point with the OS. SHC also gathers input data using other C functions.
 // FUNCTION: STRONGHOLDCRUSADER 0x004B2AE0
 LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -141,8 +136,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     int _barracksCtrl;
     int* _pGold;
     int _lordID;
-    int _playerLordUID;
-    int _lordUID;
     int _cheatCharIndex;
     ushort _buildingX;
     ushort _buildingY;
@@ -1336,13 +1329,16 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                         }
                     } else {
-                        int unitID;
+                        // the first read indexes with i and the loop test reads the entry again: the original keeps the
+                        // entry address in a register of its own (lea, then a walking pointer) next to the cached id
                         int i = 0;
-                        while ((unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[i].id) == -1) {
+                        int unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[i].id;
+                        while (DAT_GameState.hotkeyTribes[shortcutKey].units[i].id == -1) {
                             i++;
                             if (i >= 2500) {
                                 break;
                             }
+                            unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[i].id;
                         }
                         if (0 < unitID) {
                             DAT_ViewportRenderState.focusOnCoordinate(
@@ -1398,6 +1394,10 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         DAT_ModifierKeyState.keyDownUnk = 1;
         switch (wParam) {
         case VK_RETURN:
+        case VK_SHIFT:
+        case VK_CONTROL:
+        case 'A':
+        case 'S':
             goto defaultProc;
         case VK_MENU:
             result = 1;
@@ -1411,8 +1411,8 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
               H
              */
             if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR) {
-                DAT_GameCore.isTimeHalted = (BOOLEnum)(!DAT_GameCore.isTimeHalted2);
-                DAT_GameCore.isTimeHalted2 = DAT_GameCore.isTimeHalted;
+                DAT_GameCore.isTimeHalted2 = (BOOLEnum)(!DAT_GameCore.isTimeHalted2);
+                DAT_GameCore.isTimeHalted = DAT_GameCore.isTimeHalted2;
             }
             break;
         case 'Q':
@@ -1509,12 +1509,15 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR) {
                 _lordID = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID;
                 if (_lordID) {
-                    _playerLordUID = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordUID;
-                    _lordUID = DAT_UnitsState.units[_lordID].uid;
-                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID = 0;
-                    DAT_GameState.playerDataArray[_currentPlayerSlotID].lordUID = 0;
-                    if (_playerLordUID == _lordUID) {
+                    // both arms clear the lord: the original compares the two uids from memory (no local), then stores
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordUID
+                        == DAT_UnitsState.units[_lordID].uid) {
+                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID = 0;
+                        DAT_GameState.playerDataArray[_currentPlayerSlotID].lordUID = 0;
                         DAT_UnitsState.units[_lordID].logicalState = Map::Units::ULS_REMOVE;
+                    } else {
+                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID = 0;
+                        DAT_GameState.playerDataArray[_currentPlayerSlotID].lordUID = 0;
                     }
                 }
                 DAT_GameState.playerDataArray[_currentPlayerSlotID].lordKilledByPlayerID = 0;
@@ -1680,10 +1683,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             DAT_ScrollingHandler.downKeyDown_0x20 = FALSE;
         }
         break;
-        break;
-    case WM_MOUSEMOVE:
-        DAT_MouseState.updateMousePositionAndClicks(
-            (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MOVE);
+    case WM_SYSKEYUP:
+        // its own entry in the original's WM_KEYUP..WM_SYSKEYUP jump table; a bare `break` case is dropped
+        result = 0;
         break;
     case WM_RBUTTONUP:
         _clickType = Input::Mouse::MCI_RIGHTUP;
@@ -1708,6 +1710,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     case WM_MBUTTONDOWN:
         DAT_MouseState.updateMousePositionAndClicks(
             (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MIDDOWN);
+        break;
+    // after the button cases: the original merges the tails of the three button-up cases, so the
+    // break of WM_MOUSEMOVE comes after theirs
+    case WM_MOUSEMOVE:
+        DAT_MouseState.updateMousePositionAndClicks(
+            (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MOVE);
         break;
     case WM_MOUSEWHEEL:
         DAT_MouseState.updateMouseWheelStatus((int)(short)(wParam >> 0x10));

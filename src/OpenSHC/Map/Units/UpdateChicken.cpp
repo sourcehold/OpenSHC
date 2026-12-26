@@ -53,7 +53,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 255;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -1;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.chicken
                     = OpenSHC::Map::Units::States::USCH_CHOOSING_NEXT_ACTION;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
@@ -203,7 +203,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                     if (DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 0, 0, 0) != 0) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -216,7 +216,7 @@ namespace Map {
                 }
                 return;
             }
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk = 0;
             }

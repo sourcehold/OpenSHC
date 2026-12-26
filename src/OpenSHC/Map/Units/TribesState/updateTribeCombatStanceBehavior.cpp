@@ -28,6 +28,7 @@ namespace Map {
         {
             short* counter;
             int enemyUnitID;
+            int attackUnitID;
             int unitID2;
             int index;
             short shortValue;
@@ -36,10 +37,10 @@ namespace Map {
             /*
               The non-zero arm comes first. The original tests the id sixteen bits wide
               and skips forward when it is zero - `test ax, ax; je 0x8d` - so the block
-              that runs when the tribe still has a target unit is the fall-through. Written
-              the other way round (`if (!id)`) that whole 25-instruction block, down to the
-              UIT_UNIT_ATTACK_UNIT call, is emitted past the stance loop and every branch
-              in it is displaced.
+              that runs when the tribe still has a target unit is the fall-through.
+              Written the other way round (`if (!id)`) that whole 25-instruction block,
+              down to the UIT_UNIT_ATTACK_UNIT call, is emitted past the stance loop and
+              every branch in it is displaced.
              */
             if (shortValue) {
                 index = shortValue;
@@ -69,35 +70,52 @@ namespace Map {
                 if (this->tribes[tribeID].unitStance == Map::Units::Behavior::USE_AGGRESSIVE) {
                     // the ten most recent enemies, newest first
                     for (int i = 0; i < countof(this->tribes[tribeID].attackerUnitIDs); i++) {
-                        index = (this->tribes[tribeID].attackerRingIndex - i
-                                    + countof(this->tribes[tribeID].attackerUnitIDs))
-                            % countof(this->tribes[tribeID].attackerUnitIDs);
-                        enemyUnitID = this->tribes[tribeID].attackerUnitIDs[index];
+                        enemyUnitID = this->tribes[tribeID]
+                                          .attackerUnitIDs[(this->tribes[tribeID].attackerRingIndex - i + 10) % 10];
                         if (enemyUnitID) {
                             if (DAT_UnitsState.units[enemyUnitID].logicalState == Map::Units::ULS_NORMAL
                                 && DAT_UnitsState.units[enemyUnitID].dying == 0
-                                && DAT_UnitsState.units[enemyUnitID].uid == this->tribes[tribeID].attackerUIDs[index]
+                                && DAT_UnitsState.units[enemyUnitID].uid
+                                    == this->tribes[tribeID]
+                                        .attackerUIDs[(this->tribes[tribeID].attackerRingIndex - i + 10) % 10]
                                 && DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[targetUnitID].owner]
                                     != DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[enemyUnitID].owner]
                                 && DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile]
                                     == DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[enemyUnitID].tile]) {
-                                // the distances reuse unitID2 and index: locals of their own change the code
-                                unitID2 = DAT_UnitsState.units[targetUnitID].microYPosition
+                                // the distances reuse unitID2 and index: locals of their own change
+                                // the code; y is read first, as in the original
+                                int const dy = DAT_UnitsState.units[targetUnitID].microYPosition
                                     - DAT_UnitsState.units[enemyUnitID].microYPosition;
-                                index = DAT_UnitsState.units[targetUnitID].microXPosition
-                                    - DAT_UnitsState.units[enemyUnitID].microXPosition;
+                                // Match-driven: two tests that fall away (three identical arms)
+                                // raise dx at register colouring, so dy keeps edx and dx takes ecx
+                                int dx;
+                                if (dy > 12345678) {
+                                    dx = DAT_UnitsState.units[targetUnitID].microXPosition
+                                        - DAT_UnitsState.units[enemyUnitID].microXPosition;
+                                } else if (dy > 87654321) {
+                                    dx = DAT_UnitsState.units[targetUnitID].microXPosition
+                                        - DAT_UnitsState.units[enemyUnitID].microXPosition;
+                                } else {
+                                    dx = DAT_UnitsState.units[targetUnitID].microXPosition
+                                        - DAT_UnitsState.units[enemyUnitID].microXPosition;
+                                }
                                 // within the aggressive stance's engage distance
-                                if (index * index + unitID2 * unitID2
+                                if (dx * dx + dy * dy
                                     < TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE * TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE) {
                                     // one tick before the aggressive stance check below
                                     if (this->tribes[tribeID].behaviorTickCounter == 0
                                         && this->tribes[tribeID].aggressiveStanceCounter
                                             == TCST_AGGRESSIVE_CHECK_TICKS - 1) {
-                                        // the idle melee check sits out of line behind gotos: a flag with the check
-                                        // after the loop costs 2.3 points (83.7 -> 81.4), inlined in the loop
-                                        // quick_diff 0.88 -> 0.76
+                                        // the idle melee check sits out of line behind gotos: a flag
+                                        // with the check after the loop costs 2.3 points (83.7
+                                        // -> 81.4), inlined in the loop quick_diff 0.88 -> 0.76
+                                        // match-driven: the unit to attack is a second variable. The
+                                        // volatile read keeps the copy (the original reloads the id
+                                        // here and stores it again)
+                                        attackUnitID = *(int volatile*)&enemyUnitID;
                                         index = 0;
-                                        if (this->tribes[tribeID].size < 1) {
+                                        // `<= 0`, not `< 1`: the original's jle
+                                        if (this->tribes[tribeID].size <= 0) {
                                             goto attackEnemyUnit;
                                         }
                                         goto checkIdleMeleeUnits;
@@ -105,14 +123,16 @@ namespace Map {
                                     break;
                                 }
                             } else {
-                                this->tribes[tribeID].attackerUnitIDs[index] = 0;
+                                this->tribes[tribeID]
+                                    .attackerUnitIDs[(this->tribes[tribeID].attackerRingIndex - i + 10) % 10] = 0;
                             }
                         }
                     }
                 }
             }
             goto updateCounters;
-        // the out-of-line idle melee check the range test above jumps to (measured there)
+        // the out-of-line idle melee check the range test above jumps to (measured
+        // there)
         checkIdleMeleeUnits:
             do {
                 unitID2 = this->getUnitIDForIndexInTribe(tribeID, index);
@@ -137,9 +157,10 @@ namespace Map {
             } while (index < this->tribes[tribeID].size);
         // the tails the range test and the idle check share, as in the original
         attackEnemyUnit:
-            // instruction 32 is handled like UIT_RANGED_SHOOT_UNIT by giveTribeAnInstruction
+            // instruction 32 is handled like UIT_RANGED_SHOOT_UNIT by
+            // giveTribeAnInstruction
             this->giveTribeAnInstruction(
-                tribeID, Map::Units::UIT_UNKNOWN_32, enemyUnitID, DAT_UnitsState.units[enemyUnitID].uid, 0);
+                tribeID, Map::Units::UIT_UNKNOWN_32, attackUnitID, DAT_UnitsState.units[attackUnitID].uid, 0);
         updateCounters:
             counter = (short*)&this->tribes[tribeID].behaviorTickCounter;
             (*counter)++;
@@ -195,6 +216,10 @@ namespace Map {
                                 this->giveUnitSelectionMoveInstructionNoMatchedSpeed(tribeID, x1, y1, 0, 0);
                             }
                         }
+                    } else {
+                        // the original returns here: no scatter move while the tribe is under
+                        // way
+                        return;
                     }
                 } else {
                     if (this->tribes[tribeID].unitStance == Map::Units::Behavior::USE_AGGRESSIVE) {
@@ -206,40 +231,37 @@ namespace Map {
                           `cmp ax, 0x3c; jl` skips the whole arm.
                          */
                         if (*counter >= TCST_AGGRESSIVE_CHECK_TICKS) {
-                            short const tribeSize = this->tribes[tribeID].size;
                             this->tribes[tribeID].aggressiveStanceCounter = 0;
                             // a tribe with an idle melee unit does not look for a building
                             BOOLEnum idleMelee = FALSE;
-                            if (tribeSize > 0) {
-                                index = 0;
-                                do {
-                                    unitID2 = this->getUnitIDForIndexInTribe(tribeID, index);
-                                    index++;
-                                    if (DAT_UnitsState.units[unitID2].logicalState == Map::Units::ULS_NORMAL
-                                        && DAT_UnitsState.units[unitID2].dying == 0
-                                        && DAT_UnitsState.units[unitID2].state.generic
-                                            != Map::Units::States::US_MELEE_ATTACK) {
-                                        switch (DAT_UnitsState.units[unitID2].unitType) {
-                                        case Map::Units::UT_TUNNELER:
-                                        case Map::Units::UT_E_SPEAR:
-                                        case Map::Units::UT_E_PIKE:
-                                        case Map::Units::UT_E_MACE:
-                                        case Map::Units::UT_E_SWORD:
-                                        case Map::Units::UT_E_KNIGHT:
-                                        case Map::Units::UT_E_MONK:
-                                        case Map::Units::UT_S_BATTERINGRAM:
-                                        case Map::Units::UT_A_SLAVE:
-                                        case Map::Units::UT_A_ASSASSIN:
-                                        case Map::Units::UT_A_SWORDSMAN:
-                                            if (DAT_UnitsState.units[unitID2].SA == 0) {
-                                                idleMelee = TRUE;
-                                            }
+                            index = 0;
+                            while (index < this->tribes[tribeID].size) {
+                                unitID2 = this->getUnitIDForIndexInTribe(tribeID, index);
+                                index++;
+                                if (DAT_UnitsState.units[unitID2].logicalState == Map::Units::ULS_NORMAL
+                                    && DAT_UnitsState.units[unitID2].dying == 0
+                                    && DAT_UnitsState.units[unitID2].state.generic
+                                        != Map::Units::States::US_MELEE_ATTACK) {
+                                    switch (DAT_UnitsState.units[unitID2].unitType) {
+                                    case Map::Units::UT_TUNNELER:
+                                    case Map::Units::UT_E_SPEAR:
+                                    case Map::Units::UT_E_PIKE:
+                                    case Map::Units::UT_E_MACE:
+                                    case Map::Units::UT_E_SWORD:
+                                    case Map::Units::UT_E_KNIGHT:
+                                    case Map::Units::UT_E_MONK:
+                                    case Map::Units::UT_S_BATTERINGRAM:
+                                    case Map::Units::UT_A_SLAVE:
+                                    case Map::Units::UT_A_ASSASSIN:
+                                    case Map::Units::UT_A_SWORDSMAN:
+                                        if (DAT_UnitsState.units[unitID2].SA == 0) {
+                                            idleMelee = TRUE;
                                         }
                                     }
-                                    if (idleMelee) {
-                                        break;
-                                    }
-                                } while (index < this->tribes[tribeID].size);
+                                }
+                                if (idleMelee) {
+                                    break;
+                                }
                             }
                             if (!idleMelee) {
                                 DAT_PathFindingState.aggressiveStanceTargetBuildingAtRange(
@@ -260,6 +282,9 @@ namespace Map {
                                     }
                                 }
                             }
+                        } else {
+                            // the original returns here as well
+                            return;
                         }
                     }
                 }
@@ -270,6 +295,6 @@ namespace Map {
             }
         }
 
-    }
-}
-}
+    } // namespace Units
+} // namespace Map
+} // namespace OpenSHC

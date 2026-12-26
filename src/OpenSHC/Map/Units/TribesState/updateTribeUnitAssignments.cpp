@@ -40,6 +40,7 @@ namespace Map {
                   (58.4% -> 57.0%), which is the price of being right about negative sizes.
                  */
                 short const _state = this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState;
+                // zeroed here, where the original clears ebx (it is the zero of the 16-bit tests below as well)
                 int _tribeUnitIndex = 0;
                 if (_state) {
                     int _tribeID = OpenSHC::DAT_CurrentTribeID;
@@ -61,23 +62,26 @@ namespace Map {
                                     int _unitLogicalState = DAT_UnitsState.units[_unitID].logicalState;
                                     _tribeUnitIndex++;
                                     /*
-                                      `< 1` stays although the original has
-                                      `test edx, edx; jle` where ours gives
-                                      `cmp edx, 1; jl`: written `<= 0` the whole chain
-                                      below it re-lays out and the function measures
-                                      75.0% -> 55.3%. The instruction is one line; the
-                                      block order it costs is twenty.
+                                      `<= 0` gives the original's `test edx, edx; jle` and its whole state chain.
+                                      Match-driven: the removal is written once per test group, with the reload of
+                                      _tribeID once behind them (the late merge joins the two calls again, the code
+                                      is the same). The second arm uses this and _tribeID but not _tribeUnitIndex,
+                                      so the colouring serves this, _tribeID, _tribeUnitIndex in that order: esi,
+                                      edi, ebx as in the original. As one `||` chain _tribeUnitIndex is served ahead
+                                      of _tribeID and the two swap edi/ebx.
                                      */
-                                    if (_unitLogicalState < 1
+                                    if (_unitLogicalState <= 0
                                         || (2 < _unitLogicalState
-                                            && (_unitLogicalState != Map::Units::ULS_TRANSITIONING))
-                                        || DAT_UnitsState.units[_unitID].dying != 0
+                                            && _unitLogicalState != Map::Units::ULS_TRANSITIONING)) {
+                                        this->removeUnitFromTribe(_unitID, _tribeID);
+                                    } else if (DAT_UnitsState.units[_unitID].dying != 0
                                         || DAT_UnitsState.units[_unitID].tribeID != _tribeID) {
                                         this->removeUnitFromTribe(_unitID, _tribeID);
-                                        _tribeID = OpenSHC::DAT_CurrentTribeID;
                                     } else {
                                         _keptUnitCount++;
+                                        continue;
                                     }
+                                    _tribeID = OpenSHC::DAT_CurrentTribeID;
                                 } while (_tribeUnitIndex < _tribeSize);
                                 if (_keptUnitCount) {
                                     this->clans++;
@@ -86,12 +90,17 @@ namespace Map {
                                 }
                             }
                         } else {
-                            short const _tribeTime = this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick;
-                            if (_tribeTime) {
-                                int const _time = _tribeTime;
-                                if (_time >= (int)DAT_GameCore.mapTimeInTicks && (short)_time != 0)
-                                    continue;
-                            }
+                            /*
+                              Match-driven: the reservation tick is read from the field at each use, and the zero test
+                              comes a second time behind the join of the first two tests. With the value in a local, or
+                              with the second zero test nested in the arm of the first, the compiler folds it away; the
+                              original has it (`cmp ax, bx` twice, the time compare on a sign-extended copy in ecx).
+                             */
+                            if ((this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick == 0
+                                    || (int)this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick
+                                        >= (int)DAT_GameCore.mapTimeInTicks)
+                                && this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick != 0)
+                                continue;
                         }
                     }
                     this->clearTribe(_tribeID);

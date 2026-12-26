@@ -53,8 +53,9 @@ namespace Map {
             this->entityArray[entityID].yPosition = this->entityArray[entityID].microY / 8;
             uint const y = this->entityArray[entityID].yPosition;
             uint const x = this->entityArray[entityID].xPosition;
-            int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             int result = 1;
+            int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+            int debrisIndex;
             this->entityArray[entityID].tile = tile;
             if (this->entityArray[entityID].entityType == Map::Entities::ET_SEAGULL) {
                 if (DAT_ViewportRenderState.xyAreValid(x, y)
@@ -102,7 +103,7 @@ namespace Map {
                     }
                 } else {
                     int const brazierTile = this->entityArray[entityID].tile;
-                    int const building = DAT_TileMapState.BuildingLayer[brazierTile];
+                    short const building = DAT_TileMapState.BuildingLayer[brazierTile];
                     if (building != 0) {
                         switch (DAT_BuildingsState.buildings[building].buildingType) {
                         case Map::Buildings::BT_STONEKEEP:
@@ -117,7 +118,18 @@ namespace Map {
                         case Map::Buildings::BT_TOWER4:
                         case Map::Buildings::BT_TOWER5:
                             this->entityArray[entityID].height = DAT_TileMapState.getTotalHeightAtTile(brazierTile);
-                            goto linkEntity;
+                            break;
+                        default:
+                            // the same removal as in the last else; written once, the wall heights change registers
+                            if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
+                                int stone;
+                                int gold;
+                                DAT_BuildingsState.getBuildingCost(Map::M_MAPPER_BRAZIER, &stone, &gold);
+                                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                    .startResources[Game::Resources::RT_GOLD] += gold;
+                            }
+                            this->markEntityDestroyed(entityID);
+                            break;
                         }
                     } else if (DAT_TileMapState.LogicLayer[brazierTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) {
                         if (DAT_TileMapState.DamageLayer[brazierTile] != 0) {
@@ -125,16 +137,16 @@ namespace Map {
                         } else {
                             this->entityArray[entityID].height = DAT_TileMapState.HeightLayer[brazierTile];
                         }
-                        goto linkEntity;
+                    } else {
+                        if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
+                            int stone;
+                            int gold;
+                            DAT_BuildingsState.getBuildingCost(Map::M_MAPPER_BRAZIER, &stone, &gold);
+                            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                .startResources[Game::Resources::RT_GOLD] += gold;
+                        }
+                        this->markEntityDestroyed(entityID);
                     }
-                    if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
-                        int stone;
-                        int gold;
-                        DAT_BuildingsState.getBuildingCost(Map::M_MAPPER_BRAZIER, &stone, &gold);
-                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].startResources[15]
-                            += gold;
-                    }
-                    this->markEntityDestroyed(entityID);
                 }
                 goto linkEntity;
             }
@@ -415,14 +427,14 @@ namespace Map {
                                 | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
                                 | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT)) {
                             if (flags & (LogicHelpers::L_SEA | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT)) {
-                                for (int i = 0; i < this->entityArray[entityID].rng_1 % 16 + 10; i++) {
+                                for (debrisIndex = 0; debrisIndex < this->entityArray[entityID].rng_1 % 16 + 10;
+                                    debrisIndex++) {
                                     int const microY = this->entityArray[entityID].microY;
-                                    int const microX = this->entityArray[entityID].microX;
-                                    this->spawnProjectileEntity(1, 0, 0, microX, microY,
+                                    short const random = SEC_RNG.currentNumber2;
+                                    this->spawnProjectileEntity(1, 0, 0, this->entityArray[entityID].microX, microY,
                                         DAT_TileMapState.HeightLayer[this->entityArray[entityID].tile] + 2,
-                                        SEC_RNG.currentNumber2 % 80 - 40 + microX,
-                                        (SEC_RNG.currentNumber2 >> 8) % 80 - 40 + microY, 8,
-                                        Map::Entities::ET_IMPACT_DEBRIS, 0);
+                                        random % 80 - 40 + this->entityArray[entityID].microX,
+                                        (random >> 8) % 80 - 40 + microY, 8, Map::Entities::ET_IMPACT_DEBRIS, 0);
                                 }
                                 {
                                     int const splashHeight
@@ -437,14 +449,14 @@ namespace Map {
                             DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,
                                 this->entityArray[entityID].yPosition, DE::SHCDE::FX_ROCK_HIT_GROUND);
                             this->entityArray[entityID].impactCountdown_OR_burnCounter = 40;
-                            for (int i = 0; i < this->entityArray[entityID].rng_1 % 8 + 5; i++) {
+                            for (debrisIndex = 0; debrisIndex < this->entityArray[entityID].rng_1 % 8 + 5;
+                                debrisIndex++) {
                                 int const microY = this->entityArray[entityID].microY;
-                                int const microX = this->entityArray[entityID].microX;
-                                this->spawnProjectileEntity(2, 0, 0, microX, microY,
+                                short const random = SEC_RNG.currentNumber2;
+                                this->spawnProjectileEntity(2, 0, 0, this->entityArray[entityID].microX, microY,
                                     DAT_TileMapState.HeightLayer[this->entityArray[entityID].tile] + 2,
-                                    SEC_RNG.currentNumber2 % 80 - 40 + microX,
-                                    (SEC_RNG.currentNumber2 >> 8) % 80 - 40 + microY, 8,
-                                    Map::Entities::ET_IMPACT_DEBRIS, 0);
+                                    random % 80 - 40 + this->entityArray[entityID].microX,
+                                    (random >> 8) % 80 - 40 + microY, 8, Map::Entities::ET_IMPACT_DEBRIS, 0);
                             }
                         }
                     } else {
@@ -455,21 +467,21 @@ namespace Map {
                             collateral = SSBD_TREBUCHET_COLLATERAL;
                         } else if (rockType == Map::Entities::ET_CATAPULT) {
                             damage = SSBD_CATAPULT;
+                            collateral = SSBD_DEFAULT_COLLATERAL;
                         } else if (rockType == Map::Entities::ET_MANGONEL) {
                             damage = SSBD_MANGONEL;
                             collateral = SSBD_MANGONEL_COLLATERAL;
                         }
                         int const building = DAT_TileMapState.BuildingLayer[tile];
                         if (building != 0) {
-                            if (DAT_GameState.mapAndTime.playerTeams[DAT_BuildingsState.buildings[building].owner]
-                                == DAT_GameState.mapAndTime.playerTeams[this->entityArray[entityID].owner]) {
+                            if (DAT_GameState.isSameTeam(
+                                    DAT_BuildingsState.buildings[building].owner, this->entityArray[entityID].owner)) {
                                 damage = 0;
                                 collateral = 0;
                             }
                         } else if ((flags & LogicHelpers::L_WALL_OR_GATEHOUSE)
-                            && DAT_GameState.mapAndTime.playerTeams[this->entityArray[entityID].owner]
-                                == DAT_GameState.mapAndTime
-                                    .playerTeams[(DAT_TileMapState.WallOwnerLayer[tile] & 7) + 1]) {
+                            && DAT_GameState.isSameTeam(
+                                this->entityArray[entityID].owner, (DAT_TileMapState.WallOwnerLayer[tile] & 7) + 1)) {
                             damage = 0;
                             collateral = 0;
                         }
@@ -525,10 +537,10 @@ namespace Map {
                 if (entityID < 25) {
                     this->entityArray[entityID].nextEntityOnThisTileByID = (byte)DAT_TileMapState.EntityLayerLT25[tile];
                     DAT_TileMapState.EntityLayerLT25[tile] = (char)entityID;
-                    return result;
+                } else {
+                    this->entityArray[entityID].nextEntityOnThisTileByID = DAT_TileMapState.EntityLayer[tile];
+                    DAT_TileMapState.EntityLayer[tile] = entityID;
                 }
-                this->entityArray[entityID].nextEntityOnThisTileByID = DAT_TileMapState.EntityLayer[tile];
-                DAT_TileMapState.EntityLayer[tile] = entityID;
             }
             return result;
         }

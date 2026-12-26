@@ -18,11 +18,13 @@
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapPlayerColorColorsFrom1.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
+#include "OpenSHC/Globals/INT_MiniMapCachedMapOrientation.hpp"
 
 namespace OpenSHC {
 namespace UI {
@@ -81,17 +83,26 @@ namespace UI {
             maxX = (Map::MC_MAP_SIZE_400 - halfMargin) / 2;
             maxY = Map::MC_MAP_SIZE_400 - halfMargin;
         }
-        if (DAT_MiniMapDefinedData.cachedMapOrientation != DAT_TileMapState.mapOrientation) {
+        if (INT_MiniMapCachedMapOrientation != DAT_TileMapState.mapOrientation) {
             this->setTileColorsDependingOnMapSize(0, 100);
             this->setMapPropertyDependingOnMapSize(0, 100);
-            DAT_MiniMapDefinedData.cachedMapOrientation = DAT_TileMapState.mapOrientation;
+            INT_MiniMapCachedMapOrientation = DAT_TileMapState.mapOrientation;
         }
         if (this->pendingRefreshPasses != 0) {
             if (this->refreshProgressPercent == 0) {
                 this->setTileColorsDependingOnMapSize(this->refreshProgressPercent, 2);
                 this->setMapPropertyDependingOnMapSize(this->refreshProgressPercent, 2);
                 DAT_TileMapState.collectCliffEdgeTilesForClimbData();
-                this->refreshProgressPercent += 2;
+                // Match-driven: two tests that fall away (three identical arms), here and at `start = 0` below; the
+                // extra candidates renumber the re-split parameter pieces, which orders their reloads in the pixel
+                // loops
+                if (height > 12345678) {
+                    this->refreshProgressPercent += 2;
+                } else if (height > 87654321) {
+                    this->refreshProgressPercent += 2;
+                } else {
+                    this->refreshProgressPercent += 2;
+                }
             } else {
                 this->setTileColorsDependingOnMapSize(this->refreshProgressPercent, 2);
                 this->setMapPropertyDependingOnMapSize(this->refreshProgressPercent, 2);
@@ -283,7 +294,14 @@ namespace UI {
                     rowLength = VC_SCREEN_POINT_SHORT_ROW;
                 } else {
                     rowParity = otherParity;
-                    start = 0;
+                    // Match-driven: vanishing tests, see the refresh progress above
+                    if (xPos > 12345678) {
+                        start = 0;
+                    } else if (xPos > 87654321) {
+                        start = 0;
+                    } else {
+                        start = 0;
+                    }
                     rowLength = VC_SCREEN_POINT_LONG_ROW;
                 }
                 if (scale != 2 || !(pixelY & 1)) {
@@ -354,8 +372,12 @@ namespace UI {
                             case Map::Units::UT_S_SHIELD:
                             case Map::Units::UT_S_BALLISTA:
                             case Map::Units::UT_S_FBALLISTA:
-                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
-                                        .PlayerSlotUnitColor[colorPlayer]][this->blinkFrame][isRGB565];
+                                // the original reads the siege colours through its own global at
+                                // PlayerColorColors[1], indexed from colour 1: as a member of
+                                // DAT_MiniMapDefinedData the - 8 folds into the table address
+                                color = DAT_MiniMapPlayerColorColorsFrom1[DAT_BlendingDefinedData
+                                                                              .PlayerSlotUnitColor[colorPlayer]
+                                    - 1][this->blinkFrame][isRGB565];
                                 break;
                             default:
                                 color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData

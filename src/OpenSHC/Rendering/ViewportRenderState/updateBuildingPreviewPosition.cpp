@@ -23,6 +23,10 @@
 #include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 
+// The compiler intrinsic _WriteBarrier() emits no code.
+extern "C" void _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
+
 namespace OpenSHC {
 namespace Rendering {
 
@@ -36,7 +40,7 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8430
     void ViewportRenderState::updateBuildingPreviewPosition(int mouseXScreenSpace, int mouseYScreenSpace)
     {
-        int orientationBase = 8;
+        int lookupIndex = 8;
 
         this->viewportState.isMouseInViewport = 1;
         if (mouseYScreenSpace - this->windowY < 0) {
@@ -124,33 +128,33 @@ namespace Rendering {
         int quadrantX;
         int quadrantY;
         if (this->viewportState.isZoomedOut == 0) {
-            quadrantY = (this->viewportState.viewportY % 16 - this->windowY) + mouseYScreenSpace - 8;
             quadrantX = ((this->viewportState.viewportX % 32 - this->windowX) + mouseXScreenSpace) >> 1 & 0xf;
+            quadrantY = (this->viewportState.viewportY % 16 - this->windowY) + mouseYScreenSpace - 8;
         } else {
             quadrantX = ((this->viewportState.viewportX % 32 + mouseXScreenSpace * 2) - this->windowX) >> 1 & 0xf;
             quadrantY = (this->viewportState.viewportY % 16 + mouseYScreenSpace * 2 - 8) - this->windowY;
         }
         quadrantY &= 0xf;
 
+        // the orientation's first index in screenPointToTileNumber; an if chain, a for loop loses the match
         if (DAT_TileMapState.mapOrientation == 0) {
-            orientationBase = 8;
+            lookupIndex = 8;
         } else if (DAT_TileMapState.mapOrientation == 6) {
-            orientationBase = 80408;
+            lookupIndex = 80408;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            orientationBase = 160808;
+            lookupIndex = 160808;
         } else if (DAT_TileMapState.mapOrientation == 2) {
-            orientationBase = 241208;
+            lookupIndex = 241208;
         }
 
-        int lookupIndex;
         if (this->viewportState.isZoomedOut == 0) {
             int const unclampedY = (this->viewportState.viewportY - this->windowY) + mouseYScreenSpace + 8;
             int const unclampedX = (this->viewportState.viewportX - this->windowX) + mouseXScreenSpace;
-            lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * 401;
+            lookupIndex += unclampedX / 32 + unclampedY / 16 * 401;
         } else {
             int const unclampedY = ((mouseYScreenSpace * 2 + 8) - this->windowY) + this->viewportState.viewportY;
             int const unclampedX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
-            lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * 401;
+            lookupIndex += unclampedX / 32 + unclampedY / 16 * 401;
         }
         int quadrant = DAT_MapRenderDefinedData.screenPointQuadrants[quadrantY][quadrantX];
         if (quadrant == 1) {
@@ -180,38 +184,37 @@ namespace Rendering {
             }
         }
 
-        int subX = DAT_MapRenderDefinedData.pixelMicroX[quadrantY][quadrantX];
-        this->viewportState.mouseMicroX = subX;
+        // the micro x is stored and read back from the member: its load is a block-local temporary (one step of
+        // the scratch register rotation), the read back leaves no instruction
+        this->viewportState.mouseMicroX = DAT_MapRenderDefinedData.pixelMicroX[quadrantY][quadrantX];
         int subY = DAT_MapRenderDefinedData.pixelMicroY[quadrantY][quadrantX];
         this->viewportState.mouseMicroY = subY;
-        subX *= 2;
-        subY *= 16;
-        this->viewportState.mouseMicroOffsetX = DAT_UnitPropertiesDefinedData.microPositionOffsets[0][subX + subY];
-        this->viewportState.mouseMicroOffsetY = DAT_UnitPropertiesDefinedData.microPositionOffsets[0][subX + subY + 1];
+        int const subX = this->viewportState.mouseMicroX * 2;
+        this->viewportState.mouseMicroOffsetX = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX];
+        this->viewportState.mouseMicroOffsetY = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX + 1];
         this->setupMouseTileXYFromFlatTile();
-
+        int const flatTile = this->viewportState.mouseFlatTile;
         int lastBuildingID = -1;
         int hoveredBuildingID = -1;
         int hoveredGateTile = -1;
-        short hoveredBuildingLayer = DAT_TileMapState.BuildingLayer[this->viewportState.mouseFlatTile];
+        short hoveredBuildingLayer = DAT_TileMapState.BuildingLayer[flatTile];
         if (hoveredBuildingLayer <= 0
-            && (DAT_TileMapState.LogicLayer[this->viewportState.mouseFlatTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
-                != 0) {
-            hoveredGateTile = this->viewportState.mouseFlatTile;
-        } else if (DAT_TileMapState.BuildingLayer[this->viewportState.mouseFlatTile] <= 0) {
-            this->viewportState.mouseRuinBuildingType
-                = DAT_TileMapState.BuildingWasLayer[this->viewportState.mouseFlatTile];
+            && (DAT_TileMapState.LogicLayer[flatTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+            hoveredGateTile = flatTile;
+        } else if (DAT_TileMapState.BuildingLayer[flatTile] <= 0) {
+            this->viewportState.mouseRuinBuildingType = DAT_TileMapState.BuildingWasLayer[flatTile];
         }
 
-        orientationBase = 8;
+        // back to the orientation's first index, for the probe below (again an if chain: a for loop loses the match)
+        lookupIndex = 8;
         if (DAT_TileMapState.mapOrientation == 0) {
-            orientationBase = 8;
+            lookupIndex = 8;
         } else if (DAT_TileMapState.mapOrientation == 6) {
-            orientationBase = 80408;
+            lookupIndex = 80408;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            orientationBase = 160808;
+            lookupIndex = 160808;
         } else if (DAT_TileMapState.mapOrientation == 2) {
-            orientationBase = 241208;
+            lookupIndex = 241208;
         }
 
         int zoomDivisor = 1;
@@ -219,9 +222,9 @@ namespace Rendering {
             zoomDivisor = 2;
         }
 
-        int probeDoubledY = mouseYScreenSpace * 2 + 8;
-        int probeScreenY = mouseYScreenSpace - 8;
         for (int probeOffset = -8; probeOffset < 255; probeOffset++) {
+            int const probeScreenY = mouseYScreenSpace + probeOffset;
+            int const probeDoubledY = probeScreenY * 2 + 24;
             if ((DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0)
                 && probeOffset != -8) {
                 break;
@@ -233,13 +236,13 @@ namespace Rendering {
                 int probeY = (this->viewportState.viewportY - this->windowY) + 16 + probeScreenY;
                 int probeX = (this->viewportState.viewportX - this->windowX) + mouseXScreenSpace;
                 probeRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeScreenY) & 0xf;
-                probeIndex = (probeX / 32) + (probeY / 16) * 401 + orientationBase;
+                probeIndex = (probeX / 32) + (probeY / 16) * 401 + lookupIndex;
             } else {
                 int probeX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
                 int const windowTop = this->windowY;
                 probeRowY = ((this->viewportState.viewportY % 16 - windowTop) + probeDoubledY) & 0xf;
                 int probeY = (this->viewportState.viewportY - windowTop) + probeDoubledY;
-                probeIndex = (probeY / 16) * 401 + (probeX / 32) + orientationBase;
+                probeIndex = (probeY / 16) * 401 + (probeX / 32) + lookupIndex;
             }
 
             int probeQuadrant = DAT_MapRenderDefinedData.screenPointQuadrants[probeRowY][quadrantX];
@@ -259,8 +262,18 @@ namespace Rendering {
             }
 
             int probeBuildingID = DAT_TileMapState.BuildingLayer[probeTile];
+            // The wall arm is the first arm in the code but the last one to get its scratch registers (its height
+            // index takes edx, the ruin arm's eax). So its body stands behind the building arm's test, where the
+            // building arm falls into it (the flag test is threaded away), and the compiler moves it up into the
+            // goto after register allocation. _WriteBarrier() emits no code; it keeps the goto's block from being
+            // folded into the wall test before that.
+            int isWallProbe = 0;
             if (probeBuildingID <= 0) {
                 if ((DAT_TileMapState.LogicLayer[probeTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+                    _WriteBarrier();
+                    isWallProbe = 1;
+                    goto checkWallProbe;
+                } else {
                     if (probeScreenY
                                 - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
                                     / zoomDivisor
@@ -268,15 +281,8 @@ namespace Rendering {
                         || DAT_TileMapState.disableElevationRendering != 0
                         || DAT_TileMapState.flatViewToggleValue2 != 0) {
                         hoveredBuildingID = -1;
-                        hoveredGateTile = probeTile;
+                        this->viewportState.mouseRuinBuildingType = DAT_TileMapState.BuildingWasLayer[probeTile];
                     }
-                } else if (probeScreenY
-                            - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
-                                / zoomDivisor
-                        <= mouseYScreenSpace
-                    || DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0) {
-                    hoveredBuildingID = -1;
-                    this->viewportState.mouseRuinBuildingType = DAT_TileMapState.BuildingWasLayer[probeTile];
                 }
             } else if (probeBuildingID != this->viewportState.mouseTileBuildingID
                 && probeBuildingID != hoveredBuildingID && probeBuildingID != lastBuildingID) {
@@ -288,11 +294,21 @@ namespace Rendering {
                     hoveredBuildingID = probeBuildingID;
                     hoveredGateTile = -1;
                 }
+            checkWallProbe:
+                if (isWallProbe != 0) {
+                    if (probeScreenY
+                                - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
+                                    / zoomDivisor
+                            <= mouseYScreenSpace
+                        || DAT_TileMapState.disableElevationRendering != 0
+                        || DAT_TileMapState.flatViewToggleValue2 != 0) {
+                        hoveredBuildingID = -1;
+                        hoveredGateTile = probeTile;
+                    }
+                    continue;
+                }
                 lastBuildingID = probeBuildingID;
             }
-
-            probeDoubledY += 2;
-            probeScreenY++;
         }
 
         this->viewportState.cursorWallTile = 0;

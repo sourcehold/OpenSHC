@@ -33,14 +33,13 @@ namespace AI {
     void AICState::aiRecruitUnits(int playerID)
     {
         int aiType = DAT_GameState.playerDataArray[playerID].aiType;
+        UnitType unitType = OpenSHC::Map::Units::UT_NONE;
         if (aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
-        int aicIndex = aiType - 1;
-        // declared this early (not at the loop) because its live range decides the allocation: +1.0 in quick_diff
-        int behaviourType = 0;
         BOOLEnum recruitDiggingUnit = FALSE;
-        // a bool on purpose: the original keeps this flag in cl (xor cl, cl / mov cl, 1)
+        int aicIndex = aiType - 1;
+        // a bool on purpose: a BOOLEnum loses the match
         bool isExtremeTrail = false;
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER
             && DAT_GameCore.isSkirmishTrail == TRUE && DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
@@ -50,18 +49,10 @@ namespace AI {
         // the three RecruitInterval fields are laid out as Default, Weak, Strong, matching AIStrengthType
         int recruitInterval
             = (&this->aics[aicIndex].RecruitInterval)[DAT_GameState.playerDataArray[playerID].aiStrengthFeeling];
-        int recruitCount;
-        if (recruitInterval != 0) {
-            recruitCount = AIRM_COUNT_WITH_INTERVAL;
-        } else {
-            recruitCount = AIRM_COUNT_WITHOUT_INTERVAL;
-        }
+        int recruitCount = recruitInterval != 0 ? AIRM_COUNT_WITH_INTERVAL : AIRM_COUNT_WITHOUT_INTERVAL;
         if (isExtremeTrail) {
-            if (recruitInterval != 0) {
-                recruitCount = AIRM_EXTREME_COUNT_WITH_INTERVAL;
-            } else {
-                recruitCount = AIRM_EXTREME_COUNT_WITHOUT_INTERVAL;
-            }
+            // AIRM_EXTREME_COUNT_* are one more than AIRM_COUNT_*; the original adds 1 instead of testing again
+            recruitCount++;
         }
 
         if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
@@ -86,10 +77,13 @@ namespace AI {
             if (isExtremeTrail) {
                 defTotal = defTotal * AETF_NUMERATOR / AETF_DENOMINATOR;
             }
+            // a comparison in each arm: multiplying defTotal first and comparing once loses the match
             if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
-                defTotal *= AIRM_NERVOUS_DEF_TOTAL_MULTIPLIER;
-            }
-            if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= defTotal) {
+                if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops
+                    >= defTotal * AIRM_NERVOUS_DEF_TOTAL_MULTIPLIER) {
+                    return;
+                }
+            } else if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= defTotal) {
                 return;
             }
         } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
@@ -106,16 +100,18 @@ namespace AI {
             && DAT_TileMapState.countUnfinishedMoatTilesForPlayer(playerID) != 0) {
             int diggerTribeID
                 = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS];
-            if (diggerTribeID == 0
-                || DAT_GameState.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS]
+            // the case without a tribe on its own: one || test for all three loses the match
+            if (diggerTribeID == 0) {
+                recruitDiggingUnit = TRUE;
+            } else if (DAT_GameState.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS]
                     != DAT_TribesState.tribes[diggerTribeID].uid
                 || DAT_TribesState.tribes[diggerTribeID].size < this->aics[aicIndex].DefDiggingUnitMax) {
                 recruitDiggingUnit = TRUE;
             }
         }
 
-        UnitType unitType = OpenSHC::Map::Units::UT_NONE;
         for (int i = 0; i < recruitCount; i++) {
+            int behaviourType; // assigned in the attacking arm below, the only case that uses it
             if (recruitDiggingUnit && (SEC_RNG.currentNumber2 & 1) != 0) {
                 recruitDiggingUnit = FALSE;
             }

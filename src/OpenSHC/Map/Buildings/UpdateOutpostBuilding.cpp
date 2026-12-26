@@ -67,12 +67,14 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].surroundingsRevealed == 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].surroundingsRevealed = 1;
             int const half = (int)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].widthOrHeight / 2;
-            int const centerX = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + half;
-            int const xEnd = centerX + Buildings::OPAP_RECRUIT_RADIUS;
-            int const centerY = half + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
-            int const yStart = centerY - Buildings::OPAP_RECRUIT_RADIUS;
-            int const yEnd = centerY + Buildings::OPAP_RECRUIT_RADIUS;
-            for (int x = centerX - Buildings::OPAP_RECRUIT_RADIUS; x < xEnd; ++x) {
+            int const xEnd
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + half + Buildings::OPAP_RECRUIT_RADIUS;
+            int const yStart
+                = half + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y - Buildings::OPAP_RECRUIT_RADIUS;
+            int const yEnd
+                = half + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y + Buildings::OPAP_RECRUIT_RADIUS;
+            for (int x = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + half - Buildings::OPAP_RECRUIT_RADIUS;
+                x < xEnd; ++x) {
                 for (int y = yStart; y < yEnd; ++y) {
                     // Faithful to the original, which tests the map cell at (x, x) rather than (x, y)
                     if ((uint)x <= 399 && DAT_ViewportRenderState.validTiles[x * 400 + x] != 0) {
@@ -93,8 +95,8 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].delaySetting > 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].delaySetting -= 1;
         }
-        int tribeID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tribeID;
         int index = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnUnitTypeIndex;
+        int tribeID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tribeID;
         if (tribeID != 0
             && DAT_TribesState.tribes[tribeID].uid != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tribeUID) {
             tribeID = 0;
@@ -181,7 +183,11 @@ namespace Map {
                             DAT_UnitsState.setDestinationForUnit(unitID, destinationX, destinationY, 0);
                         }
                         {
-                            // a do loop: as a for it compiles differently (97.9% -> 94.5%)
+                            // find the first free inside or worker slot, then fill it: storing inside the loop lays
+                            // the two stores out the other way round (93.0% and 16 bytes short)
+                            int const SLOT_INSIDE = 1;
+                            int const SLOT_WORKER = 2;
+                            int freeSlot = 0;
                             int i = 0;
                             do {
                                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i] <= 0
@@ -189,9 +195,7 @@ namespace Map {
                                             .units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i]]
                                             .uid
                                         != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitUID[i]) {
-                                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i] = unitID;
-                                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitUID[i]
-                                        = DAT_UnitsState.units[unitID].uid;
+                                    freeSlot = SLOT_INSIDE;
                                     break;
                                 }
                                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i] <= 0
@@ -199,13 +203,20 @@ namespace Map {
                                             .units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]]
                                             .uid
                                         != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerUID[i]) {
-                                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i] = unitID;
-                                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerUID[i]
-                                        = DAT_UnitsState.units[unitID].uid;
+                                    freeSlot = SLOT_WORKER;
                                     break;
                                 }
                                 ++i;
                             } while (i < 4);
+                            if (freeSlot == SLOT_INSIDE) {
+                                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i] = unitID;
+                                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitUID[i]
+                                    = DAT_UnitsState.units[unitID].uid;
+                            } else if (freeSlot == SLOT_WORKER) {
+                                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i] = unitID;
+                                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerUID[i]
+                                    = DAT_UnitsState.units[unitID].uid;
+                            }
                         }
                     }
                 }
@@ -221,10 +232,9 @@ namespace Map {
         if (tribeID == 0) {
             int delay
                 = Buildings::OPW_BASE_DELAY - DAT_BuildingsState.buildings[DAT_CurrentBuildingID].waveDelayReduction;
-            if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.currentGameMode != 99) {
-                if (delay < Buildings::OPW_MIN_DELAY_MULTIPLAYER) {
-                    delay = Buildings::OPW_MIN_DELAY_MULTIPLAYER;
-                }
+            if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.currentGameMode != 99
+                && delay < Buildings::OPW_MIN_DELAY_MULTIPLAYER) {
+                delay = Buildings::OPW_MIN_DELAY_MULTIPLAYER;
             } else if (delay < Buildings::OPW_MIN_DELAY) {
                 delay = Buildings::OPW_MIN_DELAY;
             }
@@ -330,7 +340,14 @@ namespace Map {
             SEC_RNG.nextRandomNumber2();
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].catapultPending = 1;
             DAT_TribesState.tribes[tribeID].tribeSubtype1 = DAT_BuildingDefinedData.SpawnUnitProperties[index][12];
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
+            // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+            if (tribeID > 12345678) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
+            } else if (tribeID > 87654321) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
+            } else {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
+            }
         }
 
         // Grow the tribe one batch at a time, then send it off once it is full
@@ -386,7 +403,7 @@ namespace Map {
             }
         }
         if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.currentGameMode != 99
-            && DAT_GameState.playerDataArray[owner].pendingRecruitCount + DAT_GameState.playerDataArray[owner].armySize
+            && DAT_GameState.playerDataArray[owner].armySize + DAT_GameState.playerDataArray[owner].pendingRecruitCount
                 >= DAT_GameState.mapAndTime.armySizeLimit) {
             return;
         }

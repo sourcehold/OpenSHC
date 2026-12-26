@@ -20,7 +20,7 @@ namespace Map {
         short const tileBuildingID
             = DAT_TileMapState
                   .BuildingLayer[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentTilePositionAdjusted];
-        if (tileBuildingID == 0 || DAT_CurrentBuildingID != tileBuildingID) {
+        if (tileBuildingID == 0 || tileBuildingID != DAT_CurrentBuildingID) {
             DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
             DAT_BuildingsState.destroyBuilding(DAT_CurrentBuildingID);
         }
@@ -37,7 +37,16 @@ namespace Map {
                     DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
                     return;
                 }
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+                // Match-driven: three identical arms, merged away by the late flow passes together with both
+                // tests. Before that they are three uses of frame, which lifts it above the building ID when
+                // registers are handed out: frame takes ecx and the ID edx, as in the original.
+                if (DAT_TileMapState.mapLayoutChanged == 12345) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+                } else if (DAT_TileMapState.showNoRubbleWhenDestroyingBuilding == 23456) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+                } else {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+                }
                 if (frame != 0) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
                         = frame + (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) * 4;
@@ -91,12 +100,12 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 += 1;
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1
-                < Buildings::KPL_SPRUNG_PIT_TICKS) {
-                DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
+                >= Buildings::KPL_SPRUNG_PIT_TICKS) {
+                DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
+                DAT_BuildingsState.destroyBuilding(DAT_CurrentBuildingID);
                 return;
             }
-            DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
-            DAT_BuildingsState.destroyBuilding(DAT_CurrentBuildingID);
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             return;
         }
     }

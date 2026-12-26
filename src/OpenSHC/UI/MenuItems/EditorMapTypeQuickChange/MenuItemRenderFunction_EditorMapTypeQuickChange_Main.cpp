@@ -82,7 +82,7 @@ namespace UI {
                 }
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // ""
-                char const* text = s__005a5339;
+                char const* text = S__005A5339;
                 switch (button) {
                 case 0:
                     // "Editable"

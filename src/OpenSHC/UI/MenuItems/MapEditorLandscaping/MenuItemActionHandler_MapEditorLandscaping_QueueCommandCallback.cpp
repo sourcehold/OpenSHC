@@ -26,6 +26,10 @@
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 #include "OpenSHC/Globals/INT_00b9844c.hpp"
 
+// a compiler barrier without code (see below)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
@@ -100,7 +104,7 @@ namespace UI {
                 }
                 DAT_TileMapState.renderWallPlacementPreview(DAT_ViewportRenderState.viewportState.mouseTileX,
                     DAT_ViewportRenderState.viewportState.mouseTileY,
-                    DAT_TileMapState.rockFlagStartNumber + DAT_TileMapState.rockSizeIndex * 4);
+                    DAT_TileMapState.rockSizeIndex * 4 + DAT_TileMapState.rockFlagStartNumber);
                 return;
             }
             // the left button is down: go on when the click starts or the mouse has reached another tile
@@ -112,27 +116,36 @@ namespace UI {
             DAT_ViewportRenderState.viewportState.previousMouseTile
                 = DAT_ViewportRenderState.viewportState.mouseFlatTile;
             DAT_ViewportRenderState.setupMouseTileXY();
-            // read in this order (another order loses the match); x and y below are the snapped tile
-            int const snap = DAT_TileMapState.editorSnapToMode;
-            // read in each arm of the click test (read in front of it, the match drops)
+            // the four values are read in both arms of the click test: the compiler moves them back in front of the
+            // branch, behind the compare (read in front of the test, the compare loses its zero register)
+            int snap;
             Map::Enums::MapOrientationInt orientation;
-            int const tileY = DAT_ViewportRenderState.viewportState.mouseTileY;
-            int const tileX = DAT_ViewportRenderState.viewportState.mouseTileX;
-            // the click starts: its tile is kept, and whether it lands on water (sea or the 0x40 kind)
+            int tileY;
+            int tileX;
             if (DAT_MouseState.leftClickStart) {
+                snap = DAT_TileMapState.editorSnapToMode;
                 orientation = DAT_TileMapState.mapOrientation;
+                // no code: keeps the tile reads behind the orientation read when they are moved out of the arms
+                _ReadWriteBarrier();
+                tileY = DAT_ViewportRenderState.viewportState.mouseTileY;
+                tileX = DAT_ViewportRenderState.viewportState.mouseTileX;
                 DAT_TileMapState.DAT_ClickedTileX = tileX;
                 DAT_TileMapState.DAT_ClickedTileY = tileY;
                 if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                     DAT_TileMapState.editorAffectType = Map::Enums::EAT_LAND;
-                    if (DAT_TileMapState
-                            .LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX]
-                        & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_UNNAMED_0x40)) {
+                    // one test for each kind of water: the match needs the two tests and the local
+                    int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX;
+                    if (DAT_TileMapState.LogicLayer[tile] & Map::LogicHelpers::L_SEA
+                        || DAT_TileMapState.LogicLayer[tile] & Map::LogicHelpers::L_UNNAMED_0x40) {
                         DAT_TileMapState.editorAffectType = Map::Enums::EAT_WATER;
                     }
                 }
             } else {
+                snap = DAT_TileMapState.editorSnapToMode;
                 orientation = DAT_TileMapState.mapOrientation;
+                _ReadWriteBarrier();
+                tileY = DAT_ViewportRenderState.viewportState.mouseTileY;
+                tileX = DAT_ViewportRenderState.viewportState.mouseTileX;
             }
             // copies: with one pair of variables every case below is merged into the last one
             int x = tileX;
@@ -242,18 +255,20 @@ namespace UI {
             case Map::M_MAPPER_BIGROCK2:
             case Map::M_MAPPER_BIGROCK3:
             case Map::M_MAPPER_BIGROCK4:
-            case Map::M_MAPPER_BIGROCK5:
+            case Map::M_MAPPER_BIGROCK5: {
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = Map::M_MAPPER_BIGROCKS;
                 DAT_GameSynchronyState.DAT_GameCommandParam3
-                    = DAT_TileMapState.rockFlagStartNumber + DAT_TileMapState.rockSizeIndex * 4;
+                    = DAT_TileMapState.rockSizeIndex * 4 + DAT_TileMapState.rockFlagStartNumber;
                 DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_ROCK_OR_TREE);
-                ++DAT_TileMapState.rockFlagStartNumber;
-                if ((int)DAT_TileMapState.rockFlagStartNumber >= 4) {
+                int const next = DAT_TileMapState.rockFlagStartNumber + 1;
+                DAT_TileMapState.rockFlagStartNumber = next;
+                if (next >= 4) {
                     DAT_TileMapState.rockFlagStartNumber = 0;
                 }
                 return;
+            }
             case Map::M_MAPPER_ROCKY:
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;

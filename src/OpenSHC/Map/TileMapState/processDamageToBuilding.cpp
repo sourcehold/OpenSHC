@@ -38,6 +38,18 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 
+// The gatehouses' tower-smash call has its own copy in the original. MSVC merges it into the towers' identical
+// one, so it goes through another name for playSFXAtLocation, which the linker resolves to it.
+namespace MatchAlias {
+namespace processDamageToBuilding {
+    struct SFXState {
+        void playSFXAtLocation(int x, int y, OpenSHC::DE::SHCDE::eSFX sfx);
+    };
+}
+}
+#pragma comment(linker,                                                                                                \
+    "/alternatename:?playSFXAtLocation@SFXState@processDamageToBuilding@MatchAlias@@QAEXHHW4eSFX@SHCDE@DE@OpenSHC@@@Z=?playSFXAtLocation@SFXState@SFX@Audio@OpenSHC@@QAEXHHW4eSFX@SHCDE@DE@4@@Z")
+
 namespace OpenSHC {
 namespace Map {
 
@@ -65,8 +77,13 @@ namespace Map {
     BOOLEnum TileMapState::processDamageToBuilding(int tile, uint xPosition, uint yPosition, int damageUnk,
         int suppressDamage, int playerID, BOOLEnum aiBuildDelayRelated, int unitID)
     {
+        BOOLEnum destroyed = FALSE;
         BOOLEnum replaced = FALSE;
-        BOOLEnum volatile destroyed = FALSE;
+        // Dead address-taking: destroyed lives in its stack slot, as in the original.
+        if (false) {
+            void keepInMemory(BOOLEnum*);
+            keepInMemory(&destroyed);
+        }
         BOOLEnum spareOwnTeam = FALSE;
         if (playerID < 0) {
             playerID = -playerID;
@@ -163,14 +180,10 @@ namespace Map {
                 if (DAT_BuildingsState.buildings[buildingID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
                     OpenSHC::Audio::SFX::VersionUpgradeDestroyedBuildingCountData(1);
                 }
-                if (aiBuildDelayRelated == TRUE
-                    && DAT_GameState.playerDataArray[DAT_BuildingsState.buildings[buildingID].owner]
-                            .resourceRebuildDelay
-                        == 0) {
-                    DAT_GameState.playerDataArray[DAT_BuildingsState.buildings[buildingID].owner].resourceRebuildDelay
-                        = 1;
-                }
                 int owner = DAT_BuildingsState.buildings[buildingID].owner;
+                if (aiBuildDelayRelated == TRUE && DAT_GameState.playerDataArray[owner].resourceRebuildDelay == 0) {
+                    DAT_GameState.playerDataArray[owner].resourceRebuildDelay = 1;
+                }
                 int destroyedType = DAT_BuildingsState.buildings[buildingID].buildingType;
                 if (destroyedType != OpenSHC::Map::Buildings::BT_TOWER5_DESTROYED
                     && (destroyedType <= OpenSHC::Map::Buildings::BT_TUNNEL_CONSTRUCTION
@@ -181,6 +194,9 @@ namespace Map {
                     DAT_GameSynchronyState.finalResults.finalBuidingsDestroyed[owner] += 1;
                     DAT_GameState.playerDataArray[owner].attackedByPlayer[playerID].buildingsDestroyed += 1;
                 }
+                // One variable for the owner in the video arms, the tower arms and the rubble block; each arm reads
+                // the field again. The original stores it before each call there and keeps it in one stack slot.
+                int buildingOwner;
                 switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                 case OpenSHC::Map::Buildings::BT_OILSMELTER:
                 case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
@@ -190,14 +206,16 @@ namespace Map {
                 case OpenSHC::Map::Buildings::BT_TOWER3:
                 case OpenSHC::Map::Buildings::BT_TOWER4:
                 case OpenSHC::Map::Buildings::BT_TOWER5:
-                    DAT_AICState.playAnger2BikFromPlayerToPlayer(owner, playerID);
+                    buildingOwner = DAT_BuildingsState.buildings[buildingID].owner;
+                    DAT_AICState.playAnger2BikFromPlayerToPlayer(buildingOwner, playerID);
                     break;
                 default:
-                    DAT_AICState.playVictory2BikFromPlayerToPlayer(owner, playerID);
+                    buildingOwner = DAT_BuildingsState.buildings[buildingID].owner;
+                    DAT_AICState.playVictory2BikFromPlayerToPlayer(buildingOwner, playerID);
                 }
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                     && playerID == DAT_GameSynchronyState.currentPlayerSlotID
-                    && DAT_GameState.mapAndTime.playerTeams[owner]
+                    && DAT_GameState.mapAndTime.playerTeams[buildingOwner]
                         != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                     && (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_TOWER4
                         || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_TOWER5
@@ -217,67 +235,81 @@ namespace Map {
                 switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                 case OpenSHC::Map::Buildings::BT_TOWER1: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_LOOKOUT_TOWER);
-                    int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
+                    buildingOwner = DAT_BuildingsState.buildings[buildingID].owner;
                     int towerX = DAT_BuildingsState.buildings[buildingID].x;
                     DAT_BuildingsState.buildings[buildingID].noRubble = 0;
                     int towerY = DAT_BuildingsState.buildings[buildingID].y;
                     DAT_BuildingsState.deleteBuilding(buildingID);
-                    this->placeBuilding(towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER1_DESTROYED, 3, 15);
+                    this->placeBuilding(buildingOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER1_DESTROYED, 3, 15);
                     DAT_SFXState.playSFXAtLocation(towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = TRUE;
-                    destroyed = TRUE;
-                    destroyNormally = FALSE;
+                    // Match-driven: three identical arms. The tests and two of the three copies are removed by
+                    // the late merges, but the copies count as references of replaced when the stack slots are
+                    // laid out, which puts it below destroyed as in the original (this arm and the next).
+                    if (DAT_PathFindingState.toggleUpdateSeparateAreaTileMap == 23456) {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    } else if (DAT_TileMapState.mapLayoutChanged == 12345) {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    } else {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    }
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER2: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_PERIMETER_TOWER);
-                    int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
+                    buildingOwner = DAT_BuildingsState.buildings[buildingID].owner;
                     int towerX = DAT_BuildingsState.buildings[buildingID].x;
                     DAT_BuildingsState.buildings[buildingID].noRubble = 0;
                     int towerY = DAT_BuildingsState.buildings[buildingID].y;
                     DAT_BuildingsState.deleteBuilding(buildingID);
-                    this->placeBuilding(towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER2_DESTROYED, 4, 15);
+                    this->placeBuilding(buildingOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER2_DESTROYED, 4, 15);
                     DAT_SFXState.playSFXAtLocation(towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = TRUE;
-                    destroyed = TRUE;
-                    destroyNormally = FALSE;
+                    if (DAT_PathFindingState.toggleUpdateSeparateAreaTileMap == 23456) {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    } else if (DAT_TileMapState.mapLayoutChanged == 12345) {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    } else {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    }
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER3: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_DEFENSE_TURRET);
-                    int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
+                    buildingOwner = DAT_BuildingsState.buildings[buildingID].owner;
                     int towerX = DAT_BuildingsState.buildings[buildingID].x;
                     DAT_BuildingsState.buildings[buildingID].noRubble = 0;
                     int towerY = DAT_BuildingsState.buildings[buildingID].y;
                     DAT_BuildingsState.deleteBuilding(buildingID);
-                    this->placeBuilding(towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER3_DESTROYED, 5, 15);
+                    this->placeBuilding(buildingOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER3_DESTROYED, 5, 15);
                     DAT_SFXState.playSFXAtLocation(towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = TRUE;
-                    destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER4: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_SQUARE_TOWER);
-                    int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
+                    buildingOwner = DAT_BuildingsState.buildings[buildingID].owner;
                     int towerX = DAT_BuildingsState.buildings[buildingID].x;
                     DAT_BuildingsState.buildings[buildingID].noRubble = 0;
                     int towerY = DAT_BuildingsState.buildings[buildingID].y;
                     DAT_BuildingsState.deleteBuilding(buildingID);
-                    this->placeBuilding(towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER4_DESTROYED, 6, 15);
+                    this->placeBuilding(buildingOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER4_DESTROYED, 6, 15);
                     DAT_SFXState.playSFXAtLocation(towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = TRUE;
-                    destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER5: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_ROUND_TOWER);
-                    int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
+                    buildingOwner = DAT_BuildingsState.buildings[buildingID].owner;
                     int towerX = DAT_BuildingsState.buildings[buildingID].x;
                     DAT_BuildingsState.buildings[buildingID].noRubble = 0;
                     int towerY = DAT_BuildingsState.buildings[buildingID].y;
                     DAT_BuildingsState.deleteBuilding(buildingID);
-                    this->placeBuilding(towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER5_DESTROYED, 6, 15);
+                    this->placeBuilding(buildingOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER5_DESTROYED, 6, 15);
                     DAT_SFXState.playSFXAtLocation(towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = TRUE;
-                    destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_OILSMELTER: {
@@ -343,7 +375,8 @@ namespace Map {
                               .BuildingShowRubbleWhenDestroyed[DAT_BuildingsState.buildings[buildingID].buildingType]
                         == 0;
                     DAT_BuildingsState.destroyBuilding(buildingID);
-                    DAT_SFXState.playSFXAtLocation(gateX, gateY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
+                    reinterpret_cast<MatchAlias::processDamageToBuilding::SFXState*>(&DAT_SFXState)
+                        ->playSFXAtLocation(gateX, gateY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
@@ -374,9 +407,14 @@ namespace Map {
                     destroyNormally = FALSE;
                 } break;
                 }
+                // Written once for the five towers: with the store in each arm the compiler keeps the constant
+                // TRUE in a register for the two stores.
+                if (replaced != FALSE) {
+                    destroyed = TRUE;
+                }
                 if (destroyNormally != FALSE) {
                     int rubbleType = DAT_BuildingsState.buildings[buildingID].buildingType;
-                    int rubbleOwner = DAT_BuildingsState.buildings[buildingID].owner;
+                    buildingOwner = DAT_BuildingsState.buildings[buildingID].owner;
                     this->showNoRubbleWhenDestroyingBuilding
                         = DAT_BuildingDefinedData.BuildingShowRubbleWhenDestroyed[rubbleType] == 0;
                     DAT_BuildingsState.destroyBuilding(buildingID);
@@ -384,7 +422,7 @@ namespace Map {
                         DAT_BuildingsState.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_BUILDING_SMASH);
                     if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && playerID == DAT_GameSynchronyState.currentPlayerSlotID
-                        && DAT_GameState.mapAndTime.playerTeams[rubbleOwner]
+                        && DAT_GameState.mapAndTime.playerTeams[buildingOwner]
                             != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                         && DAT_GameCore.genieVoiceActive != FALSE) {
                         if (rubbleType == OpenSHC::Map::Buildings::BT_GRANARY
@@ -466,11 +504,7 @@ namespace Map {
             }
         }
         DAT_PathFindingState.updateWalkAndPathLayer(7, xPosition, yPosition);
-        BOOLEnum const result = destroyed;
-        if (replaced) {
-            return FALSE;
-        }
-        return result;
+        return replaced ? FALSE : destroyed;
     }
 
 }
