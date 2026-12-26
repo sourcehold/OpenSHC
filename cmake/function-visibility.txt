@@ -1730,17 +1730,117 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
 
 # == hand-written entries (outside the proven spans; edit here)
 # findBuildingAccessPoint: with calculateCanPlayerUnitsNavigateToAreaFromArea in front of it in the unit every byte is the
-# original's. That is the only evidence; the unit map has both in one unit by position.
-OpenSHC::Map::Navigation::PathFindingState::findBuildingAccessPoint
-    OpenSHC::Map::Navigation::PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea
+# original's, so both are in one unit, and with them everything between them (0x004A5320 to 0x004A8860).
+OpenSHC::Map::Navigation::PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea
+    OpenSHC::Map::Navigation::PathFindingState::findConnectingAreaBetweenTwoAreas
+    OpenSHC::Map::Navigation::PathFindingState::calculateCanReachUsingCachedAreaLogic
+    OpenSHC::Map::Navigation::PathFindingState::findBestAdjacentClimbTileToTarget
+    OpenSHC::Map::Navigation::PathFindingState::updatePathLinkageLayerForEachBuildingAtEachTile
+    OpenSHC::Map::Navigation::PathFindingState::updatePathLinkagesInAllEightDirections
+    OpenSHC::Map::Navigation::PathFindingState::findBestAttackTargetTileWithHeightAndOwner
+    OpenSHC::Map::Navigation::PathFindingState::storeSpacedMoveDestinationsForSignpost
+    OpenSHC::Map::Navigation::PathFindingState::setDestinationPairsBasedOnPreviousSearch
+    OpenSHC::Map::Navigation::PathFindingState::setMoveDestinationPairs
+    OpenSHC::Map::Navigation::PathFindingState::spawnUnitAndAddToTribe
+    OpenSHC::Map::Navigation::PathFindingState::searchCertainPathLayer
+    OpenSHC::Map::Navigation::PathFindingState::computeAttackVectorsBasedOnXAndY
+    OpenSHC::Map::Navigation::PathFindingState::findCrossAreaBridgeTileToTarget
+    OpenSHC::Map::Navigation::PathFindingState::canNavigateFunctionReturnsArea
+    OpenSHC::Map::Navigation::PathFindingState::updateWalkLayerAndAIPathCostLayer
+    OpenSHC::Map::Navigation::PathFindingState::collectBuildingAttackDestinations
+    OpenSHC::Map::Navigation::PathFindingState::pathPlanningForTribe
+    OpenSHC::Map::Navigation::PathFindingState::findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance
+    OpenSHC::Map::Navigation::PathFindingState::populateDestinationsArrayWithWallTileAndFreeTilePairInSameArea
+    OpenSHC::Map::Navigation::PathFindingState::findUnitPreferredOrientationBasedConnectedTile
+    OpenSHC::Map::Navigation::PathFindingState::findBuildingAccessPoint
 # renderGmOverlayBuilding: the original reads the building's fields again behind the call of computeHealthPercentage
 # (0x004092C0), so it sees that body
 OpenSHC::Rendering::ViewportRenderState::renderGmOverlayBuilding
     inline OpenSHC::Map::Navigation::DirectionAlgorithmState::computeHealthPercentage
 # LaunchSkirmishGame: with the body of GetPlayerPosition (0x0042AC60) visible the 1 added to the AI number is an
-# immediate, as in the original
+# immediate, as in the original; so one unit holds both and everything between them
 OpenSHC::UI::Actions::LaunchSkirmishGame
     OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition
+    OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_ChatBox
+    OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_NonBoxedButtons
+    OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectTable
+    OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectTable
+    OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectScrollbar
+    OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectScrollbar
+    OpenSHC::UI::MenuViews::UnusedSelectRandomNumberOfEnemies::MenuView_UnusedSelectRandomNumberOfEnemies_DoEveryFrame
+    OpenSHC::UI::MenuItems::UnusedSelectRandomNumberOfEnemies::MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main
+    OpenSHC::UI::MenuViews::General::MenuView_General_Prepare_SwordShieldAndBorder
+    OpenSHC::UI::MenuViews::SelectCrusade::MenuView_SelectCrusade_DoInitial
+    OpenSHC::UI::MenuViews::SelectCrusade::MenuView_SelectCrusade_DoEveryFrame
+    OpenSHC::UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main
+    OpenSHC::UI::MenuItems::SelectCrusade::MenuItemRenderFunction_SelectCrusade_Main
+    OpenSHC::UI::MenuViews::Unknown33::MenuView_WaitForPlayersAfterLoad_DoEveryFrame
+    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::ClearSiegeArmyPerDifficulty
+    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::ComputeSiegeArmiesForAllDifficulties
+    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::LoadSiegeArmyForDifficulty
+    OpenSHC::UI::Actions::LaunchSinglePlayerMapGame
+    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_ButtonsAndHands
+    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_ButtonsAndHands
+    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_MapTable
+    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_MapTableHeader
+    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_Scrollbar
+    OpenSHC::UI::MenuViews::UnusedOldTitleMenu::MenuView_UnusedOldTitleMenu_Prepare
+    OpenSHC::UI::MenuViews::UnusedOldTitleMenu::MenuView_UnusedOldTitleMenu_DoInitial
+    OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton
+    OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ContinueButton
+    OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_TestMapButton
+    OpenSHC::UI::MenuViews::MapEditorProperties::MenuView_MapEditorProperties_Prepare
+    OpenSHC::UI::MenuViews::MapEditorProperties::MenuView_MapEditorProperties_DoEveryFrame
+    OpenSHC::UI::MenuItems::MapEditorProperties::MenuItemRenderFunction_MapEditorProperties_MainButtons
+    OpenSHC::UI::MenuItems::MapEditorProperties::MenuItemRenderFunction_MapEditorProperties_MapDescriptionBox
+    OpenSHC::UI::MenuItems::MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MapDescriptionBox
+    OpenSHC::UI::MenuItems::MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MapDescriptionScrollbar
+    OpenSHC::UI::MenuItems::MapEditorProperties::MenuItemRenderFunction_MapEditorProperties_MapDescriptionScrollbar
+    OpenSHC::UI::MenuViews::NewMapMaptype::MenuView_NewMapMaptype_Prepare
+    OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap
+    OpenSHC::UI::MenuItems::NewMapMaptype::MenuItemRenderFunction_NewMapMaptype_Buttons
+    OpenSHC::UI::MenuItems::NewMapMaptype::MenuItemActionHandler_NewMapMaptype_Buttons
+    OpenSHC::UI::MenuViews::NewMapMapsize::MenuView_NewMapMapsize_Prepare
+    OpenSHC::UI::MenuViews::NewMapMapsize::MenuView_NewMapMapsize_DoEveryFrame
+    OpenSHC::UI::MenuItems::NewMapMapsize::MenuItemRenderFunction_NewMapMapsize_Buttons
+    OpenSHC::UI::MenuItems::NewMapMapsize::MenuItemActionHandler_NewMapMapsize_Buttons
+    OpenSHC::UI::MenuViews::UnusedChooseAvailableKeeps::MenuView_UnusedChooseAvailableKeeps_Prepare
+    OpenSHC::UI::MenuViews::UnusedChooseAvailableKeeps::MenuView_UnusedChooseAvailableKeeps_DoEveryFrame
+    OpenSHC::UI::MenuItems::UnusedChooseAvailableKeeps::MenuItemRenderFunction_UnusedChooseAvailableKeeps_Main
+    OpenSHC::UI::MenuItems::UnusedChooseAvailableKeeps::MenuItemActionHandler_UnusedChooseAvailableKeeps_Main
+    OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_ScreenToBlack
+    OpenSHC::UI::MenuViews::UnusedChooseGameType::MenuView_UnusedChooseGameType_DoEveryFrame
+    OpenSHC::UI::MenuItems::UnusedChooseGameType::MenuItemRenderFunction_UnusedChooseGameType_Main
+    OpenSHC::UI::MenuItems::UnusedChooseGameType::MenuItemActionHandler_UnusedChooseGameType_Main
+    OpenSHC::UI::MenuViews::UnusedCreateSiege::MenuView_UnusedCreateSiege_Prepare
+    OpenSHC::UI::MenuViews::UnusedCreateSiege::MenuView_UnusedCreateSiege_DoEveryFrame
+    OpenSHC::UI::MenuItems::UnusedCreateSiege::MenuItemRenderFunction_UnusedCreateSiege_SiegeThat
+    OpenSHC::UI::MenuViews::MapEditorLandscaping::MenuView_MapEditorLandscaping_Prepare
+    OpenSHC::UI::MenuViews::MapEditorLandscaping::MenuView_MapEditorLandscaping_DoInitial
+    OpenSHC::UI::MenuViews::MapEditorLandscaping::MenuView_MapEditorLandscaping_DoEveryFrame
+    OpenSHC::UI::MenuItems::MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_CategoryButtons
+    OpenSHC::UI::MenuItems::MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_GeneralButtons
+    OpenSHC::UI::MenuItems::General::ResetInGameInterfaceState
+    OpenSHC::UI::MenuViews::BuildMenu::MenuView_BuildMenu_Prepare
+    OpenSHC::UI::MenuViews::BuildMenu::MenuView_BuildMenu_DoInitial
+    OpenSHC::UI::MenuViews::BuildMenu::MenuView_BuildMenu_DoEveryFrame
+    OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced
+    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays
+    OpenSHC::UI::MenuViews::InGamePanel::RenderScribeFrame
+    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange
+    OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence
+    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_ViewToKeeps
+    OpenSHC::UI::MenuViews::InGamePanel::RenderGoldValue
+    OpenSHC::UI::MenuViews::InGamePanel::RenderConnectAndPathLinkageInfoTextDisplayElement
+    OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage
+    OpenSHC::UI::MenuViews::InGamePanel::RenderBottomLeftDateDisplayElement
+    OpenSHC::UI::MenuViews::InGamePanel::RenderStartingGoodDisplayElement
+    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_Scrolling
+    OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton
+    OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab
+    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction
+    OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_MiniMapInteraction
+    OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
 # processHelpRichTextTokens: getWideCharOrWideCharPointer (0x0045D3C0) gets the address of the token index; the others are
 # the functions behind it up to span 7
 OpenSHC::Text::TextEditorState::processHelpRichTextTokens
@@ -2175,3 +2275,25 @@ OpenSHC::Map::TileMapState::setupLogicalMapBorders
 # (0x52F070-0x57AB50), and a unit is contiguous in the image.
 OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UnitsState::processUnitMove
+# applyAIV sees convertAIVBuildingTypeToCommandBuildingType (0x004ECFE0): one unit from there on
+OpenSHC::AI::AIVState::convertAIVBuildingTypeToCommandBuildingType
+    OpenSHC::AI::AIVState::rotateAIV
+    OpenSHC::AI::AIVState::aiPlaceFlag
+    OpenSHC::AI::AIVState::aiPlaceBrazier
+    OpenSHC::AI::AIVState::incrementStructureHeatMapTile
+    OpenSHC::AI::AIVState::aiPlaceAIVBuilding
+    OpenSHC::AI::AIVState::clearTheHeatmaps
+    OpenSHC::AI::AIVState::resetCountdownInHeatMap
+    OpenSHC::AI::AIVState::computeLargestSeparateArea
+    OpenSHC::AI::AIVState::findSuitableFarmLocationAndPlaceFarm
+    OpenSHC::AI::AIVState::findAppropriateWoodCutterGridLocation
+    OpenSHC::AI::AIVState::findAppropriateGridLocationForResourceTypeBuilding
+    OpenSHC::AI::AIVState::recomputeAIAvailableGridTiles
+    OpenSHC::AI::AIVState::findSuitableGridLocationFittingCriteria
+    OpenSHC::AI::AIVState::findAppropriateGridLocationForBuilding
+# The unit of the BuildingsState code starts at 0x004092C0: the body of computeHealthPercentage, which
+# processDamageFromKillingPit calls, and two functions of other classes lie in front of its own.
+OpenSHC::Map::Buildings::BuildingsState::processDamageFromKillingPit
+    inline OpenSHC::Map::Navigation::DirectionAlgorithmState::computeHealthPercentage
+    OpenSHC::Rendering::ViewportRenderState::computeTileXOffset
+    OpenSHC::Map::TileMapState::processDamageToBuildingWithoutUnit

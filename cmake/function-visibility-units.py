@@ -31,7 +31,8 @@ Manifest syntax, one name per line (fully qualified, as the definition in the .c
   it declares it and says that the caller sees it. Once NAME is a header function anywhere in the manifest, a plain
   indented mention of it means "sees" as well, never "joins".
 - A header function never joins two groups. Its .cpp is #included at the top of every wrapper that has a member
-  listed as seeing it, so listing it under any member of a unit gives the whole unit its body. A caller that is in
+  listed as seeing it, so listing it under any member of a unit gives the whole unit its body. In the unit of the
+  original that also held its address, it is #included at that place among the members instead. A caller that is in
   no group gets a wrapper of its own with the include. The header function's .cpp also stays in the normal source
   list, so it is still built when no wrapper includes it.
 - That is only legal C++ when the definition is `inline`: the definition line after the FUNCTION marker must say
@@ -427,12 +428,20 @@ def main(argv):
         if g[0] in without_pch:
             text += '#include "%s"\n' % os.path.join(root, 'src', 'precomp', 'pch.h').replace(os.sep, '/')
             units_without_pch.append(path)
+        # A header function whose address lies inside the unit is included at its place among the members.
+        lines = list(g)
+        if g[0] not in listed_order:
+            for h in reversed(included):
+                if any(order[f] < order[h] for f in g if f not in data_files):
+                    lines.insert(next((i for i, f in enumerate(lines) if f not in data_files and order[f] > order[h]),
+                                      len(lines)), h)
+            included = [h for h in included if h not in lines]
         if included:
             text += '// Header functions (defined inline), seen by members of this unit:\n'
             text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in included)
             text += '// Members:\n'
             with_headers += 1
-        for f in g:
+        for f in lines:
             if f in padding:
                 text += '// cmake/unit-padding.txt: %d symbols\n' % padding[f] + pad_lines(f, padding[f])
             text += '#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/')

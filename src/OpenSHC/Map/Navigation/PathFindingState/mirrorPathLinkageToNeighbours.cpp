@@ -6,8 +6,11 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
 // The CRT's absolute symbol __except_list has the value 0. Its address is a constant the optimiser cannot fold
-// but the linker can: `(int)&_except_list + 3` is the immediate 3 in the image. See the function below.
-extern "C" char _except_list;
+// but the linker can: `(int)&absoluteZero + 3` is the immediate 3 in the image. See the function below. The name is
+// an alias, which the linker resolves after the libraries: a direct reference makes it take the CRT's exsup.obj, which
+// defines __except_list, before wincrt0.obj, where the original has it much later.
+extern "C" char absoluteZero;
+#pragma comment(linker, "/alternatename:_absoluteZero=__except_list")
 
 namespace OpenSHC {
 namespace Map {
@@ -31,7 +34,7 @@ namespace Map {
             int backDirection;
             int const centerTile = tile;
             int dir = 0;
-            int backIndex = (int)&_except_list + 3; // direction + 3; + 1 is the opposite direction modulo 8
+            int backIndex = (int)&absoluteZero + 3; // direction + 3; + 1 is the opposite direction modulo 8
             int const linkage = (char)DAT_TileMapState.PathLinkageLayer[tile];
             pDirectionOffset = DAT_TileMapState.directionTranslationMatrix[y] + 1;
             do {

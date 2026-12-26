@@ -3,7 +3,7 @@
 // object that emits it, so in both images they sit between game functions. These LIBRARY entries pair each with
 // the same instantiation in our image. The pairs were found where the original calls an unnamed address and ours
 // calls the instantiation, or from the slots of the vtables below, and every one was checked instruction by
-// instruction against our copy. Where the linker folds identical functions (/OPT:ICF) into one address, the entry
+// instruction against our copy. Where the linker folds identical functions into one address, the entry
 // names the alias of that address that reccmp pairs.
 
 // LIBRARY: STRONGHOLDCRUSADER 0x00467670 SYMBOL

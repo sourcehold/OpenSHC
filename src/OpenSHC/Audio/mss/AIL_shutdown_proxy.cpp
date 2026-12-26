@@ -8,8 +8,23 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+#ifdef OPEN_SHC_EXE
+#define NOPS_4 __asm nop __asm nop __asm nop __asm nop
+        // naked: the original's object was built by Visual C++ 6, which fills a function up to 16 bytes with nops; the
+        // runtime's code follows right behind them
         // FUNCTION: STRONGHOLDCRUSADER 0x0057E170
+        __declspec(naked) void AIL_shutdown_proxy()
+        {
+            __asm jmp AIL_shutdown
+            NOPS_4 NOPS_4
+            __asm nop
+            __asm nop
+            __asm nop
+        }
+#undef NOPS_4
+#else
         void AIL_shutdown_proxy() { AIL_shutdown(); }
+#endif
 
     }
 }

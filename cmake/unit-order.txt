@@ -12,8 +12,9 @@
 
 # 0x00467810 (SoundSystem::stopMusicPlayback) - 0x00479540 (takeScreenshot): eleven passes. The original built it
 # without a precompiled header; with one, the std code it instantiates goes out in another order. The empty
-# constructors and destructors that the original folds into Init::Constructor_Empty and Global::DoNothing (/OPT:ICF)
-# follow those two, so whichever copy the linker keeps lies at 0x00467F50 and 0x00469F10.
+# constructors and destructors that the original folds into Init::Constructor_Empty and Global::DoNothing
+# follow those two, so whichever copy the linker keeps lies at 0x00467F50 and 0x00469F10. takeScreenshot goes out last
+# but is read before loadMapHeaders: basic_ofstream's complete destructor (0x00478AC0) is numbered right behind it.
 unit without-pch
     src/OpenSHC/Globals/COL_MAGENTA.cpp
     src/OpenSHC/Audio/mss/SoundSystem/stopMusicPlayback.cpp
@@ -305,12 +306,12 @@ unit without-pch
     src/OpenSHC/Global/DetectDXVersionByLoadingDDRAW.cpp
     src/OpenSHC/Global/TestOSVersion.cpp
     src/OpenSHC/IO/ResourceManager/discoverMapFiles.cpp
+    src/OpenSHC/UI/Drawing/WindowAndDirectDraw/takeScreenshot.cpp
     src/OpenSHC/IO/ResourceManager/loadMapHeaders.cpp
     src/OpenSHC/IO/ResourceManager/mapNames_filterMapsIfMapLock.cpp
     src/OpenSHC/IO/ResourceManager/resolveResourceFileName.cpp
     src/OpenSHC/IO/ResourceManager/paths.cpp
     src/OpenSHC/IO/BitMapState/loadFacesBMP.cpp
-    src/OpenSHC/UI/Drawing/WindowAndDirectDraw/takeScreenshot.cpp
 
 # 0x0047C5D0 (OS::isEqualGUID) - 0x00491680 (MenuTextInputState::MenuTextInputState): one pass, as no function calls
 # one placed after it, so the files go in the image's order. isEqualGUID is the SDK's inline IsEqualGUID, which the
