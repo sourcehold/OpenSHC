@@ -27,7 +27,7 @@ namespace OS {
 
     int* __cdecl basic_ofstream_write(void* param_1, uint param_2);
 
-    BOOLEnum __cdecl isEqualGUID(GUID* param_1, GUID* param_2);
+    BOOLEnum __cdecl isEqualGUID(GUID const* param_1, GUID const* param_2);
 
     tm* __cdecl _localtime(time_t* _Time);
 
@@ -37,7 +37,7 @@ namespace OS {
 
     int __cdecl _sprintf(char* _Dest, char const* _Format, ...);
 
-    int __cdecl __stricmp(char const* _Str1, char const* _Str2);
+    int __cdecl __stricmp(char const* _Str1, char const* _Str2) throw();
 
     int __cdecl _atexit(_atexit_t* param_1);
 
@@ -93,7 +93,7 @@ namespace OS {
 
     void* __cdecl _memcpy(void* _Dst, void* _Src, size_t _Size);
 
-    int __cdecl __toupper(int _C);
+    int __cdecl __toupper(int _C) throw();
 
     int __cdecl _ucrt_tell(int handle);
 
@@ -103,7 +103,7 @@ namespace OS {
 
     void* __cdecl _memmove(void* _Dst, void* _Src, size_t _Size);
 
-    void __cdecl _exit(int _Code);
+    __declspec(noreturn) void __cdecl _exit(int _Code);
 
 } // namespace OS
 } // namespace OpenSHC

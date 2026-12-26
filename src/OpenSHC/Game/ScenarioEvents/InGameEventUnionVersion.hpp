@@ -30,13 +30,10 @@ namespace Game {
             IngameEventHeader header; // 0x00000000 length: 16
             InGameEventUnion data; // 0x00000010 length: 212
 
-        private:
-            InGameEventUnionVersion(InGameEventUnionVersion const&);
-            void operator=(InGameEventUnionVersion const&);
-
-        public:
-            InGameEventUnionVersion() {};
-            ~InGameEventUnionVersion() {};
+            // No constructor or destructor: MapPropertiesState holds an array of these, and its constructor and
+            // destructor are empty in the original (folded into Constructor_Empty and DoNothing). Declaring one,
+            // even an empty inline one, makes MSVC build and destroy the array with the runtime's vector iterators,
+            // which the original does not link.
 
             BOOLEnum resetEvent();
 

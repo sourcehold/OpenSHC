@@ -3,15 +3,15 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Globals/LIB_00df37ec.hpp'
+  path: 'OpenSHC/Globals/DAT_StartingTroops.hpp'
 */
 
 #pragma once
 
-// GLOBAL: STRONGHOLDCRUSADER 0x00DF37EC
-// OpenSHC::LIB_00df37ec
+// GLOBAL: STRONGHOLDCRUSADER 0x00615358
+// OpenSHC::DAT_StartingTroops
 
 namespace OpenSHC {
 
-extern undefined4 LIB_00df37ec;
+extern int DAT_StartingTroops[20][3][20];
 } // namespace OpenSHC

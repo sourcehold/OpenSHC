@@ -3,15 +3,15 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Globals/DOUBLE_00b941c0.hpp'
+  path: 'OpenSHC/Globals/DAT_HumanAdvantageArray.hpp'
 */
 
 #pragma once
 
-// GLOBAL: STRONGHOLDCRUSADER 0x00B941C0
-// OpenSHC::DOUBLE_00b941c0
+// GLOBAL: STRONGHOLDCRUSADER 0x00615324
+// OpenSHC::DAT_HumanAdvantageArray
 
 namespace OpenSHC {
 
-extern double DOUBLE_00b941c0;
+extern int DAT_HumanAdvantageArray[6];
 } // namespace OpenSHC
