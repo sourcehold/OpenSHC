@@ -923,7 +923,8 @@ namespace Map {
                                 goto meleeAtBuilding;
                             }
                             if (unitInstructionType != (UnitInstructionType)38) {
-                            // instruction 0x2d enters the building attack here, as the original's jump table does
+                            // building type 0x2d (BT_GATEHOUSELARGE), the first entry of the byte table at 0x0052A46C,
+                            // enters the building attack here, as the original's jump table does
                             attackBuilding:
                                 /*
                                   attack buildings
