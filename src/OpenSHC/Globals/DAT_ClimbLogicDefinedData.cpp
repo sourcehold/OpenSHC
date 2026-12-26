@@ -6,7 +6,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::Units::Climbing::ClimbLogicDefinedData DAT_ClimbLogicDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Map::Units::Climbing::ClimbLogicDefinedData DAT_ClimbLogicDefinedData = {
     { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Navigation::UpdateClimbDataLadder, &OpenSHC::Global::DoNothing,
         &OpenSHC::Map::Navigation::UpdateClimbDataGatehouseLarge,
         &OpenSHC::Map::Navigation::UpdateClimbDataGatehouseSmall, &OpenSHC::Map::Navigation::UpdateClimbDataState05,

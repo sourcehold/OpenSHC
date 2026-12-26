@@ -15,5 +15,5 @@
 
 namespace OpenSHC {
 
-extern _GUID GUID_DPSPGUID_MODEM;
+extern _GUID const GUID_DPSPGUID_MODEM;
 } // namespace OpenSHC

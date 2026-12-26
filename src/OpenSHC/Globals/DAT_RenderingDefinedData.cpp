@@ -144,11 +144,11 @@ namespace OpenSHC {
 // The original's initial values, taken from its .data, in its order. The pointer in front is the header static that
 // each of the original's translation units holds in front of its own data.
 // Matching note: the macro, since the s_ pointer moves it behind the tables (offset 0 -> 349288)
-pointer PTR_005c2a68 = (pointer)S_BAD_ALLOCATION_0059E830;
+__declspec(selectany) __declspec(align(8)) pointer PTR_005c2a68 = (pointer)S_BAD_ALLOCATION_0059E830;
 
-int DAT_StartGold[3] = { 2000, 2000, 10000 };
+__declspec(selectany) int DAT_StartGold[3] = { 2000, 2000, 10000 };
 
-RenderingDefinedData DAT_RenderingDefinedData = {
+__declspec(selectany) RenderingDefinedData DAT_RenderingDefinedData = {
     { "Null.wav", "Peasant_Male1.wav", "Peasant_Male2.wav", "Peasant_Male3.wav", "Peasant_Male4.wav",
         "Peasant_Male5.wav", "Peasant_Male6.wav", "Peasant_Male7.wav", "Peasant_Male8.wav", "Peasant_Male9.wav",
         "Peasant_Male10.wav", "Peasant_Male11.wav", "Peasant_Male12.wav", "Peasant_Male13.wav", "Peasant_Male14.wav",
@@ -6023,14 +6023,14 @@ RenderingDefinedData DAT_RenderingDefinedData = {
     { 0 }, // padding_0x5277c
 };
 
-StartingResourceStructureInt DAT_StartGoods[3] = { { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 },
+__declspec(selectany) StartingResourceStructureInt DAT_StartGoods[3] = { { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 },
     { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 }, { 0, 0, 150, 20, 150, 0, 25, 48, 0, 25, 200, 0, 0, 0, 10 } };
 
-int DAT_HumanAdvantageArray[6] = { 100, 150, 125, 100, 75, 50 };
+__declspec(selectany) int DAT_HumanAdvantageArray[6] = { 100, 150, 125, 100, 75, 50 };
 
-int DAT_AIAdvantageArray[6] = { 100, 50, 75, 100, 125, 150 };
+__declspec(selectany) int DAT_AIAdvantageArray[6] = { 100, 50, 75, 100, 125, 150 };
 
-int DAT_StartingTroops[20][3][20] = { { { 0 } }, { { 0, 0, 12 }, { 40, 0, 60 }, { 0, 0, 12 } },
+__declspec(selectany) int DAT_StartingTroops[20][3][20] = { { { 0 } }, { { 0, 0, 12 }, { 40, 0, 60 }, { 0, 0, 12 } },
     { { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 }, { 40, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40 },
         { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 } },
     { { 0, 0, 0, 0, 12 }, { 0, 20, 0, 0, 40 }, { 0, 0, 0, 0, 12 } },
@@ -6058,7 +6058,7 @@ int DAT_StartingTroops[20][3][20] = { { { 0 } }, { { 0, 0, 12 }, { 40, 0, 60 }, 
     { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 10 },
         { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6 } } };
 
-RenderingDefinedData2 DAT_RenderingDefinedData2 = {
+__declspec(selectany) RenderingDefinedData2 DAT_RenderingDefinedData2 = {
     { 0 }, // padding_0x0
     { 0, 1, 2, 0, 3, 4, 0, 5, 6, 7, 8, 9, 10, 0, 0, 11, 12, 13, 14, 15, 16, 17, 18, 19 }, // field_0x8
     { { { 8000, 2000 }, { 4000, 2000 }, { 2000, 2000 }, { 2000, 4000 }, { 2000, 8000 } },

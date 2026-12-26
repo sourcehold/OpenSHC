@@ -7,7 +7,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::OrganismDefinedData DAT_OrganismDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Map::OrganismDefinedData DAT_OrganismDefinedData = {
     { 0 }, // padding_0x0
     { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Trees::UpdateFruitTree, &OpenSHC::Map::Trees::UpdateFruitTree,
         &OpenSHC::Map::Trees::UpdateFruitTree, &OpenSHC::Map::Trees::UpdateFruitTree,

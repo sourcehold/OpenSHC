@@ -27,7 +27,7 @@ namespace OS {
 
     int* __cdecl basic_ofstream_write(void* param_1, uint param_2);
 
-    BOOLEnum __cdecl isEqualGUID(GUID* param_1, GUID* param_2);
+    BOOLEnum __cdecl isEqualGUID(GUID const* param_1, GUID const* param_2);
 
     tm* __cdecl _localtime(time_t* _Time);
 

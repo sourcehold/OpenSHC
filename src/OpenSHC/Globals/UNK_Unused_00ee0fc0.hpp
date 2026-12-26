@@ -3,15 +3,15 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Globals/MSVC_SecurityCookie_Inverse.hpp'
+  path: 'OpenSHC/Globals/UNK_Unused_00ee0fc0.hpp'
 */
 
 #pragma once
 
-// GLOBAL: STRONGHOLDCRUSADER 0x00B94224
-// OpenSHC::MSVC_SecurityCookie_Inverse
+// GLOBAL: STRONGHOLDCRUSADER 0x00EE0FC0
+// OpenSHC::UNK_Unused_00ee0fc0
 
 namespace OpenSHC {
 
-extern undefined4 MSVC_SecurityCookie_Inverse;
+extern byte UNK_Unused_00ee0fc0[4];
 } // namespace OpenSHC

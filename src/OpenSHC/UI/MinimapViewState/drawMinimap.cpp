@@ -24,6 +24,7 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
+#include "OpenSHC/Globals/INT_MiniMapCachedMapOrientation.hpp"
 
 namespace OpenSHC {
 namespace UI {
@@ -82,10 +83,10 @@ namespace UI {
             maxX = (Map::MC_MAP_SIZE_400 - halfMargin) / 2;
             maxY = Map::MC_MAP_SIZE_400 - halfMargin;
         }
-        if (DAT_MiniMapDefinedData.cachedMapOrientation != DAT_TileMapState.mapOrientation) {
+        if (INT_MiniMapCachedMapOrientation != DAT_TileMapState.mapOrientation) {
             this->setTileColorsDependingOnMapSize(0, 100);
             this->setMapPropertyDependingOnMapSize(0, 100);
-            DAT_MiniMapDefinedData.cachedMapOrientation = DAT_TileMapState.mapOrientation;
+            INT_MiniMapCachedMapOrientation = DAT_TileMapState.mapOrientation;
         }
         if (this->pendingRefreshPasses != 0) {
             if (this->refreshProgressPercent == 0) {
