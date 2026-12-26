@@ -6,7 +6,8 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::Units::UnitPropertiesDefinedData DAT_UnitPropertiesDefinedData = {
+__declspec(selectany)
+__declspec(align(4)) OpenSHC::Map::Units::UnitPropertiesDefinedData DAT_UnitPropertiesDefinedData = {
     { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12 }, // Frames_Shared_UnitClimbingDown
     { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Units::UpdatePeasant, &OpenSHC::Map::Units::UpdateBurningMan,
         &OpenSHC::Map::Units::UpdateWoodcutter, &OpenSHC::Map::Units::UpdateFletcher,

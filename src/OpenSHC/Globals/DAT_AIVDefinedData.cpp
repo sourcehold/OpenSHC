@@ -5,7 +5,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::AI::AIV::AIVDefinedData DAT_AIVDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::AI::AIV::AIVDefinedData DAT_AIVDefinedData = {
     { 0 }, // padding_0x0
     { { &OpenSHC::DAT_AIVState, 1, 4, 0, 2001 }, { &OpenSHC::DAT_AIVState, 1, 4, 0, 2002 },
         { &OpenSHC::DAT_AIVState, 1, 40016, 0, 2003 }, { &OpenSHC::DAT_AIVState.typeInfo, 1, 10000, 1, 2004 },

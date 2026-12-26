@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::UI::UnitSelectionDefinedData DAT_UnitSelectionDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::UI::UnitSelectionDefinedData DAT_UnitSelectionDefinedData = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
         0, 255, 255, 255, 255, 0, 0, 0, 0, 1, 0, 0, 0, 255, 255, 255, 255, 1, 0, 0, 0, 1, 0, 0, 0, 255, 255, 255, 255,
         1, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 254, 255, 255, 255, 2, 0, 0, 0, 0, 0, 0, 0, 0,

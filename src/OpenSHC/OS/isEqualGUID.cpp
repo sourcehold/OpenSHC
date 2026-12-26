@@ -4,7 +4,7 @@ namespace OpenSHC {
 namespace OS {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0047C5D0
-    BOOLEnum isEqualGUID(GUID* param_1, GUID* param_2) { return !memcmp(param_1, param_2, sizeof(GUID)); }
+    BOOLEnum isEqualGUID(GUID const* param_1, GUID const* param_2) { return !memcmp(param_1, param_2, sizeof(GUID)); }
 
 }
 }

@@ -32,7 +32,7 @@ compiled together, as the original compiled them, most of these tricks stop bein
 | 11 | Header types changed only for a match | via Ghidra syncs | #275, #279, #373 | headers |
 | 12 | Status-file and reccmp counting conventions | many lines, 32 csv rows | most branches | scoring |
 | 13 | Source shapes chosen for the allocator | throughout | throughout | source (borderline) |
-| 14 | Translation-unit symbol count (accidental) | a few functions | — | fragility |
+| 14 | Translation-unit symbol count, padded by `cmake/unit-padding.txt` | a few functions | — | build |
 
 ---
 
@@ -83,7 +83,8 @@ register knowledge, without link-time code generation.
   the first figure of a status line, which is why some lines now lead with the visibility figure.
 - The manifest is hand-written and per caller. A callee used by several callers is compiled into several units, and
   internal-name clashes force some groups apart.
-- Changing what is in a unit changes the unit's symbol count, which can move unrelated functions (14).
+- Changing what is in a unit changes the unit's symbol count, which can move unrelated functions (14). `cmake/unit-padding.txt`
+  steers it per member.
 
 **Replacement.** The same as (1): real multi-function translation units that follow the original's layout.
 The manifest is the best record we have of which functions belonged together, so it is the starting point for that.
@@ -309,7 +310,7 @@ These do not change the binary. They change what the status file says the match 
 
 | Convention | What it records | Why | Why it should go |
 |---|---|---|---|
-| `reccmp/float-literals.csv` (32 rows) | Pairs our float constants and CRT helpers with the original's labels | reccmp otherwise reports differing addresses for identical constants | It belongs in reccmp's symbol matching, not a hand-kept list |
+| `reccmp/float-literals.csv` (45 rows) | Pairs our float constants and CRT helpers with the original's labels | reccmp otherwise reports differing addresses for identical constants | It belongs in reccmp's symbol matching, not a hand-kept list |
 | `100% \| Reimplemented` at 100% *normalized* only | "Only call targets differ" | A call goes to a forwarder or proxy (3, 10) | The binary does not match call-for-call; it should go once the callee is direct |
 | `100% (counted)` / "reccmp symbol artefact" | Raw below 100 because of a label or jump-target naming difference | reccmp names one side's label differently | It should be fixed in reccmp's label pairing |
 | `100.0% \| 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (X% without)` | The visibility figure first (since 2026-12-07, #501, #527, #556, #396) | The regression check reads only the first number | The default build is X%, see (2) |
@@ -324,8 +325,14 @@ hidden, but they break when MSVC's inputs change, and they are easy to "clean up
 - **`goto`**: 13 files on main and up to ~100 hits on some drafts. It forces the block order or a shared tail the original has.
 - **Duplicated code**: `UpdateFlag_1_2_4_Entity` (#527/#556) writes the frame check four times. Only then does the constant
   0 gain enough benefit to be kept in `edi`, as in the original.
+  `unlinkEntityFromTile` writes the final unlink in both arms. Tail merging folds the copies back after
+  allocation, but at allocation the extra zero store lifts the zero's benefit from 2 to 3. Below 3, `CmdPostspill`
+  takes a register that holds only a constant away again (msvc-backend.md, "A register that holds only a constant").
 - **Casts that dodge an optimisation**: `(short)_time != 0` in `updateTribeUnitAssignments` (#279) keeps a re-test
   that value numbering would otherwise fold.
+- **Commuted operands**: c2's CSE compares operand trees as written, so `translationMatrix[half + y]` next to a
+  `row = y + half` is computed again. `updateGatePassagePathLinkage` had that form; it now writes the lookup out for
+  each read with `y + half` and no longer needs it.
 - **Global instance instead of `this`**: calling through `DAT_*::ptr` or `DAT_*::instance` changes base-register choice.
 - **Removing an unused include**: `initializeOrAdvanceAttackWave` (#554) went back to 100% only because removing it
   lowered the translation unit's symbol count (14).
@@ -342,8 +349,34 @@ typedef declared above a function shifts it (`msvc-backend.md`, "The TU symbol c
 - From main's screen: `placeDefensiveStructureTile`, the gameplay and sound option sliders, and
   `DisplayMapDescriptionAndAllocatePlayersToSlots`.
 
-Nobody pads translation units to steer this, and nobody should. But it means a header-only change can move a
-"finished" function, and the status line cannot tell.
+It means a header-only change can move a "finished" function, and the status line cannot tell.
+
+**Padding the count (`cmake/unit-padding.txt`).** Where a function reaches 100% only at some symbol counts, the build
+can give it one. Each line of the manifest names a `.cpp` and a number N; the wrapper generator
+(`cmake/function-visibility-units.py`) declares N dummy typedefs right before the wrapper includes that `.cpp`, so only
+that member and the members after it in the wrapper get other symbol numbers. A `.cpp` in no group gets a wrapper of
+its own for it. The padding is never written into a source file.
+
+To find N: give the `.cpp` the line `FILE 0` (for a file in no group, so it gets its wrapper; that alone can move it:
+`LaunchSinglePlayerMapGame` drops from 100 to 99.4 in a wrapper of its own), configure, then
+`real_shift_sweep.py OUT.jsonl --unit FILE --before` sweeps the 64 shifts in the generator's own form and scores every
+function of the translation unit at each. Choose a shift in the middle of a run of good ones at which no function of the
+unit is lower than at shift 0, write it as N, and keep it only if a full build and `reccmp_report.py cmp` against a
+baseline show nothing worse anywhere. The sweep's ratio reads every global as `G`, so two loads from different globals
+in the other order score the same: where the report splits the best shifts into several listings ("code at best"),
+build one shift of each and let reccmp pick (`LobbyscreenStartButtonClick` ties at 9 and 38, and only 38 is 100.0).
+
+What it does not reach: a function whose deciding symbols are all declared before the pad (in the precompiled header,
+or by an earlier member) does not move at all, and padding before the unit's first member is then the next thing to
+sweep (it reached `MenuView_HistoricMissionIntro_DoEveryFrame`, which padding before its own .cpp did not move).
+Measured without a padding that helps: `createAnimal` gives one listing at every shift, before its .cpp or at the top of
+its wrapper, so the 96.5 that `shift_sweep.py` found on a copy compiled alone is not reachable as built;
+`processEntityDamageToUnit` and `UpdateUnitLossSpeechFeedback` give one best listing before their own .cpp and before
+their unit's first member; `drawMinimap` gives four listings, which reccmp scores 99.9 or 99.8.
+
+This is a match-driven hack like the others: N is tied to every declaration above the member, so a header edit there
+moves the best N again, and the function then drops as built until the sweep is rerun. It goes away with the rest of
+(14) once the translation units are the original's.
 
 ---
 

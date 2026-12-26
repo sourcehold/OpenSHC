@@ -10,6 +10,12 @@
 from ghidra.program.model.data import Array
 import re
 PATTERN = re.compile("[^a-zA-Z0-9_]+")
+# The first address of the runtime library's .rdata: its strings get a pointer declaration only, because a definition
+# would bring the literal into the game's objects, in front of the library's own.
+LIBRARY_RDATA = 0x005ac12c
+# "" and "fx\\" get a macro but no pointer: where the compiler has seen a pointer to such a short literal, it loads the
+# literal from memory for an inline strcpy, while the original stores it as an immediate (resolveResourceFileName).
+MACRO_ONLY = (0x005a5339, 0x005a5a2c)
 
 
 l = getCurrentProgram().getListing()
@@ -18,6 +24,10 @@ pragma_once = """#pragma once
 
 """ 
 sdump = pragma_once + '#include "OpenSHC/string-macros.hpp"\n\n'
+sdump += """// __declspec(selectany) gives each pointer a section of its own: the compiler puts the literal's address in place of the
+// pointer, and the linker drops the pointers nothing reads.
+
+"""
 mdump = pragma_once + """#define S_GM "gm\\\\"
 
 #define S_FX "fx\\\\"
@@ -42,8 +52,12 @@ while cur.getAddress() < roRange.getMaxAddress():
 			s_label = PATTERN.sub("_", cur.getLabel())
 			m_label = s_label.upper()
 			v = cur.getValue().replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "\\r").replace('"', '\\"')
-			sdump += "// 0x00" + hex(cur.getAddress().getOffset())[2:] + "\n"
-			sdump += "char const * const " + s_label + ' = ' + m_label + ';' + "\n\n"
+			if cur.getAddress().getOffset() not in MACRO_ONLY:
+				sdump += "// 0x00" + hex(cur.getAddress().getOffset())[2:] + "\n"
+				if cur.getAddress().getOffset() >= LIBRARY_RDATA:
+					sdump += "extern char const * const " + s_label + ';' + "\n\n"
+				else:
+					sdump += "extern __declspec(selectany) char const * const " + s_label + ' = ' + m_label + ';' + "\n\n"
 			mdump += "// STRING: STRONGHOLDCRUSADER 0x00" + hex(cur.getAddress().getOffset())[2:] + "\n"
 			mdump += "#define "+ m_label + ' "' + v + '"' + "\n\n"
 	except Exception as e:

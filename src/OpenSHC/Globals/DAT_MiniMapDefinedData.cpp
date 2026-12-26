@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::UI::MiniMap::MiniMapDefinedData DAT_MiniMapDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::UI::MiniMap::MiniMapDefinedData DAT_MiniMapDefinedData = {
     { 120, 110, 100, 90, 80, 70, 60, 50 }, // LuminescenceBrightnessPercent
     { 4292, 8580 }, // field_0x20
     { 3308, 6604, 3307, 6603, 2251, 4491, 3339, 6667, 4396, 8780, 2305, 4609, 4331, 8651, 5453,
@@ -32,7 +32,9 @@ OpenSHC::UI::MiniMap::MiniMapDefinedData DAT_MiniMapDefinedData = {
         19976, 39944, 19976, 39976, 21033, 42057, 22090, 44170, 22091, 44171, 22092, 44172, 22093, 44173, 23117, 46253,
         24174, 48334, 25198, 50414, 26255, 52495, 27279, 54575, 28336, 56656, 28336, 56688, 29393, 58769, 29425, 58833,
         29458, 58898, 29492, 58964 }, // OasisGrassMinimapColors
-    { { { 29526, 59030 }, { 29560, 59096 }, { 31609, 63225 } },
+    {
+        { { 29526, 59030 }, { 29560, 59096 }, { 31609, 63225 } },
+#ifndef OPENSHC_ORIGINAL_DATA_ORDER
         { { 32008, 64008 }, { 30951, 61895 }, { 29894, 59782 }, { 30951, 61895 } },
         { { 511, 991 }, { 478, 926 }, { 445, 861 }, { 478, 926 } },
         { { 32520, 65032 }, { 31463, 62919 }, { 30406, 60806 }, { 31463, 62919 } },
@@ -40,12 +42,9 @@ OpenSHC::UI::MiniMap::MiniMapDefinedData DAT_MiniMapDefinedData = {
         { { 29725, 59421 }, { 30750, 61470 }, { 29725, 59421 }, { 30750, 61470 } },
         { { 0 }, { 1057, 2113 }, { 2114, 4226 }, { 1057, 2113 } },
         { { 1023, 2047 }, { 990, 1982 }, { 957, 1917 }, { 990, 1982 } },
-        { { 992, 2016 }, { 960, 1952 }, { 928, 1888 }, { 960, 1952 } } }, // PlayerColorColors
-    { { 1024, { 10536, 21064 } }, { 2, { 10536, 21064 } }, { 268435456, { 20970, 41930 } }, { 768, { 26425, 52825 } },
-        { 4194304, { 26425, 52825 } }, { 2048, { 21140, 42260 } }, { 251658240, { 11525, 23045 } },
-        { 0, { 800, 1600 } } }, // MinimapColorByLogicBit
-    -1, // cachedKeepEnclosed
-    -1, // cachedMapOrientation
+        { { 992, 2016 }, { 960, 1952 }, { 928, 1888 }, { 960, 1952 } },
+#endif
+    }, // PlayerColorColors
 };
 
 } // namespace OpenSHC

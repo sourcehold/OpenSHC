@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::TerrainDefinedData DAT_TerrainDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Map::TerrainDefinedData DAT_TerrainDefinedData = {
     { 5, 0, 0, 0, 10, 0, 0, 0, 15 }, // padding_0x0
     { 15, 0, 3, 5, 7, 0, 22, 24, 26, 7, 21, 23, 25, 6, 7, 20, 1, 22, 3, 24, 5, 5, 47, 41, 43, 4, 5, 5, 26, 7, 7, 20, 1,
         1, 22, 3, 3 }, // field_0xc

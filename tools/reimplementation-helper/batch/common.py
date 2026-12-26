@@ -209,11 +209,8 @@ def function_body_span(text, start=0):
 
 
 def run_reccmp():
-    # --ignore-security-cookie is not cosmetic: src/OpenSHC/Globals/MSVC_SecurityCookie.hpp declares a
-    # resolver on 0x00B94220, which is the game's own __security_cookie. With the data resolvers enabled
-    # reccmp therefore names the original's prologue read through that resolver and ours as
-    # __security_cookie, and reports the pair as a mismatch although it is the same address. Every /GS
-    # function then reads 1-3 points low - six functions looked like regressions this way.
+    # --ignore-security-cookie: when the two images name __security_cookie (0x00B94220 in the original) differently,
+    # reccmp reports every /GS prologue and epilogue as a mismatch, 1-3 points per function.
     result = subprocess.run(
         ["cmd", "/c", str(RECCMP_DIR / "run.bat"), "reccmp-reccmp", "--target", "STRONGHOLDCRUSADER", "--resolve-wrapped-calls", "--ignore-security-cookie", "--quiet", "--cache", "--json", "diff.json"],
         capture_output=True, text=True, stdin=subprocess.DEVNULL)

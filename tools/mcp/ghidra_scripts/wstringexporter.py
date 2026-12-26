@@ -10,6 +10,9 @@
 from ghidra.program.model.data import Array
 import re
 PATTERN = re.compile("[^a-zA-Z0-9_]+")
+# The first address of the runtime library's .rdata: its strings get a pointer declaration only, because a definition
+# would bring the literal into the game's objects, in front of the library's own.
+LIBRARY_RDATA = 0x005ac12c
 
 
 l = getCurrentProgram().getListing()
@@ -55,7 +58,10 @@ while cur.getAddress() < roRange.getMaxAddress():
 			m_label = s_label.upper()
 			v = cur.getValue().replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "\\r").replace('"', '\\"')
 			sdump += "// 0x00" + hex(cur.getAddress().getOffset())[2:] + "\n"
-			sdump += "wchar_t const * const " + s_label + ' = ' + m_label + ';' + "\n\n"
+			if cur.getAddress().getOffset() >= LIBRARY_RDATA:
+				sdump += "extern wchar_t const * const " + s_label + ';' + "\n\n"
+			else:
+				sdump += "extern __declspec(selectany) wchar_t const * const " + s_label + ' = ' + m_label + ';' + "\n\n"
 			mdump += "// STRING: STRONGHOLDCRUSADER 0x00" + hex(cur.getAddress().getOffset())[2:] + "\n"
 			mdump += "#define "+ m_label + ' L"' + v + '"' + "\n\n"
 	except Exception as e:
