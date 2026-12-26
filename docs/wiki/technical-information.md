@@ -66,11 +66,7 @@ If CMake is installed and not in PATH, for example if installed via Visual Studi
 
 Note that any code needs to be formatted properly using the provided `clang-format` file. The way to do so it up to the developer. Many IDEs support it out of the box. Should issues occur, please note that we target clang-format 22. So if your local version or IDE seems to not produce the right format, switch to a fixed version installed on your system.
 
-If any `.cpp` or `.c` files are added to the source code, the ones outside `src/OpenSHC` should be listed in a txt file in `cmake/`:
-
-- `cmake/pklib-sources.txt` containing the source files for compiling the pklib dependency.
-
-Every `.cpp` file under `src/OpenSHC` is compiled without being listed.
+Every `.cpp` file under `src/OpenSHC` is compiled without being listed. The pklib dependency is not compiled: the build links the prebuilt `dependencies/recreated/lib/pklib.lib` (see `dependencies/recreated/README.md`).
 
 You can also create a local only `cmake/openshc-sources.txt.local` file, which will be used instead of all of `src/OpenSHC` if it exists, to allow faster tests.
 Extending this files name in any way, like `openshc-sources.txt.local.bak`, will prevent it from being used, but it is still ignored by git. This allows to keep small local file lists.
@@ -83,5 +79,7 @@ The file `build.bat` exists for convenience. If you want more control, you can s
 
 Build using `cmake --build --preset RelWithDebInfo --target OpenSHC.dll` will create the dll in `build-RelWithDebInfo/DLL`.
 Build using `cmake --build --preset RelWithDebInfo --target OpenSHC.exe` will create the exe in `build-RelWithDebInfo/EXE`.
+Build using `cmake --build --preset Original --target OpenSHC.exe` will create an exe in `build-Original/EXE` without debug information and without the changes for current Windows. It is linked like the original, so its data lies at the original's addresses. When `_original/Stronghold Crusader.exe` is there, it also has all of the original's resources, including the icons. Every function then has the original's machine code. The imports are in the original's order too ([how](import-order.md)). All sections are byte for byte the original's. Only the file's header differs: the build date, the checksum, and the linker's list of the tools that made the objects, which counts the original's source files.
+Build using `cmake --build --preset Original --target OpenSHC.exe.identical` will also write `build-Original/EXE/OpenSHC.identical.exe`, which is byte for byte the original executable. It is the same exe, but with the build date, tool list and checksum of the original in its header, so the header describes the original's build and not ours. This needs `_original/Stronghold Crusader.exe` and fails when the result is not identical.
 Build using `cmake --build --preset RelWithDebInfo --target OpenSHC.dll.deploy` will prepare the modules folder in the UCP setup of the bound SHC.
 Build using `cmake --build --preset RelWithDebInfo --target OpenSHC.exe.runnable` will prepare the runtime folder of the exe to make it runnable.
