@@ -7,8 +7,9 @@
 
 // Defines the ConnectAndPathLinkageInfoTextDisplayElement instance. Its dynamic initializer (0x0059C440) is generated
 // by the compiler from this definition.
-OpenSHC::UI::DisplayElement OpenSHC::ConnectAndPathLinkageInfoTextDisplayElement((OpenSHC::DE::SHCDE::eOnScreenText)2,
-    630, 9, 0, &OpenSHC::UI::MenuViews::InGamePanel::RenderConnectAndPathLinkageInfoTextDisplayElement,
+__declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::ConnectAndPathLinkageInfoTextDisplayElement(
+    (OpenSHC::DE::SHCDE::eOnScreenText)2, 630, 9, 0,
+    &OpenSHC::UI::MenuViews::InGamePanel::RenderConnectAndPathLinkageInfoTextDisplayElement,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)9);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C440
