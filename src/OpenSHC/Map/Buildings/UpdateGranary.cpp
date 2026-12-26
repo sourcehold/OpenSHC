@@ -27,7 +27,7 @@ namespace Map {
     // (`[eax*4 + array]`). With the short owner field written twice in the condition, the compiler shares the
     // multiplied index instead (`add eax, eax` twice).
     // Same test as GameSynchronyState::isAIPlayer; calling that one here gives 380 instructions and other registers.
-    static inline bool isComputerPlayer(int playerID)
+    inline static bool isComputerPlayer(int playerID)
     {
         return DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
             && DAT_GameSynchronyState.currentAIArray[playerID] != 0;
@@ -64,13 +64,15 @@ namespace Map {
                 if (DAT_GameSynchronyState.currentPlayerSlotID > 4) {
                     DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
                     DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD]
+                        += 1;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                     resourceGiven = TRUE;
                 } else {
                     DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
                     DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD]
+                        += 1;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                     resourceGiven = TRUE;
                 }

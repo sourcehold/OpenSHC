@@ -259,8 +259,8 @@ namespace Text {
                         textMemIndex += 2;
                         if (positionToken != Enums::HTPPT_HERE && !interactionModeUnk) {
                             ++this->imageHotspotCount;
-                            // Match-driven: two tests that fall away (three identical arms); the read of lineEndY gives it
-                            // one more stack slot reference (only the first test counts), see the end case below
+                            // Match-driven: two tests that fall away (three identical arms); the read of lineEndY gives
+                            // it one more stack slot reference (only the first test counts), see the end case below
                             if (lineEndY > 12345678) {
                                 DAT_TextManagerObject.helpTextLinkActive = FALSE;
                             } else if (hotspotStepCountUnk > 87654321) {

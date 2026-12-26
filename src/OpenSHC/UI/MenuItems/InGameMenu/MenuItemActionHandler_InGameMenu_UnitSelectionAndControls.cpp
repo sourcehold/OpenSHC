@@ -1974,24 +1974,23 @@ namespace UI {
                                         }
                                         if (DAT_TileMapState.pendingUnitCommand == 1) {
                                             commandType = (Map::Units::UnitInstructionType)36;
-                                        buildingCommand:
-                                            {
-                                                int const buildingID
-                                                    = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
-                                                DAT_UnitsState.queueDisbandAndAttackCommand4Params(
-                                                    DAT_TribesState.DAT_CurrentTribeID, commandType, buildingID,
-                                                    DAT_BuildingsState.buildings[buildingID].uid);
-                                                if (buildingID
-                                                    && DAT_BuildingsState.buildings[buildingID].buildingType
-                                                        == Map::Buildings::BT_PITCHDITCH) {
-                                                    DAT_TribesState.playArcherCommandSpeech(
-                                                        DAT_TribesState.DAT_CurrentTribeID);
-                                                } else {
-                                                    DAT_TribesState.playAttackCommandFeedback(
-                                                        DAT_TribesState.DAT_CurrentTribeID);
-                                                }
-                                                break;
+                                        buildingCommand: {
+                                            int const buildingID
+                                                = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
+                                            DAT_UnitsState.queueDisbandAndAttackCommand4Params(
+                                                DAT_TribesState.DAT_CurrentTribeID, commandType, buildingID,
+                                                DAT_BuildingsState.buildings[buildingID].uid);
+                                            if (buildingID
+                                                && DAT_BuildingsState.buildings[buildingID].buildingType
+                                                    == Map::Buildings::BT_PITCHDITCH) {
+                                                DAT_TribesState.playArcherCommandSpeech(
+                                                    DAT_TribesState.DAT_CurrentTribeID);
+                                            } else {
+                                                DAT_TribesState.playAttackCommandFeedback(
+                                                    DAT_TribesState.DAT_CurrentTribeID);
                                             }
+                                            break;
+                                        }
                                         }
                                         DAT_UnitsState.unitControlMode = DAT_UnitsState.pendingUnitControlMode;
                                         DAT_UnitsState.giveMoveCommand(DAT_TribesState.DAT_CurrentTribeID,

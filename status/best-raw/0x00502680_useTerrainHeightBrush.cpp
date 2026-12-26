@@ -1,6 +1,7 @@
 // Best raw score kept for SHC_3BB0A8C1_0x00502680 useTerrainHeightBrush: 76.4% (reccmp, build of bd2a5b215e),
-// source as of d4d9ea5b62 (src/OpenSHC/Map/TileMapState/useTerrainHeightBrush.cpp). Replaced in the commit that added this
-// file by the zero-test-first scale ratio (raw 76.2, kind 0.770 -> 0.638, delta 7 -> 4). Not built: see status/best-raw/README.md.
+// source as of d4d9ea5b62 (src/OpenSHC/Map/TileMapState/useTerrainHeightBrush.cpp). Replaced in the commit that added
+// this file by the zero-test-first scale ratio (raw 76.2, kind 0.770 -> 0.638, delta 7 -> 4). Not built: see
+// status/best-raw/README.md.
 
 #include "../TileMapState.func.hpp"
 

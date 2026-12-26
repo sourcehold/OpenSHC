@@ -21,8 +21,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041EDA0
     void Buildings::UpdateTower4()
     {
-        DAT_GameState.addBuildingInRegistry(
-            DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 2;
@@ -50,13 +49,11 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress = 0;
             DAT_BuildingsState.computeBuildingEntranceFlagsForOrientations(DAT_CurrentBuildingID);
         }
-        if (DAT_BuildingsState.hasBuildingExitFlagForOrientation(DAT_CurrentBuildingID)
-            != 0) {
+        if (DAT_BuildingsState.hasBuildingExitFlagForOrientation(DAT_CurrentBuildingID) != 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = 81;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
         }
-        if (DAT_BuildingsState.hasBuildingEntranceFlagForOrientation(DAT_CurrentBuildingID)
-            != 0) {
+        if (DAT_BuildingsState.hasBuildingEntranceFlagForOrientation(DAT_CurrentBuildingID) != 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 90;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
         }
@@ -70,12 +67,8 @@ namespace Map {
         if (cracks != 0) {
             // The compiler turns this into a countdown with two running values (seed and seed >> 8)
             for (int i = 0; i < cracks; ++i) {
-                damage[((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed >> 8)
-                           + i)
-                    & 7]
-                    = ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed + i)
-                          & 0xf)
-                    + 1;
+                damage[((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed >> 8) + i) & 7]
+                    = ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed + i) & 0xf) + 1;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage5 = damage[0];
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage6 = damage[1];
@@ -91,13 +84,11 @@ namespace Map {
             // Mark the tiles listed for the current map orientation, clear the rest
             do {
                 DAT_TileMapState.getBuildingSizeIndexMappingData(i, 6);
-                int const tile
-                    = DAT_ViewportRenderState
-                          .translationMatrix[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y
-                              + DAT_TileMapState.buildingY]
-                          .addXgetTile
-                    + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x
-                    + DAT_TileMapState.buildingX;
+                int const tile = DAT_ViewportRenderState
+                                     .translationMatrix[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y
+                                         + DAT_TileMapState.buildingY]
+                                     .addXgetTile
+                    + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + DAT_TileMapState.buildingX;
                 // 0x10 is MD_BATCHED_SPRITES; MiscDisplay.hpp for its name moves UpdateCatapultBuilding, a later member
                 // of this unit: 100% -> 99.6%
                 DAT_TileMapState.MiscDisplayLayer[tile] &= ~0x10;
@@ -123,13 +114,10 @@ namespace Map {
                     DAT_TileMapState.getBuildingSizeIndexMappingData(i, 6);
                     if (DAT_TileMapState
                             .UnitLayer[DAT_ViewportRenderState
-                                           .translationMatrix[DAT_BuildingsState
-                                                                  .buildings[DAT_CurrentBuildingID]
-                                                                  .y
+                                           .translationMatrix[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y
                                                + DAT_TileMapState.buildingY]
                                            .addXgetTile
-                                + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x
-                                + DAT_TileMapState.buildingX]
+                                + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + DAT_TileMapState.buildingX]
                         != 0) {
                         unitsOnTop = TRUE;
                         break;

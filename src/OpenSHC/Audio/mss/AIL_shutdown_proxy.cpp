@@ -12,6 +12,7 @@ namespace Audio {
 #define NOPS_4 __asm nop __asm nop __asm nop __asm nop
         // naked: the original's object was built by Visual C++ 6, which fills a function up to 16 bytes with nops; the
         // runtime's code follows right behind them
+        // clang-format off
         // FUNCTION: STRONGHOLDCRUSADER 0x0057E170
         __declspec(naked) void AIL_shutdown_proxy()
         {
@@ -21,6 +22,7 @@ namespace Audio {
             __asm nop
             __asm nop
         }
+        // clang-format on
 #undef NOPS_4
 #else
         void AIL_shutdown_proxy() { AIL_shutdown(); }

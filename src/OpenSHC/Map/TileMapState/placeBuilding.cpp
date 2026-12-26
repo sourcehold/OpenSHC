@@ -246,12 +246,12 @@ namespace Map {
             this->placeBarracks(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_ENGINEERSGUILD:
-            this->placeEngineersguild(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation,
-                averageHeight);
+            this->placeEngineersguild(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_TUNNELERSGUILD:
-            this->placeTunnelersguild(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation,
-                averageHeight);
+            this->placeTunnelersguild(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_OILSMELTER:
             this->placeOilsmelter(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
@@ -271,12 +271,12 @@ namespace Map {
             this->placeTower(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
-            this->placeGatehouseLarge(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation,
-                averageHeight);
+            this->placeGatehouseLarge(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
-            this->placeGatehouseSmall(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation,
-                averageHeight);
+            this->placeGatehouseSmall(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_DRAWBRIDGE:
             this->placeDrawbridge(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
@@ -296,12 +296,12 @@ namespace Map {
             pitchDitchID = this->placePitchDitch(playerID, x, y);
             break;
         case OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED:
-            this->placeSiegetowerPlaced(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation,
-                averageHeight);
+            this->placeSiegetowerPlaced(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         default:
-            this->placeWorkshopOrHovel(playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation,
-                averageHeight);
+            this->placeWorkshopOrHovel(
+                playerID, x, y, (BuildingType)cbt, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_WOODGATE1:
             break;

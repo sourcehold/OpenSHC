@@ -52,7 +52,7 @@ namespace Game {
         int playerID = 1;
         int* foodClockSpeed = &this->playerDataArray[1].foodClockSpeed;
         for (; playerID < countof(this->playerDataArray);
-             ++playerID, foodClockSpeed += sizeof(Player::PlayerData) / sizeof(int)) {
+            ++playerID, foodClockSpeed += sizeof(Player::PlayerData) / sizeof(int)) {
             if (PLAYER.buildingEntryInfos[Player::Enums::BEIE_KEEP].id <= 0
                 || PLAYER.buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
                 continue;
@@ -79,24 +79,20 @@ namespace Game {
                 break;
             case Player::Enums::RSE_EXTRA_RATIONS:
                 PLAYER.foodClockSpeed
-                    = (PLAYER.foodClockSpeed * FDC_EXTRA_RATIONS_NUMERATOR)
-                    / FDC_EXTRA_RATIONS_DENOMINATOR;
+                    = (PLAYER.foodClockSpeed * FDC_EXTRA_RATIONS_NUMERATOR) / FDC_EXTRA_RATIONS_DENOMINATOR;
                 break;
             case Player::Enums::RSE_DOUBLE_RATIONS:
                 PLAYER.foodClockSpeed *= FDC_DOUBLE_RATIONS_MULTIPLIER;
             }
             if (PLAYER.foodClockSpeed != 0) {
-                PLAYER.foodStorageLevel
-                    = ((FDC_CLOCK_PER_FOOD_ITEM / PLAYER.foodClockSpeed)
-                          * PLAYER.totalFood)
+                PLAYER.foodStorageLevel = ((FDC_CLOCK_PER_FOOD_ITEM / PLAYER.foodClockSpeed) * PLAYER.totalFood)
                     / FDC_TICKS_PER_STORAGE_LEVEL;
             }
             if (DAT_GameState.mapAndTime.monthChanged != 0) {
                 // the food storage level (the stock in storage level steps), kept as a short like the two stored
                 // levels; the warnings below fire when it drops to 1 or 0 and differs from two months ago
                 short const leftover = PLAYER.foodStorageLevel;
-                PLAYER.foodStorageLevelLastLastMonth
-                    = PLAYER.foodStorageLevelLastMonth;
+                PLAYER.foodStorageLevelLastLastMonth = PLAYER.foodStorageLevelLastMonth;
                 PLAYER.foodStorageLevelLastMonth = leftover;
                 if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                     && DAT_GameState.mapAndTime.singlePlayerHasKeepAndGranary != FALSE) {
@@ -128,30 +124,25 @@ namespace Game {
             // one food item is eaten each time the food clock passes FDC_CLOCK_PER_FOOD_ITEM
             if (PLAYER.foodClock > FDC_CLOCK_PER_FOOD_ITEM) {
                 PLAYER.foodClock = 0;
-                PLAYER.foodTypesCurrentlyEaten
-                    = PLAYER.foodTypesInStock;
+                PLAYER.foodTypesCurrentlyEaten = PLAYER.foodTypesInStock;
                 for (;;) {
                     ++PLAYER.foodTypeToBeEatenNext;
                     if (PLAYER.foodTypeToBeEatenNext > Resources::FTE_APPLE) {
                         PLAYER.foodTypeToBeEatenNext = Resources::FTE_BREAD;
                     }
-                    if (PLAYER.foodTypeToBeEatenNext == Resources::FTE_BREAD
-                        && PLAYER.breadCount > 0) {
+                    if (PLAYER.foodTypeToBeEatenNext == Resources::FTE_BREAD && PLAYER.breadCount > 0) {
                         DAT_BuildingsState.processResourceLoss(playerID, Resources::RT_BREAD, 1, 0);
                         break;
                     }
-                    if (PLAYER.foodTypeToBeEatenNext == Resources::FTE_CHEESE
-                        && PLAYER.cheeseCount > 0) {
+                    if (PLAYER.foodTypeToBeEatenNext == Resources::FTE_CHEESE && PLAYER.cheeseCount > 0) {
                         DAT_BuildingsState.processResourceLoss(playerID, Resources::RT_CHEESE, 1, 0);
                         break;
                     }
-                    if (PLAYER.foodTypeToBeEatenNext == Resources::FTE_MEAT
-                        && PLAYER.meatCount > 0) {
+                    if (PLAYER.foodTypeToBeEatenNext == Resources::FTE_MEAT && PLAYER.meatCount > 0) {
                         DAT_BuildingsState.processResourceLoss(playerID, Resources::RT_MEAT, 1, 0);
                         break;
                     }
-                    if (PLAYER.foodTypeToBeEatenNext == Resources::FTE_APPLE
-                        && PLAYER.appleCount > 0) {
+                    if (PLAYER.foodTypeToBeEatenNext == Resources::FTE_APPLE && PLAYER.appleCount > 0) {
                         DAT_BuildingsState.processResourceLoss(playerID, Resources::RT_APPLE, 1, 0);
                         break;
                     }

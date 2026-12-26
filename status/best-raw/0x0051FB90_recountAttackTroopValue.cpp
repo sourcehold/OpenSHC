@@ -1,6 +1,7 @@
 // Best raw score kept for SHC_3BB0A8C1_0x0051FB90 recountAttackTroopValue: 96.7% (reccmp f4a5d223),
-// source as of d0b2735bbd (src/OpenSHC/Map/Units/TroopValueState/recountAttackTroopValue.cpp). Replaced on work/match103h by the structurally closer
-// fill-first / in-memory-increment form (raw 81.1, kind 0.9667 -> 1.0000, delta 0 -> 0). Not built: see status/best-raw/README.md.
+// source as of d0b2735bbd (src/OpenSHC/Map/Units/TroopValueState/recountAttackTroopValue.cpp). Replaced on
+// work/match103h by the structurally closer fill-first / in-memory-increment form (raw 81.1, kind 0.9667 -> 1.0000,
+// delta 0 -> 0). Not built: see status/best-raw/README.md.
 
 #include "../TroopValueState.func.hpp"
 

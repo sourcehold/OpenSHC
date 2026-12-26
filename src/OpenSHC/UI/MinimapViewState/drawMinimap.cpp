@@ -94,7 +94,8 @@ namespace UI {
                 this->setMapPropertyDependingOnMapSize(this->refreshProgressPercent, 2);
                 DAT_TileMapState.collectCliffEdgeTilesForClimbData();
                 // Match-driven: two tests that fall away (three identical arms), here and at `start = 0` below; the
-                // extra candidates renumber the re-split parameter pieces, which orders their reloads in the pixel loops
+                // extra candidates renumber the re-split parameter pieces, which orders their reloads in the pixel
+                // loops
                 if (height > 12345678) {
                     this->refreshProgressPercent += 2;
                 } else if (height > 87654321) {

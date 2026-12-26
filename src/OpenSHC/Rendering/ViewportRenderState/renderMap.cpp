@@ -104,9 +104,9 @@ namespace Rendering {
     using OpenSHC::UI::Enums::MenuModalType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // Match-driven: with a constant of this file the operands of the hit point bars' additions keep the original's order
-    // (they turn around with the literal itself, and with a pointer of string-literals.hpp). The compiler keeps the
-    // unused constant; it goes where _bad_alloc_Message does (pch.h) and moves nothing.
+    // Match-driven: with a constant of this file the operands of the hit point bars' additions keep the original's
+    // order (they turn around with the literal itself, and with a pointer of string-literals.hpp). The compiler keeps
+    // the unused constant; it goes where _bad_alloc_Message does (pch.h) and moves nothing.
     __declspec(allocate(UNUSED_CONSTANTS_SECTION)) static char const* const braceClose = S_BRACE_CLOSE_005A2778;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8CF0
@@ -2553,8 +2553,8 @@ namespace Rendering {
                 iconX += 32;
                 DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // "("
-                DAT_TextManagerObject.renderInGameTextWithShadow(braceClose, iconX, iconY,
-                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
+                DAT_TextManagerObject.renderInGameTextWithShadow(
+                    braceClose, iconX, iconY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                     DAT_TextManagerObject.renderNumberWithShadow(
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -2578,8 +2578,8 @@ namespace Rendering {
                 iconY += 3;
                 DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // "("
-                DAT_TextManagerObject.renderInGameTextWithShadow(braceClose, iconX, iconY,
-                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
+                DAT_TextManagerObject.renderInGameTextWithShadow(
+                    braceClose, iconX, iconY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberWithShadow(
                     (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .currentResources[OpenSHC::Game::Resources::RT_WOOD]

@@ -1,8 +1,8 @@
 // Defines every global of src/OpenSHC/Globals that is not built with constructor arguments in Global/Init.
 // Each header declares its global and carries its GLOBAL marker. __declspec(selectany) gives each global a section of
 // its own, which the linker places in the original's address order (cmake/data-order.txt).
-// The compiler aligns a large object at 8; __declspec(align(N)) gives the original's alignment where that differs: 4 for
-// data the original holds as several smaller globals, 8 for the first global of a translation unit. The UNK_Unused_
+// The compiler aligns a large object at 8; __declspec(align(N)) gives the original's alignment where that differs: 4
+// for data the original holds as several smaller globals, 8 for the first global of a translation unit. The UNK_Unused_
 // arrays are memory between two globals that the original never refers to.
 
 #include "OpenSHC/Globals/BOOLEnum_00b98404.hpp"
@@ -455,6 +455,7 @@
 #include "OpenSHC/Globals/PTR_00ab9168.hpp"
 #include "OpenSHC/Globals/PTR_00b333a8.hpp"
 #include "OpenSHC/Globals/PTR_00b37cb8.hpp"
+#include "OpenSHC/Globals/PTR_00b38688.hpp"
 #include "OpenSHC/Globals/PTR_00b38b78.hpp"
 #include "OpenSHC/Globals/PTR_00b39074.hpp"
 #include "OpenSHC/Globals/PTR_00b39078.hpp"
@@ -467,7 +468,6 @@
 #include "OpenSHC/Globals/PTR_00b44218.hpp"
 #include "OpenSHC/Globals/PTR_00b46120.hpp"
 #include "OpenSHC/Globals/PTR_00b47e10.hpp"
-#include "OpenSHC/Globals/PTR_00b38688.hpp"
 #include "OpenSHC/Globals/PTR_00b48ee0.hpp"
 #include "OpenSHC/Globals/PTR_00b48f50.hpp"
 #include "OpenSHC/Globals/PTR_00b4c700.hpp"
@@ -616,9 +616,8 @@ __declspec(selectany) ushort DAT_MiniMapPlayerColorColorsFrom1[8][4][2]
           { { 1023, 2047 }, { 990, 1982 }, { 957, 1917 }, { 990, 1982 } },
           { { 992, 2016 }, { 960, 1952 }, { 928, 1888 }, { 960, 1952 } } };
 __declspec(selectany) MapColorRelatedStructure1 DAT_MiniMapColorByLogicBit[8] = { { 1024, { 10536, 21064 } },
-    { 2, { 10536, 21064 } }, { 268435456, { 20970, 41930 } }, { 768, { 26425, 52825 } },
-    { 4194304, { 26425, 52825 } }, { 2048, { 21140, 42260 } }, { 251658240, { 11525, 23045 } },
-    { 0, { 800, 1600 } } };
+    { 2, { 10536, 21064 } }, { 268435456, { 20970, 41930 } }, { 768, { 26425, 52825 } }, { 4194304, { 26425, 52825 } },
+    { 2048, { 21140, 42260 } }, { 251658240, { 11525, 23045 } }, { 0, { 800, 1600 } } };
 __declspec(selectany) int INT_MiniMapCachedKeepEnclosed = -1;
 __declspec(selectany) int INT_MiniMapCachedMapOrientation = -1;
 __declspec(selectany) __declspec(align(8)) pointer PTR_00b39628 = (pointer) "bad allocation";
