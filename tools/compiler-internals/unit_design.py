@@ -33,7 +33,7 @@ funcs.sort(key=lambda f: f['a'])
 # code and the linker keeps that copy, so their address says nothing about their unit, and a call to one is neither
 # unit-mate nor boundary evidence. Known so far: the five functions the image starts with (their bodies are inlined
 # in 13-21 units) and the getter in front of the Buildings unit (main, PR #536). See translation-units-design.md.
-HEADER = {0x401000, 0x401040, 0x401060, 0x401090, 0x4010B0, 0x409330}
+HEADER = {0x401000, 0x401040, 0x401060, 0x401090, 0x4010B0, 0x4092C0, 0x409330}
 hdr_names = {f['a']: f['name'] for f in funcs if f['a'] in HEADER}
 funcs = [f for f in funcs if f['a'] not in HEADER]
 header_funcs = sorted(HEADER)

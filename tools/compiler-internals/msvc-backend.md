@@ -370,6 +370,29 @@ instruction, gated only on `_preSched` for the pre-pass - but `@PogoCreateFinalO
 final block order is profile-driven in PGO builds, which is a scheduling difference no source
 change can reach.
 
+## Compiler switches: none brings the code closer, and there is no processor switch
+
+Measured with `QD_NOPCH=1 QD_FLAGS=<switch> quick_diff.py FILE -q` over 45 standalone functions below 100 and
+40 at 100 (`QD_NOPCH` matters: with the precompiled header in use the compiler ignores optimisation switches
+that differ from the header's, warning C4653, and every row comes out equal to the build).
+
+* **No processor tuning exists in this compiler.** `/G5`, `/G6`, `/G7`, `/GB` and `/favor` are rejected as
+  unknown options (D9002) by cl 14.00; it has one built-in "blended" model. That model is what the original
+  shows: `add r, 1` / `sub r, 1` in place of `inc` / `dec`, and a scheduler with a 10-cycle `imul`. The
+  Pentium 4 on the box is a hardware requirement, not a build setting.
+* **`/arch:SSE`, `/arch:SSE2`:** accepted, 7 functions worse, none better. The original contains no SSE
+  instruction at all.
+* **`/O1`, `/Os`:** 83 of 84 worse (average of the 100% group 0.99 -> 0.53). **`/Oy-`:** 78 worse.
+* **`/Ot`, `/Ox`, `/Ob2`, `/GF`, `/Gy`, `/GA`, `/GR-`, `/fp:fast`, `/fp:strict`:** no function changes (they
+  are implied by `/O2`, or these functions have nothing they act on; `/Ob2` only differs where a callee's body
+  is visible, which is the unit question, not a per-file one).
+* **`/Oi-`:** 10 worse (the inline `memcpy` / `strlen` forms are the original's), 1 marginally better.
+  **`/GS-`:** 5 worse (the original has the security cookie). **`/Ob0`:** 1 worse. **`/QIfist`:** 2 worse, 1
+  marginally better.
+
+So the build's `/O2 /Ob1` with the defaults is the original's setting for everything a per-file switch can
+reach; what is left is not a flag.
+
 ## The resolver switches change the score but not the code
 
 Both resolver switches are **off** in a fresh checkout - 829 `MACRO_STRUCT_RESOLVER(..., false, ...)`
@@ -1580,6 +1603,180 @@ assigns the local before use (C4701 stays quiet). The section above found that n
 same value moves the allocator; an initial value is a different handle, because it changes which
 candidates there are. So far this is one function.
 
+### How a constant becomes a register candidate, and where its "webs" come from
+
+Traced on the siege-workshop trio (`UpdateShieldBuilding` and its two copies), where the original keeps 0 in `ebx`
+across the worker loop and spills the loop counter `i`, and ours gives `ebx` to `i` and writes the zeros as
+immediates. The chain in c2.dll:
+
+1. **`Globregs`** (`0x10b563f0`) calls **`CmdIdentifyImmedCandidates`** (`0x10c26030`) before it enumerates the
+   symbols. That walks every instruction and, for each immediate source operand that `CmdCanEnregImmed`
+   (`0x10c23fb0`) accepts (operand kinds 7, and 3/4; never in instruction kinds `0x0f`/`0x12`), calls
+   **`GrgRewriteImmedAsReg`** (`0x10b56700`).
+2. `GrgRewriteImmedAsReg` hashes the constant (`GrgImmedTupleHash`, `0x10b5c050`, 64 buckets of
+   `_ImmedHashTable`) and looks for a symbol with the **same value (`+0x18`) and operand kind**. The operand
+   *size* is not part of the match. A miss creates a symbol of kind `0x0d` (byte `+0x04`; type `+0x10` = `0x1004`) with one
+   globreg record (`GrgNewGlobreg`, kept at `[sym+0x34]+0x0c`). Either way the operand is replaced by a use of
+   that symbol, through `_DummyGlobreg`, carrying the operand's own size. So **every use of the constant 0 in the
+   function shares one symbol**: byte, word and dword stores, compares and pushes alike.
+3. **`ComputeLifetimes`** (`0x10b59a20`) gives named symbols one lifetime per reaching definition (`NewLifetime`,
+   `0x10b5a8f0`). A kind-`0x0d` symbol gets **no lifetimes**. Its uses are only counted (`[sym+0x34]+0x14`) and
+   all pointed at the single globreg. `CreateGlobregs` frees the records whose count is below 1.
+4. The result is **one `Color` candidate per distinct constant, spanning the whole function**. A probe that prints
+   the constant next to each candidate (`poi(poi(sym+0x28)+0x18)` for kind `0x0d`) shows, for `UpdateShieldBuilding`
+   after `Spillcosts`:
+
+   ```
+   num 1   V=0    refs 15  key  94  benefit 9   byte use (f4 0x8d02)
+   num 4   V=1    refs 10  key -34  benefit 4   byte use
+   num d/e V=0x20/0xfe      key  42             byte use
+   num 2/3/6/11/10  V=3/-1/2/5/0x10   negative keys
+   i                refs  5  key 258  benefit 20
+   ```
+
+   So no source spelling can make two zero candidates: `short const zero`, chained stores, an enum-cast 0 and
+   `= 0` all produce the same value, and therefore the same symbol.
+5. **A byte-sized use constrains the whole candidate.** `CmdSetConstraints` (called from `OrderGlobregs`) narrows
+   a constant that has a byte use (here `cmp byte ptr [..], bl` on `nof_tribes`, or `mov byte ptr [..], 0x20`) to
+   byte-capable registers. Live across calls, that leaves `ebx` alone (`L` mask `0x10`; f4 `0x8d02` -> `0x28c02`).
+   That is also where the `PIN` charges on `ebx` come from (`benefit x 100` per constrained constant: 1500 = 0, 1,
+   0x20 and 0xfe together, and up to 5900 inside the loop).
+6. **The "several webs" exist only after the first colouring round.** Candidates are served in key order and
+   `ChoosePhysReg` never refuses: it takes the cheapest *legal* register, whatever the cost. With `esi`, `edi` and
+   `ebp` already gone to higher keys, `i` (258) takes `ebx` at cost 4500, and the zero (94, `ebx` only) is left
+   uncolourable. The re-split round (`color_probe` stages 7/8: `InsertAdditionalSplits` `0x10b15d50`,
+   `RewriteSplitGlobregs` `0x10b12d20`) then cuts the zero candidate into pieces at split points:
+   - one piece of 2 refs inside the loop (key 48, gets `eax`: our `xor eax, eax` after the height temp);
+   - one piece of 8 refs from the entry (key -9, gets `ebx` where `i` is not live);
+   - the rest are pieces that `SpillObvious` turns back into immediate operands (`SUBST`).
+
+   Split points themselves come from `InitialSplitPoints` (`0x10b0ded0`), which counts the register demand at
+   each instruction and calls `ColMakeSplitPoint` where it reaches the available count (and `SpillPseudo` for any
+   excess).
+7. **So the lever is the first-round order, not the pieces.** The whole-function zero must outrank the competing
+   local before colouring starts: 94 against 258 here. `+0x0c` behaves as a per-region balance, so it falls as a
+   candidate's live range grows into regions where it is not used. Measured: `int i = 0;` at the top of the
+   function with `for (; i < ...)` lowered `i` from 258 to 223 and left the zero at 94. That is not enough, and the
+   function got worse elsewhere (quick_diff 0.8194 -> 0.8093).
+
+   `i` shared with the second loop, `i` declared at the top but assigned in the `for`, swapping the in-loop zero
+   stores, and a `short const zero` local were all byte-identical. The original's form must give the zero more
+   weighted uses, or `i` a much longer or emptier range, than any of these.
+
+Two takeaways for other functions:
+
+- A constant's register depends on **all** of its uses in the function, including byte uses far from the
+  mismatch. One byte use of 0 is enough to pin the whole constant to `ebx` across calls.
+- The constant pieces that `reg_scores.py` lists as `(temp) #0` are what is left of a candidate that lost the
+  first round. Their keys explain nothing about why it lost.
+
+Probe: `color_probe.py FILE --name FUNC` prints `V=<constant>` on the `G` line of each constant's candidate.
+
+#### What moves the zero's key: measured
+
+Measured with `color_probe` at stage 4 (after `Spillcosts`) on `UpdateShieldBuilding`. Each variant changes
+only the listed statements. The extra stores change behaviour, so they are probes, not fixes:
+
+| variant | zero refs | zero benefit (`c40`) | zero key | `i` key |
+| --- | --- | --- | --- | --- |
+| committed | 15 | 9 | 94 | 258 |
+| two in-loop `= 0` stores removed | 13 | 5 | **10** | 258 |
+| two in-loop `= 0` stores added | 17 | 13 | **178** | 258 |
+| the one `= 0` store after the loop removed | 14 | 8 | 92 | 258 |
+| two `= 0` stores added after the loop | 17 | 11 | 101 | 258 |
+| `(char)` compare on `nof_tribes` written `(int)` | 15 | 9 | 94 | 258 |
+
+The rule:
+
+- **A literal-0 use inside the loop is worth about 42 key units. A use outside any loop is worth 1-4.**
+  The benefit grows by 2 per in-loop use and by 1 per use outside, so the key is the loop-weighted
+  reference count. It is the same weighting the named locals get (`i`, five in-loop references, 258).
+  To outrank `i` the zero needs about four more in-loop uses than ours has. No spelling of the existing
+  ones provides that, because they are all one symbol.
+- **The zero's key does not depend on the competitor.** In every row `i` stays at 258, and the other
+  constants (`V=1` at -34) stay put as well. The two keys move independently, so a lever has to raise one
+  or lower the other on its own uses.
+- **Removing one byte use changes nothing** while another byte use remains: the `f4` flags stay `8d02` and
+  the key stays the same. The byte constraint sets the legal set (`ebx` only, across calls). It does not
+  change the key.
+
+The same probe on `UpdateCow` (no loops) found a second lever, one that applies to the *other* constants.
+There the zero (`V=0`, 44 refs, key -10) wins `ebx` in round 1, where the original loses it. The original's
+`ebx` later holds -1 (`or ebx, -1`, `add [..], ebx` for each `-= 1`). It also stores the byte field
+`engineerManningSiegeStateRef_checkType = 255` as `mov byte ptr [..], bl`, which means its byte store
+used the **-1 constant**, not 255: `GrgRewriteImmedAsReg` matches on value, and the value of an
+unsigned-byte 255 is `0xff` (its own candidate, `V=ff`), not `0xffffffff`. Written
+`(char&)field = -1`, the store joins the -1 candidate (`V=ffffffff`: refs 4 -> 5, `f4` `d02` -> `8d02`,
+key -32 -> -35). That reproduces the original's constant sharing. The field is also read as `(char)` in
+the same function, so the original declared it signed. It is not enough on its own, though: -1 at -35
+still ranks below the zero at -10, and the function measured worse (kind 0.9580 -> 0.9529), so it is not
+committed. When a byte store of `0xff` / `0xfe` in the original uses a register that also holds -1 / -2,
+check the field's signedness first.
+
+#### A register that holds only a constant: `CmdPostspill` needs a benefit of 3
+
+Winning a register in `Color` is not the end of it for a constant. A constant can get a register in the first
+round even with a negative key: `ChoosePhysReg` never refuses, so a free register is enough. The pass that
+then takes it away again comes *after* global allocation.
+
+`dop2_CodegenUpdate` (`0x10c07400`, the phase right after `dop2_GlobalRegAlloc`) calls
+`RegSimpleAssignBody` (`0x10bda210`), and that calls **`CmdPostspill`** (`0x10c25a90`):
+
+```
+for each reg in _IntRegOrder:
+    if (_RegSym[reg] + 0x38) < 3:        // dword at 0x10d09fa8 + reg * 0x60
+        SpillReg(reg); _RegUsed[reg] = 0
+```
+
+At its entry the `+0x38` counter is `0x1000000` for every register that holds an ordinary variable. For a
+register that holds only a constant's candidate, it is that constant's **benefit** (`c40` in `color_probe`).
+Below 3 the register is spilled: the constant's uses go back to immediates, compares against 0 become
+`test r, r`, and a later peephole stores a register already known to hold the value instead of the immediate.
+
+Measured on `unlinkEntityFromTile` (0x00401460). `tuple_dump.py --at update` still shows `mov ebp, 0`,
+`cmp edx, ebp` and `mov word ptr [..], bp`; one phase later the stream has no ebp left. A probe at
+`CmdPostspill` (`color_probe.py FILE --name F --postspill`, which prints every register's counter there next to the
+candidates `Color` gave it) gives:
+
+| form | zero refs | zero benefit `c40` | ebp counter at `CmdPostspill` | result |
+| --- | --- | --- | --- | --- |
+| committed before (one shared unlink tail) | 9 | 2 | 2 | spilled: zero as immediates / `test`, 37.0% |
+| one more zero store before a return (probe) | 10 | 3 | 3 | kept in ebp |
+| one more zero store inside the loop (probe) | 10 | 3 | 3 | kept in ebp |
+| the unlink written out in each arm | 10 | 3 | 3 | kept in ebp: 100% |
+
+The probes are not fixes (the extra stores change behaviour). They show that each added use of 0 is worth one
+unit of benefit here, inside a loop or not. The fix is **duplicated code that tail merging folds back after
+allocation**. With the final `prev.next = cur.next; cur.next = 0;` written at the end of both arms instead of once
+after them, allocation sees two zero stores where the output has one. Cross-jumping in the late flow passes then
+merges the two copies, and the listing is the original's, instruction for instruction.
+
+The rule, then:
+
+- When the original keeps a constant in a register of its own and ours writes immediates, run
+  `color_probe.py FILE --name F --postspill`. A register marked `HANDED BACK` (counter 1 or 2) with a constant
+  next to it is this rule. A constant with no register at all (c40 0, never in a `CPRDONE`) is not: it lost
+  the colouring itself. The register column of `--uses` shows the first-round register even when
+  `CmdPostspill` later takes it away, so `--uses` alone is not the check.
+- At 2 or less the fix is more uses at allocation time, not a higher key: duplicate a tail that uses the
+  constant into each predecessor, and let tail merging fold it back.
+- `UpdateFlag_1_2_4_Entity` (the frame check written four times, matching-tricks.md section 13) is the same lever.
+- This is a different wall from the siege-workshop trio above. There the zero loses the first-round *order*
+  against `i` (key 94 against 258), so its benefit is never asked.
+- The duplicate does not have to be a tail. `loadOrSaveGame` (95.1 -> 99.5): the original keeps 16 in `ebp`
+  for two string capacity tests and one store; ours had a benefit of 1 (a piece that got `ebp` in the colour
+  round, `pressure_search --all` shows it as `ebp(k-10 b1)`, and still came out as immediates). Five stores,
+  one of them the 16, stood before an `if`/`else`. Written as the *tail* of both arms of the `if`/`else`
+  before them, c2 kept 16 in `ebp` but hoisted the stores above that branch (wrong place). Written at the
+  *head* of both arms of the `if (action == 9)` after them, c2 hoists them to between the `cmp` and its `jne`,
+  which is where the original has them. So stores that sit between a compare and its jump in the original are
+  a sign of statements written at the head of both arms.
+- A scan for candidates: in the reccmp diffs, pair each original-only line with the ours-only line at the
+  same place and count the pairs where the original's last operand is a register and ours an immediate. Of the
+  functions it lists, only `loadOrSaveGame` was this rule. Not this rule: `RenderStatusMenu_Army` (the zero
+  loses `ebx` to `firstGroupIcon`, key -13 against 60), `renderGmOverlayBuilding` (the zero is served last,
+  key -1078; moving `slot`'s initialisation to its loop changes nothing) and `processDamageToBuilding` (below).
+
 ## Two slot-layout leads that were not source defects
 
 Both functions whose frames still disagreed after the jump-table fix turned out not to be
@@ -2053,6 +2250,270 @@ reach that point with the `push` hoisted into them by the head merge. A `goto`-s
 the source is not the answer either: it lowers the zero constant's key from 128 to about 56
 (weight 34 -> 16), the constant loses `ebx`, and the function drops from 0.77 to 0.37 in
 quick_gl. Unresolved.
+
+## Block layout: one reverse-postorder pass, then tail merge and code motion
+
+Asked while chasing `UpdateTannersWorkshop`, whose original places the bodies of states 1/3/5 and
+2/4 after the state-10 arm, next to a shared tail that ours lays out differently. Everything here
+is read from c2.dll (c2.pdb names) and checked on `tools/compiler-internals/layout_probes.cpp`
+with `layout_probe.py`, which compiles a probe file with the project's flags and prints each
+function's code with every branch target marked:
+
+```
+python tools/compiler-internals/layout_probe.py tools/compiler-internals/layout_probes.cpp --flow
+python tools/compiler-internals/tuple_dump.py FILE.cpp --name FUNC --at prelower    # order right after the reorder
+```
+
+### The pass that decides the order, and its key
+
+The order is set **once**, by `FgDFOReorderLoopRecog` (`0x10b26ca0`), which
+`dop2_InitialOptsAndSetup` calls right after `FgBuildFlowGraph` - before the global optimiser,
+lowering and register allocation:
+
+* `FgThreadDFOAndFreeDeadCode` -> `GrInitDFOWalk` (`0x10b5cd30`): an iterative depth-first walk
+  from the entry block. At each block it descends into the first unvisited successor in the
+  block's successor list (`+0x0c`), and appends the block to a list when none is left: postorder.
+* `FgChangeNextToDFOEx` (`0x10b281e0`): walks that list and `FgMoveBlock`s each block to the
+  front, so the result is **reverse postorder**; the exit block is put last.
+
+Nothing else reorders blocks: the only other caller of `FgMoveBlock` is `LgRemoveBreakBlocks1`
+(loops), and the later callers of `FgThreadDFOAndFreeDeadCode` (`GoptRebuildFlowGraph`,
+`LgBuildLoopGraph`, ...) only renumber and drop dead blocks. There is no frequency or weight key
+without a profile (`_PogoFlag` is 0; the `PogoLayout*` / `PogoFg*` passes are the profile-driven
+alternative), no sort by case value, and no loop-aware placement beyond what the walk gives.
+
+The key is therefore **the order of each successor list**, and that comes from `FgAddAllArcs`
+(`0x10b28910`). It walks the blocks in their physical order - the order the front end emitted,
+which is source order - and for each block pushes onto the *front* of its predecessors' successor
+lists: first an arc from every jump that references the block's label, then the fall-through arc
+from the block before it. A successor list is thus ordered by the target's position, **latest
+first**, and the walk explores the physically later successor first.
+
+For a `switch` block `FgSortFlow` (`0x10b28b90`) re-adds the arcs: the default first, then
+`FgCaseArcs` (`0x10b28c70`) recursing to the end of the case list and pushing on the way back, so
+the first case of the list ends up at the front. Measured, the case bodies of a jump-table switch
+come out in source order (which `switch_order.py` relies on); MSVC 8 uses a table even for five
+dense values with two targets, so a switch is never the explanation for a compare chain.
+
+### What it does to if/else chains
+
+Reverse postorder with the later successor first keeps an `if`/`else if` chain in source order.
+The exception is an arm entered by a **taken forward branch from a compare that is not the block
+before it**, which is exactly what `a || b || c` produces:
+
+```
+cmp 1 / je A      <- A is later than "cmp 3", so the walk takes A first
+cmp 3 / je A
+cmp 5 / jne ELSE
+A: ...  goto JOIN
+ELSE: cmp 2 ...
+```
+
+The walk enters A from the first compare, before the rest of the chain, and everything that only
+A reaches - in a state machine the join and all of the code after it - finishes first. A is
+therefore laid out **after every later arm of the chain, immediately before the join**; a second
+`||` arm, entered second, goes just before it. `orArms` in the probe file: the t2 and t1 bodies
+come after the t10 arm, in that order. The same arms written as one `== n` test each
+(`separateArms`) stay inline, and the identical copies are cross-jumped into the first one
+(`cmp 3; je` into the state-1 body). So:
+
+| source | where the body goes |
+|---|---|
+| `else if (s == 1)` | inline, after its compare |
+| `else if (s == 1 \|\| s == 3)` | after the rest of the chain, just before the join |
+| two such arms | the later one first: `..., B(2\|\|4), A(1\|\|3\|\|5), join` |
+| identical separate arms | inline once; the later compares `je` into the first copy |
+| `switch` with a table | case bodies in source order |
+
+The block immediately before the join is the predecessor whose walk reached the join first, which
+after a `||` arm is that arm, not the last arm of the chain.
+
+### A block after the last `ret`: an early return folded into `||`
+
+`queueNextBattleMusicSegment` (0x0047BF20): the original lays its "back to normal music" block out after the
+function's last return, and the block tests the music state again although an early return on that state
+stands right above it. Both come from one condition:
+
+    if (state != 5 || (!inGameMenu && (view != X || !suspended))) {
+        if (state == 5) { state = 1; }
+        return;
+    }
+
+The first operand leads into the block too, where the inner test sends it straight to the return (c2 threads
+the jump, so the listing still shows `jne <ret>` for it). Written as two separate `if`s the block is laid out
+inline behind its test; a `goto` to a label at the end of the function, or the rest of the function as the
+`if` arm and the block as its `else`, compile to exactly the inline code. So a redundant-looking re-test at
+the head of a block is a sign of this form. It does not apply where the block is a switch case
+(`setupBuildingData`'s outpost case), which is still open.
+
+### Gotos: a labelled block goes where the walk first reaches it
+
+`if (c) goto L;` gives a block of its own for the `goto`, physically right after the test, and the
+next statement after that. The next statement is the later successor, so the walk explores it
+first and the `goto` edge **last**. A block reached only by such gotos is therefore entered from
+the first `goto` site the walk gets to after finishing everything else below that site. That is
+usually deep in the code, so the block is laid out before everything the walk finished earlier,
+which means **early**.
+
+A test that jumps straight to the block has the opposite effect. Write `if (x == k) goto L;
+...chain... L:` as `if (x != k) { ...chain... } L: ...`. The test's taken edge now goes to L itself,
+and L is physically later than the chain, so the walk explores L first from that test. L and
+everything only L reaches finish first, and the block is laid out **after** everything the chain
+reaches. FgCodeMotion may then pull L's head into the first `goto L` left in the layout, as in
+"What moves code after that".
+
+Measured on `MenuItemActionHandler_InGameMenu_UnitSelectionAndControls` (`0x004348D0`). The
+original lays the move-to-tile block (`moveToTile:`) out after all the cursor modes, with its head
+code-moved into the first `goto` site:
+
+* Before: `if (DAT_UnitsState.unitControlMode == 4) goto moveToTile;` came first and the mode chain
+  followed. Ours put moveToTile after the first mode arm.
+* After: the chain is wrapped in `if (DAT_UnitsState.unitControlMode != 4) { ... }`, with the
+  moveToTile block written after it, so the test jumps to it directly. The block moved behind every
+  mode: 61.1 -> 66.4%, kind 0.851 -> 0.951, delta 58 -> 45.
+* Swapping arms inside the chain, so that the arm the original lays out first is written first,
+  moves the rest of the chain the same way. Each such arm is an `if (a) {X} else {Y}` whose labels
+  move with their statements. That and the follow-ups took the function to 68.0%.
+
+The rule only moves blocks whose layout is decided by a `goto` edge. Over all the non-100
+functions with a `goto` (excluding the ones `match103` owns):
+
+* Only `UpdateTannersWorkshop` has a moved run at a label (the `blend` store).
+* `renderMap`'s moved runs are not at labels.
+* `computeBuildingCategoryEntryPointAndDestroyEarlierBuilding`, `discoverMapFiles` and
+  `WindowMsgProcessingFunc` have no moved runs.
+
+For Tanners, against the 2026-12 tree (81.6%, kind 0.882, delta 19):
+
+| change | result |
+|---|---|
+| states 2 and 4 as one `\|\|` arm | 70.8%, kind 0.8955, delta 19 |
+| same, state 0 reads `animationIndex` again instead of its local | 75.1%, kind 0.853, delta 22 |
+| same, plus the per-state tails written out without gotos | 71.8%, kind 0.887, delta 21 |
+
+In each case the dispatch now matches the original, but the state-0 index moves into a register.
+
+### What moves code after that
+
+Two late passes in `dop2_FinalFlowOpts` change what sits where (`FgDoLateFlowOpts`, then
+`FgCodeMotion`), on code the global optimiser has already jump-threaded: `done = 1; goto J; J: if
+(done)` becomes a jump straight into the then-block, so an arm that set a known flag no longer
+falls into the join.
+
+* **Tail merge keeps the earliest copy.** `FgTryCommonTailMerge` (`0x10b306c0`) takes the jumps
+  that reference a label in list order and folds every later one into the first
+  (`FgDoCommonTailMerge(later, first)`). Observed every time: the copy earliest in the layout keeps
+  the code and the later ones jump back into it (`orArms`: the t10 arm's blend store jumps back to
+  the decrement in the t9 arm; `writtenOut`: the t10 tail folds into the t6 arm). A predecessor
+  that **falls through** into the join is not a jump and keeps its copy; the jumping ones then
+  fold forward into it (`separateArms`: the t10 arm's blend store falls into the join and the t0
+  arm's decrement jumps forward to it).
+* **`FgCodeMotion` pulls the join up** when the instruction before it does not fall through - after
+  threading, the `||` arm before it ends in a `jmp` - by moving the join's code, up to its first
+  unconditional jump, into the place of the first `goto join` it handles (see "Code motion past a
+  `ret`" below for its conditions). In `orArms` the join and the first part of its then-block land
+  after the t9 arm's decrement.
+
+### Levers, and Tanners measured
+
+Which source changes move a body later: a `||` condition (after the rest of the chain) and arm
+order (source order); nothing else in this pass - not a `default`, not loops or returns (no
+weights; the return tail is `FgEarlyTailDup`'s business). Which copy of a shared tail survives
+follows the merge rule above, so it is decided by layout position, not by where the label is
+written.
+
+`UpdateTannersWorkshop`'s original is `[..., state-10 arm, 2/4 body, 1/3/5 body, doneWithBlend
+(edi = 1), blend store, join]`, the state-0 and state-9 decrements jumping forward into the blend
+store. With the rule above no else-if chain of this shape gives that: the 1/3/5 body is entered
+first from `cmp 1`, so it finishes before the `doneWithBlend` block and is placed after it; for the
+original's order `doneWithBlend` would have to be reachable from that body or entered before it,
+and neither holds for code that behaves the same. Tried, probe and full build:
+
+| form | result |
+|---|---|
+| states 2 and 4 in one `\|\|` arm | 81.6 -> 75.1, kind 0.882 -> 0.878 |
+| arms 1-5 bypass the join (`goto` into the done block and past it) | the blend store now falls into the join and the decrements jump forward, as in the original, but the 1/3/5 body moves after it: 81.6 -> 70.1, kind 0.882 -> 0.895, delta 19 -> 23 |
+| `switch` (whole, or 1-5 with the chain in `default`) | jump table |
+| inverted nesting (`if (s != 1 && ...)`) | join pulled into the state-0 arm |
+| blend store after the chain behind a flag; tails written out per state | tails fold into the state-6 copy |
+
+So the original's arrangement needs either a flow graph at reorder time that these forms do not
+give, or a difference in the late passes; it stays open. Of the other functions looked at for this,
+`UpdateTrebutchetBuilding`, `determineBuildingPlacementRotation` and `harassBuildingsWithSiegeAI`
+have their bodies in the original's order (their differences are registers, frame and address
+arithmetic), and `UpdateKillingPit`'s is a tail-merge direction: the original sends the switch's
+default and the `frame == 0` path back into the first `updateBuildingGraphicsLayer; return` copy
+of case -2. An early `if (frame == 0) { update; return; }` there adds a copy that is not merged
+(121 -> 133 instructions), and `default: return;` changes nothing.
+
+### Shared debug tails in a switch: which copy survives, and where the join goes
+
+Asked for `processHelpRichTextTokens`. Each debug arm there ends in `charColor = 255; isPlain = 0;
+PrintToDestination(...); textMemIndex += 2; textToRender.text = wideTextBuffer;` and then falls
+into the code after the switch, `if (textToRender.value < L' ')` (the join). The original keeps the
+print tail in the STRING arm, the last of the print arms. FONT, COLOUR, LINKCOLOUR, LINK, INCLUDE and
+SOUND jump into it, and the join's head is laid out after the ENDLINK debug arm (`wcscpy`). Ours keeps
+the first copy (FONT) and the join's head lands right behind it.
+
+`tuple_dump.py --at final,preencode --lines` on the real function separates the two late steps:
+
+* At `final`, before tail merge and code motion, the join's head (lines 608-615) sits after the
+  TAB arm, the last case before `case 0`. TAB's non-debug path falls into it, and none of the debug
+  arms do.
+* At `preencode`, the print tails are merged into the earliest copy (FONT), and `FgCodeMotion` has
+  moved the join's head to the place of that copy's `goto join`. That is the first `goto join` in
+  the layout, because the PIC debug arms are merged into it as well.
+
+Probes in the scratch files `tailprobe*.cpp`, read with `layout_probe.py --flow`: four
+`if (mode == 1) { c = 255; pr(w, F, buf[idx]); idx += 2; t = w; break; }` arms, some
+`wcscpy(w, S)` arms, and a loop body after the switch.
+
+| form | survivor | join's head after |
+|---|---|---|
+| print arms 1-4, then `case 0: return` / default, join right after arm 4 at `final` | arm 4 (it falls into the join; arms 1-3 jump into its tail) | arm 4 (not moved) |
+| arms print, print, copy, print, copy, plus a long arm 6 | arm 1 | arm 1 |
+| same, arm 1 as `if/else` instead of an early `break` | arm 1 | arm 1 |
+| same, the non-debug paths `continue` instead of `break` (c2 threads them there anyway) | arm 1 | arm 1 |
+| print, print, copy, print with nothing after the last print arm | arm 1 | arm 1 |
+
+So the rule observed: **a copy that falls into the join at `final` keeps the code. Otherwise the
+earliest copy does, and code motion pulls the join's head behind it.** The probe confirms this,
+and it explains ours.
+
+The original's arrangement (survivor STRING, join after ENDLINK) needs a third case, where the
+survivor is the last print copy and is still not the one the join is pulled behind. None of the
+forms tried gives that:
+
+* FONT and SOUND as early-break arms: 0.8270;
+* STRING before ENDLINK: 0.8424, kind +0.003;
+* STRING before FONT: 0.8226;
+* a local index per print arm, so the tails differ until register allocation: 0.8267, survivor
+  still FONT.
+
+It stays open. The next thing to read is `FgTryCommonTailMerge`'s jump-list order on a probe whose
+join is fed by a `wcscpy` arm *and* print arms.
+
+### Commuted operands defeat CSE: making c2 recompute what the original recomputes
+
+When the original evaluates the same expression twice and ours reuses the first result, write the second
+occurrence with the operands of a commutative operator swapped. c2's common-subexpression matching compares the
+operand trees as written, so `y + half` and `half + y` are different expressions to it. The value is then computed
+again, and nothing else changes: no `volatile`, no extra local, no change in behaviour.
+
+`updateGatePassagePathLinkage` (0x00499FA0) looks up `translationMatrix[row].addXgetTile` with `row = y + half`
+for both tile pairs of the horizontal gate. The original reloads the row start for the second pair and keeps only
+`row` live; ours kept the loaded row start. With the second lookup written `translationMatrix[half + y]` the
+reload comes back, the instruction count matches (144/144) and reccmp goes 92.9 -> 95.8. A volatile read of the
+row start also forces the reload, but it CSEs `row * 3` and folds `xEnd` into the load addresses (0.934 against
+0.958); a volatile read of `row` itself turns it into a memory operand (0.869).
+
+It needs an operator to commute. A load whose index is a plain variable is merged however the access is spelled:
+in `chooseHusbandAndWife` the second `unitType` read written `unitID[this->units]`, `(this->units + unitID)->` or
+`(unitID + this->units)->` compiles identically to the first, and in `traceAndCommitPathPlan` swapping the operands of
+`BitFlagHelperForPathLinkage[dir] & PathLinkageLayer[tileUnk]` does not change which one is loaded into a register.
+
+Use it wherever a status note says "the original reloads / recomputes X". Check that the two spellings really are
+the same value (integer `+`, `*`, `&`, `|`, `^` only), and leave a comment, because a reader will want to undo it.
 
 ## Triage of every sub-100 function in AICState + FontSizeClass, and what it turned up
 
@@ -2972,7 +3433,7 @@ evidence of how the original was built.
 
 The status file on `main` lists eleven entries below 100%. Measured fresh (resolvers on, the ten
 `.cpp` files plus `paths.cpp` as the build list - `discoverMapFiles` does not link without it),
-with the phase dumper and the probes on each. The eleventh, 0x584026, is `_DllMainCRTStartup`,
+with the phase dumper and the probes on each. The eleventh, 0x584026, is `_WinMainCRTStartup`,
 the CRT's own entry rather than a game function, and is out of scope with `REIMPLEMENTED_CRT=0`.
 
 | function | raw / norm | class | verdict |
@@ -3295,8 +3756,12 @@ narrower than 17 shifts can slip between the screen's four points, so six is a l
   `shift_sweep.py OUT.jsonl FILE.cpp --name FUNC` (0-63 by default, about 30 s at `-j 12`).
 - If any shift reaches 1.0, the source is right: record the function as "matches modulo TU symbol count" in the
   commit remark, like "only call targets differ". Do **not** pad the translation unit with dummy declarations
-  or steer the enum/typedef count by hand - the next header edit anywhere above the function moves it again.
-  Converting enums to `#define`s does not fix it either; it only removes symbols, which helps or hurts by luck.
+  in the source or steer the enum/typedef count by hand - the next header edit anywhere above the function moves it
+  again. Converting enums to `#define`s does not fix it either; it only removes symbols, which helps or hurts by luck.
+- To make the build reach it anyway, give the member a line in `cmake/unit-padding.txt`, found with
+  `real_shift_sweep.py OUT.jsonl --unit FILE --before` (docs/wiki/matching-tricks.md, 14). shift_sweep.py's copies
+  compiled alone are only a screen: in the real wrapper the deciding symbols can all lie before the pad, and then no
+  padding moves the function.
 - To see which pass decides it for a new case: `color_probe.py FILE.cpp --name FUNC` and again with
   `--shift N` for a good N, then `color_probe.py --compare A.txt B.txt`. The first checkpoint where a
   candidate differs by more than its number, and the first event list that differs, name the pass. `--watch ID`
@@ -3370,6 +3835,121 @@ such a store relative to a test decides the issue order (`placeTree`, `processEn
 Conversely a store through a `byte&` keeps it ahead of a following read-modify-write on another layer
 (`useTerrainHeightBrush`).
 
+### The scheduler runs after the last phase a dump can show: `sched_probe.py`
+
+`tuple_dump.py --at preencode` still shows a block in IL (source) order. The order in the listing is made
+after it, inside the encoding phase, so an order difference is never visible in a phase dump.
+`sched_probe.py FILE.cpp --name FUNC` reads the scheduler's own graph instead: at the end of
+`SchComputeStaticPriority` it walks the node list at `[0x10d0fb88]` (node: `+0x1c` tuple, `+0x2c` priority,
+`+0x38` height, `+0x40` flags, `+0x0c` successor edges; edge: `+0x0c` target, `+0x14` latency) and at
+`0x10c723c8` in `SchSelectInstrs` it logs each node as it is issued. Per reordered block it prints every
+instruction with its IL position, the position it was issued at, priority, height, and the instructions it
+had to wait for, each marked `reg`, `mem`, `stack/call` or `flags`.
+
+What the first cases showed:
+
+| function | what differs | the edge behind it | source-reachable |
+| --- | --- | --- | --- |
+| `UpdateTower2` (99.4 -> 100) | ours issues the `x` load before the `animationFrame = 0` store | the load waits for the `displayOwnerFlag` store, which goes through an `int*`, but not for the plain member store after it | yes: the member store through an `int*` local too |
+| `processEntityDamageToBuildingCollateral` | ours issues the height store before the `y` load and the pushes | `mem` edge from the store through `byte& height` to the load of the address-taken `y` | partly: a direct store removes the edge, but then the `y` load (height 8) also overtakes the `DefaultHeightLayer` load, which the original keeps first; open |
+| `createAnimal` | the original loads `x` and `y` before the `herdMaxSize` store, ours loads `x` after it | `reg ecx`: ours loads `x` into ecx, which the store still reads; the original uses eax | no: it follows from the register choice |
+| `playUnitSelectSpeech` | the original pops esi before the last call's pushes | ours: `_epop esi` waits for the call (`stack/call`); no source form found | open |
+
+The other functions `regmatch.py` lists as `(order only)`, each read against its probe output (for a member of
+a unit, run the probe on the unit wrapper `build-RelWithDebInfo/function-visibility-units/unit_NNN.cpp`: the
+standalone compile can pick other registers):
+
+| function | what differs | cause |
+| --- | --- | --- |
+| `placeBuilding` | `lowest = 1000` and `highest = 0` stores swapped | the two stores tie on priority, so IL order decides; fixed by declaring `lowest` first (the slot number on that line still differs) |
+| `spawnCrowFromNearbyTree` | a stack store before `mov eax, 3` | `reg eax`: ours loads the value into eax, the original into ecx |
+| `MenuItemRenderFunction_Chat_MostButtons` | push/pop positions | ebx and ebp swapped; a callee-saved register is loaded after its own push |
+| `findNextTileInExistingSearchThatIsModuloDistanceAway` | a load one line later | same: ebx and ebp swapped, with that swap the two sides are equal |
+| `playAiLordMessage` | the text pointer loaded right after the measure call in the original, late in ours | `reg eax`: ours loads it into eax, which still holds the call's result; the original uses edx |
+| `spawnQueuedReinforcementWaves` | `xor esi, esi` before `push edi` | ours zeroes both stack locals from esi, the original from esi and ebx, which changes that xor's height |
+| `predictUnitInterceptPosition` | loads and pushes around the two speed lookups | follows the esi/edx swap |
+| `UpdateMaceman` | `pop edi` before the first of two closing stores | not registers (the same on both sides): ours gives `_epop edi` height 7 against the store's 5; what raises the store in the original is open |
+| `MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback` | orientation loaded last of four loads, second in the original | the four loads tie, IL order decides; reading the orientation right after `snap` gives that IL order but 99.5 -> 94.7 in the build (the zero register and the arms change), so the original read it in both arms and something else orders it |
+| `rotateAIV` | order of the four loop-pointer `lea`s | they tie, IL order decides, and that order is the strength reduction's: statement order in the original, both sources first in ours; references, four index forms and swapped statements change nothing |
+| `determineBuildingEntranceFromCustomArea`, `MenuItemActionHandler_UnusedChooseAvailableKeeps_Main` | order of the terms of a sum | not the scheduler: c2 reassociates the sum; five (four) source orders compile to the same code |
+| `smallestTribeOfUnitType` | the zero store of `smallestTribeID` sits before the early return | not the scheduler: the store is in another block; declaring it after the return is far worse (0.96 -> 0.49..0.58) |
+| `renderOrMeasureMultilineText` | loads in the function head | inside the known frame difference; not traced |
+
+Two rules follow. A `mem` edge from a store to a later load is the alias rule above, and the source decides
+it (pointer, reference or address-taken local against a plain member). A `reg` edge where the later
+instruction overwrites a register the earlier one still reads exists only because of the register
+assignment, and the scheduler runs after allocation: with another register the same source is issued in
+another order. An order difference of that kind is part of the register difference
+(`regmatch.py` lists such functions as `(order only)` once registers are folded), not a separate defect.
+
+### Where a callee-saved `pop` lands: shrink-wrapping, then the scheduler, then the late merges
+
+Three passes decide it, in this order (`shrinkwrap_probe.py`, `sched_probe.py`):
+
+1. **`MscShrinkWrap` (0x10b9fdc0)**, called from `MdmGenProlog` when `MdmCanShrinkWrap` allows it. It rebuilds
+   the basic blocks (`FgBuildFlowGraphMinimal`), gathers per-block liveness of ebx/ebp/esi/edi (mask at
+   0x10d19458: 0x10 ebx, 0x40 ebp, 0x80 esi, 0x100 edi) and places each restore at the **end of a block**
+   (`MscSWRestoreAtEndOfBlock` 0x10ba1ef0, before a closing branch), never inside one. A block ends only at a
+   branch, a label, a return or an EH marker (`FgBuildBasicBlocks` 0x10b272c0); a call does not end one.
+2. **The scheduler.** `SchmdAdjustProEpi` makes the pops ordinary instructions of the last region. A pop waits
+   for the last use of its register and, through esp, for every push and call before it, so it cannot move
+   above a call. Regions are the blocks as they are *at that moment*.
+3. **`FgDoLateFlowOpts`** (tail merge, head merge, redundant-jcc removal, epilogue duplication) runs after
+   both. It removes block boundaries that the first two passes still saw.
+
+So a `pop` in the middle of straight-line code, or an instruction order that the scheduler would not pick for
+the block as it stands in the listing, means there was a boundary there that a late merge removed. Two cases
+found:
+
+- **Identical arms (playUnitSelectSpeech, 94.1 -> 100).** The original has `call; pop esi; push 11; push eax;
+  mov ecx; call; ret 4`: the restore of esi between two calls and no branch at all. `call; pop esi; push 0xb`
+  occurs once in the whole binary. The source is an `if / else if / else` whose three arms hold the same call.
+  The tests are still there when the restore is placed (after the block that last uses esi), and the late
+  passes then merge the arms and delete both the jumps and the compares. Notes:
+  - the tests must be range tests on a value in a register. After `==` the tested constant is propagated into
+    its arm (`push 0`), the arms differ and the test stays;
+  - two arms also lose the test but head-merge in another order (`push 11; mov ecx; push eax`); three arms give
+    the original's order;
+  - merges done early do not work this way: identical stores in two arms are merged by the global optimiser
+    before the prologue exists.
+- **Which copy a tail is merged into (UpdateMaceman).** The original has `mov [eax+G], ebp; pop edi; pop esi;
+  mov word [eax+G], bp; pop ebp`, ours had `pop edi` first. The diff hides the cause, because it folds every
+  label to `L`: a `jle` 900 bytes earlier (`if (building <= 0) { state = 0; return; }`) lands on the `pop edi`
+  in the original and on an identical tail of another state in ours. The label splits the block, so the
+  first store is scheduled in the region before it. `FgTryCommonTailMerge` (0x10b306c0) walks the exit label's
+  reference list and merges the first pair that matches, so the order of the jumps to the exit decides the
+  partner. A `break` that reaches the function end and a `return` are the same code but enter that list at
+  different times: turning one `return` of the wanted partner into `break` moved the merge. When an order
+  difference sits next to an epilogue, compare the jump targets of the two listings first.
+
+- **Arms that count twice for a constant (UpdateGranary, 59.6 -> 85.9).** The same late merge is a lever on
+  register allocation. Statements written in both arms of an `if`/`else` on a range test are still two copies when
+  `Color` runs, so a constant used in them has twice the uses and a higher benefit; afterwards the arms are merged
+  and the test deleted. In UpdateGranary the bread block and the last two statements of the cheese block are
+  written that way: the constant 1 then gets ebx as one piece from the cheese block on, the meat and apple amounts
+  lose their register and `owner` stays on the stack, as in the original. Which statements go into the arms
+  matters (bread `[C S B D G]` in the arms, cheese `S C B [D G]`, the other two plain). The arbitrary test adds
+  two references to its operand until the merge, and stack slots are laid out before that: with `owner > 4` the
+  local `owner` had weight 7 instead of 5 and took the slot below the food counts. Test a global the function
+  does not use nearby (`currentPlayerSlotID > 4`; `DAT_CurrentBuildingID` and `mapTimeInTicks` swapped ebx and
+  ebp, a short left its `cmp` behind). It does not work inside a loop: every extra block
+  the range crosses lowers the key, and it lowered the zero's key faster than `i`'s in the siege workshops
+  (status/open/0x004205B0_UpdateShieldBuilding.md). Whole loops in two arms are not merged back.
+
+- **Where the saves go (TriggerPlaceBuildingCommand, 0x004451C0).** The same mechanism places the `push`es. The
+  original has `cmp [leftClickStart], ebx; push ebp; push edi; jne L; cmp [isScrolling], ebx; jne exit; L: mov edi,
+  [mouseTileY]; mov ebp, [mouseTileX]; push esi; ...` and the scrolling return lands on `pop edi; pop ebp`. A save
+  goes to the end of the block that dominates every block using the register, so ebp and edi were used in two
+  blocks when the prologue was placed: `if (leftClickStart) { x = mouseTileX; y = mouseTileY; } else { if
+  (isScrolling) return; x = mouseTileX; y = mouseTileY; }`. With `if (!leftClickStart && isScrolling) return;` and
+  the reads after it, all three pushes sit in the join block. Arms with two statements stay apart until the late
+  merge; esi, first used after the join, is still pushed there. It also fixed the push order (ebp, edi, esi), and
+  with it every epilogue of the function.
+
+Ruled out for both: `PpCallRetToJmp`, `SchmdRestoreProEpi` (puts the markers back only), `OPEMPTYBLOCK` and
+`OPSEGMENT` (never produced by a C++ compile without PGO), empty statements, labels, `do/while(0)`, inlined
+helpers, empty destructors with `/EHsc` or `/EHa`.
+
 ### Copy preferences go only to partners that are not coloured yet
 
 `InsertSplitPoints` (`0x10b13460`) fills `_UpdatePrefsBv` (`0x10d15088`) at `0x10b139b3` (candidate defined by a
@@ -3438,3 +4018,1276 @@ Reusing a parameter for a later coordinate moves that value's spills into the pa
 - Editing a header under `src/precomp/` does **not** rebuild the PCH: `cmake_pch.cxx.obj.d` is empty, so the
   build reports `BUILD_OK`, recompiles nothing that matters and reccmp shows the old code. Delete
   `build-RelWithDebInfo/CMakeFiles/OpenSHC.exe.dir/cmake_pch.cxx.obj` and `cmake_pch.cxx.pch` first.
+
+## The colouring key, block by block (`color_probe.py --spill`, updateTribeUnitAssignments)
+
+`color_probe.py FILE --name FUNC --spill` adds breakpoints inside `Spillcosts` (`0x10b11489`, `0x10b1149b`,
+`0x10b114ca`, `0x10b114db`, `0x10b114e0`) and prints, per basic block, `R ... nw=<n*w> w=<w>` followed by one line
+per candidate: `A`/`B id +x` when the block references it, `S id -x` when it is live across the block unused. Summed
+over the first round (between `CK 3` and `CK 4`) the lines reproduce every `+0x0c` key `reg_scores.py` prints.
+What they show:
+
+- **`n` is the number of candidates the block references**: named locals, compiler temporaries and constants alike
+  (a constant contributes `+0` to its own key but still counts in `n`). `w` is `1 << loop depth`.
+- **A candidate used in the block gains `refs x n x w`**, where `refs` is its `+0x18` multiplier: 2 for each
+  instruction that names it (a def, a push and a compare each counted 2; `add i, 1` counted 2). **A candidate live
+  across the block but unused loses `n x w`.**
+- So a key depends on *what else* a block uses. One more value used in a hot block raises every candidate used
+  there, each in proportion to its own uses, and charges every candidate that only passes through. That is a lever
+  that leaves the instruction stream alone when the extra value is a constant already present elsewhere.
+
+### Worked: updateTribeUnitAssignments (0x00527330)
+
+The original gives `this`, `_tribeID` and `_tribeUnitIndex` esi, edi and ebx. All three live across calls, so they
+take the callee-saved registers in key order (tie order esi, edi, ebx). The original therefore needs
+`this > _tribeID > _tribeUnitIndex`; the committed `<= 0` form has 93 / 84 / 112.
+
+The inner loop's call block (depth 2, `n` 8: the index, the tribe id, `this`, the unit id, the unit offset, the
+state, and the constants 0 and 1) contributes 128 to the index (4 refs x 32) and 64 to each of the other two.
+**The 0 is there only because of `_unitLogicalState <= 0`.** The 1 is already there from `_tribeUnitIndex++`. With
+`< 1` the block uses 7 values: the index loses 16, `this` and `_tribeID` lose 8 each. With `_tribeID` and
+`_tribeUnitIndex` declared at the top of the loop body (below), that gives a 86 / 86 tie, which the `+0x44`
+symbol-id tie-break settles in the original's favour. The registers then match (quick_diff 0.9512). But
+`cmp edx, 1; jl` is a byte longer than `test edx, edx; jle`, so reccmp scores it 88.0, the same as the kept best-raw
+form. The original must have reached `test; jle` without a constant 0 in that block, or with one value fewer in it.
+
+Declaration and access placement moves the keys without touching the code (kind 1.0000 unless noted).
+Rows are (`this`, `_tribeID`, `_tribeUnitIndex`):
+
+| form | keys | code |
+| --- | --- | --- |
+| committed: `_tribeID` in `if (_state)`, index in the size block | 93 / 84 / 112 | kind 1.0 |
+| index declared with `_state` | 99 / 86 / 94 | prologue `push edi` moves (0.9878) |
+| `_tribeID` and index at the top, accesses via the global (W2) | 107 / 94 / 102 | 0.9878 |
+| the same, state/size/time read through `this->tribes[_tribeID]` (W1) | 107 / 122 / 102 | kind 1.0 |
+| W1 with the index in `if (_state)` / `if (_state != 3)` | 99 / 110 / 94, 101 / 112 / 100 | kind 1.0 |
+| size read through `_tribeID`, state through the global | 121 / 108 / 92 (right order) | breaks the tribe-pointer CSE, 84 instructions |
+| `_tribeID` assigned per path just before use | 85 / 144 / 120 | 0.9878 |
+| increment at the loop end (moves the `add` to the latch) | 81 / 72 / 72 | 0.9756 |
+
+Measured with no effect on any key: the loop as `for`/`while` instead of guard plus do-while; a `self` copy of
+`this` (copies are subsumed); a named local for the unit's tribe id (folded); `!(x > 0)` / `0 >= x` for `x <= 0`;
+`short` state; the post-increment argument; `_keptUnitCount`/`_tribeSize`/`_unitID` placement (a 48-variant grid on
+W1, nothing better); `pressure_search --auto --target this=esi,_tribeID=edi,_tribeUnitIndex=ebx` on W1 (22
+variants). The original reloads `DAT_CurrentTribeID` after `removeUnitFromTribe` but not after
+`getSpecificUnitFromTribe`, which suggests it used the global throughout and its /GL-era compiler knew the first
+call leaves it alone. Then the tribe id and the loop counter are one candidate. Our build cannot say that without
+`__declspec(noalias)`, which would be false: the callee writes other globals.
+
+The per-block arithmetic gives the gap to close from W2: `_tribeID` needs 9 more than the index without passing
+`this`. Each of these alone would do it, and none has a source form yet:
+- one value fewer in the call block;
+- one more value used in the remove arm (`_tribeID` gains 16, `this` 8, the index loses 4);
+- one more value used in the tribe-id compare block.
+
+## Which value is which candidate (`color_probe.py --uses`, `tuple_dump.py --lines`)
+
+`reg_scores.py` and `color_probe.py` name a candidate only when it has a symbol name, so most of a large function's
+candidates print as `tmp` and the rest as a mangled global or a constant. `color_probe.py FILE --name FUNC --uses`
+ties each of them to the instructions and source lines that use it. When `Spillcosts` finishes for the first
+time, it runs `tuple_dump.py`'s walker over the whole tuple stream. It then prints one line per candidate in
+colouring order:
+
+    id   key  reg       name                       | lines        | first uses
+    2b0  272  ebp       DAT_CurrentUnitSlotID@Open | 445-446,448,469,474,488-489,507,510,513,516 | ...
+     14 -195  -/edx     owner                      | 50-51,516,583,588,609 | _movsxw c14(owner), dword ptr ...
+
+`reg` is the register from the first colouring round, then `/` and the last one it got if a re-split round changed
+it. `--uses-full` adds the whole stream, with each candidate operand written as `c<id>(name)` and each tuple's line.
+`--uses-from SAVED.txt` prints the report again from a saved probe output without compiling.
+
+How the operands are matched:
+
+- **Register operand.** Its symbol (`[opr+0x1c]`) is the candidate record itself, the `_GlobregHash` entry whose
+  `+0x44` is the id. That is why `tuple_dump.py` prints most enregistered values as `t0`: the record has no
+  temp number at its `+0x1c`.
+- **Local or global operand.** Its symbol (`[opr+0x18]`) is the candidate's symbol (the record's `+0`). A
+  global's candidate is named after that symbol, for example `DAT_PathFindingState` for the `ALG_ResultX` field.
+  Each distinct field read gets its own candidate.
+- **Source line.** A tuple's line is the word at `+0x14` plus the Function's `+0x44`. That sum is a *virtual*
+  line, and `LinVirtualToPhysicalExtended` (`0x10b03ff0`) maps it to a physical one. The mapping uses a list of
+  `{next, prev, vfirst, vlast, pfirst, file}` ranges whose current node is at `0x10d0eee8` and whose head is at
+  `0x10d0eeec`. The dump prints the ranges near the function as `LIN` lines. `tuple_dump.py --lines` puts the
+  same line on every tuple. Lines in the function's own file print bare; others print as `file:line`, for example
+  through a unit wrapper.
+
+Checked on two functions:
+
+- **findBuildingAccessPoint.** In the pointer-free form (every access through
+  `DAT_BuildingsState.buildings[buildingID]`), the first round goes:
+  - `c47`, key 84: not a temporary but the global `DAT_BuildingsState.DAT_TempXOffset` (read at the three
+    tile sums). It takes ebp; the original reads it from memory every time.
+  - `c18`, key 75: `buildingID*0x32c`, used at the top and in the terrain-height test. It is spilled in the first
+    round and only gets eax later; the original keeps exactly this value in ebx through the loop.
+
+  So the form needs `c18` above `c47`: 10 more for the offset or 10 less for the global. In the committed form
+  `building` (`c17`, key 131, edi) is that value plus the array base, which is why the original's base-free
+  `[ebx+G]` addressing does not appear.
+- **UpdateSiegeTower.** The status note's "owner" is the named local `owner` (`c14`). It is not one of the
+  temporaries. Its key is -195 in the first round, because it is live across almost the whole function and used
+  at only six lines. So it is coloured only as re-split pieces:
+  - in round 6 the piece at lines 50-51 (key 27, legal edx/ebp/edi) takes edx, because ebp still costs 3500 as
+    an unused callee-saved register;
+  - in round 8 the slot-ID piece `c321` (line 50; key 19, legal ebp only) gets ebp.
+
+  The original has the slot ID in edx and `owner` in ebp at the top. Its slot piece must therefore have been
+  coloured before the owner piece, which then took the next legal register.
+
+`--uses-stage 1` takes the snapshot before `FoldTooCheapDefs`, while cheap definitions such as `this + offset`
+are still candidates of their own. It showed where an `[esi + edi + field]` against `[edi + esi + field]` flip comes
+from in findNearestEnemyAndHeadTowardsIt (91.5 -> 98.6):
+- the unit offset `unitID*0x490` is shared with a later `DAT_UnitsState.units[unitID]` read, so it is a candidate;
+- when the first access is `this->units[unitID]`, the address is defined as `lea [this + off]`, and every folded
+  use keeps that order;
+- when the first access goes through the global, the offset is computed on its own first, and the later sums
+  become `lea [off + this]`, the original's order.
+
+Where only one function in a pair of otherwise identical accesses gets the order wrong, look for which form of
+the shared offset comes first. finding-mismatches.md says no operand order *within* an expression changes
+`[edx+ecx]` against `[ecx+edx]`, which is still true: what changes it is which expression defines the shared
+part.
+
+### Jump threading: GoptConstantFoldCompareBlk, and what stops it (UpdateGranary, 85.9 -> 100)
+
+`cmpfold_probe.py FILE.cpp --name FUNC` traces it. At the end of every block P it optimises, the global optimiser
+calls `GoptConstantFoldCompareBlk` (0x10b55460; from `GoptOptimizeBlock` with last argument 1, and once per block
+beforehand from `GlobalOptimize` with 0). For each successor S it asks `GoptFindNextCompareInstr` (0x10b55fe0) for
+the next compare on that path and, when the outcome is known at the end of P, `GoptRedirectConstantCompareJump`
+(0x10b55b20) points P's edge past the compare. It then repeats on the new edge, so one P can skip a whole
+`else if` chain.
+
+- **What is known at the end of P.** (a) Everything in the optimiser's value table there (`GoptCopyPropagation`
+  on a temporary copy of the compare, `GoptIntCmpEval` decides): constants assigned in P, and the equality of a
+  dominating `if (x == c)` - inside the arm `x` is `c`. This also works for a P that ends in a conditional branch
+  (both of its edges are tried), for `&&` chains, for separate `if`s, `?:`, `while`, a `goto`, inlined helpers:
+  twenty spellings of the same chain gave the same code. (b) Only with last argument 0, or when (a) fails: P ends
+  in a compare with the same two operands as the next one.
+- **What the search walks through.** Empty blocks, up to ten unconditional gotos, and exactly one assignment
+  (opcode 0x28f) - but only if that assignment's destination is the compare's first operand (then the source is
+  compared instead). Any other instruction ends the search: **an assignment to another variable between P and
+  the compare blocks the threading of that edge.** No-ops do not count, they are folded before this pass
+  (`x = x`, `x |= 0`, `~~x`, a dead store, an empty `if`).
+- **The case.** The original's pile loop tests the food type twice: once to clamp the amount, once to take it
+  from the right count. Only the clamped paths had their own copy of the second chain's arm; the unclamped ones
+  (`jle`) and the last `jne` landed on a generic second chain. Our compile threaded every path and the generic
+  chain was gone (17 instructions, and with them two references each to `cheese` and `meat`). The source that
+  gives the original: the clamped size is a second variable, `if (type == 1 && amount > 32) pile = 32; else if
+  ... else pile = amount;`. The clamp blocks end in `pile = K; goto` and are threaded; the false edges of the
+  tests are threaded through the remaining tests of the first chain (same variable, known value) and stop at
+  `pile = amount`. That copy costs no instruction, both variables share a register. So: where the original
+  re-tests a value it has just tested and only some paths skip the test, look for an assignment on the others.
+
+Two smaller findings from the same function:
+
+- `a[s] == x && b[s] != 0` with `s` a short field read from memory: the compiler shares the scaled index
+  (`add eax, eax` twice, then `[eax + a]`, `[eax + b]`). With the index as an `int` parameter of an inlined helper
+  (or any int local assigned inside the condition) each access scales in its address, `[eax*4 + a]`. Casts on the
+  index change nothing; a local declared before the `if` moves the load.
+- Stack slot order in a small frame follows the reference counts at `ColorStackElements`, which runs before the
+  late merges and before the late copies of a block exist. Count with `slot_probe.py`, and find the references
+  with `tuple_dump.py --at color --lines`; the final listing shows fewer.
+
+### The colouring key counts the other candidates in the block: block boundaries move it (siege workshops)
+
+`Spillcosts` (0x10b10420) adds to a candidate's key, per basic block,
+`cost of its references in the block x N x weight`, and subtracts `N x weight` for a block where the candidate is
+live but not referenced. `weight` is `1 << loop depth`. **N is the number of candidates referenced in that
+block.** So one reference is worth more in a block full of other values than in a small one, and what counts as
+a block is the flow graph at allocation time: an `if`, a label that is jumped to, identical arms that are merged
+only later. Not a boundary: a call, the `% 16` sign fix-up (`jns`; it is one intrinsic tuple until later), an
+inlined helper, a `continue` at the end of the body, a block scope.
+
+Measured on `UpdateShieldBuilding` (`color_probe.py ... --uses --postspill`; worker loop body = one block of
+about 21 candidates, so a reference there is worth 42):
+
+| variant | key of `i` | key of the zero | ebx in the loop |
+| --- | --- | --- | --- |
+| committed | 258 | 94 | `i` |
+| a zero store moved across the call or the `% 16` | 258 | 94 | `i` |
+| `++i` in identical arms (boundary before the increment) | 122 | 82 | `i` |
+| the same, and the `workerID[i]` read in identical arms | 13 | 53 | the zero |
+| `x` computed in identical arms | 182 | 75 | `i` |
+| `x` in arms and `resetUnitMovementState(workerID)` in arms | 18 | 29 | the zero |
+| the two zero stores, or a larger part of the body with them, in arms | 118-134 | 17-19 | `i` |
+| one store in arms (`targetedUnit = unitID`, `currentEmployeeCount = 0`) | 258 | 94 | `i` (merged before allocation) |
+
+So the references of `i` have to sit in small blocks and those of the zero in the big one. Arms that hold a single
+store are merged before allocation and change nothing; arms with two different stores of a spilled value may not
+merge at all (the two copies get different scratch registers). With the zero in ebx the frame is the original's
+(0xc) and `i` gets the original's load, `add`, `cmp`, store at the loop end, but unitID then loses ebp and the
+variants score lower in structure (kind 0.9496 against 0.9631), so none is committed. The original's loop has no
+branch besides the `jns`, so what made its blocks is still unknown.
+
+### A local with its address taken in dead code keeps a memory home (siege workshops, 72 -> 84)
+
+What finally took `i` out of ebx is not a block boundary. In one block the model above leaves no room: a
+reference of a variable costs 2 and a constant stored to memory 1 (`CmdLoadCost` 0x10c23740, `CmdSubCost`
+0x10c237c0, speed build; a compare of memory with 0 costs nothing), so `i` has 6 units in the loop against 3
+for the zero, whatever N is. And blocks are merged reliably before allocation (a folded `if`, `do/while(0)`,
+a one-trip `for`, `while (true) ... break`, `switch (1)`, nested scopes: keys unchanged).
+
+The original's `i` is written exactly like a local the compiler must keep in memory: `xor ecx, ecx; mov
+[esp+0x10], ecx` at the start, used from ecx until the first call, reloaded after the last call of the body,
+`add ecx, 1; cmp; mov [esp+0x10], ecx`. A probe that really passes `&i` to a function reproduces that code line
+for line. Such a local is a candidate with load and save tuples around calls (`OPENTERLOAD` / `OPEXITSAVE`), so its
+range never crosses a call, it fits a scratch register (ecx) and does not compete for ebx at all.
+
+The address does not have to be used:
+
+```cpp
+int i;
+if (false) {
+    void keepInMemory(int* value);
+    keepInMemory(&i);
+}
+for (i = 0; ...
+```
+
+The call is dropped, the symbol keeps its "address taken" state. What does **not** work (the compiler sees
+through it and `i` is an ordinary register candidate again): `(void)&i`, a pointer or reference local, a struct
+or array that holds the address, an inlined helper that takes `int&` or `int*`, `volatile` (different code).
+`if (unitID == 0)` instead of `if (false)` works as well, any call that is removed as unreachable does.
+
+So: **a loop counter or other local that the original reloads after every call and stores after every change,
+while a callee-saved register is free for it, had its address taken somewhere** - a debug call compiled out, an
+`if (0)`. Check with a real `&x` probe first: if the code then matches, use the dead form.
+
+### One crowded instruction decides a whole allocation (siege workshops, 84 -> 100)
+
+After `i` had its memory home, three differences were left: unitID did not keep ebp after the loop, the copy
+loop's counter sat in a register instead of on the stack, and the height temp used dx instead of bx. They were
+one difference. `InitialSplitPoints` (0x10b0ded0) makes a split point where the values that need a register
+reach the number of registers, and candidates are cut there *before* the first colouring round. The original
+has such a point in the loop body: tile, X and Y are all live when the height byte is read, so the height's
+temp finds eax, ecx and edx taken and borrows ebx from the constant 0 (`movzx bx, ...`, `xor ebx, ebx` later).
+With that split unitID's second half is a candidate of its own, takes ebp in the first round, and the count
+conversion and the counter that had taken ebp before find no register (`movsx` from the slot, `sub dword ptr
+[esp+0x10], 1`).
+
+The source that gives the crowded spot: the three results in locals first, and the tile stores **after** the
+height store, so that tile is still needed when the height is read:
+
+```cpp
+int const x = ALG_ResultX; int const y = ALG_ResultY; int const tile = ALG_ResultTile;
+unit.x = x; unit.mimicX = x;
+unit.terrainOrClimbHeight = HeightLayer[tile];
+unit.y = y; unit.mimicY = y;
+unit.tile = tile; unit.nextTile = tile;
+unit.microX = x * 8 + 4; unit.microY = y * 8 + 4;
+```
+
+The scheduler still emits the tile stores first, so the listing does not show this order. A single-use local for
+the height does not work (it is substituted into its store and read where a register is free).
+
+Lessons:
+
+- A scratch temp in a callee-saved register that is reloaded with a constant right after (`movzx bx` ...
+  `xor ebx, ebx`) marks the instruction where all scratch registers were taken at allocation time. Make the
+  source keep that many values live there; differences far away (which value keeps a register after a loop,
+  what goes to the stack) can follow from it.
+- `quick_diff.py` folds field offsets to `G`, so it scored X and Y swapped between eax and ecx as equal (0.98
+  against reccmp 96.9). For a block of stores print the listing with offsets and compare with the original's.
+
+## How a `switch` is split: `SwChooseMethod` counts case groups (TriggerPlaceBuildingCommand 0x004451C0)
+
+`tools/compiler-internals/switch_split.py GROUP...` models it; its docstring has the rules. In short
+(`SwChooseMethod` 0x10bed470, `SwSelectType` 0x10beda70, `SwJumpTableSplit` 0x10beea00, parameters at 0x10cd97c0):
+
+- `SwTidyCases` (0x10bedb20) turns the cases into a sorted list of *groups*: a value, or a run of consecutive
+  values with the same target label. Cases that only `break` are dropped.
+- Fewer than 4 compares (a run counts 2): compare chain. Range below 255 or at most 4 x compares: one jump table.
+- Otherwise a binary split at a pivot group (`cmp pivot; jg; je`, or `cmp hi; jg; cmp lo; jge` for a run), and both
+  sides again. The pivot comes from clustering the groups; when everything left of some point clusters into more
+  than 9 groups within a range of 254, the pivot is the group after that cluster, otherwise the middle group.
+
+**Identical bodies written as separate case groups are separate groups here** and are merged only by the late
+tail merge, so they change the tree and leave no other trace. The original's final switch has the pivot 324
+(`cmp eax, 0x144; jg; je`), then `cmp 0xc2; jg; cmp 0xbe; jge` and tables 66..177, 301..322, 325..358; one group
+per body gives `cmp 0xab; jg; cmp 0xa0; jge; cmp 0x42` and one table 175..358. The model says the left side needs
+ten groups with five below 190, and 324 a group of its own: the gardens in two groups, statues and shrines in
+two, the dancing bear alone. The compile agrees. Which run is cut cannot be recovered when both halves have the
+same body (any cut of the gardens gives the same code), but the position of the first copy of a body decides
+where the merged body is laid out: with gallows and stocks as the extra group the `push 3` body moved in front of
+the second table.
+
+When a decision tree differs: decode the original's tables into (value -> target), list the runs, and search
+the cuts with the model before compiling anything.
+
+## A global assigned from a named local: no register for the global afterwards (0x004451C0)
+
+`DAT_ClickedTileX = mouseTileX - size / 2;` makes the stored value a temporary that *is* the global's register
+copy from then on (`c39e = ...; c39e = OPEXITSAVE([global])`), reloaded after every call (`OPENTERLOAD`). With
+nothing else wanting ecx and edx, the two clicked-tile globals stayed there for 200 source lines (keys 134 and
+126, the highest after the mapper command), and every later use was `push ecx` where the original has
+`mov ecx, [global]`.
+
+`int const placeX = mouseTileX - size / 2; DAT_ClickedTileX = placeX;` with `placeX` passed to the first call
+gives two candidates: the local (short, key 132, takes ecx) and the global's copy (long, key 58), which now
+overlaps the local, the other local and the `size / 2` temporary in eax, finds no free register in the first
+round and is cut into pieces. The pieces behave like the original's: loads at the uses, and one register piece
+where a value is needed twice.
+
+So when the original reloads a global that the function itself has just stored, and uses a register only for
+the uses right after the store, write the stored value as a named local and use the local there. A constant
+stored to a global has the same effect on the global's later reads (`xor ecx, ecx; mov [global], ecx` and the
+value kept in ecx to a use 20 lines on); no plain spelling was found for that, `*(int volatile*)&global = 0`
+gives the original's `mov [global], <zero register>` and a load at the use.
+
+A value the original keeps in one register over an `if` that reads it on one side only (`mov eax, [Y]` inside the
+`if`, and again on the edge that skips it) is one local assigned on both paths (`y = Y;` in the body and in an
+`else`); the compiler does not build that register piece for the global by itself here.
+
+## Which copy of a common tail survives, and where the code after a `switch` goes (processHelpRichTextTokens 0x0045FDC0)
+
+`tailmerge_probe.py FILE --name FUNC --first-line N` prints every `FgDoCommonTailMerge` attempt with the source
+lines of the two jumps, which one keeps its copy, and whether the two were swapped.
+
+Thirteen arms of one `switch` end in `textToRender.text = wideTextBuffer; break;`, seven of them after the same
+`PrintToDestination(...); textMemIndex += 2;`. The code after the switch (P) has no fall-through predecessor:
+the last case returns. What the late flow passes then do, in this order:
+
+1. **Common tail merge** (`FgTryCommonTailMerge` 0x10b306c0). The jumps to P are tried in the order of P's
+   reference list: A is the first, every later one is B. That list is **the `break` statements in source order,
+   followed by the jumps that were retargeted to P** (the end of a then-arm that jumps over its `else` to a
+   `break`, the `break`s of an inner switch). A keeps its copy unless A's whole block is the matched tail and
+   starts at a label, then the two are swapped and B keeps it (`MERGED SWAP`). A match shorter than 20 bytes is
+   declined (speed build) unless the kept block already carries a credit from an earlier merge, so a two
+   instruction tail merges only into a block that has merged before.
+2. **Block placement.** P is moved behind the first block in layout order that still jumps to it directly.
+3. **Pairwise tail merge** (`FgTryTailMerge` 0x10b2e1b0): every remaining jump to P is merged into the block
+   that now falls through into P. That block ends up holding the shared `lea ebp, [buffer]; mov [text], ebp`.
+
+In the original the print tail (`mov [charColor], 0xff; mov [isPlain], 0; call; add esp, 12; add ebx, 2; mov
+[index], ebx`) is in the STRING arm, the last print arm, and the text code follows the ENDLINK arm, the first
+arm that has no print. Both follow from the rules if the six print arms before ENDLINK reach P through a
+retargeted jump (debug view as the then-arm of an `if / else`, no `break` inside) and STRING through its own
+`break`: A (the default of the PIC arm) swaps with STRING, the six earlier arms are cut into the tail of STRING,
+and ENDLINK is the first block left that jumps to P.
+
+Measured (quick_diff inside the unit; the committed form before this was kind 0.9032):
+
+| form of the debug arms | where the tail and P end up | kind |
+| --- | --- | --- |
+| `break` inside the debug arm (COLOUR, LINKCOLOUR, LINK, INCLUDE) | COLOUR, the first such arm | 0.9032 |
+| the same with an index local | FONT | 0.8351 |
+| `if / else` in those four, index local | SOUND (its debug part is the `else`: a `break` of its own) | 0.9632 |
+| the same, index read through a volatile cast (no register copy) | SOUND | 0.9654 |
+| the debug part of SOUND as the then-arm as well | FONT: its tail is declined against the STRING tail, FONT stays the first direct jump | 0.8709 |
+
+The last row is the original's shape on paper and the worst in practice: the scheduler puts the two flag stores
+at different places in different arms (between `lea` and `push` in STRING, after the `push` in the others), so
+the tails do not match where the original's do. What makes the scheduler agree across arms is not known.
+
+Also from this function:
+
+- The original caches the token index in ebx across the print although the variable has its address taken:
+  the source has a local copy (`int index = textMemIndex; ...; textMemIndex = index + 2;`).
+- `quick_diff.py` cut the original at the last `jmp` before a case block that is reached only through the jump
+  table (74 instructions here). It now reads the table entries as targets.
+
+## A tail call inside the scope of an address-taken local is refused (TriggerPlaceBuildingCommand 0x004451C0)
+
+`PpCallRetToJmp` (0x10c5cef0, its only caller is `FgDoLateFlowOptsOnce` at 0x10b2d317) turns `call f; pops; ret`
+into `jmp f`. Traced with cdb (breakpoints on its entry, on the return address 0x10b2d31c and on its helpers):
+for the call that lost its tail call the helper `PpCallRetToJmpHelper` (0x10c5d7f0) ran once and the routine
+returned 0 without reaching `PpLookForLocalRefs`. The test in between is
+`PpCallTupleReferencesStack` (0x10c5d6f0): when the function has address-taken locals
+(`_FHasAddressTakenLocals`), it walks the points-at sets attached to the call tuple and refuses if one of them
+holds a frame local. A call carries the address-taken locals **that are in scope at the call**, whether or not
+their address has been taken on any path to it.
+
+So one pair of locals whose address is taken in one arm, declared at function level, costs every tail call of
+the function; declared in a block, the tail calls inside that block. The original shares two stack slots between
+the brazier arm (`getBuildingCost(..., &first, &second)`) and the flag arm (frame and animation, memory
+variables there too), and still tail-calls from the heads arm, which is tested between the two. MSVC does not
+share the slots of address-taken locals of sibling blocks (frame 16 instead of 8), so it is one pair, and the
+heads arm is outside its scope:
+
+```cpp
+if (flag command) { goto placeFlag; }
+if (heads) { ...; SEC_RNG.nextRandomNumber1(); return; }      // tail call
+{
+    int first; int second;
+    if (brazier) { getBuildingCost(M_MAPPER_BRAZIER, &first, &second); ...; return; }
+    goto afterFlag;
+placeFlag:
+    { ... first = 9; ... return; }
+}
+afterFlag:
+```
+
+The compare order and the layout are unchanged (the flag body was already laid out at the end of the function).
+
+Other things the same session showed:
+
+- **Uninitialised paths name the variable.** Where a `switch` without `default` leaves a local unset, the
+  original reads its stack home (`mov edi, [esp+0x14]`). The second switch of the flag arm had no such read for
+  the entity position: x and y there are the image offset locals of the first switch, reused.
+- **Head merge of a `push`.** `FgTryHeadMerge` (0x10b2eb00) hoists an instruction that is a head node in both
+  successors of a branch (order inside the block does not matter, it works on the block's DAG) when the target
+  label has one path to it. Three arms written as `store; queueCommand(21); return;` got one `push 21` above the
+  first test. Written as an else-if chain that only stores, followed by one call, the compiler duplicates the
+  call into the arms itself and the pushes stay, as in the original.
+- **An `else` block is a place for enter-loads.** `int y; if (c) { ...; y = G; ... } else { y = G; }` gave the
+  original's two loads, and with the new block two unrelated globals (`buildingPlacementFail`, the last drag
+  tile) were kept in registers across it (their webs gained a reference in that block: key 8, a free scratch
+  register, coloured). `int y = G;` before the `if` and `y = G;` again inside has neither.
+- reccmp counts every jump whose displacement differs. A function that is a few bytes off in the middle loses a
+  line for each jump across that spot: 91.2 with six bytes too many, 97.6 size-exact with otherwise the same
+  code.
+
+## Scratch registers of small temporaries rotate, and the rotation runs through the blocks in layout order (LoadAndSaveGameButtonLogic 0x004950B0)
+
+The temporaries of an argument load, a `lea` of a buffer that is pushed, or the dword and byte of an inlined
+`strcat` extension are not colouring candidates (`color_probe.py --uses` does not list them). Each takes the next
+scratch register after the last one handed out, in the order eax, ecx, edx, skipping the busy ones, and the
+position in that cycle carries from one block to the next in layout order.
+
+So one temporary more or less in an early arm shifts the registers of every arm after it. The function was four
+instructions long with every instruction kind right: the `.msv` and the `.sav` arm each ended with the same
+`resolveResourceFileName(FRT_SAVES, fileName)` call, the `.msv` arm's own `lea` for it took eax, and the `.sav`
+and `.map` arms started one step on (ecx / edx / ecx + dl / eax where the original has eax / ecx / edx + cl /
+edx). With the call written once after the if/else, its single `lea` is allocated after the `.sav` arm, the
+`.map` arm starts on eax again, uses edx / cl like the `.tmp` arm, and the two merge as in the original.
+
+Signature of a call shared after an if/else in the original: the same `lea r; push r; push c` in two arms, each
+followed by a `jmp` to one `mov ecx, OFFSET; call`, with a preceding store sitting between the pushes (the label
+at the join stops the late merge from sinking the store past them).
+
+Lever: when a register cycle is off from some arm on, count the temporaries allocated before it; the count
+differs by 1 or 2 modulo 3, and the cause is a call or an expression the original shares between arms.
+
+## Three identical arms give a variable three definitions (BuildingWorkStatus 0x004476B0)
+
+Two identical arms of an arbitrary test are merged back after allocation, but they do not always change the key:
+`employees = ...; flag = TRUE;` in two arms left `employees` at 16. In **three** arms (two tests) each arm is a
+block with a definition, the key was 24, and `employees` was served before `needed` (18). After allocation MSVC
+merges the three arms and deletes both tests.
+
+Conditions, each measured: the two tests are memory compares of different fields (one value tested twice stays
+loaded in a register); the first is a field of the object the arms read, so that the address computation is
+shared in front of the arms; the test constants are not used elsewhere in the function (a constant counts in a
+block's N where its candidate is live, and a test on 4 lifted another candidate that used `+ 4`).
+
+Related: a tail duplicated into both predecessor arms gives a constant enough benefit to keep a register
+(RenderStatusMenu_Army: the two stores after the fear factor arms written in each arm, the 1 then takes edi);
+a cheap definition hoisted in front of identical arms (`titleY = y + 467`) keeps a scratch register of its own
+and its `lea` appears at the use, where a dying source would give `add src, k`.
+
+## A named local does not advance the scratch rotation, a compare temporary does (WindowMsgProcessingFunc 0x004B2AE0)
+
+Follow-up to the rotation rule above. The function was size-exact with every instruction kind right, and from one
+statement on every scratch temporary was one step off (original eax, ecx, edx; ours edx, eax, ecx) through eight
+cases. The cause sat in a block whose instructions were identical on both sides:
+
+```
+mov edx, [lordUID] ; imul ecx, 0x490 ; cmp edx, [uid] ; mov [lordID], ebx ; mov [lordUID], ebx ; jne
+```
+
+In ours the `mov edx` was a single-use named local (`_playerLordUID`), a colouring candidate (`color_probe.py
+--uses` lists it, key 20, edx): it got edx by colouring and left the rotation where it was. In the original the
+load is the temporary the compiler makes for a memory-to-memory compare, taken from the rotation, so the next
+temporary starts one register further. Fix: compare the two fields directly (no locals) and write the two stores
+at the head of both arms; MSVC hoists them to between the `cmp` and the `jne`, the original's sequence.
+
+- Signature in the original: `mov r, [a]; cmp r, [b]; <plain stores>; jcc`. That is an if/else whose arms begin
+  with the same stores. Statements in front of an `if` on two locals give the same instructions and one rotation
+  step fewer.
+- Finding the block: read off which register the original must have handed out last before the first
+  disagreeing temporary, then look backwards in layout order for a definition of that register that is a named
+  local in our source.
+- Cheap test of a suspect block: add one throwaway scratch temporary there (a `bool` of the compare). If every
+  later register lines up, that block is the cause.
+- `if (a == (store1, store2, b))` also fixes the rotation but evaluates the right side first, so the left read
+  sees the stored value: a logic change, not usable.
+
+## Named values against rotating temporaries: three more cases (RenderGreatestLordScreen, CrusadeMap_DoEveryFrame)
+
+The rule of the two sections above, seen from the other side: an argument that is a single-use expression takes
+the next scratch register of the rotation; the same argument held in a named value is a colouring candidate,
+takes the lowest legal register and leaves the rotation alone.
+
+- **An inlined wrapper makes its arguments named values.** RenderGreatestLordScreen has thirteen
+  `renderTextToScreen(getTextStringInGroupAtOffset(section, index), x, y, ...)` calls. Through an inline helper
+  with those parameters the unit ratio went from 0.92 to 0.985. Signature in the original: the x / y loads of a
+  text call sit in front of the constant pushes and take eax / ecx whatever the rotation around them, or sit
+  ahead of a branch that both arms share. The parameter order can be read from the allocation order (right to
+  left).
+- **A missing head merge can be a rotation offset far earlier.** `FgTryHeadMerge` hoists a load to between `cmp`
+  and `jcc` only when both arms hold it in the same register. CrusadeMap_DoEveryFrame lacked the hoist in two
+  loops because a block in front of them consumed two rotation steps (two single-use sums as call arguments);
+  as named locals they consume none.
+- **Three copies of one block with three different rotation states**, where the original's registers fit none
+  of the three positions, mean the block's temporaries are candidates in the original.
+- Offsets off a loop-stepped variable written at each use (`y - 20`, `y - 23`, `y - 18`, with `y += 45`) become
+  one stepped register for the last-introduced offset and `lea`s off it for the others; a named local for the
+  base stepped by hand turns the derived offsets into stepped slots of their own.
+- An inlined `memset(p, 0, 32)` takes the lowest free scratch register for its zero at its position: a counter
+  assigned in front of it moves the zero from eax to ecx.
+- The operand order of `a + b + c` with two loads and a local is not set by the source order; it is
+  reassociated before lowering and moved with the locals elsewhere in the function.
+
+## The first arm of a chain falls into the code after it, the other arms sit behind the `ret` (useTerrainHeightBrush 0x00502680)
+
+Closes the open case of "Code motion past a `ret`". The function had every instruction and the wrong layout: the
+original puts the MAX / FLAT / SCALE arms of an if / else-if chain behind the function's `ret` and lets the
+first (minimum) arm fall into the rest of the loop body; ours kept the chain inline and jumped over it.
+
+Source: the first arm's last statement is written as a separate `if` on the same condition behind the chain.
+
+```cpp
+if (mode == THBM_MINIMUM) { height = 8; } else if (mode == THBM_MAXIMUM) { ... } else if ... { ... }
+if (mode == THBM_MINIMUM) { this->Logic2Layer[brushTile] &= ~(L2_PLATEAU_MEDIUM | L2_PLATEAU_HIGH); }
+```
+
+At layout time the second `if` is the join of the chain. The optimiser threads the re-test away (the minimum arm
+jumps straight to its block, the others past it), the block is then preceded by the last arm's `jmp`, and
+`FgCodeMotion` moves it and everything up to the `ret` into the minimum arm's jump. The re-test leaves no
+instruction. Without it the last arm falls into the join and nothing can be moved.
+
+No effect: `goto` at the end of every arm, `do { } while (false)` with breaks, `for (;;) { chain; break; }`, a
+`goto` out of the first arm, the arm written after the chain. A `switch` gives a jump table.
+
+## A zero piece survives on its stores (renderGmOverlayBuilding 0x004E3980)
+
+After the re-split rounds a constant's piece is kept by its benefit: a store of the constant to memory counts +1,
+the enter-load -1, compares against it nothing; at 0 the piece is spilled and every use falls back to immediates
+and `test`. A local initialised to the constant and given a memory home (dead address-taking) turns its
+initialisation into a counted store. In this function that one store kept a zero piece of 48 references alive
+across a jump-table dispatch (delta 90 -> 15). The initialisation has to stay where the piece starts; moved to
+the loop that uses the local, the store comes from the local's own register.
+
+A dead load: a value read into a local and tested by an if / else with identical arms survives as a load after
+the late merge (renderMap 0x4E8F67, "inlined getter, result unused"); the test constant makes no difference.
+
+## A statement duplicated into every arm of a long chain lifts a pointer temporary (executeDefaultCastleAIV 0x004F0060)
+
+60.0 -> 99.7 with one form. The loop walks a chain of 21 `if / else if` arms that each pick a building type, and
+then stored a status byte through `&aivs[aivID].aivBuildingSteps[step]` once after the chain. That address was a
+compiler temporary with key -264 and was spilled; the original holds it in ebp across the whole loop. With the
+store written in every arm the address has two references per arm (about +16 per arm: 2 refs x 3 candidates x
+weight 2, against 1 ref x 2 candidates), outranks the competing locals, and MSVC merges the 21 stores back into
+one behind the last arm, where the original has it.
+
+Signature in the original: a CSE'd address in a callee-saved register across a whole loop, next to a variable
+held as a register piece with a stack home (stored at each definition, reloaded at the loop head).
+
+Related, from placeBuilding (0x005162D0, 97.3 -> 100):
+
+- An identical-arms block placed after a competitor's last use penalises only the candidate still live across
+  it. `command` (key 6) and a zero piece (key 8 after its store moved into a bigger block) were a near-tie for
+  ebx; arms around a later call, after `push command`, cost only the zero its crossing penalty.
+- A constant store moved into a block with more candidates raises the piece's key with the reference count
+  unchanged (+2 here). At equal keys the named local was served before the constant's piece.
+- A local that takes over a parameter's stack home when the weights say another local should get it is the
+  parameter reassigned in the source (`cbt = (MappersEnum)(ushort)convert...(command);`). Locals take the first
+  free parameter colour in list order, heaviest first (`slot_probe.py`).
+
+## A use in the block that stores through CSE'd addresses; a second variable from a re-read (sortAttackInfoTribeIDArrayBasedOn, processDamageToBuilding)
+
+- **Per block a candidate is either referenced or live-unused.** A sort loop's swap block stored through the
+  CSE'd `lea` addresses of `a[index]` and `a[index + 1]` only, so the index counted as live-unused there (-28)
+  and ranked below the two loaded values (-168 against -144). `index++` written in both arms of the swap `if`
+  (the `for` increment removed) references it in the swap block: it is served first and takes edi, and the
+  compiler merges the two `add`. 94.5 -> 100 together with the next point.
+- **Ties at equal key are served by descending candidate id**, so the later-declared of two equal values goes
+  first: `current` declared in front of `next` gives current ebx, next ebp.
+- **A store of a value that sits in eax just in front of a call, repeated in each arm, with a later reload from
+  the stack**, is a second variable assigned in each arm from a re-read of the field. The re-read folds into the
+  value already in eax, and the first variable no longer crosses a call, which takes it out of the callee-saved
+  race (processDamageToBuilding: playerID then gets ebx).
+- **Two stores of one constant at the end of several identical arms as immediates** in the original, where ours
+  has `mov eax, K` and two register stores: one of the stores is written once after the switch behind a test of
+  the other flag, which jump threading removes. One store per block has benefit 0; two have 1 and keep the
+  register.
+- Several values of one meaning sharing a dead parameter's home slot are one source variable reused, not a
+  local per arm.
+
+## The rotation follows the block order at allocation time, not the final layout (createAnimal 0x00525BA0)
+
+The four tail arms of createAnimal reload the spilled `x` and `y` for a call each, and the original's registers
+(lion edx / eax, deer eax / ecx, rabbit ecx / edx, camel eax / ecx) fit no rotation in layout order. They fit
+exactly one in the order deer, lion, rabbit, camel: the source order of the arms. The source had the lion call
+inside the lion arm of an earlier size test; written as its own chain after that test
+(`if (deer) ... else if (lion) ... else if (rabbit) ... else if (camel) ...`) the lion re-test leaves no
+instruction, the lion call block is laid out directly behind the lion size store (layout: lion first), and the
+registers follow the source order. 96.5 -> 100.
+
+When the registers of several arms fit no rotation in layout order, solve for the block order in which they do
+chain; that is the source order. Signature of a chain split off from an earlier test on the same variable: a
+plain store sitting between the argument loads and pushes of the first-laid-out arm, with that arm's registers
+skipping one that is still busy.
+
+Two more forms from the same batch:
+
+- **A single initialisation of a memory-homed local in front of an `if`** gives a `mov [local], K` between the
+  `cmp` and its `jcc` as well, where the jump target never reads the local (commandUnitsToLocation 0x00526F00,
+  96.8 -> 100: `noneCommanded = TRUE;` once in front of `if (size > 0) { do ... }`, with a dead address-taking).
+  The store in the entry block also moved the keys of `this`, the index and the constant 1 apart (-71 / -73 /
+  -75) and broke their tie the original's way.
+- **Identical arms as a sink blocker.** A single-use sign-extended load is sunk into the arm that uses it as a
+  16-bit copy; used in two blocks it stays a `movsx` in front of the branch
+  (applyUnitTopSpeedDelayBasedOnTribeSize 0x00524EF0, 94.2 -> 100: the four swap stores in two identical arms).
+  This replaces a volatile read, which costs `mov r16` plus `movsx r, r16`. Which test to use: a `this` field
+  leaves a dead `cmp mem, imm` behind; a register candidate is deleted but changes the colouring elsewhere; a
+  stack-homed flag assigned a constant just before (`swapped = TRUE; if (swapped > 5)`) is deleted and changes
+  nothing.
+- A named `int` local whose last use is an index multiply gets the `imul` in place and counts three references
+  in that block; a local that needs a conversion at the use leaves the multiply on a block-local temporary and
+  counts one (predictUnitInterceptPosition: 44 against 20).
+
+## The order of the terms of a reassociated sum; two arms against three (drawFlagsAndUnitDestinations 0x00523A30)
+
+- **Sum order.** The original adds `x, frame, rallyIndex, y`; ours added `x, frame, y, rallyIndex`, whatever
+  the source order of the operands. In this function the register terms of a reassociated sum come out in
+  descending order of their variables' first reference: the latest-referenced variable is the accumulator, the
+  memory term second, then the rest, the earliest last. `int y = 0;` at the top of the function (dead, no code)
+  with `y` assigned later moved its term to the end. An uninitialised declaration changes nothing. Worth trying
+  on the functions listed as open for operand order (`determineBuildingEntranceFromCustomArea`,
+  `MenuItemActionHandler_UnusedChooseAvailableKeeps_Main`, CrusadeMap_DoEveryFrame's eight `lea`).
+- **Two identical arms of one test are merged before allocation; three arms of two tests survive until after
+  it** (the `--uses` listing of a two-arm form shows one store line and no test constant). Only the three-arm
+  form changes which candidate keeps a register. Here it gave the constant 1 its register (edi) in a loop body
+  where every callee-saved register was taken, and the loop index fell back to a short piece around the call.
+  The first-round keys barely moved; the re-split piece's store count decided it.
+- **`cmp mem, mem`**: the left operand is the one loaded (`mov r, [left]; cmp r, [right]`). `cmp [left], r` with
+  the right side loaded came only from a volatile read of the right operand.
+- A `self` local with a volatile cast for a call's `this` was not needed once the allocation around it was
+  right: plain `this` gives the original's reloads (in the preheader and at the loop top that the entry `jmp`
+  skips).
+
+## A per-arm statement can also be what keeps `this` in a register (giveTribeMoveInstruction 0x005263A0)
+
+53.9 -> 100. The reverse of the executeDefaultCastleAIV lever. The original keeps `this` in memory at entry and
+in the second loop and reloads it; ours gave `this` edi for the whole function. First-round keys in ours:
+`this` 280, x1 230, y1 228, the target unit's offset 138, targetUnitID 79; the original needs offset > x1 > y1
+> targetUnitID > `this`. Almost all of `this`'s key came from `++this->ALG_ResultTileIndex` in every arm of the
+first loop's chain (each arm at weight 2). Deleting one such statement as a test took the ratio from 0.67 to
+0.97 in one step.
+
+- The fallback search behind a re-test: `if (store == 0) { ...; if (!found) { store = 1; ALG = 0; } }
+  if (store == 1) { find(N); ++ALG; }` in place of a call in the `!found` arm plus an `else if (store == 1)`
+  arm. Same instructions, two arms fewer: `this` 240 -> 92.
+- Two arms share one `++this->field` behind an inner if / else: `this` 92 -> -4.
+- `defensive || climbing` as one arm: an `||` arm is laid out behind the rest of the chain, so the chain's last
+  arm no longer falls into the join, and the join with everything up to the next unconditional jump moves behind
+  the first arm that jumps to it. Signature: `cmp a; jne L; cmp b; jne L` to one block right behind the first
+  arm.
+- A named local read once per arm (`delayIndex`) is one more candidate in the block in front of the arms;
+  removing it flipped a 4-point piece race in round two.
+- `int const previousState = unitState;` after the first test, used for a later one: `movsx edi, cx` and
+  `cmp edi, K` where a re-read of the short gives a 16-bit compare.
+
+When the original keeps `this` (or any long-lived value) in memory and reloads it, look for a per-arm statement
+on it that can be written once behind an inner if / else or a re-test; the late tail merge gives the same
+instructions either way.
+
+## Slot order through variable identity; one flag with a stack home; loop form (spawnQueuedReinforcementWaves 0x00527440)
+
+95.7 -> 100 with three plain changes.
+
+- **Two stack slots swapped with identical instructions.** On a small frame the heavier local gets the lower
+  address (`slot_probe.py` prints the weights). A variable reused for two unrelated purposes sums both weights:
+  `_unitType1Count` was also the siege loop's row offset (weight 13 against the tracker's 10). As its own
+  variable (`siegeRowOffset`) the count is lighter than the tracker and the slots are the original's. The
+  reverse case exists too: two of ours that are one variable in the original.
+- **`xor r, r; mov [slot], r` at entry, with memory use in one path and register use in another**, is one
+  variable held in a register piece with a stack home, not two flags (`anySpawned` for `siegeSpawned` +
+  `goodsSpawned`). Where it is initialised relative to its neighbours sets the order of the entry stores.
+- **A zero compare inside a loop taking another zero register than the code just in front of it**: try the other
+  loop form. As `do { } while` the zero's piece was split at the loop and the loop piece took ebx; as a `for`
+  (or `while`) it is the original's esi.
+
+## Lessons of the agent passes of 2026-12-22
+
+Twenty-eight functions were worked by one agent each in an afternoon; thirteen reached 100%, five more moved
+above 96%. What made the difference, in the order it mattered:
+
+1. **Rank by structure, not by the raw score.** Count differences per mnemonic (`delta`) first, then mnemonic
+   similarity (`kind`), then instruction count and size, and only then registers. A register swap between two
+   values with the same instructions around them is noise from close or tied keys; a variant must never be
+   rejected for it. traceAndCommitPathPlan had been stuck because the structurally right variant scored lower
+   raw; ranked this way it went 64 -> 70 in one pass and showed exactly one open item.
+2. **Read the rows, not the ratio.** `quick_diff.py --sbs` with the register-anonymised filter turns a
+   thousand-line diff into a list of real defects with source lines: signedness, a `switch` against a compare,
+   a branch against `setcc`, a load in front of an operation, a call shared after an if / else, a missing call.
+   Count calls per callee on both sides.
+3. **The unit compile is not the last word.** It collapses jump targets and stack offsets. After the
+   instructions are equal: compare every branch's target instruction index (`branch_targets.py`; an identical
+   exit block has several copies), keep stack offsets (`-s`), and build. Three functions were "exact" in the unit
+   compile and 97-99% in reccmp for these two reasons.
+4. **Equal instructions with wrong scratch registers is the rotation**, and the cause sits in an earlier block
+   whose instructions are equal: a single-use named local where the original has a compare temporary (or the
+   reverse), a call not shared after an if / else, arms written in another order than the original's source.
+5. **Who gets a callee-saved register is arithmetic**: references x 2 x candidates in the block, minus the
+   candidates of every block crossed unused. The levers that came up again and again: a statement duplicated
+   into (or taken out of) every arm of a chain; three identical arms of two tests (two arms are merged before
+   allocation); a memory home through a dead address-taking; a store of a constant moved to where its piece
+   starts; a variable split in two or two merged into one.
+6. **The original's oddities are source forms, not compiler moods.** A load in front of a `sub` is a local used
+   twice. Plain stores between `cmp` and `jcc` are the head of both arms, or one initialisation of a memory-homed
+   local. A value stored to the stack just in front of a call in each arm is a second variable. Arms behind the
+   `ret` are a re-test behind the chain. A dead load is a getter whose result an identical-arms test consumed.
+7. **A structural gain can cost raw score** when it moves a long-lived value to another register
+   (setTileSystemMemoryLookupArrays, setConstructionGFXLayerBasedOnPlacementChecks). Keep the status line, add
+   the counted note, keep the old source in `status/best-raw`, and write down which key order the original
+   needs; that is the next task, not a reason to revert.
+
+How the work was organised (for the next session):
+
+- One agent per function, a shared brief file with the rules, the tools and the pattern list; every new rule
+  goes into the brief at once, so the next agent starts with it. Agents only compile variants in their own
+  scratch folder (unit quick diff and the cdb probes); they never build, commit or edit the repository.
+- The main session applies a variant, verifies it in one unit compile, carries it to a second worktree
+  (`match103`, same path length, detached at the branch head) for the full build and reccmp, and commits from
+  the first. Builds and agents then never write the same PDB.
+- An agent that is cut off leaves its variants on disk without its ranking: score every `.cpp` in its folder
+  (`recover.sh`: one structural line per variant) before anything else, and ask it for a hand-over when it
+  can be resumed.
+- A header type that the listing contradicts is reported with the evidence and measured with a local
+  workaround; the main session changes the header in a commit of its own.
+
+## The fold order in FoldTooCheapDefs decides which constant pieces exist; epilogue pops as successors (processEntityDamageToUnit 0x00531920)
+
+96.3 -> 100. The function was the case the old status line called "one side of a tie that moves with the
+declaration count". What moves is this:
+
+- **Fold order.** `FoldTooCheapDefs` walks the candidates in number order and folds cheap definitions (`lea` of
+  an address) into their uses. When the inner `lea` candidates have higher numbers than the outer address
+  candidates (`&unitType`, `&health`), all of them fold. When the inner ones fold first, the outer ones get the
+  never-fold bit (f5 = 5 in the `FV` lines of `color_probe.py`) and stay candidates through `Spillcosts`. That
+  shifts every key, gives one re-split round fewer (9 against 10), and the zero is cut into other pieces: in
+  the wrong cut one piece covers a compare block it should not and the other loses a store, so its benefit is
+  0 and it is written as immediates.
+- Candidate numbers are a permutation that moves with the set of locals in the function. One named local more
+  or less flips the fold order; here `int const _attackerOwner = entity.owner;` passed to a call changes no
+  instruction by itself and restores the two zero pieces. `typedef` padding behind the includes does nothing
+  for it. When constant pieces flip with unrelated locals, compare the `FOLD` lists of two variants first.
+  The form is fragile: a later added or removed local can flip it again.
+- **A store scheduled on the wrong side of a neighbour just in front of an epilogue.** `sched_probe.py` showed
+  the scheduler ranking by height plus successor count: a store through esi / edi had 8 successors against 6
+  for the `movsx` beside it, two of them the epilogue's `pop edi` and `pop esi` in the same block. Written as
+  `if (cond) { rest of the arm } return FALSE;` in place of `if (!cond) return FALSE;`, there is a label in
+  front of the epilogue, the pops are no successors, and the `movsx` goes first. The early exit then also
+  lands on the arm's own epilogue copy.
+- A count read through a named index local in each test of a chain (`playerDataArray[_unitOwner].healerCount`
+  three times, no local for the count) puts index and count in the same register (ecx), as the original has
+  them.
+- Height tests written on the fields (`terrain + building > entity.height`), no locals: the only form with the
+  original's load order. Named locals in seven spellings, the dead early initialisation among them, did not
+  move it.
+
+## A rotation step that leaves no instruction is still missing a source form (shootProjectile 0x00532700)
+
+Open case, recorded so that it is not rediscovered. One call's argument loads start one rotation step late
+against the original. What was measured about steps:
+
+- A memory-memory compare in front of **three** identical arms gives one rotation step; after the late merge
+  the `cmp` is deleted but its load stays as a dead `mov`. With two arms both the `mov` and the `cmp` stay. With
+  `cmp mem, imm` tests in three arms nothing stays and there is no step.
+- A temporary in the same block right in front of the disputed one, with only one scratch register free, resets
+  the rotation: the source order of the arms then cannot move it.
+- Equality tests on a parameter propagate the constant into the arm and stop the arms from merging; tests
+  through a global array element turn the row index into a candidate.
+
+## RegAssign decoded: preference, then rotation, then first free (c2.dll 0x10bda7c0, regasg.c)
+
+The "rotation" of the sections above is `RegAssign`, called for every block-local temporary from
+`RegAssignDsts` (0x10bda5c0) while `RegSimpleAssignBody` walks the tuples in order. `regassign_probe.py` prints
+one line per call: source line, temporary, opcode, preferred register, where the rotation pointer stands, the
+register taken and by which path.
+
+1. **Preference.** The temporary's record holds a preferred register at +0x30. It is preset for some temporaries
+   (the copy of a register candidate prefers that candidate's register); when empty, RegAssign fills it for a
+   copy-like tuple whose source is a register and for opcode 0x12 with a plain `[base]` operand. If that register
+   is free and not in the temporary's conflict set the temporary takes it and **the rotation does not move**.
+   This is the mechanism behind "a copy lands in the register it was copied from".
+2. **Rotation.** `_NextIntPos` (0x10d0f854) points into `_IntPhysRegs`. The search starts at the pointer, runs over
+   eax, ecx, edx with wrap-around, takes the first register that is free (`_RegMap`) and not in
+   `_BvConflicts[reg]` for this temporary, and sets the pointer to the entry behind the one taken. RegAssign is
+   the only caller of `CmdSetNextPos`, so the state is carried from block to block in tuple order.
+3. Then the first free register in list order (pointer untouched), then a spill.
+
+Consequences that were measured on shootProjectile:
+
+- **A temporary that has only one register to go to resets the rotation.** With eax and ecx busy, the temporary
+  takes edx from any starting state and leaves the pointer at eax. Whatever earlier blocks did is erased there, so
+  the source order of earlier arms cannot move anything behind such a temporary.
+- **`push [mem]` is split into `mov t, [mem]; push t` during allocation** (temporaries with the highest numbers);
+  stack-homed parameters pushed once are these temporaries, not colouring candidates, and each takes one rotation
+  step. The loads are hoisted over earlier pushes by the scheduler afterwards: read the order in
+  `tuple_dump.py --at update`, not in the listing.
+- An explicit multiply for an array row (`unitID * sizeof(Unit)`) is one common subexpression for the whole
+  function where the subscripts were separate per arm; do not use it to name an index."
+
+## Four source forms from giveTribeAnInstruction (0x00527C80)
+
+- **A local takes over a parameter's home slot** while the parameter stays live in a register. The giveaway is a
+  store to the home with the parameter's register still used as the parameter afterwards.
+- `setne` + `lea r, [r + r + K]` is `cond ? K + 2 : K`; `cond * 2 + K` assigned to a short gives 16-bit `add`s.
+- "The index is not advanced because the member leaves the group" is `++` after the call and `--` in that arm
+  (`sub [counter], 1`); the decompiler shows a second index variable.
+- `cmp [index], size; jl top` followed by the exit is `do { } while (index < size); return X;`, not an early
+  return inside `while (true)`.
+
+## Solving a block of plain stores from the scratch registers (spawnProjectileEntity 0x00404AE0)
+
+98.4 -> 100. A block of a dozen `field = (short)parameter;` stores was instruction-exact but two stores were
+issued in other places and with other registers. The scheduler issues loads early and plain stores late, so the
+listing order says little about the source order; the registers say it exactly. Method:
+
+1. `tuple_dump.py --at update --lines` for the block: which loads are temporaries (`tNNN`, one rotation step
+   each) and which are colouring candidates (already a register; a parameter stored to two fields is one).
+2. `regassign_probe.py`: where the rotation pointer stands at the block's first temporary.
+3. Read the original's registers as a rotation sequence. Here: spawn time ecx, variant ax, owner cx, and unit ID,
+   target x and target y all in dx. With the pointer arriving at ecx that is the order spawn time (ecx), one
+   temporary (edx: the unit ID), variant (eax), owner (ecx); the two targets come after the candidates microX
+   (ecx) and microY (eax) have started, which leaves them only edx, twice.
+4. Write the statements in that order. One compile, every register and the issue order right.
+
+Consecutive loads into the same register in the original (`mov dx, a; mov [..], dx; mov dx, b; mov [..], dx`)
+mean both other scratch registers were busy at that point of the source, and the scheduler has to keep such a
+chain in source order. A named local for a global read early (`spawnTime`) was not needed: the scheduler hoists
+the load by itself, and as a named value it is a candidate that takes eax and shifts everything.
+
+## A loop counter can share the slot of a dead local, if it is listed right behind it (processEntityHitBuildingOrUnit 0x00407190)
+
+Two slot defects fixed with `slot_probe.py` and the side by side with stack offsets (`--sbs -s`):
+
+- Two neighbours swapped at weights 10 and 9: count the references of the heavier one. An early `return x`
+  inside an `if` plus the final `return x` are two loads; one `return x` behind an if / else is one.
+- A value in the wrong slot although its weight order is right: slots are shared. An element takes an existing
+  colour **from the newest backwards**, so it joins the last listed element it does not interfere with. The
+  original's loop counters shared the slot of `result` (dead across the loops); ours joined a lighter local
+  listed later. Making the two block-scoped counters one variable doubled the weight and put it right behind
+  `result` in the list. When a slot is off by more than one, look for the element the original shares with.
+
+## A named local for a block-local sum removes a rotation step (UpdateOutpostBuilding 0x00411540)
+
+`int const centerX = b.x + half; xEnd = centerX + R; x = centerX - R;` makes centerX a colouring candidate whose
+definition is the sign-extending load itself: no temporary, no rotation step. Written out twice
+(`b.x + half + R`, `b.x + half - R`) the compiler shares the sum as a block-local value, the load is a temporary,
+and the rotation is one step further for everything behind it. Signature in the original: the instructions of
+the block are ours, and from one load on every scratch register alternates the other way (eax / edx swapped
+with ecx busy). `regassign_probe.py` shows the missing step: list ours, mark the first temporary whose register
+differs, and look for a load just in front of it that ours does not list (it is a candidate in ours).
+
+The same block had the second sum built in the wrong register (`add esi, eax` for `add eax, esi`): as a named
+local the result goes to the register of the load; as a shared expression it stays in the register of the
+operand that dies (the half width).
+
+## A constant initial value in its own stack slot (UpdateArmory 0x00412730)
+
+Signature: `mov [slot], K` at function entry, the slot the lightest of the frame (two references), and one
+`mov r, [slot]` far below in front of a loop whose variable starts with K, where plain source would give
+`mov r, K`. A variable initialised at the top and used in the loop does not reproduce it: the whole web is
+spilled and the loop works on memory. Two variables do: one set at entry that has a memory home
+(`if (false) keepInMemory(&initial);`), and the loop variable initialised from it. The frame grows by the slot,
+as the original's does. A volatile local gives the same two instructions but changes where constant pieces
+start; prefer the dead address-taking.
+
+## Raising a slot weight without code: three identical arms (processDamageToBuilding 0x00516B80)
+
+99.1 -> 100. Two locals sat in each other's stack slot with weights 9 and 7 (`slot_probe.py`); the original
+needs the lighter one to be the heavier. Stack weights are counted when the slots are laid out, before the late
+merges. Statements written in **three identical arms behind two `cmp mem, imm` tests** are three sets of
+references at that point; afterwards the arms are merged and both tests are deleted, so the code is unchanged:
+
+```cpp
+if (DAT_A.field == 23456) {
+    replaced = TRUE;
+    destroyNormally = FALSE;
+} else if (DAT_B.field == 12345) {
+    replaced = TRUE;
+    destroyNormally = FALSE;
+} else {
+    replaced = TRUE;
+    destroyNormally = FALSE;
+}
+```
+
+Each such place adds two to the weight of every stack variable stored in the arms. Two identical arms do not
+work (merged before the count, or the test stays). The tests must compare memory with an immediate; globals
+that the surrounding code does not hold in a register are the safe choice. After the swap, the two
+initialisation stores at entry were in the other order; declaring the two locals the other way round fixed it.
+
+Use with the side by side that keeps stack offsets (`--sbs -s`): rows that differ only in `[esp + N]` are this
+problem, and the pair of slots tells which two variables to compare in the probe's list.
+
+## Raising a colouring key without code: the three identical arms again (UpdateKillingPit 0x0041E650)
+
+52.9 -> 100. The function was instruction-exact with one permutation: the original holds DAT_CurrentBuildingID in
+edx and everything else in ecx, ours the reverse. "ecx is refused to the ID" turned out to be plain colouring
+order: a candidate takes the lowest register that no already-coloured overlapping candidate holds. Ours served
+the ID (key 42) before the animation frame (key 34), so the ID took ecx and the frame edx. In the original the
+frame is served first.
+
+The three identical arms behind two `cmp mem, imm` tests are counted at colouring time as well as at slot
+layout time: a statement that uses a register value, written three times, is three sets of references for that
+candidate. One place around `animationFrame = frame;` put the frame in front of the ID; the arms and tests are
+gone from the code.
+
+So for a function that is exact except for a permutation of registers:
+
+1. `color_probe.py` rounds: list who is served in which order with which legal set.
+2. Read the original's registers as that list in another order (lowest legal register first: eax, ecx, edx for
+   values that cross no call; esi, edi, ebx, ebp for the others).
+3. Raise the candidate that has to be served earlier: a statement that uses it, in three identical arms.
+
+Two smaller things in the same function: `cmp a, b` with the two registers the other way round is the source's
+operand order; and a `push` hoisted in front of a branch (head merge of two arms that both begin with it)
+disappeared with the `if` written the other way round (`>=` with the long arm inside).
+
+## Keeping a value alive behind its last use: tests on the register that vanish (placeOilsmelter 0x00508030)
+
+98.0 -> 100. The original computes a row offset in a copy (`mov edx, edi; imul edx, edx, 0x32c`) where ours
+multiplied in place (`imul edi, edi, 0x32c`), one instruction fewer. A copy of a register candidate prefers the
+candidate's register and takes it when the candidate is dead (RegAssign's preference path); the original's copy
+did not, so its candidate was still alive there although nothing uses it afterwards.
+
+Two tests on the value itself, in front of three identical arms that hold the next statement, keep it alive and
+leave no code:
+
+```cpp
+buildings[smelterID].quarryStockpileID = tileBuildingID;   // the copy now goes to edx
+int campIndex;
+if (smelterID == 1234567) {
+    campIndex = 0;
+} else if (smelterID == 7654321) {
+    campIndex = 0;
+} else {
+    campIndex = 0;
+}
+```
+
+The arms are merged and both `cmp reg, imm` are deleted by the late flow passes. The arm body must be a real
+statement (an initialisation that is needed anyway); arms that only hold `goto` are folded before allocation
+and change nothing, and a `?:` with three equal values is folded by the front end. The same tests on a memory
+operand of the value (`buildings[smelterID].field == K`) do not keep the register alive.
+
+This is the third use of the three identical arms (slot weight, colouring key, liveness). Wherever the original
+refuses a register to a temporary although its holder looks dead (a load that does not reuse its base
+register, a copy in front of an in-place operation), try it first.
+
+## Limits of the three-arm levers (measured 2026-12-23)
+
+- **They favour short-lived candidates.** The arms are extra blocks. A candidate used in them gains references,
+  but every candidate that is live across them pays for crossing them, the used one included. A value that lives
+  a few blocks (the frame of UpdateKillingPit, the constant 1 of UpdateMaceman) rises; a value that lives through
+  the function falls (the mission pointer of SetupSkirmishMode went from edi to ebp, the variance of
+  sellExcessGoods from -4 to -8, both the wrong way). To move a long-lived candidate up, the short-lived one in
+  front of it has to come down, which the arms cannot do.
+- **The arm body must compile to the same registers in every arm.** A statement with one scratch temporary takes
+  eax, ecx, edx in the three arms and the arms do not merge (SetupSkirmishMode: nine instructions more). Use a
+  store from a register, a constant store, or a load into a named value.
+- **The test globals must be untouched by the function.** Fields the function has just assigned are folded
+  (tests stay or change the code). Arms with a call in them keep their tests.
+- More than three arms give more weight (five flipped the tribe and unit IDs of recruitHarrassingSiegeEngines)
+  but the load of the first test then stays behind as a dead instruction.
+- Spilled register values have no plain stores: the slot-weight use needs a variable that is stored in source
+  (budgetFloodFillOnCertainPathLayer, ParseCampaignMapHotspotBitmap: no gain).
+
+## `movsx r, mem; test r, r` where ours folds to `cmp mem, 0` (computeAIZoneLayer 0x004A4470)
+
+88.8 -> 97.8. A zero test of a short array element that the original does through a register. No spelling of
+the test itself keeps the load (int local, `!x`, a one-case switch, casts; a volatile read gives a 16-bit
+load). The liveness lever does: the int local, its zero test, then two tests on the local in front of three
+identical copies of the block that follows, here a whole `if` with two `continue` inside. Blocks with
+`continue` and nested conditions merge as well as single statements do. With the value a register candidate
+the loop counter beside it takes the next register, which was the visible symptom (every scratch register of
+the loop one off).
+
+## A row index as a colouring candidate removes a rotation step (shootProjectile 0x00532700)
+
+93.2 -> 99.7 after three passes. One call's argument loads started one scratch register late. No instruction
+was missing: the original's row index (`mov edx, eax; imul edx, edx, 0x490`) is a colouring candidate there,
+ours was a scratch temporary. A temporary takes a rotation step (and, with only one register free, resets the
+pointer); a candidate is coloured before and leaves the pointer where the previous block left it.
+
+A subscript value becomes a candidate when it crosses a block boundary: a test that reads the element through
+another base (`DAT_UnitsState.units[unitID].x` where the rest uses `this->units[unitID]`) computes the index in
+front of the branch, and the `lea` with `this` comes behind it. Written as vanishing tests in front of identical
+copies of the statement, this costs no code. The candidate then has to be served after the value it must not
+displace (here the unit ID in eax): count the keys in `color_probe.py --uses` and add tests that reference the
+other value until it leads (relational tests, `unitID > K`; equality lets the compiler substitute the constant
+in the arm).
+
+Before assuming an invisible register holder, check whether the value in front of the disputed temporary is a
+temporary or a candidate in ours, and which it would have to be for the original's rotation.
+
+## A dead `lea` behind a byte compound assignment takes the base register only inside a block (UpdateMaceman 0x00560700)
+
+99.9 -> 100. `moats[moat].diggerCrowding -= 20;` on a byte compiles to `add byte ptr [esi + G], 0xec` followed by
+a dead `lea r, [esi + G]` (the address temporary of the compound assignment, left behind when the address is
+folded into the `add`). `r` is the base register when another statement follows in the same block, and the
+temporary's own colour (eax here) when the statement is the last one of its block and the next statement sits at
+a join. The original had `lea esi, [esi + G]; jmp L` where ours had `lea eax`: the statement behind the `if`
+(`targetingType = UIT_NO_TARGET;`) written in both arms (at the end of the block and in an `else`) gives the
+same instructions, the stores are merged late, and the `lea` is the original's. The spelling of the assignment
+(`-=`, `= x - 20`, `+= -20`), an `else` around it, three identical arms and one variable for both moat blocks
+change nothing.
+
+## A zero store per iteration becomes stores in front of the loop, behind the loop's own initialisations (RenderGreatestLordScreen 0x004D5810)
+
+99.9 -> 100. The original's preheader read `mov eax, 1; mov edx, <matrix row>; eight zero stores; loop`. Any
+zeroing written in front of the loop (`memset`, eight assignments, a loop of its own, three identical arms
+around it) comes out in front of the strength-reduced row pointer: that pointer's initialisation is appended
+to the end of the block in front of the loop, and the scheduler keeps IL order between instructions of equal
+priority (`sched_probe.py --all` shows the block). `points[player] = 0;` inside the loop body gives the
+original's order: with a constant trip count the compiler takes the store out of the loop as one store per
+element and appends them behind the initialisations already there. A `memset` inside the loop stays inside.
+
+Signature: N constant stores to consecutive array elements directly in front of a loop with N iterations and
+behind the loop's pointer / counter initialisations. Write the store in the loop.
+
+## Keeping a value alive past a product so that its store is not shared (executeDefaultCastleAIV 0x004F0060)
+
+99.7 -> 100. At a join the original had `lea edx, [eax + eax*4]; lea ecx, [ecx + ecx*4]; store x; store y`: x
+first, and x in a register of its own although its source (the grid X in eax) is not used again. Written
+x first in plain form, the product is made in place in eax, `mov [x], eax` becomes identical to the x stores of
+three earlier arms and is merged with them (968 instructions against 971). The old form (y first) avoided the
+merge at the price of the order.
+
+Form that matches: the grid X as a named local assigned in both search arms, `x = gridX * 5;`,
+`int const y5 = gridY * 5;`, then two vanishing tests on the local around the y store
+(`if (gridX > K1) { y = y5; } else if (gridX > K2) { y = y5; } else { y = y5; }`). The tests keep gridX alive
+past the product, so the product cannot be made in place; the arm bodies are plain stores of a named value
+(no temporaries), so the arms merge and the tests go. With the tests on the field (`this->...GridXPosition`)
+the compiler stops keeping the field in a register across the join and reloads it; with the product inside the
+arms each arm takes another scratch register and nothing merges.
+
+Second item of the same function: six arms ended in `stables = 0; tunnelersGuilds = 0;` and the merged block
+had the two stores in the other order than the original. Swapping one arm changes nothing, swapping all six
+gives the original's order: the merged block takes its order from the arms only when they all agree.
+
+## A load on every edge that skips a block: one arm per failed test (TriggerPlaceBuildingCommand 0x004451C0)
+
+99.6 -> 100. The original loads the clicked Y at the tile inside `if (a && b && c) { ... }` and once more in a
+block that all three false edges of the test jump to, in front of the code behind the `if`; the path through
+the block jumps past that load. In the original this is the allocator's enter-load of the global on the three
+edges (one airlock block per edge, identical, merged late).
+
+- `int y = Y;` in front of the test and `y = Y;` at the tile: the first load sits between the `cmp` and the
+  `je` of the first test (one instruction misplaced).
+- One `else { y = Y; }`: the load is in the right place, but with one shared block on the false edges two other
+  globals (`buildingPlacementFail`, the last drag tile) gain a register piece (three `cmp [mem], ebp` become
+  `cmp edx, ebp` plus loads). Volatile reads of those globals disturb more than they repair.
+- **One arm per failed test with the same statement:**
+  `if (!a) { y = Y; } else if (!b) { y = Y; } else if (!c) { y = Y; } else { ...block... }`. At allocation time
+  each false edge has its own block, as the original's airlocks, so no other web gains anything; the three
+  identical blocks are merged afterwards. Exact.
+
+Signature: an instruction that the original has at the head of a block reached only by the false edges of an
+`&&` chain, where ours has it hoisted in front of the chain (or between a `cmp` and its `jcc`).
+
+## One immediate zero among register zeros: the store sits where the zero has no register yet (findLinkageBasedPathThroughFreeTiles 0x00497B80)
+
+99.4 -> 100. The original stores `mov [distance], 0` (immediate) right beside `mov [result], edx` with edx the
+zero register. Types (int, short, long, float, pointer, array or struct with an initialiser, volatile) do not
+produce that; position does:
+
+- The zero's register piece starts at its first use in IL order and takes a register that is free from there on.
+  `sched_probe.py --all` shows the IL: with `distance = 0;` as the first zero use right in front of the queue
+  set-up, `xor edx, edx` is created there and all three stores use edx.
+- `distance = 0;` between the reads above it (`_writeIndex = ...; _readIndex = ...; _curGen = ...;`), where edx
+  is busy with those loads: the store stays an immediate and is not part of the piece. An immediate store has no
+  predecessor, so the scheduler lets it sink to the end of the block, where it lands behind the other immediate
+  stores (IL order among equal priorities) - the place it has in the original.
+- `result = FALSE;` must then be the first zero use in front of the queue set-up, or the zero's piece starts
+  later, takes another register (ecx) and the set-up's temporaries change registers.
+
+When one zero store is an immediate and its neighbours come from a register, look for the IL position (not the
+listing position: stores without a predecessor sink) at which the constant's register is taken by something
+else.
+
+## A store on the wrong side of a `push`: repeat it behind the vanishing arms (findNextTileInExistingSearchThatIsModuloDistanceAway 0x00496F90)
+
+98.4 -> 100. The function uses three identical arms (`_result = 0;` behind two tests on the first queued tile)
+to make that tile a register candidate. The merged store then comes from the arms, which lie in front of the
+join block; the saves of the callee-saved registers are placed in the join block, so the store was issued in
+front of `push edi` where the original has it behind (`sched_probe.py --all`: IL order store, pushes; both have
+the lowest priority and keep IL order).
+
+The same statement once more behind the arms (`if ... { _result = 0; } else if ... else ...; _result = 0;`):
+the arms keep their effect on colouring (they are still there when `Color` runs), their stores are dead and go,
+and the store that stays is in the join block behind the pushes. Unit compile exact.
+
+General form of the trick: when vanishing arms are needed for allocation but their statement must be in another
+place in IL, write the statement again where it belongs; the arms' copies are dropped late.
+
+## One reference more through split case groups (shootProjectile 0x00532700)
+
+99.7 -> 100. The last difference was one jump table entry: the original's case 4 sets only the y offset (its
+entry points behind the x store of case 1); ours had case 4 falling into case 1. As its own
+`_offsetY = 0; break;` the table is right, but y then has one reference more than x - the two tied before - is
+served first, and x and y swap eax / edx in the whole function (75.7%).
+
+Three identical arms around an x store add two references (three copies against one) and overshoot or do not
+merge. **Two case groups with the same body add exactly one**: `case 2: _offsetX = 0; break; case 6:
+_offsetX = 0; break;` in place of `case 2: case 6:`. Both groups are still separate when `Color` runs and are
+merged afterwards; the jump table entries end up on the same block. x and y tie again, the code is the
+original's.
+
+Reference arithmetic for vanishing copies: n identical arms or case groups count n times; choose n for the
+difference needed (two groups +1, three arms +2).
+
+## `movsx` kept in front of a mask, and a computed value pinned in front of the next statement (findBestAttackTargetTileWithHeightAndOwner 0x004A6010)
+
+98.6 -> 100. Original: `movsx eax, byte [dist]; mov ecx, [direction]; and eax, 1; add eax, eax; or eax, 1;
+lea ebx, [ecx + ecx*2]; lea ebx, [ebx*4 + G]; mov [arcCount], eax`. Ours had `movzx`, the count stored before
+the direction was loaded (so the direction took eax) and the store in front of the `lea`s.
+
+Two separate causes, one form for both:
+
+1. `((signed char)x & 1)` in one expression is narrowed: the sign extension is dead under the mask, the load
+   becomes `mov al; and`, and a late peephole makes it `movzx`. Two dozen spellings of the expression do not
+   change that. With the read (`int const lowByte = (signed char)dist;`) and the mask in **different blocks** at
+   the time of the narrowing, the `movsx` stays.
+2. A named value with one definition and one use is moved down to its use, so `count = ...; pArc = ...;
+   arcCount = count;` compiles as `pArc` first. A value **defined in several places** is not moved.
+
+`int count; if (lowByte > K1) { count = (lowByte & 1) * 2 | 1; } else if (lowByte > K2) { same } else { same }`
+followed by the row pointer and `int arcCount = count;` gives both: the arms are separate blocks until the late
+merge, count has three definitions, and after the merge the IL is read, mask, direction, `lea`s, store. The
+scheduler then issues `or` in front of the first `lea` (equal priority, IL order) and the store last
+(`sched_probe.py` on the unit wrapper that `unitqd.py` leaves in `build-RelWithDebInfo/batch/unitqd/`; on the
+plain source file the allocation differs).
+
+The arms must not store to a stack variable (`arcCount = ...` in the arms adds slot weight and moves its slot),
+and tests on a global leave one load behind here; tests on the byte itself are clean.
+
+## A `jmp` over "padding" at a loop head is a reload on the back edge (computeTribePercentages 0x005270F0)
+
+98.3 -> 100. The diff showed `jmp 0x4` in the original where ours had `nop`, read for days as loop alignment.
+Disassembling the original (`odis.py`) shows the jump goes past the first instruction of the loop head,
+`mov ecx, [this slot]`: the value is in its register on entry and is reloaded only on the back edge (the
+allocator's enter-load, laid out in front of the body with a jump around it).
+
+Ours read `this` from a stack local through volatile casts on every iteration, a workaround for the plain form
+in which `this` won a callee-saved register and pushed the loop index out of ebp (58.6%). The plain form plus
+two tests on the index that fall away (`if (i > K1) { ++i; } else if (i > K2) { ++i; } else { ++i; }`) gives
+the index two more uses at colouring; it keeps ebp, `this` is spilled, and the reload and the jump around it
+are the original's. All volatile casts are gone.
+
+Check with a disassembly before calling a `jmp` at a loop head padding: a real padding jump lands on the loop
+head, this one lands behind an instruction.
+
+
+## The block behind a loop decides whether its counter is reloaded at the head or on the way back (giveTribeAnInstruction 0x00527C80)
+
+The same `jmp` past a reload as in the section above, 99.7 -> 100. A counter that gets no register in the first colouring
+is cut into pieces by `InsertAdditionalSplits` (0x10b15d50). It groups neighbouring blocks that have the same registers
+free, and cuts where the group changes. For a block whose successors are partly in its own group, the cut goes to the
+start of each successor that is not. The loop's last block has two: the loop head and the block behind the loop.
+
+- The block behind the loop is in the last block's group: the cut is at the start of the loop head. The start value goes to
+  memory and the head loads it in every pass.
+- It is not: the cut is at the end of the last block. The start value stays in its register (`xor esi, esi`) and the reload
+  is only on the way back, with a jump past it on entry.
+
+So look behind the loop, not in front of it. Here the arm had its own `return TRUE;` behind the loop, where a `break` leads
+to the same `return TRUE;` behind the switch. The compiler writes the return out again for each arm in both cases, so the
+listing does not show which one the source had. More than 800 forms of the loop and of the code in front of it changed nothing.
+
+
+## Two values in each other's register: read the serve order, then raise the one that must come first
+
+`color_probe.py FILE --name FUNC --uses` lists the candidates in colouring order with their keys, the
+register each got and the source lines and tuples that use them. When two values sit in each other's
+register through a whole block, find both in that list and work out the order the original must have
+served them in: the first of two overlapping candidates takes eax, the next ecx, and so on.
+
+MenuItemActionHandler_NewEventAction_Main (0x004B9C00): the event ID (a global held in a register over
+the block, key 69) was served first and took eax; the row offset `ID * 228` (key 66) took ecx; the
+original has them the other way round, so there the offset comes first. Reading the event type through
+that offset in three identical arms (two tests on `pressed` that fall away) gives the offset the extra
+references, it is served before the ID, and every register behind it follows: 97.4 -> 100. Arms around
+the later store that also uses the offset did not move it; arms around the statement that defines the
+candidate did.
+
+A second case of the same lever, predictUnitInterceptPosition (0x00521500): the tribe ID (key 44) took edx
+in round one and the target speed (key 28) failed the round and ended in esi; the original has the speed
+in edx and the tribe ID in esi. `targetFactor = targetSpeed > 1 ? targetSpeed : 1;` in three identical
+arms raises the speed above the tribe ID: 88.3 -> 100. The variable the vanishing tests read matters: it has
+to be in a register already and unrelated to the values being ordered (`(int)unitCurrentY`, held in edi).
+Tests on `this`, on a parameter still in its stack slot or on the values themselves left one compare behind
+or moved other registers. Sweep the test variable as well as the statement.
+
+## A register known to be zero replaces a literal 0 (traceAndCommitPathPlan 0x004A97D0)
+
+Behind `if (building != 0) continue;` the compiler knows that the register of `building` holds zero. A later
+`layer[n] != 0` or `flag == 0` then compiles to `cmp word ptr [..], reg` / `cmp dword ptr [..], reg`, as long as
+`building` has another use that keeps it in its register. So a compare with a register in the listing does not say
+that the source compares with that variable: a literal 0 gives the same instruction.
+
+## The operands of a sum or a byte test are sorted by symbol number (renderGmOverlayBuilding 0x004E3980)
+
+`FactCanonSort` (0x10b26860) sorts the operands of an associative tree by a descending key, so their order in the
+source does not matter. For a local or a parameter the key is a hash of its front-end symbol number n:
+`0x10000 | ((n & 0x7ff) << 5) ^ (n >> 11)`. It grows with the number and wraps at 2048. Compiler temporaries hash
+`(n & 0x3ff) << 6`. A local gets its number at its first initialisation, not at a bare declaration.
+
+What this moves in practice:
+
+- A sum whose terms stand in the wrong order, or `test [table + i], reg` against `test reg, [layer + tile]`: change
+  which local is initialised first, or how many locals and temporaries stand in front of it. In
+  traceAndCommitPathPlan `int dir = 0;` in front of the other locals turned the operands of the linkage test.
+- A long function can change far away from an edit, only because the edit added or removed a local.
+
+## Identical arm heads are moved in front of the branch in two phases (FgTryHeadMerge)
+
+Statements written identically at the start of both arms of an `if` are moved out of the arms by `FgTryHeadMerge`
+(c2 0x10b2eb00). Phase 1 places every matched head instruction in front of the compare, unless it interferes with the
+compare (`FgTupInterferesWithCCSetter`, e.g. it writes a register the compare reads). After the first such instruction,
+phase 2 places everything still unmerged between the compare and the branch, in head order. So loads that the original
+has between `cmp` and `je` come from reads written in both arms, and a load meant to follow the interfering one must not
+be a head instruction during phase 1: a `_ReadWriteBarrier()` behind the interfering read makes the later reads depend
+on it. QueueCommandCallback (99.9 -> 100): `cmp [leftClickStart], ebx` (ebx = zero), then snap, orientation into ebx,
+tile Y and X, from `snap = ...; orientation = ...; _ReadWriteBarrier(); tileY = ...; tileX = ...;` in both arms.
+
+## Constants are symbols: their count orders `[local + load]` address sums
+
+`BuildAddr` (called by `AddrModes` in `dop2_PreLowerGlobalOpts`) makes the first operand of an OPADD the base of the `lea`;
+`FactCanonSort` orders the operands by key, highest first. A load through a CSE'd address temp has the key
+`0x10000 | ((id * 0x4000 + 8) & 0xffff)` with `id` the temp's front-end symbol id, so for `id % 4 == 0` the key is 0x10008,
+below any local (0x100a0 for symbol 5) and the local becomes the base; otherwise the load does. Each distinct integer
+constant is a symbol and takes an id where it first appears; dead code (`if (false)`) and named const copies take none.
+So reusing a constant (the second vanishing test with the first test's number) removes one id before that point, and two
+identical arms on a vanishing test with a fresh constant add one (they merge before allocation). MenuView_CrusadeMap_DoEveryFrame
+(99.6 -> 100): one reused constant in the skirmish loop arms, one two-arm test behind the warchest block; found by a subagent
+with `buildaddr_probe.py` / `fs2.py` (scratchpad ag_cm).
+
+## A read-only stack home can be moved into a chosen colour
+
+In `colorElemental` (c2 0x10beb760) a colour refuses an element only when the element is live at a definition of a
+member, or a member is live at a definition of the element. A home with only an uninitialised read interferes with
+nothing and joins the newest colour. To give that read another slot, write it as a copy from an (equally
+uninitialised) variable whose home already sits in the target colour: the copy is the same single load, now from that
+slot. MenuModalRenderFunction_GreatestLord (99.8 -> 100): `else { count = displayRank; }` with the display loop's rank
+declared in front of count; found by a subagent (scratchpad ag_gl).
+
+## `add r, -1` against `sub r, 1`
+
+`x - 1` assigned to another variable than its operand becomes `lea t1, [t0 - 1]`; when both get the same register the
+lea is written as `add r, -1`. A decrement in place (`x -= 1`, `--x`) is `sub r, 1`. UpdateTannersWorkshop: the blend
+read into `int const current`, then `newBlend = current - 1` (UpdateArmorersWorkshop's field `-= 1` takes the same
+lea through its own temp).
+
+## Region borders decide where a constant's range is cut (InsertAdditionalSplits)
+
+A block joins its predecessor's region only if it has a free register that no block already in that region uses;
+c2 then puts split points at the last tuple of each predecessor of a block that lies in another region, cutting the
+range of a register-candidate constant there. A cut piece with benefit 0 gets no register (immediates, `test`), and a
+loop head in its own region re-loads its constant at the top. Moving a border: identical arms (vanishing tests) around a
+statement split a block (UnitSelectionAndControls: zero kept in ebx across the loop head; unit ID reloaded after a
+goto), or `_ReadWriteBarrier()` before a `break` gives an exit a block of its own so the split moves to it, with a
+second barrier in another exit so the two merge again (processHelpRichTextTokens). Probes: scratchpad ag_usc2/ias_probe.py,
+ag_ph3/skip_edge.py (cdb).
+
+## Airlocks: reload blocks on the edges into a join
+
+After allocation each edge into a join gets an airlock block with its reloads (GrgAirlockEnterloads, c2 0x10b59320); an
+edge reuses the previous airlock when its reload set is the same. A target with two incoming paths blocks the head merge,
+so a constant load cannot move up into a test block whose edge shares an airlock. Which edges share is set by the block
+structure: in processHelpRichTextTokens a barrier arm reached by `goto` from the inner false path gives two early false
+edges one block, and the index edge its own airlock (cdb probe: scratchpad ag_ph5/airlock.py --force).

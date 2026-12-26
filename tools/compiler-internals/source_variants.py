@@ -21,6 +21,15 @@ Every variant still has to compile, and pressure_search discards the ones that d
   bound       `x < 1` <-> `x <= 0`, `x > -1` <-> `x >= 0` style spellings of the same compare
   widen       a `short`/`char`/`unsigned short`/`unsigned char` local whose value is only compared
               or stored -> `int` (marked `widen?`: read the variant, an overflow could differ)
+  arms        `if (c) {A} else {B}` -> `if (!c) {B} else {A}`, a single compare flipped in place
+              (`a == b` -> `a != b`), anything else wrapped in `!(...)`: which arm is laid out first
+  orjoin      two arms of an if/else-if chain with textually identical bodies -> one arm under
+              `c1 || c2`. Adjacent arms always; arms further apart only when every condition in
+              between and both of theirs are `X == constant` on the same side-effect-free X with
+              distinct constants, so no test can be skipped. An `||` arm is laid out after the
+              rest of the chain (msvc-backend.md, "Block layout")
+  orsplit     `if (a || b) {A}` -> `if (a) {A} else if (b) {A}`, the body written out twice: one
+              inline arm per test, the later copies cross-jumped into the first
 """
 
 import re
@@ -30,6 +39,7 @@ KEYWORDS = {'if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 're
             'goto', 'int', 'short', 'char', 'long', 'unsigned', 'signed', 'const', 'uint', 'ushort', 'uchar',
             'byte', 'dword', 'word', 'bool', 'void', 'float', 'double', 'sizeof', 'true', 'false', 'this'}
 CONTROL = re.compile(r'^\s*(if|else|for|while|do|switch|case|default|return|break|continue|goto|\{|\})\b')
+LABEL = re.compile(r'(?:^|\n)\s*[A-Za-z_]\w*\s*:(?!:)')
 ASSIGN = re.compile(r'(?<![=!<>])=(?!=)|\+\+|--|[-+*/%&|^]=|<<=|>>=')
 CALL = re.compile(r'\b(?!if\b|for\b|while\b|switch\b|return\b|sizeof\b)[A-Za-z_]\w*\s*\(|MACRO_CALL')
 TYPE = r'(?:unsigned\s+|signed\s+)?(?:int|short|char|long|uint|ushort|uchar|byte|dword|word|bool|[A-Z]\w*)'
@@ -176,6 +186,9 @@ def _swap(text, sts):
     for k in range(len(sts) - 1):
         (s1, e1, t1, b1), (s2, e2, t2, b2) = sts[k], sts[k + 1]
         if b1 != b2 or text[e1:s2].strip():
+            continue
+        # a statement that carries a goto label: moving it moves the jump target with it
+        if LABEL.search(t1) or LABEL.search(t2):
             continue
         if not independent(t1, t2):
             continue
@@ -426,6 +439,254 @@ def _widen(text, sts):
         yield 'widen? %s' % d.group(5), new
 
 
+def _close(body, i):
+    """Index just past the bracket matching body[i], skipping literals and comments; None if unbalanced."""
+    pairs = {'(': ')', '{': '}', '[': ']'}
+    stack, k = [], i
+    while k < len(body):
+        c = body[k]
+        if body.startswith('//', k):
+            k = body.find('\n', k)
+            if k < 0:
+                return None
+            continue
+        if body.startswith('/*', k):
+            k = body.find('*/', k)
+            if k < 0:
+                return None
+            k += 2
+            continue
+        if c in '"\'':
+            k += 1
+            while k < len(body) and body[k] != c:
+                k += 2 if body[k] == '\\' else 1
+        elif c in pairs:
+            stack.append(pairs[c])
+        elif c in ')}]':
+            if not stack or stack.pop() != c:
+                return None
+            if not stack:
+                return k + 1
+        k += 1
+    return None
+
+
+NEGATE = {'==': '!=', '!=': '==', '<': '>=', '>=': '<', '>': '<=', '<=': '>'}
+
+
+def negate(cond):
+    """The negation of a condition, as a plain compare where that is one operator flip."""
+    c = cond.strip()
+    depth, ops, k = 0, [], 0
+    while k < len(c):
+        two = c[k:k + 2]
+        if c[k] in '([{':
+            depth += 1
+        elif c[k] in ')]}':
+            depth -= 1
+        elif depth == 0:
+            if two in ('&&', '||') or c[k] == '?':
+                return '!(%s)' % c
+            if two in ('==', '!=', '<=', '>='):
+                ops.append((k, two))
+                k += 2
+                continue
+            if two in ('<<', '>>', '->'):
+                k += 2
+                continue
+            if c[k] in '<>':
+                ops.append((k, c[k]))
+            elif c[k] == '=':
+                return '!(%s)' % c
+        k += 1
+    if len(ops) == 1:
+        k, op = ops[0]
+        return c[:k].rstrip() + ' ' + NEGATE[op] + ' ' + c[k + len(op):].lstrip()
+    simple = re.compile(r'^[\w.\[\]>-]+(\([^()]*\))?$')
+    if not ops and c.startswith('!') and simple.match(c[1:].strip()):
+        return c[1:].strip()
+    if not ops and simple.match(c):
+        return '!' + c
+    return '!(%s)' % c
+
+
+def _arms(text, span):
+    """if (c) {A} else {B} -> if (!c) {B} else {A}: which arm the original lays out first."""
+    body = text[span[0]:span[1]]
+    for m in re.finditer(r'\bif\s*\(', body):
+        p = m.end() - 1
+        q = _close(body, p)
+        if q is None:
+            continue
+        a0 = q
+        while a0 < len(body) and body[a0].isspace():
+            a0 += 1
+        if a0 >= len(body) or body[a0] != '{':
+            continue
+        a1 = _close(body, a0)
+        if a1 is None:
+            continue
+        e = re.compile(r'\s*else\s*\{').match(body, a1)
+        if not e:
+            continue
+        b0 = e.end() - 1
+        b1 = _close(body, b0)
+        if b1 is None:
+            continue
+        cond = body[p + 1:q - 1]
+        new = 'if (%s)%s{%s}%s{%s}' % (negate(cond), body[q:a0], body[b0 + 1:b1 - 1], body[a1:b0],
+                                         body[a0 + 1:a1 - 1])
+        s, t = span[0] + m.start(), span[0] + b1
+        yield 'arms %s' % _short(cond), text[:s] + new + text[t:]
+
+
+def _chain(body, i):
+    """The if/else-if chain whose `if` keyword starts at body[i]: ([(cond_start, cond_end, block_start,
+    block_end)], else_block or None), braces included in the blocks; None when it is not all braced."""
+    arms, k = [], i
+    while True:
+        m = re.compile(r'if\s*\(').match(body, k)
+        if not m:
+            return None
+        p = m.end() - 1
+        q = _close(body, p)
+        if q is None:
+            return None
+        a0 = q
+        while a0 < len(body) and body[a0].isspace():
+            a0 += 1
+        if a0 >= len(body) or body[a0] != '{':
+            return None
+        a1 = _close(body, a0)
+        if a1 is None:
+            return None
+        arms.append((p + 1, q - 1, a0, a1))
+        e = re.compile(r'\s*else\s*').match(body, a1)
+        if not e:
+            return arms, None
+        if body.startswith('if', e.end()) and not (body[e.end() + 2:e.end() + 3].isalnum()
+                                                    or body[e.end() + 2:e.end() + 3] == '_'):
+            k = e.end()
+            continue
+        if e.end() < len(body) and body[e.end()] == '{':
+            b1 = _close(body, e.end())
+            return (arms, (e.end(), b1)) if b1 else None
+        return None
+
+
+def _flat(s):
+    return ' '.join(s.split())
+
+
+EQ_CONST = re.compile(r'^\s*([\w.\[\]>-]+?)\s*==\s*([\w:]+|-?\d+)\s*$')
+
+
+def _or_operand(c):
+    """A condition as an operand of `||`: parenthesised only where `||` would bind it differently."""
+    c = c.strip()
+    depth = 0
+    for k, ch in enumerate(c):
+        if ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth -= 1
+        elif depth == 0 and (ch in '?,' or (ch == '=' and c[k - 1:k] not in ('=', '!', '<', '>')
+                                            and c[k + 1:k + 2] != '=')):
+            return '(%s)' % c
+    return c
+
+
+def _orjoin(text, span):
+    """Two chain arms with identical bodies -> one `||` arm (see the module doc for when)."""
+    body = text[span[0]:span[1]]
+    for m in re.finditer(r'\bif\s*\(', body):
+        if re.search(r'\belse\s*$', body[:m.start()]):
+            continue                                   # inside a chain; handled from its first `if`
+        ch = _chain(body, m.start())
+        if not ch or len(ch[0]) < 2:
+            continue
+        arms = ch[0]
+        conds = [body[a:b] for a, b, _x, _y in arms]
+        blocks = [_flat(body[x:y]) for _a, _b, x, y in arms]
+        eq = [EQ_CONST.match(c) for c in conds]
+        for i in range(len(arms)):
+            for j in range(i + 1, len(arms)):
+                if blocks[i] != blocks[j]:
+                    continue
+                mark = ''
+                if j > i + 1:
+                    # moving cj ahead of the arms in between is only safe when no value can satisfy two
+                    # of the tests: one side-effect-free X against distinct constants
+                    run = eq[i:j + 1]
+                    if not all(run) or '(' in run[0].group(1):
+                        continue
+                    values = [r.group(2) for r in run]
+                    if len(set(r.group(1) for r in run)) != 1 or len(set(values)) != len(values):
+                        continue
+                    if not all(re.match(r'^-?\d+$|^[A-Z][A-Z0-9_]*$|::', v) for v in values):
+                        continue
+                    if not all(re.match(r'^-?\d+$', v) for v in values):
+                        mark = '?'                     # named constants: two enumerators may share a value
+                # j's arm goes away; i's condition becomes `ci || cj`
+                ja = arms[j]
+                prev_end = arms[j - 1][3]
+                joined = '%s || %s' % (_or_operand(conds[i]), _or_operand(conds[j]))
+                new = body[:arms[i][0]] + joined + body[arms[i][1]:prev_end] + body[ja[3]:]
+                s, t = span[0], span[1]
+                yield 'orjoin%s %s' % (mark, _short(joined)), text[:s] + new + text[t:]
+
+
+def _top_or(cond):
+    """The top-level operands of `a || b || ...`, or None."""
+    c = cond.strip()
+    while c.startswith('(') and _close(c, 0) == len(c):
+        c = c[1:-1].strip()
+    parts, depth, last, k = [], 0, 0, 0
+    while k < len(c):
+        ch = c[k]
+        if ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth -= 1
+        elif depth == 0 and ch == '?':
+            return None
+        elif depth == 0 and c.startswith('||', k):
+            parts.append(c[last:k].strip())
+            k += 2
+            last = k
+            continue
+        k += 1
+    parts.append(c[last:].strip())
+    return parts if len(parts) > 1 else None
+
+
+def _orsplit(text, span):
+    """`if (a || b) {A}` -> `if (a) {A} else if (b) {A}`; one variant per split point."""
+    body = text[span[0]:span[1]]
+    for m in re.finditer(r'\bif\s*\(', body):
+        p = m.end() - 1
+        q = _close(body, p)
+        if q is None:
+            continue
+        a0 = q
+        while a0 < len(body) and body[a0].isspace():
+            a0 += 1
+        if a0 >= len(body) or body[a0] != '{':
+            continue
+        a1 = _close(body, a0)
+        if a1 is None:
+            continue
+        parts = _top_or(body[p + 1:q - 1])
+        if not parts:
+            continue
+        block = body[a0:a1]
+        for cut in range(1, len(parts)):
+            first, second = ' || '.join(parts[:cut]), ' || '.join(parts[cut:])
+            new = 'if (%s) %s else if (%s) %s' % (first, block, second, block)
+            s, t = span[0] + m.start(), span[0] + a1
+            yield 'orsplit %s | %s' % (_short(first, 20), _short(second, 20)), text[:s] + new + text[t:]
+
+
 def _short(s, n=40):
     s = ' '.join(s.split())
     return s if len(s) <= n else s[:n - 3] + '...'
@@ -444,6 +705,9 @@ def variants(text, name, kinds=None):
         'commute': lambda: _commute(text, span),
         'bound': lambda: _bound(text, span),
         'widen': lambda: _widen(text, sts),
+        'arms': lambda: _arms(text, span),
+        'orjoin': lambda: _orjoin(text, span),
+        'orsplit': lambda: _orsplit(text, span),
     }
     out, seen = [], {text}
     for kind, gen in gens.items():
