@@ -348,6 +348,17 @@ add_custom_command(OUTPUT "${EXE_RESOURCES}"
 set_source_files_properties("${EXE_RESOURCES}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
 target_sources(OpenSHC.exe PRIVATE "${EXE_RESOURCES}")
 
+# Create custom target that writes OpenSHC.identical.exe next to the Original preset's exe: the same exe, but with the
+# build date, tool list and checksum of the original's header, which makes it byte for byte the original executable.
+# The target fails when it is not.
+if(EXISTS "${ORIGINAL_EXE}" AND CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT OPENSHC_COMPATIBILITY)
+    add_custom_target(OpenSHC.exe.identical
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/make-identical-exe.py"
+            "$<TARGET_FILE:OpenSHC.exe>" "${ORIGINAL_EXE}" "$<TARGET_FILE_DIR:OpenSHC.exe>/OpenSHC.identical.exe"
+        VERBATIM)
+    add_dependencies(OpenSHC.exe.identical OpenSHC.exe)
+endif()
+
 
 
 # Create custom target that prepares the exe for running from its build folder with the game folder as working
