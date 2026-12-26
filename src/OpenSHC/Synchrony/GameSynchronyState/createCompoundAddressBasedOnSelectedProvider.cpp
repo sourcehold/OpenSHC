@@ -37,7 +37,7 @@ namespace Synchrony {
             // Modem: the selected modem, if any, and the phone number.
             elements[0].guidDataType = GUID_DPAID_ServiceProvider;
             elements[0].dwDataSize = sizeof(GUID);
-            elements[0].lpData = &GUID_DPSPGUID_MODEM;
+            elements[0].lpData = (LPVOID)&GUID_DPSPGUID_MODEM;
             elementCount = 1;
             strcpy(texts[0], this->stringPointerArray[this->modemScrollbarIndex + this->modemScrollBarOffset]);
             // The original measures the name again for the element's size.
@@ -56,7 +56,7 @@ namespace Synchrony {
             // TCP/IP: the address and, when one is given, the port.
             elements[0].guidDataType = GUID_DPAID_ServiceProvider;
             elements[0].dwDataSize = sizeof(GUID);
-            elements[0].lpData = &GUID_DPSPGUID_TCPIP;
+            elements[0].lpData = (LPVOID)&GUID_DPSPGUID_TCPIP;
             strcpy(texts[2], DAT_UserTextHandlerState.getTextArrayPointer(5));
             elements[1].guidDataType = GUID_DPAID_INet;
             elements[1].dwDataSize = strlen(texts[2]) + 1;
@@ -64,11 +64,11 @@ namespace Synchrony {
             elementCount = 2;
             // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
             if ((int)pCompoundAddress > 12345678) {
-                port = (WORD)atol(DAT_UserTextHandlerState.getTextArrayPointer(6));
+                port = (WORD)atoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
             } else if ((int)pCompoundAddress > 87654321) {
-                port = (WORD)atol(DAT_UserTextHandlerState.getTextArrayPointer(6));
+                port = (WORD)atoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
             } else {
-                port = (WORD)atol(DAT_UserTextHandlerState.getTextArrayPointer(6));
+                port = (WORD)atoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
             }
             if ((WORD)port > 0) {
                 // fixme: the original never sets the port element's GUID (DPAID_INetPort).
@@ -79,7 +79,7 @@ namespace Synchrony {
         } else if (OS::isEqualGUID(&provider, &GUID_DPSPGUID_IPX)) {
             elements[0].guidDataType = GUID_DPAID_ServiceProvider;
             elements[0].dwDataSize = sizeof(GUID);
-            elements[0].lpData = &GUID_DPSPGUID_IPX;
+            elements[0].lpData = (LPVOID)&GUID_DPSPGUID_IPX;
             elementCount = 1;
         } else {
             elements[0].guidDataType = GUID_DPAID_ServiceProvider;

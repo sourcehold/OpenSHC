@@ -43,7 +43,7 @@ namespace UI {
             case 3:
                 // back to the map's properties with the typed start year
                 DAT_MapPropertiesState.SEC_StartingYear
-                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
+                    = atoi(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
                 if (DAT_MapPropertiesState.year_copy != DAT_MapPropertiesState.SEC_StartingYear) {
                     DAT_GameState.mapAndTime.month = DAT_MapPropertiesState.SEC_StartingMonth;
                     DAT_GameState.mapAndTime.year = DAT_MapPropertiesState.SEC_StartingYear;
@@ -123,7 +123,7 @@ namespace UI {
                 DAT_MapPropertiesState.editedEventType = 1;
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].resetEvent();
                 DAT_MapPropertiesState.SEC_StartingYear
-                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
+                    = atoi(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year
                     = DAT_MapPropertiesState.SEC_StartingYear;
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month
@@ -175,7 +175,7 @@ namespace UI {
                     .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_MAXIMUM_PLEASANTNESS]
                     .value = 5;
                 DAT_MapPropertiesState.SEC_StartingYear
-                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
+                    = atoi(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year
                     = DAT_MapPropertiesState.SEC_StartingYear;
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month

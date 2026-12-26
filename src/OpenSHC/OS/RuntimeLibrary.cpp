@@ -10,9 +10,7 @@
 // images. The callers of these functions call through a pointer in .data (the __imp__ name, *_Ptr), which
 // starts at the thunk: on the first call the thunk asks ResolveThunk for the function, from unicows.dll on Windows 9x
 // and from the system DLL otherwise, stores it in the pointer and jumps there. The runtime calls ten more of them;
-// their thunks follow the runtime (0x0059979E). The linker folds identical failure stubs (/OPT:ICF) and keeps the
-// one at CompareStringW's and GetStringTypeW's place in failurestub.obj where the original keeps LCMapStringW's and
-// GetLocaleInfoW's, so in our image the stubs between them sit 0xD bytes from their place. A folded stub has the
+// their thunks follow the runtime (0x0059979E). The linker folds identical failure stubs. A folded stub has the
 // names of both functions; its entry has the one reccmp takes from our PDB.
 
 // thunk_kernel32_WideCharToMultiByte.obj
@@ -749,9 +747,12 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x005834CB SYMBOL
 // __strnicmp_l
 
-// atox.obj (in the original one jump into its conversion helper; called by the game directly)
-// LIBRARY: STRONGHOLDCRUSADER 0x00583628 SYMBOL
+// atox.obj (atoi is one jump to atol)
+// LIBRARY: STRONGHOLDCRUSADER 0x00583617 SYMBOL
 // _atol
+
+// LIBRARY: STRONGHOLDCRUSADER 0x00583628 SYMBOL
+// _atoi
 
 // strncpy.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x00583630 SYMBOL
@@ -2561,6 +2562,15 @@
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B94154
 // atcount_cdecl
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B941C0
+// _HUGE
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B94220
+// __security_cookie
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B94224
+// __security_cookie_complement
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B94360
 // _aexit_rtn
