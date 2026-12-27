@@ -71,6 +71,15 @@
         "CMAKE_BUILD_TYPE": "Release",
         "OPENSHC_COMPATIBILITY": "OFF"
       }
+    },
+    {
+      "name": "Extreme",
+      "inherits": "configure-base",
+      "description": "VS2005 NMake (RelWithDebInfo of Stronghold Crusader Extreme, for reccmp's STRONGHOLDCRUSADEREXTREME) x86",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "OPENSHC_EXTREME": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -109,6 +118,11 @@
       "name": "Original",
       "inherits": "build-base",
       "configurePreset": "Original"
+    },
+    {
+      "name": "Extreme",
+      "inherits": "build-base",
+      "configurePreset": "Extreme"
     }
   ]
 }

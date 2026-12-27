@@ -222,6 +222,15 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
     add_compile_definitions(OPENSHC_ORIGINAL_LAYOUT)
 endif()
 
+# Stronghold Crusader Extreme is the same build of the game with a higher unit limit and some extra features. The
+# Extreme preset builds it, and reccmp's STRONGHOLDCRUSADEREXTREME target measures it against
+# Stronghold_Crusader_Extreme.exe; code that differs between the two goes in #ifdef OPENSHC_EXTREME
+# (docs/wiki/extreme.md).
+option(OPENSHC_EXTREME "Build Stronghold Crusader Extreme instead of Stronghold Crusader" OFF)
+if(OPENSHC_EXTREME)
+    add_compile_definitions(OPENSHC_EXTREME)
+endif()
+
 
 
 # Create the OpenSHC.exe target, should not require the game

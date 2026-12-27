@@ -1,3 +1,5 @@
 targets:
   STRONGHOLDCRUSADER:
     path: ../../_original/Stronghold Crusader.exe
+  STRONGHOLDCRUSADEREXTREME:
+    path: ../../_original/Stronghold_Crusader_Extreme.exe

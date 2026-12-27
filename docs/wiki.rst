@@ -14,6 +14,7 @@ About the OpenSHC Project
 - :doc:`Matching tricks and why they should go <wiki/matching-tricks>`
 - :doc:`The order of the global constructors <wiki/initialization-order>`
 - :doc:`The order of the imports <wiki/import-order>`
+- :doc:`Stronghold Crusader Extreme <wiki/extreme>`
 
 Tutorials
 -------------
