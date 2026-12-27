@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053A9D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0053A5B0
         void UnitsState::renderDebugDataUnitData(int x, int y, int total, int high)
 

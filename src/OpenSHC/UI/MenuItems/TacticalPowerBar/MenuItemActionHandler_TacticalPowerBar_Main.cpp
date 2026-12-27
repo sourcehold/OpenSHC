@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DA3E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA050
         void TacticalPowerBar::MenuItemActionHandler_TacticalPowerBar_Main(int tacticalPower)
         {

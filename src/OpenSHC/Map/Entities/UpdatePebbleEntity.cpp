@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402600
     // FUNCTION: STRONGHOLDCRUSADER 0x00401CC0
     void Entities::UpdatePebbleEntity()
     {

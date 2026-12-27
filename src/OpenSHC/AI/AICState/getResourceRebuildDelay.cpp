@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB3A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB150
     int AICState::getResourceRebuildDelay(int playerID)
     {

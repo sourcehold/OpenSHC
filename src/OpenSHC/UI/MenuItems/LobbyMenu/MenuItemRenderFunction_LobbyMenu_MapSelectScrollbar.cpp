@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042B920
         // FUNCTION: STRONGHOLDCRUSADER 0x0042B8F0
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectScrollbar(
             int unused, int thumbYPos, int sliderValue, int thumbHeight, BOOLEnum isDragged)

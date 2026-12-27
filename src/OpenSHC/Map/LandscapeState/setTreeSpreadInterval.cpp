@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3050
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2CC0
     void LandscapeState::setTreeSpreadInterval()
     {

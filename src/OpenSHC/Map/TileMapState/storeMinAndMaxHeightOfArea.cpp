@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F9D00
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9980
     void TileMapState::storeMinAndMaxHeightOfArea(uint x, uint y, int buildingWidthAndHeight)
     {

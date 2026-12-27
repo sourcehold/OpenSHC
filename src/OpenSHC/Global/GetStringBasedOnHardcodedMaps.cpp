@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Global {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D5B0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046D390
     char* __cdecl GetStringBasedOnHardcodedMaps(char* mapName, int* hardcodedMapDescriptionGroupNum)
     {

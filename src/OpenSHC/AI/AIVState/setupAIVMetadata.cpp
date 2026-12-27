@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED280
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECEF0
     int AIVState::setupAIVMetadata(int playerID)
     {

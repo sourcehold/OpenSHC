@@ -22,6 +22,7 @@ namespace Game {
     using Map::Buildings::BuildingType;
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00457DB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00457B80
     BOOLEnum GameStateStructures::checkRequiredResourcesForBuildingOrPlanToBuy(
         MappersEnum commandBuildingType, int playerID, BOOLEnum playResourceLackMsgUnk)

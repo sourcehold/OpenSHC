@@ -32,6 +32,7 @@ namespace UI {
 
         using OpenSHC::Map::Units::EuroRecruitableState;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467500
         // FUNCTION: STRONGHOLDCRUSADER 0x004672F0
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_BarrackMenuClick(int unitType)
         {

@@ -15,6 +15,7 @@ namespace Map {
 
         using OpenSHC::Map::Entities::EntityType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00532B20
         // FUNCTION: STRONGHOLDCRUSADER 0x00532700
         void UnitsState::shootProjectile(
             int unitID, EntityType projectileType, int targetX, int targetY, int targetZUnk)

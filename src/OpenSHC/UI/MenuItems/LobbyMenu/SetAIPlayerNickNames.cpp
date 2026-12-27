@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042A910
         // FUNCTION: STRONGHOLDCRUSADER 0x0042A8E0
         void LobbyMenu::SetAIPlayerNickNames()
         {

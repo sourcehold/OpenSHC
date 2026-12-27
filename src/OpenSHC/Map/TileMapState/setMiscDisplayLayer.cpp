@@ -14,6 +14,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_BUILDING_OVERLAY_TILE;
     using OpenSHC::Map::LogicHelpers::MD_BUILDING_TILES;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FB440
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB0C0
     void TileMapState::setMiscDisplayLayer(int buildingID)
     {

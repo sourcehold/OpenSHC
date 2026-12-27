@@ -22,6 +22,7 @@ namespace UI {
 
         // The four drawing loops are handwritten assembly in the original, transcribed here from the binary.
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044E860
         // FUNCTION: STRONGHOLDCRUSADER 0x0044E630
         void TextureRenderCore::renderInterfaceOrBuildingOccupationArea(
             int x, int y, int width, int height, ushort* imageDataPtr, int blendStrengthUnk)

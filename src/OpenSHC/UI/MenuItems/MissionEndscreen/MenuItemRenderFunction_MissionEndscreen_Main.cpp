@@ -24,6 +24,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D70B0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D6D20
         void MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main(int buttonID)
         {

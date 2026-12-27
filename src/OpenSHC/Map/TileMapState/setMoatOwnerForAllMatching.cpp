@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500AD0
     // FUNCTION: STRONGHOLDCRUSADER 0x00500750
     void TileMapState::setMoatOwnerForAllMatching(int fromPlayerID, undefined4 toPlayerID)
     {

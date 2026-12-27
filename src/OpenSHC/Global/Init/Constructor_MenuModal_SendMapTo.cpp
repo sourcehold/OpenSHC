@@ -9,8 +9,10 @@
 __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_SendMapTo(OpenSHC::UI::Enums::MMT_SEND_MAP_TO, -1, 50,
     504, 348, 512, 6, &OpenSHC::UI::MenuModals::SendMapTo::MenuModalRenderFunction_SendMapTo, &OpenSHC::Menu_SendMapTo);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C450
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C020
 // OpenSHC::`dynamic initializer for 'MenuModal_SendMapTo''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D820
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D3F0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_SendMapTo''

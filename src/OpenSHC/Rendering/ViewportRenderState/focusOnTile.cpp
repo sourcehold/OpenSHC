@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E61B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5E20
     void ViewportRenderState::focusOnTile(int tile)
     {

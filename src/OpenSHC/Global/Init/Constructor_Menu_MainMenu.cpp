@@ -5,5 +5,6 @@
 // definition; Menu has no destructor, so no atexit destructor is registered.
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_MainMenu(OpenSHC::DAT_RenderingDefinedData.MenuItems_MainMenu);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AED0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AAA0
 // OpenSHC::`dynamic initializer for 'Menu_MainMenu''

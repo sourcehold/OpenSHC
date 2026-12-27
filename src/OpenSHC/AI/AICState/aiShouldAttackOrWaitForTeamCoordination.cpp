@@ -14,6 +14,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CDF40
     // FUNCTION: STRONGHOLDCRUSADER 0x004CDCF0
     BOOLEnum AICState::aiShouldAttackOrWaitForTeamCoordination(int playerID)
     {

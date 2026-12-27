@@ -20,6 +20,7 @@ namespace Map {
     using OpenSHC::Map::Enums::MO_UPPER_LIMIT;
     using OpenSHC::Map::Enums::MO_WEST;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005066F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00506370
     void TileMapState::updateBuildingGraphicsLayer(int buildingID)
     {

@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041C250
         // FUNCTION: STRONGHOLDCRUSADER 0x0041C240
         void BuildingsState::applyFoodLossPercentageToPlayer(int playerID, int percentage)
         {

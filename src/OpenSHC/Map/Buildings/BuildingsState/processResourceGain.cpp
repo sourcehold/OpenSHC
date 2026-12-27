@@ -18,6 +18,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041C320
         // FUNCTION: STRONGHOLDCRUSADER 0x0041C310
         BOOLEnum BuildingsState::processResourceGain(int playerID, ResourceType resourceType, int amount)
         {

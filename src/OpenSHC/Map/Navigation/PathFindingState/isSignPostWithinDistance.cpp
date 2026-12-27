@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A27C0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A2650
         BOOLEnum PathFindingState::isSignPostWithinDistance(uint x, uint y, int limit)
         {

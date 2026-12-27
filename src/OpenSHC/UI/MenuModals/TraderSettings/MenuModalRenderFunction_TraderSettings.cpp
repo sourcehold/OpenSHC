@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace TraderSettings {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AB620
             // FUNCTION: STRONGHOLDCRUSADER 0x004AB4B0
             void MenuModalRenderFunction_TraderSettings(int x, int y, int width, int height)
             {

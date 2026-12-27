@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E6110
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5D80
     void ViewportRenderState::setupMouseTileXYFromFlatTile()
     {

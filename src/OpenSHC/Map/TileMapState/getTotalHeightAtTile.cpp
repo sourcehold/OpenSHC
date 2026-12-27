@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FFE90
     // FUNCTION: STRONGHOLDCRUSADER 0x004FFB10
     int TileMapState::getTotalHeightAtTile(int tile)
     {

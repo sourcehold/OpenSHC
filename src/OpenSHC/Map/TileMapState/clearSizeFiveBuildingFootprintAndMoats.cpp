@@ -11,6 +11,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_MOAT;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00508AE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00508760
     void TileMapState::clearSizeFiveBuildingFootprintAndMoats(int x, int y)
     {

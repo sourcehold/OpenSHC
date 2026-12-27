@@ -10,6 +10,7 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF55E4
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF554C
 // OpenSHC::DAT_DisableTutorialRestrictions
 

@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530220
         // FUNCTION: STRONGHOLDCRUSADER 0x0052FE00
         void UnitsState::setFacingDirectionTowardUnitMicro(int unitID, int targetUnitID)
         {

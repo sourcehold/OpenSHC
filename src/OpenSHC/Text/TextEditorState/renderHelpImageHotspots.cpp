@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045D630
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D430
     void TextEditorState::renderHelpImageHotspots()
     {

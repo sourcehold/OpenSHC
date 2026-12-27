@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00410600
         // FUNCTION: STRONGHOLDCRUSADER 0x004105F0
         BOOLEnum BuildingsState::canUnitReachAdjacentTile(int param_1, int param_2)
         {

@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052FAA0
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F680
         void UnitsState::triggerDesyncIfTileUnitLinkageInvalid(int tile)
         {

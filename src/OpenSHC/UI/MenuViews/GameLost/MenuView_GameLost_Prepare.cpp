@@ -40,6 +40,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D5960
         // FUNCTION: STRONGHOLDCRUSADER 0x004D55D0
         void GameLost::MenuView_GameLost_Prepare()
         {

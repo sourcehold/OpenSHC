@@ -23,6 +23,7 @@ namespace Map {
 
         using Map::MappersEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525FB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00525BA0
         dword TribesState::createAnimal(MappersEnum animalType, uint x, uint y, int tile)
         {

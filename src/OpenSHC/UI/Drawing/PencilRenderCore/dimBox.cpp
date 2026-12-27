@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471270
         // FUNCTION: STRONGHOLDCRUSADER 0x00471050
         void PencilRenderCore::dimBox(int left, int top, int right, int bottom)
         {

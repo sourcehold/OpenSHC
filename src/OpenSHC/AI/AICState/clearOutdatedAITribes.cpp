@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CFAC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CF870
     void AICState::clearOutdatedAITribes(int playerID)
     {

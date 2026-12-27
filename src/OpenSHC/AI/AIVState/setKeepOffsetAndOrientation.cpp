@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED300
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECF70
     void AIVState::setKeepOffsetAndOrientation(int aivID, int keepX, int keepY)
     {

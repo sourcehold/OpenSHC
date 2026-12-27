@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00492280
         // FUNCTION: STRONGHOLDCRUSADER 0x00492120
         void VideoOptions::MenuModalRenderFunction_VideoOptions(int x, int y, int width, int height)
         {

@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530A70
         // FUNCTION: STRONGHOLDCRUSADER 0x00530650
         void UnitsState::makeUnitsDisappearThatCannotReachTheKeep(int playerID)
         {

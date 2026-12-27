@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::MissionWinDefeatBanne
     OpenSHC::DE::SHCDE::OST_MISSION_FINISHED, 400, 30, 0,
     &OpenSHC::UI::DisplayElements::RenderMissionWinDefeatBannerDisplayElement, OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C990
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C560
 // OpenSHC::`dynamic initializer for 'MissionWinDefeatBannerDisplayElement''

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace AI {
 
     // an AIV is only usable in multiplayer if all players have the same file
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED140
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECDB0
     void AIVState::setAIVFilePresenceByFileHashArray()
     {

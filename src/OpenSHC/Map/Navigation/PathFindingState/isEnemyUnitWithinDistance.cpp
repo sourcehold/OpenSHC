@@ -13,6 +13,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A1720
         // FUNCTION: STRONGHOLDCRUSADER 0x004A15B0
         BOOLEnum PathFindingState::isEnemyUnitWithinDistance(int playerID, uint x, uint y, int requiredDistance)
         {

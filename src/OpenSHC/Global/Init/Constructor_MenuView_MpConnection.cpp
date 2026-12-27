@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_MpConnection(OpenS
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoEveryFrame_FirstGfxCentered);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A6B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A280
 // OpenSHC::`dynamic initializer for 'MenuView_MpConnection''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D1C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD90
 // OpenSHC::`dynamic atexit destructor for 'MenuView_MpConnection''

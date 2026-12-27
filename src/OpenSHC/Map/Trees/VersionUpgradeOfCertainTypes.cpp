@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3C30
     // FUNCTION: STRONGHOLDCRUSADER 0x004F38A0
     void Trees::VersionUpgradeOfCertainTypes()
     {

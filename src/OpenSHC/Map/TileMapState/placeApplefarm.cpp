@@ -25,6 +25,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_APPLE;
     using OpenSHC::Map::LogicHelpers::L_NONE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00515AC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00515740
     void TileMapState::placeApplefarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)

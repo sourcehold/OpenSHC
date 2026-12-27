@@ -16,6 +16,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051F6C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051F340
         void TroopValueState::scanForArcherPoints()
         {

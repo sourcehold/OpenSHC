@@ -11,6 +11,7 @@ namespace Map {
     using Game::ScenarioEvents::Enums::SET_LOSE;
     using Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7A40
     // FUNCTION: STRONGHOLDCRUSADER 0x004B78D0
     int MapPropertiesState::getEventIDForTimeUntilDefeatEventType()
     {

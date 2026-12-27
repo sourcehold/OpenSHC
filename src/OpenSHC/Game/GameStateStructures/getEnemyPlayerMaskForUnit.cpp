@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459970
     // FUNCTION: STRONGHOLDCRUSADER 0x00459740
     uint GameStateStructures::getEnemyPlayerMaskForUnit(int unitID)
     {

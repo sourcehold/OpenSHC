@@ -29,6 +29,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042ACC0
         // FUNCTION: STRONGHOLDCRUSADER 0x0042AC90
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_ChatBox(int buttonID)
         {

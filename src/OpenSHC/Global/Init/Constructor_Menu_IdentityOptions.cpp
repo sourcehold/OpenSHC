@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_IdentityOptions(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_IdentityOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B210
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ADE0
 // OpenSHC::`dynamic initializer for 'Menu_IdentityOptions''

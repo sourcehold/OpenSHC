@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D4460
     // FUNCTION: STRONGHOLDCRUSADER 0x004D40B0
     void AICState::aiReassignTunnelersToTribe(int playerID)
     {

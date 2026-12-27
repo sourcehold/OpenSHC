@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E9D0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E800
     void GameSynchronyState::decompressTooLongPacketData(byte* source, byte* destination)
     {

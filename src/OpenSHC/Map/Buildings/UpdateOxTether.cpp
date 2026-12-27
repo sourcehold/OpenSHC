@@ -21,6 +21,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041CA10
     // FUNCTION: STRONGHOLDCRUSADER 0x0041CA00
     void Buildings::UpdateOxTether()
     {

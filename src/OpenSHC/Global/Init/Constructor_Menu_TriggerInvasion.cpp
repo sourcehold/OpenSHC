@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_TriggerInvasion(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_TriggerInvasion);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B510
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B0E0
 // OpenSHC::`dynamic initializer for 'Menu_TriggerInvasion''

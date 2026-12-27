@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040C9C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C9B0
         void BuildingsState::resourceGainForKillingPitAndPitchDitch(
             BuildingType buildingType, int* ptrRequiredStone, int* ptrRequiredGold)

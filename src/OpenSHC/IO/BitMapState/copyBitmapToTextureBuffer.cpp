@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046CAF0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C8D0
     void BitMapState::copyBitmapToTextureBuffer()
     {

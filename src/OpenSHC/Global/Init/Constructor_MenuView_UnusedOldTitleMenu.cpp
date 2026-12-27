@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedOldTitleMenu
     &OpenSHC::UI::MenuViews::UnusedOldTitleMenu::MenuView_UnusedOldTitleMenu_Prepare,
     &OpenSHC::UI::MenuViews::UnusedOldTitleMenu::MenuView_UnusedOldTitleMenu_DoInitial, &OpenSHC::Global::DoNothing);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A680
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A250
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedOldTitleMenu''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D1B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD80
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedOldTitleMenu''

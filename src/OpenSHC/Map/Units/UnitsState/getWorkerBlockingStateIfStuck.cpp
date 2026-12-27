@@ -24,6 +24,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053A570
         // FUNCTION: STRONGHOLDCRUSADER 0x0053A150
         int UnitsState::getWorkerBlockingStateIfStuck(int unitID)
         {

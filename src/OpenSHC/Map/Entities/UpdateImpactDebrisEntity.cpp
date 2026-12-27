@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004022D0
     // FUNCTION: STRONGHOLDCRUSADER 0x00402330
     void Entities::UpdateImpactDebrisEntity()
     {

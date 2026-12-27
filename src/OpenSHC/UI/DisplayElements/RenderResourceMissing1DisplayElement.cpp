@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF990
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF820
         void RenderResourceMissing1DisplayElement(int posX, int posY, DWORD elementState)
         {

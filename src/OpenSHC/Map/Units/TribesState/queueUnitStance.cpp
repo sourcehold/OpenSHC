@@ -11,6 +11,7 @@ namespace Map {
 
         using OpenSHC::Synchrony::GameCommandType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522F70
         // FUNCTION: STRONGHOLDCRUSADER 0x00522BF0
         void TribesState::queueUnitStance(undefined4 stanceID, undefined4 param_2)
         {

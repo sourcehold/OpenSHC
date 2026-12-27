@@ -17,6 +17,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B6710
         // FUNCTION: STRONGHOLDCRUSADER 0x004B65A0
         void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol(int unused)
         {

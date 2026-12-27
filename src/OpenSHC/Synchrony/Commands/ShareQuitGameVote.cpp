@@ -20,6 +20,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048B440
     // FUNCTION: STRONGHOLDCRUSADER 0x0048B330
     void Commands::ShareQuitGameVote()
     {

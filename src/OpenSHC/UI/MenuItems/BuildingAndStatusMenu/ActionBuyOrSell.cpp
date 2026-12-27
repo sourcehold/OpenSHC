@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466070
         // FUNCTION: STRONGHOLDCRUSADER 0x00465E60
         void BuildingAndStatusMenu::ActionBuyOrSell(int playerID, int buyOrSell, ResourceType resourceType)
         {

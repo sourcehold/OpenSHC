@@ -11,6 +11,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F7080
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6CF0
     void TileMapState::resetHeightAndMapBorders(int mapSize)
     {

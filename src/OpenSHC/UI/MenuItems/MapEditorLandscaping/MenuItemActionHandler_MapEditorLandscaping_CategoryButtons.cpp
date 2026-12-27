@@ -17,6 +17,7 @@ namespace UI {
     namespace MenuItems {
         namespace MapEditorLandscaping {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00431510
             // FUNCTION: STRONGHOLDCRUSADER 0x00431460
             void MenuItemActionHandler_MapEditorLandscaping_CategoryButtons(int category)
             {

@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045DC80
     // FUNCTION: STRONGHOLDCRUSADER 0x0045DA80
     int TextEditorState::findSoundIndexByName(char* param_1)
     {

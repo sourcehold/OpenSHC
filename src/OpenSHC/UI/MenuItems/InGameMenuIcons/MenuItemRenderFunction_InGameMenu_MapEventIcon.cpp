@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B6670
         // FUNCTION: STRONGHOLDCRUSADER 0x004B6500
         void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_MapEventIcon(int param_1)
         {

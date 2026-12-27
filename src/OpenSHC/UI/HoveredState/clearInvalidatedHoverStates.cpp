@@ -14,6 +14,7 @@ namespace UI {
     using OpenSHC::Map::MappersEnum;
     using OpenSHC::UI::HoveredStateElement;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501460
     // FUNCTION: STRONGHOLDCRUSADER 0x005010E0
     void HoveredState::clearInvalidatedHoverStates()
     {

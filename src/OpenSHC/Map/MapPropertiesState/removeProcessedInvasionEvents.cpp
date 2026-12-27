@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C1490
     // FUNCTION: STRONGHOLDCRUSADER 0x004C1320
     void MapPropertiesState::removeProcessedInvasionEvents()
     {

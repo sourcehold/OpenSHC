@@ -15,6 +15,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::Selection::DragBoxSelectionPriority;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534C00
         // FUNCTION: STRONGHOLDCRUSADER 0x005347E0
         void UnitsState::applyDragBoxSelectionByPriority()
         {

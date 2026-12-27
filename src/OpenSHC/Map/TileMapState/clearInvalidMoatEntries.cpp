@@ -8,6 +8,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_MOAT;
     using OpenSHC::Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500A40
     // FUNCTION: STRONGHOLDCRUSADER 0x005006C0
     void TileMapState::clearInvalidMoatEntries()
     {

@@ -19,6 +19,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGE;
     using OpenSHC::Map::LogicHelpers::MD_RUBBLE_INNER;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FB0F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAD70
     void TileMapState::clearBuildingFootprintWithEdgeRubble(int x, int y, int size)
     {

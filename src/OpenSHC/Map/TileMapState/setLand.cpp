@@ -35,6 +35,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_GATEHOUSE_RAISED;
     using OpenSHC::Map::LogicHelpers::MD_SEA_EDGES;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00502710
     // FUNCTION: STRONGHOLDCRUSADER 0x00502390
     void TileMapState::setLand(int tile, int y, uint brushType)
     {

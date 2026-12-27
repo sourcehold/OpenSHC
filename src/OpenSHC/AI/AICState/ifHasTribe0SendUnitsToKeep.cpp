@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D2BE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2830
     void AICState::ifHasTribe0SendUnitsToKeep(int playerID)
     {

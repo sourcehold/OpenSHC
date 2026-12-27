@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052DA40
     // FUNCTION: STRONGHOLDCRUSADER 0x0052D620
     BOOLEnum WildlifeState::hasCardinalNeighbourInCastleArea(int cellX, int cellY)
     {

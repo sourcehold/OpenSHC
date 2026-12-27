@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537610
         // FUNCTION: STRONGHOLDCRUSADER 0x005371F0
         uint UnitsState::findFreeTileNearby(uint unitID, uint tile)
         {

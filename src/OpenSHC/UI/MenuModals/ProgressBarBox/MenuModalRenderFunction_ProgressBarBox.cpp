@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004936C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00493560
         void ProgressBarBox::MenuModalRenderFunction_ProgressBarBox(int x, int y, int width, int height)
         {

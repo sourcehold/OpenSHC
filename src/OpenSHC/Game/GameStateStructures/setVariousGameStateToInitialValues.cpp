@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458BC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00458990
     void GameStateStructures::setVariousGameStateToInitialValues()
     {

@@ -22,6 +22,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005569F0
     // FUNCTION: STRONGHOLDCRUSADER 0x005565D0
     void Units::UpdateBrewer()
     {

@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052BE10
     // FUNCTION: STRONGHOLDCRUSADER 0x0052B9F0
     void WildlifeState::clearWildlifeState()
     {

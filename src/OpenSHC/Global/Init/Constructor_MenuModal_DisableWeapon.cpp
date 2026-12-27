@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisableWeapon(Op
     -1, -1, 400, 240, 512, 6, &OpenSHC::UI::MenuModals::DisableWeapon::MenuModalRenderFunction_DisableWeapon,
     &OpenSHC::Menu_DisableWeapon);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C090
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BC60
 // OpenSHC::`dynamic initializer for 'MenuModal_DisableWeapon''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D730
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D300
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DisableWeapon''

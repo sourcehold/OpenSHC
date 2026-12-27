@@ -17,6 +17,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_TREE_VARIATION;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00509150
     // FUNCTION: STRONGHOLDCRUSADER 0x00508DD0
     void TileMapState::applyTreeBrushToLogicalLayer(int treeID, BOOLEnum noVariation)
     {

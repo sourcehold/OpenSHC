@@ -26,6 +26,7 @@ namespace Map {
           a distance: walls and gatehouses count 6 further, moat tiles one nearer on every other round. canReachKeep
           stops the fill after 2000 queued tiles instead of 6000.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A45E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4470
         void PathFindingState::computeAIZoneLayer(int attackedPlayerID, int canReachKeep, int param_3)
         {

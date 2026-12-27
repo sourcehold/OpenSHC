@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004113D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004113C0
     void Buildings::UpdateMercenaryPost()
     {

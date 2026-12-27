@@ -23,6 +23,7 @@ namespace Map {
     using OpenSHC::Map::Enums::MO_NONE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00507A20
     // FUNCTION: STRONGHOLDCRUSADER 0x005076A0
     void TileMapState::placeBarracks(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int orientation, int averageHeight)

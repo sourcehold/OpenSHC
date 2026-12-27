@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00440B80
         // FUNCTION: STRONGHOLDCRUSADER 0x004409C0
         void Unknown61ReturnToSkrimishMenuUnk::MenuView_ReturnToSkirmishSetup_Prepare()
         {

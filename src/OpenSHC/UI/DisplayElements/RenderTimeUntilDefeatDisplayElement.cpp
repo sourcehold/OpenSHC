@@ -24,6 +24,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B23F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004B2280
         void RenderTimeUntilDefeatDisplayElement(int posX, int posY, DWORD elementState)
         {

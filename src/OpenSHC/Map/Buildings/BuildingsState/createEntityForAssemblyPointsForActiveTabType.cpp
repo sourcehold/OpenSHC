@@ -18,6 +18,7 @@ namespace Map {
         using OpenSHC::IO::Graphics::GmID;
         using OpenSHC::UI::Enums::BuildingsAndStatusMenuTabType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040DC80
         // FUNCTION: STRONGHOLDCRUSADER 0x0040DC70
         void BuildingsState::createEntityForAssemblyPointsForActiveTabType()
         {

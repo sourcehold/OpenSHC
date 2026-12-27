@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::UnknownDisplayElement
     700, 9, 0, &OpenSHC::UI::DisplayElements::RenderAIAttackRecomputeTimeDisplayElement,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)9);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C910
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C4E0
 // OpenSHC::`dynamic initializer for 'UnknownDisplayElement7''

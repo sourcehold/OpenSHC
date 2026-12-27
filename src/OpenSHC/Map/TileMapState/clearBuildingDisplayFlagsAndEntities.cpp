@@ -12,6 +12,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::MD_BUILDING_TILES;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FB6E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB360
     void TileMapState::clearBuildingDisplayFlagsAndEntities(int buildingID, int destroyEntities)
     {

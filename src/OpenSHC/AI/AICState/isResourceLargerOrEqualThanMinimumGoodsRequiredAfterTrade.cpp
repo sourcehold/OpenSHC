@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D0770
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0520
     BOOLEnum AICState::isResourceLargerOrEqualThanMinimumGoodsRequiredAfterTrade(
         int playerID, ResourceType resourceType, int buffer)

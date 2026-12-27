@@ -25,6 +25,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00559CF0
     // FUNCTION: STRONGHOLDCRUSADER 0x005598D0
     void Units::UpdateTanner()
     {

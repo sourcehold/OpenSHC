@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AAAA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004AA930
     void MenuModalComposition::setModalSliderParameters(int textGroup, int textIndex, dword itemCount,
         dword sliderValue, int* destination, NoArgCallback* sliderCallbackFunction)

@@ -10,6 +10,7 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF3538
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF3398
 // OpenSHC::DAT_HasNoQueryPerformanceFrequency
 

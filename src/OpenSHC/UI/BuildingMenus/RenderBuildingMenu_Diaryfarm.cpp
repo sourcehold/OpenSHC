@@ -17,6 +17,7 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043C3A0
     // FUNCTION: STRONGHOLDCRUSADER 0x0043C160
     void BuildingMenus::RenderBuildingMenu_Diaryfarm()
     {

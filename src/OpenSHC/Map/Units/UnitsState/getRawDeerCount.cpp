@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537C60
         // FUNCTION: STRONGHOLDCRUSADER 0x00537840
         int UnitsState::getRawDeerCount()
         {

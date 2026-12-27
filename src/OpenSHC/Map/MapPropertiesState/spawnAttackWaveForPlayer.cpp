@@ -13,6 +13,7 @@ namespace Map {
 
     using OpenSHC::Map::Units::UnitType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BC330
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC1C0
     void MapPropertiesState::spawnAttackWaveForPlayer(
         int playerID, int unitType1, int unitCount1, int unitType2, int unitCount2, undefined4 spawnParameterUnk)

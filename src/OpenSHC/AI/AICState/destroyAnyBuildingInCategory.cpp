@@ -12,6 +12,7 @@ namespace AI {
 
     using namespace OpenSHC::Map::Buildings;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D04D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0280
     void AICState::destroyAnyBuildingInCategory(int playerID, AINervousDestroyBuildingCategory buildingCategory)
     {

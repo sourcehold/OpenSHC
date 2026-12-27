@@ -20,6 +20,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00464470
         // FUNCTION: STRONGHOLDCRUSADER 0x00464260
         void ButtonRenderers::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main(int enemyCount)
         {

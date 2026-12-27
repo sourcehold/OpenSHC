@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_OnlineVoteQuitGame(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_OnlineVoteQuitGame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B320
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AEF0
 // OpenSHC::`dynamic initializer for 'Menu_OnlineVoteQuitGame''

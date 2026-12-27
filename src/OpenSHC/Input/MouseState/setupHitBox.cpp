@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Input {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004686F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004684D0
     void MouseState::setupHitBox(int width, int height)
     {

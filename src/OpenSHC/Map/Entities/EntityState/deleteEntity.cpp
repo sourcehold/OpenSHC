@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00403A00
         // FUNCTION: STRONGHOLDCRUSADER 0x004039F0
         void EntityState::deleteEntity(uint entityID)
         {

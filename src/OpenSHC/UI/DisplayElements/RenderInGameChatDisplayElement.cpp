@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF970
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF800
         void RenderInGameChatDisplayElement(int posX, int posY, DWORD elementState)
         {

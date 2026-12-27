@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisableEuroTroop
     OpenSHC::UI::Enums::MMT_DISABLE_EURO_TROOPS, -1, -1, 400, 240, 512, 6,
     &OpenSHC::UI::MenuModals::DisableTroops::MenuModalRenderFunction_DisableTroops, &OpenSHC::Menu_DisableEuroTroops);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C010
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BBE0
 // OpenSHC::`dynamic initializer for 'MenuModal_DisableEuroTroops''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D710
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D2E0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DisableEuroTroops''

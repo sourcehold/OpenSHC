@@ -29,6 +29,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00490B40
         // FUNCTION: STRONGHOLDCRUSADER 0x004909E0
         void ChooseNetworkServiceProvider::MenuItemActionHandler_ChooseNetworkServiceProvider_Buttons(
             ChooseNetworkServiceProviderButtonActions action)

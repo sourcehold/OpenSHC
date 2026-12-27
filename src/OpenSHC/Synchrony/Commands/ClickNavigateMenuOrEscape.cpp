@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // also activates when pressing the hotkey for a unit selection
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00480F80
     // FUNCTION: STRONGHOLDCRUSADER 0x00480DB0
     void Commands::ClickNavigateMenuOrEscape()
     {

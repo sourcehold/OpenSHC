@@ -23,6 +23,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005022D0
     // FUNCTION: STRONGHOLDCRUSADER 0x00501F50
     void TileMapState::createPlateau(int tile, int y, int brush, Logic2 plateauType)
     {

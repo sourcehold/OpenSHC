@@ -16,6 +16,7 @@ namespace UI {
 
         using Map::Buildings::BuildingType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043E6D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0043E490
         void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons(int tabType)
         {

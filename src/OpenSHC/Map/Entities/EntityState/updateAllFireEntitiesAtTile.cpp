@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401570
         // FUNCTION: STRONGHOLDCRUSADER 0x00401570
         BOOLEnum EntityState::updateAllFireEntitiesAtTile(int tile)
         {

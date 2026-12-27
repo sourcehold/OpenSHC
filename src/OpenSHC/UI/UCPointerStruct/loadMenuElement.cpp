@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F5100
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4D70
     void UCPointerStruct::loadMenuElement(
         int ucId, int* xPosPtr, int* yPosPtr, ushort* iconDeactivatedPtrUnk, int ucPositionIndex)

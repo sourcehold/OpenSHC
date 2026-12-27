@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00434360
         // FUNCTION: STRONGHOLDCRUSADER 0x00434120
         void InGameMenu::MenuItemActionHandler_InGameMenu_Scrolling()
         {

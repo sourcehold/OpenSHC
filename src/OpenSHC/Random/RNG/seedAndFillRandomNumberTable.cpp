@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Random {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A980
     // FUNCTION: STRONGHOLDCRUSADER 0x0046a760
     void RNG::seedAndFillRandomNumberTable()
     {

@@ -13,6 +13,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005302B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0052FE90
         BOOLEnum UnitsState::setUnitFacingDirectionForTargetXandY(int unitID, int targetX, int targetY)
         {

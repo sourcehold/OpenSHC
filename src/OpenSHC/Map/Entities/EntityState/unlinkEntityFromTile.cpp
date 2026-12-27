@@ -9,6 +9,7 @@ namespace Map {
     namespace Entities {
 
         // removes the entity from the linked list of entities on its tile (at most 100 links are followed)
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401460
         // FUNCTION: STRONGHOLDCRUSADER 0x00401460
         void EntityState::unlinkEntityFromTile(uint entityID)
         {

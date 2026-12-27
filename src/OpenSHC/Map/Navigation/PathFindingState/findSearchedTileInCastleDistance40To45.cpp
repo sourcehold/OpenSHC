@@ -12,6 +12,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049C730
         // FUNCTION: STRONGHOLDCRUSADER 0x0049C5C0
         BOOLEnum PathFindingState::findSearchedTileInCastleDistance40To45(int tile, int maxDistance)
         {

@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Util {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046B2A0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046B080
     int WideCharMultiByteState::wideCharToMultiByteComplete(LPSTR charOut, LPCWSTR wideCharIn)
     {

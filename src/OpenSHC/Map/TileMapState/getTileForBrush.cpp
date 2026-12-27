@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FC100
     // FUNCTION: STRONGHOLDCRUSADER 0x004FBD80
     void TileMapState::getTileForBrush(int square, int index, int* tilePointer, int* yPointer, int baseTile, int y)
     {

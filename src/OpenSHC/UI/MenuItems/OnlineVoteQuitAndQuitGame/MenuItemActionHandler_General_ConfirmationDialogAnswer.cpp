@@ -64,6 +64,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00494AB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00494950
         void OnlineVoteQuitAndQuitGame::MenuItemActionHandler_General_ConfirmationDialogAnswer(int button)
         {

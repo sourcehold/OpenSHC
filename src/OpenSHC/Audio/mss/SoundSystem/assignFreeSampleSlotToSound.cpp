@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00479E50
         // FUNCTION: STRONGHOLDCRUSADER 0x00479C80
         void SoundSystem::assignFreeSampleSlotToSound(int soundIndex)
         {

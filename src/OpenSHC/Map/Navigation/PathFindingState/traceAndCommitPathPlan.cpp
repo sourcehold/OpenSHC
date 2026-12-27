@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A9940
         // FUNCTION: STRONGHOLDCRUSADER 0x004A97D0
         void PathFindingState::traceAndCommitPathPlan(uint ySpace, uint y, uint x2, uint y2, int param_5)
         {

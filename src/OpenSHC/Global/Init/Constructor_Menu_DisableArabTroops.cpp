@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_DisableArabTroops(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_DisableArabTroops);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B4F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B0C0
 // OpenSHC::`dynamic initializer for 'Menu_DisableArabTroops''

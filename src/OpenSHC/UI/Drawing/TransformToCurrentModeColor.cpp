@@ -9,6 +9,7 @@ namespace UI {
 
     using OpenSHC::Rendering::ColorMode;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467A80
     // FUNCTION: STRONGHOLDCRUSADER 0x00467850
     uint Drawing::TransformToCurrentModeColor(int red, int green, int blue)
     {

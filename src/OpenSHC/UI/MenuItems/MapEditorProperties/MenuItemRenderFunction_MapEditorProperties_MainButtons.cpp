@@ -38,6 +38,7 @@ namespace UI {
     namespace MenuItems {
         namespace MapEditorProperties {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042E930
             // FUNCTION: STRONGHOLDCRUSADER 0x0042E900
             void MenuItemRenderFunction_MapEditorProperties_MainButtons(int button)
             {

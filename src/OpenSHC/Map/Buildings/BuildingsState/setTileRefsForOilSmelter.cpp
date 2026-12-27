@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040E750
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E740
         void BuildingsState::setTileRefsForOilSmelter(int buildingID)
         {

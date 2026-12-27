@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052DB40
     // FUNCTION: STRONGHOLDCRUSADER 0x0052D720
     void WildlifeState::floodFillZoneProximityFromCell(int cellX, int cellY, int strength)
     {

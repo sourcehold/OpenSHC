@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005333A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00532F80
         int UnitsState::computeDistanceToNearestEnemyForLegacyMissions(int unitID)
         {

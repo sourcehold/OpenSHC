@@ -52,6 +52,7 @@ namespace Map {
     using OpenSHC::Map::Units::States::UnitState;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00560B20
     // FUNCTION: STRONGHOLDCRUSADER 0x00560700
     void Units::UpdateMaceman()
     {

@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataMousePo
     &OpenSHC::UI::MenuModals::DebugDataMousePointing::MenuModalRenderFunction_DebugDataMousePointing,
     &OpenSHC::Menu_DebugModals);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B710
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B2E0
 // OpenSHC::`dynamic initializer for 'MenuModal_DebugDataMousePointing''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D4D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D0A0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DebugDataMousePointing''

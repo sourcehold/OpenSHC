@@ -9,6 +9,7 @@ namespace Synchrony {
 
     using OpenSHC::Game::GameMode;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004904A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00490340
     void GameSynchronyState::throttledMultiplayerSyncUpdate()
     {

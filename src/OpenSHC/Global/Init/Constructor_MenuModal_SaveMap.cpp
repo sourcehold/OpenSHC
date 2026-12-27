@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_SaveMap(OpenSHC:
     397, 512, OpenSHC::COL_WHITE.shortValue, &OpenSHC::UI::MenuModals::SaveMap::MenuModalRenderFunction_SaveMap,
     &OpenSHC::Menu_SaveMap);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B910
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B4E0
 // OpenSHC::`dynamic initializer for 'MenuModal_SaveMap''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D550
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D120
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_SaveMap''

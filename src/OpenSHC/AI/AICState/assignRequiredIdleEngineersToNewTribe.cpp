@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CC7F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC5A0
     int AICState::assignRequiredIdleEngineersToNewTribe(int playerID, int count)
     {

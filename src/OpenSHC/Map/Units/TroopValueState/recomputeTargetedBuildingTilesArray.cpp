@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00519C40
         // FUNCTION: STRONGHOLDCRUSADER 0x005198C0
         void TroopValueState::recomputeTargetedBuildingTilesArray(int playerID)
         {

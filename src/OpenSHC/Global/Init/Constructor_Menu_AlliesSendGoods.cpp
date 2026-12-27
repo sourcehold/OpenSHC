@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_AlliesSendGoods(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_AlliesSendGoods);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B2F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AEC0
 // OpenSHC::`dynamic initializer for 'Menu_AlliesSendGoods''

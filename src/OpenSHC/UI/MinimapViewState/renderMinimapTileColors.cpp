@@ -34,6 +34,7 @@ namespace UI {
     using OpenSHC::UI::Enums::MMC_BUFFER_ROW_BYTES;
 
     // Draws a strip of the screen tile rows into the minimap pixel buffer, each tile in its terrain's colour and light.
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B5A40
     // FUNCTION: STRONGHOLDCRUSADER 0x004B58D0
     void MinimapViewState::renderMinimapTileColors(
         uint flags, int widthFactor, int heightFactor, int stripStart, uint stripLength)

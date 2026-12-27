@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521B60
         // FUNCTION: STRONGHOLDCRUSADER 0x005217E0
         void TribesState::playUnitSelectionSound(int tribeID)
         {

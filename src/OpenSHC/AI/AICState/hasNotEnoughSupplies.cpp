@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D02F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D00A0
     BOOLEnum AICState::hasNotEnoughSupplies(int playerID)
     {

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00406FE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00406FD0
     void Entities::UpdateBoilingOilEntity()
     {

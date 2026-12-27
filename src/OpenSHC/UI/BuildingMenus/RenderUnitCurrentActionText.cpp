@@ -14,6 +14,7 @@ namespace UI {
 
     using OpenSHC::Game::Resources::ResourceType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043CE70
     // FUNCTION: STRONGHOLDCRUSADER 0x0043CC30
     void BuildingMenus::RenderUnitCurrentActionText(int unitID, int xPos, int yPos)
     {

@@ -13,6 +13,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_RIVER;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FC600
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC280
     void TileMapState::propagateCliffEdgeFlagFromNeighbor(int tile, int x, int y)
     {

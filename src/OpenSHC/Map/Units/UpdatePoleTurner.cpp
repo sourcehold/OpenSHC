@@ -22,6 +22,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00557650
     // FUNCTION: STRONGHOLDCRUSADER 0x00557230
     void Units::UpdatePoleTurner()
     {

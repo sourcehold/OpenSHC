@@ -8,6 +8,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A4CA0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4B30
         BOOLEnum PathFindingState::isUsableClimbWithinArea(int area, int wallDataID)
         {

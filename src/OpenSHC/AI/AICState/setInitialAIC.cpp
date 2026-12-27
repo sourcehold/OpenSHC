@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D1B00
     // FUNCTION: STRONGHOLDCRUSADER 0x004D18B0
     void AICState::setInitialAIC()
     {

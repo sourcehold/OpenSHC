@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493300
         // FUNCTION: STRONGHOLDCRUSADER 0x004931A0
         void SaveMap::MenuModalRenderFunction_SaveMap(int x, int y, int width, int height)
         {

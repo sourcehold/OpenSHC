@@ -15,6 +15,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGE;
     using OpenSHC::Map::LogicHelpers::MD_RUBBLE_INNER;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00511A60
     // FUNCTION: STRONGHOLDCRUSADER 0x005116E0
     int TileMapState::placePitchDitch(int playerID, int x, int y)
     {

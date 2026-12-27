@@ -23,6 +23,7 @@ namespace Map {
 
         using OpenSHC::Game::Resources::ResourceType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052ED80
         // FUNCTION: STRONGHOLDCRUSADER 0x0052E960
         int UnitsState::euroRecruit(int unitType, undefined4 playersBarracksID, int playerID, int onlyCheckAvailability)
         {

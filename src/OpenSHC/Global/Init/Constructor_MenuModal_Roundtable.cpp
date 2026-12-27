@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_Roundtable(OpenS
     792, 432, 4608, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::Roundtable::MenuModalRenderFunction_Roundtable, &OpenSHC::Menu_Roundtable);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C570
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C140
 // OpenSHC::`dynamic initializer for 'MenuModal_Roundtable''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D860
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D430
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_Roundtable''

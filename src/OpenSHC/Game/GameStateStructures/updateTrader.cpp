@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045B8E0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B6B0
     void GameStateStructures::updateTrader()
     {

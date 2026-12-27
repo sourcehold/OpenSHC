@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046CBC0
         // FUNCTION: STRONGHOLDCRUSADER 0x0046C9A0
         void DirectionAlgorithmState::calculateOrientationFromTiles(int fromTile, int toTile)
         {

@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB400
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB1B0
     int AICState::setNextFarmTypeToBuild(int playerID)
     {

@@ -16,6 +16,7 @@ namespace UI {
         using OpenSHC::IO::Graphics::TT_TGX_PIXEL_LENGTH;
         using OpenSHC::IO::Graphics::TT_TRANSPARENT_PIXELS;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044F920
         // FUNCTION: STRONGHOLDCRUSADER 0x0044F6F0
         void TextureRenderCore::renderTgxInSolidColor(
             int xPos, int yPos, int width, int height, ushort* imageSource, ushort fillColorUnk)

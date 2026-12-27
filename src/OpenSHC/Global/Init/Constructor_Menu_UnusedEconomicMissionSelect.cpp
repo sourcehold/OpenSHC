@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_UnusedEconomicMissionSelect(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedEconomicMissionSelect);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AF30
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB00
 // OpenSHC::`dynamic initializer for 'Menu_UnusedEconomicMissionSelect''

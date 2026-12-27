@@ -18,6 +18,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051F940
         // FUNCTION: STRONGHOLDCRUSADER 0x0051F5C0
         void TroopValueState::scanForSiegeTentPoints()
         {

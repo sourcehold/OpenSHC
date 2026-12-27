@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500D00
     // FUNCTION: STRONGHOLDCRUSADER 0x00500980
     BOOLEnum TileMapState::findNearestValidDigTileNearTarget(int x1, int y1, int x2, int y2)
     {

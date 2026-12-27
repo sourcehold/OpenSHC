@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2D50
     // FUNCTION: STRONGHOLDCRUSADER 0x004F29C0
     void Trees::UpdatePricklyPear()
     {

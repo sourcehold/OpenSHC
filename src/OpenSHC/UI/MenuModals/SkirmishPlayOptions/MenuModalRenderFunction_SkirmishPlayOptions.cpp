@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace SkirmishPlayOptions {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ABFF0
             // FUNCTION: STRONGHOLDCRUSADER 0x004ABE80
             void MenuModalRenderFunction_SkirmishPlayOptions(int x, int y, int width, int height)
             {

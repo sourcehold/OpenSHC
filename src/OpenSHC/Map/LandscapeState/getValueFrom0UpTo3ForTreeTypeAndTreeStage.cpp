@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F1F70
     // FUNCTION: STRONGHOLDCRUSADER 0x004F1BE0
     undefined4 LandscapeState::getValueFrom0UpTo3ForTreeTypeAndTreeStage(undefined4 treeType, int treeStage)
     {

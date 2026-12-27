@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F050
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F040
         void BuildingsState::setDairyFarmCheeseCounter(int playerID)
         {

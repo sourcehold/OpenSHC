@@ -9,6 +9,7 @@ namespace Audio {
         // AIL_shutdown_proxy.cpp; a function of its own object, which the linker takes from the library after this one
         void AIL_shutdown_proxy();
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0057E580
         // FUNCTION: STRONGHOLDCRUSADER 0x0057E160
         int RegisterMilesAILShutdown()
         {

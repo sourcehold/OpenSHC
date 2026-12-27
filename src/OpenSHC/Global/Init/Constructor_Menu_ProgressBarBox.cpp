@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_ProgressBarBox(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_ProgressBarBox);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B2A0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE70
 // OpenSHC::`dynamic initializer for 'Menu_ProgressBarBox''

@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_QuitDialog(OpenS
     500, 150, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::YesNoDialog::MenuModalRenderFunction_YesNoDialog, &OpenSHC::Menu_QuitDialog);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B990
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B560
 // OpenSHC::`dynamic initializer for 'MenuModal_QuitDialog''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D570
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D140
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_QuitDialog''

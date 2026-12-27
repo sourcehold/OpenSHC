@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FBFB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FBC30
     int TileMapState::getCastleBuildRangeForMapSize()
     {

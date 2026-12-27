@@ -18,6 +18,7 @@ namespace AI {
 
     using namespace Map::LogicHelpers;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F1210
     // FUNCTION: STRONGHOLDCRUSADER 0x004F0E80
     void AIVState::recomputeHeatmaps(int initialize)
     {

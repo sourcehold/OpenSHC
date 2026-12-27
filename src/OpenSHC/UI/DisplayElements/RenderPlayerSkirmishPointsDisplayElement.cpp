@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B0990
         // FUNCTION: STRONGHOLDCRUSADER 0x004B0820
         void RenderPlayerSkirmishPointsDisplayElement(int posX, int posY, DWORD elementState)
         {

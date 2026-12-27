@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AEB80
         // FUNCTION: STRONGHOLDCRUSADER 0x004AEA10
         void AiLordSelect::SyncPlayerGroupArrays()
         {

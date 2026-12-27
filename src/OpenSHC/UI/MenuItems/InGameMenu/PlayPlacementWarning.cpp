@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00438320
         // FUNCTION: STRONGHOLDCRUSADER 0x004380E0
         void InGameMenu::PlayPlacementWarning(BuildingFailReasonEnum reason)
         {

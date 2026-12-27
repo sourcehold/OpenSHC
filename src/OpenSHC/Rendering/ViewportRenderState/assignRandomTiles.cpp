@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E5F10
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5B80
     void ViewportRenderState::assignRandomTiles()
     {

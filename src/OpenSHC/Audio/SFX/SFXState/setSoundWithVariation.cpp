@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00449EF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00449CC0
         void SFXState::setSoundWithVariation(int unknownSfxID, int volumePercentage)
         {

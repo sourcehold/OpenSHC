@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D240
         // FUNCTION: STRONGHOLDCRUSADER 0x0047D070
         void ChooseNetworkServiceProvider::MenuItemActionHandler_ChooseNetworkServiceProvider_ModemScrollbar(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

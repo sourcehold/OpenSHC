@@ -22,6 +22,7 @@ namespace Map {
           fixme:bug: the index parameter is off by -1 for brush indices larger than 6. Phrased differently,   index 7 is
           faulty   decompilerscript: committed: 2025-01-30 21:57:43.216000
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049BFD0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049BE60
         void PathFindingState::getTileInSquareBrush(int brushTileIndex, uint ySpace, uint y)
         {

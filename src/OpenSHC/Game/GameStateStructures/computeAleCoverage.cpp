@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459050
     // FUNCTION: STRONGHOLDCRUSADER 0x00458E20
     int GameStateStructures::computeAleCoverage(int playerID)
     {

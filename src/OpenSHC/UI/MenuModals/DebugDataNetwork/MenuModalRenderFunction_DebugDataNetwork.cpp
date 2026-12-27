@@ -9,6 +9,7 @@ namespace UI {
     namespace MenuModals {
         namespace DebugDataNetwork {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AAC50
             // FUNCTION: STRONGHOLDCRUSADER 0x004AAAE0
             void MenuModalRenderFunction_DebugDataNetwork(int x, int y, int width, int height)
             {

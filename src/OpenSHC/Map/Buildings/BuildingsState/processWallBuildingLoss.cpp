@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041C1A0
         // FUNCTION: STRONGHOLDCRUSADER 0x0041C190
         void BuildingsState::processWallBuildingLoss(int playerID, int highCount, int lowCount, int zero)
         {

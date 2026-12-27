@@ -44,6 +44,7 @@ namespace Map {
     using OpenSHC::Map::Walls::WALL_LOW_CRENAL_HEIGHT;
     using OpenSHC::Map::Walls::WALL_LOW_HEIGHT;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005032B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00502F30
     void TileMapState::placeWalls(
         int playerID, int x1, int y1, int x2, int y2, MappersEnumShort wallType, int tileCountUnk)

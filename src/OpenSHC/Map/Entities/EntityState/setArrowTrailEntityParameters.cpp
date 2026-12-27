@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401380
         // FUNCTION: STRONGHOLDCRUSADER 0x00401380
         void EntityState::setArrowTrailEntityParameters(
             int entityID, undefined4 entityType, int graphicType1, int graphicType2)

@@ -26,6 +26,7 @@ namespace Map {
           - which is where our `movzx` plus `movsx` pairs are against the original's single
           `movsx` - costs 1.3 points too (47.0% -> 45.7%).
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523DB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00523A30
         void TribesState::drawFlagsAndUnitDestinations(int tribeID)
         {

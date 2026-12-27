@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A4CF0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4B80
         void PathFindingState::clearClimbData(int climbID)
         {

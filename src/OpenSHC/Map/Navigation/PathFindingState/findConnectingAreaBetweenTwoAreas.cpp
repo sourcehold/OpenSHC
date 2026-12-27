@@ -15,6 +15,7 @@ namespace Map {
           itself when both are the same area, or 0 when no chain of climb data joins them. With a playerID only the
           climb data of that player's team, or on buildings with field_0x2c6 set, take part.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A5A10
         // FUNCTION: STRONGHOLDCRUSADER 0x004A58A0
         int PathFindingState::findConnectingAreaBetweenTwoAreas(int playerID, dword fromArea, dword toArea)
         {

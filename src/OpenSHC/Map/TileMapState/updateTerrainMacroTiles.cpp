@@ -39,6 +39,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MLT_PLAIN;
     using OpenSHC::Map::LogicHelpers::MLT_VARIANT_STEP;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FDE80
     // FUNCTION: STRONGHOLDCRUSADER 0x004FDB00
     void TileMapState::updateTerrainMacroTiles(uint logic1, uint logic2, int clearMacroFirst)
     {

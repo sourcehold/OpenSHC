@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AACC0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AAB50
         void CreditsScroll::MenuModalRenderFunction_CreditsScroll(int x, int y, int width, int height)
         {

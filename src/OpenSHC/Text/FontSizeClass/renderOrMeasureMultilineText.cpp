@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473120
     // FUNCTION: STRONGHOLDCRUSADER 0x00472EF0
     int FontSizeClass::renderOrMeasureMultilineText(
         char* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)

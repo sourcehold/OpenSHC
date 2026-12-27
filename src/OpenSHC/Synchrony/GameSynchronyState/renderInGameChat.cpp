@@ -19,6 +19,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047FA30
     // FUNCTION: STRONGHOLDCRUSADER 0x0047F860
     void GameSynchronyState::renderInGameChat(int xPos, int yPos, int unused)
     {

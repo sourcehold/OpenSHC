@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00485440
     // FUNCTION: STRONGHOLDCRUSADER 0x00485210
     void Commands::SyncPacketSizeAnnouncement()
     {

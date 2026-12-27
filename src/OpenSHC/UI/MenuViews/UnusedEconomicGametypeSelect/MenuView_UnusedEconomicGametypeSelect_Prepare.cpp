@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00425A80
         // FUNCTION: STRONGHOLDCRUSADER 0x004259D0
         void UnusedEconomicGametypeSelect::MenuView_UnusedEconomicGametypeSelect_Prepare()
         {

@@ -18,6 +18,7 @@ namespace UI {
     namespace MenuViews {
         namespace CrusadeMap {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D9040
             // FUNCTION: STRONGHOLDCRUSADER 0x004D8CB0
             void MenuView_CrusadeMap_Prepare()
             {

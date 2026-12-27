@@ -12,6 +12,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005254C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005250B0
         BOOLEnum TribesState::anyUnitsOfTribeAreOutsideCoverageOfPathFindingAlg(int tribeID, int algTileFlag)
         {

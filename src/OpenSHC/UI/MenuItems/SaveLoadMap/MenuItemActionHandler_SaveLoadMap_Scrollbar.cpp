@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00492D00
         // FUNCTION: STRONGHOLDCRUSADER 0x00492BA0
         void SaveLoadMap::MenuItemActionHandler_SaveLoadMap_Scrollbar(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

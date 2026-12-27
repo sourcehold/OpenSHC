@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523A20
         // FUNCTION: STRONGHOLDCRUSADER 0x005236A0
         void TribesState::countDeerEfficiently()
         {

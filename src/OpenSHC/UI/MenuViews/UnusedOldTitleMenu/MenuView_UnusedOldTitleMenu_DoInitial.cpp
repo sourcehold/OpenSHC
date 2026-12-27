@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042DD30
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DD00
         void UnusedOldTitleMenu::MenuView_UnusedOldTitleMenu_DoInitial()
         {

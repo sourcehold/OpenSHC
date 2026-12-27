@@ -18,6 +18,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537EC0
         // FUNCTION: STRONGHOLDCRUSADER 0x00537AA0
         int UnitsState::findClosestAnimalStoreResult(int maxDistance, BOOLEnum excludeCows, uint x, uint y)
         {

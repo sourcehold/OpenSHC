@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005354D0
         // FUNCTION: STRONGHOLDCRUSADER 0x005350B0
         void UnitsState::selectAllUnitsOfTypeForPlayer(int playerID, int unitType)
         {

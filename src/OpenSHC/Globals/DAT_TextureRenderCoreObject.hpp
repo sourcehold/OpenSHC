@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x02A7D590
 // GLOBAL: STRONGHOLDCRUSADER 0x01FEA090
 // OpenSHC::DAT_TextureRenderCoreObject
 

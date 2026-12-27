@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005266B0
         // FUNCTION: STRONGHOLDCRUSADER 0x005262A0
         void TribesState::spawnRabbitAtFirstFreeSpawnPoint()
         {

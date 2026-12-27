@@ -19,6 +19,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F1BF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F1860
     void AIVState::updateBuildingsStateAndUpdateAIBuildingDecisions()
     {

@@ -14,6 +14,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00489520
     // FUNCTION: STRONGHOLDCRUSADER 0x00489410
     void Commands::AssignPlayerIDToPlayerSlot()
     {

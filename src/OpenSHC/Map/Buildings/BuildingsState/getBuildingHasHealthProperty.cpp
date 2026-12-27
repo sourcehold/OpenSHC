@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040B910
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B900
         BOOLEnum BuildingsState::getBuildingHasHealthProperty(uint buildingID, int param_2)
         {

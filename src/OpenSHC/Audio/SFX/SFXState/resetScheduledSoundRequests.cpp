@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A220
         // FUNCTION: STRONGHOLDCRUSADER 0x00449FF0
         void SFXState::resetScheduledSoundRequests()
         {

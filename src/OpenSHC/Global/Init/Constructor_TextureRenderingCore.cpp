@@ -6,11 +6,13 @@ __declspec(selectany) OpenSHC::UI::Drawing::TextureRenderCore OpenSHC::DAT_Textu
     68100000, 18250000, 0);
 
 // clang-format off
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CDD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C9A0
 // OpenSHC::`dynamic initializer for 'DAT_TextureRenderCoreObject''
 // clang-format on
 
 // clang-format off
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059DA50
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D620
 // OpenSHC::`dynamic atexit destructor for 'DAT_TextureRenderCoreObject''
 // clang-format on

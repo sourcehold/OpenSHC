@@ -17,6 +17,7 @@ namespace Map {
 
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049D9F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049D880
         BOOLEnum PathFindingState::findClosestFreeTileNearUnitOnBuilding(
             int buildingID, int unitID, int x, int y, int* pX, int* pY)

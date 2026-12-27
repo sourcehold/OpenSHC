@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401C30
     // FUNCTION: STRONGHOLDCRUSADER 0x00401C30
     void Entities::UpdateCatapultProjectileEntity()
     {

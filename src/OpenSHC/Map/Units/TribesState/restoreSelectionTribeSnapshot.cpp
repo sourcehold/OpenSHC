@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523150
         // FUNCTION: STRONGHOLDCRUSADER 0x00522DD0
         void TribesState::restoreSelectionTribeSnapshot(undefined4 param_1, int tribeID)
         {

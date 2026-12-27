@@ -28,6 +28,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::RF_SOUTH_AND_EAST_SIDES;
     using OpenSHC::Map::LogicHelpers::RF_SOUTH_SIDE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FC430
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC0B0
     void TileMapState::computeTileCliffEdgeFlags(int tile, int x, int y)
     {

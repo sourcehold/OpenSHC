@@ -13,6 +13,7 @@ namespace Map {
         using OpenSHC::Map::Units::Behavior::USE_DEFENSIVE;
         using OpenSHC::Map::Units::Behavior::USE_STAND_GROUND;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523020
         // FUNCTION: STRONGHOLDCRUSADER 0x00522CA0
         void TribesState::snapshotSelectionTribeAndComputeStance(int playerID)
         {

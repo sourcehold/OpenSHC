@@ -75,6 +75,7 @@ namespace UI {
         using Map::Units::UnitTypeShort;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00434B10
         // FUNCTION: STRONGHOLDCRUSADER 0x004348D0
         void InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControls(int unused)
         {

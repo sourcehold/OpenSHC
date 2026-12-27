@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042AC90
         // FUNCTION: STRONGHOLDCRUSADER 0x0042AC60
         int LobbyMenu::GetPlayerPosition(int playerID)
         {

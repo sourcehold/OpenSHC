@@ -13,6 +13,7 @@ namespace Map {
           An iterator over the tribe's members kept in two globals: the word index in
           DAT_Tribe_HighestID and the bit index in DAT_00ee0fb4. param_2 == 0 restarts it.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522790
         // FUNCTION: STRONGHOLDCRUSADER 0x00522410
         int TribesState::getSpecificUnitFromTribe(int tribeID, int param_2)
         {

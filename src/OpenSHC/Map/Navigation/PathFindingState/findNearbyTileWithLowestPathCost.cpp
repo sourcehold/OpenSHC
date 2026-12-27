@@ -19,6 +19,7 @@ namespace Map {
 
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049FD70
         // FUNCTION: STRONGHOLDCRUSADER 0x0049FC00
         dword PathFindingState::findNearbyTileWithLowestPathCost(int maxDistance, uint x, uint y, int costMapIndex)
         {

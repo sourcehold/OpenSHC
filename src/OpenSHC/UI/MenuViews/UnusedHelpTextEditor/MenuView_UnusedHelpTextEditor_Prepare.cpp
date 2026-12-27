@@ -14,6 +14,7 @@ namespace UI {
 
             using OpenSHC::UI::Menu;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00440610
             // FUNCTION: STRONGHOLDCRUSADER 0x004403D0
             void MenuView_UnusedHelpTextEditor_Prepare()
             {

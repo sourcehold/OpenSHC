@@ -32,6 +32,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_TREE;
     using OpenSHC::Map::LogicHelpers::L_TREE_VARIATION;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F7E00
     // FUNCTION: STRONGHOLDCRUSADER 0x004F7A80
     void TileMapState::computeTileLuminescence(int tile, int y)
     {

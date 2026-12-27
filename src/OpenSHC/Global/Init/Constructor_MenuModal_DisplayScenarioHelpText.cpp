@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisplayScenarioH
     OpenSHC::UI::Enums::MMT_DISPLAY_SCENARIO_HELP_TEXT, -1, 30, 696, 408, 4608, OpenSHC::COL_BLACK.shortValue,
     &OpenSHC::UI::MenuModals::TextEditor::MenuModalRenderFunction_TextEditor, &OpenSHC::Menu_DisplayScenarioHelpText);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C150
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BD20
 // OpenSHC::`dynamic initializer for 'MenuModal_DisplayScenarioHelpText''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D760
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D330
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DisplayScenarioHelpText''

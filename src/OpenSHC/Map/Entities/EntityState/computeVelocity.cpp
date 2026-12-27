@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402DB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00402DA0
         int EntityState::computeVelocity(int param_2, double angleDegrees, int distance, int heightDifference)
         {

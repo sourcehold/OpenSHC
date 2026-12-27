@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005236C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00523340
         void TribesState::storeDeerXAndYinMapInfo(undefined4 x, undefined4 y)
         {

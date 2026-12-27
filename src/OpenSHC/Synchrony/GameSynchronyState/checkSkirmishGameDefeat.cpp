@@ -21,6 +21,7 @@ namespace Synchrony {
         int players, lordsKilled;
     };
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00486830
     // FUNCTION: STRONGHOLDCRUSADER 0x00486600
     void GameSynchronyState::checkSkirmishGameDefeat()
     {

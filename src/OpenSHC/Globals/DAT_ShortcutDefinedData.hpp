@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/ShortcutDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B394D4
 // GLOBAL: STRONGHOLDCRUSADER 0x00B39344
 // OpenSHC::DAT_ShortcutDefinedData
 

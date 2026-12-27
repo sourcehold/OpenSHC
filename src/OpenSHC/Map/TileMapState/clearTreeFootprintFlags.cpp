@@ -9,6 +9,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_TREE;
     using OpenSHC::Map::LogicHelpers::L_TREE_VARIATION;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FBC60
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB8E0
     void TileMapState::clearTreeFootprintFlags(int treeID)
     {

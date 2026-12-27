@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00480850
     // FUNCTION: STRONGHOLDCRUSADER 0x00480680
     void Commands::AnnounceGameVersion()
     {

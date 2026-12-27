@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F6DB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6A20
     void MenuHandlerState::initializeUI(
         MenuIDMenuElementAddressPair* menuIDMenuElementAddressPair, UC* ucPtr, char* ptrStrongholdUCString)

@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DAC60
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA8D0
         void AppendCreditsImageTransitionCommand(int command, int gfxIndex, int x, int y, int field10)
         {

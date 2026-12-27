@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CEB80
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE930
     void AICState::findAttackTribePositionAndPathToDefenses(int playerID)
     {

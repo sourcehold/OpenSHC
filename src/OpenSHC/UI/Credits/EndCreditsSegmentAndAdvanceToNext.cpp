@@ -21,6 +21,7 @@ namespace UI {
 
         using OpenSHC::DE::SHCDE::eMusicIDs;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DA590
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA200
         void EndCreditsSegmentAndAdvanceToNext()
         {

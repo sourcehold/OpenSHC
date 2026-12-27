@@ -16,6 +16,7 @@ namespace Map {
         // The pair slot advances for every member while the count only grows for living ones (0x524FCA), so
         // dead members leave zero holes and trailing living members are not re-indexed. The swap test is
         // signed (jge at 0x525009) and skipped entirely when skipDistanceSort is set.
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525300
         // FUNCTION: STRONGHOLDCRUSADER 0x00524EF0
         void TribesState::applyUnitTopSpeedDelayBasedOnTribeSize(int tribeID, BOOLEnum skipDistanceSort)
         {

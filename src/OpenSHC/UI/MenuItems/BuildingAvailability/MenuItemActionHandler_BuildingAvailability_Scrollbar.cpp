@@ -7,6 +7,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAvailability {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BB5F0
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB480
             void MenuItemActionHandler_BuildingAvailability_Scrollbar(
                 int param_1, int action, int* minValue, int* maxValue, int* currentValue)

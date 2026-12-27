@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00498BB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00498A40
         BOOLEnum PathFindingState::calculatePathKeepAndWallsGatesNotAllowed(
             int x1, int y1, int x2, int y2, int maxTries)

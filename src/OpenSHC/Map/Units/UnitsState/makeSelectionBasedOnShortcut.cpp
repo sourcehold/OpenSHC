@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005363F0
         // FUNCTION: STRONGHOLDCRUSADER 0x00535FD0
         void UnitsState::makeSelectionBasedOnShortcut(int section1099ID)
         {

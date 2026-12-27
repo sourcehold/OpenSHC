@@ -20,6 +20,7 @@ namespace UI {
     using OpenSHC::UI::Enums::MenuModalType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AA040
     // FUNCTION: STRONGHOLDCRUSADER 0x004A9ED0
     void MenuModalComposition::activateModalDialog(MenuModalType menuModalID, BOOLEnum retainOther)
     {

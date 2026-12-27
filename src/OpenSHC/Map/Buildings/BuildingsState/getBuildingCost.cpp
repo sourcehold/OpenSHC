@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040C600
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C5F0
         void BuildingsState::getBuildingCost(MappersEnum commandBuildingType, int* pStone, int* pGold)
         {

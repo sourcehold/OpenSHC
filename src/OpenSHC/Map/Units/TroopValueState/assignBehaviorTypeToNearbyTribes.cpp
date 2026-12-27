@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00518CB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00518930
         void TroopValueState::assignBehaviorTypeToNearbyTribes(
             SomeTribeBehaviorType tribeBehaviorType, undefined4 param_2, int upperLimitBase, int upperLimitStep)

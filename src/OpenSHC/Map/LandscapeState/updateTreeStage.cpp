@@ -28,6 +28,7 @@ namespace Map {
     using UI::Enums::MenuViewType;
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3CF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3960
     void LandscapeState::updateTreeStage(uint treeID, uint rng)
     {

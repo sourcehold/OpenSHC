@@ -43,6 +43,7 @@ namespace Map {
     using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
     using OpenSHC::Map::Units::UnitType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00502D50
     // FUNCTION: STRONGHOLDCRUSADER 0x005029D0
     void TileMapState::validateWallBuildPath(int playerID, int x1, int y1, int x2, int y2, MappersEnumShort command)
     {

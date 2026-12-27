@@ -25,6 +25,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AEBC0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AEA50
         void Roundtable::MenuItemActionHandler_Roundtable_Main(int button)
         {

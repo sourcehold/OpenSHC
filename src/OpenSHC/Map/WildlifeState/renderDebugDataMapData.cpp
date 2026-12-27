@@ -27,6 +27,7 @@ namespace Map {
     using Text::TextAlignment;
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052C360
     // FUNCTION: STRONGHOLDCRUSADER 0x0052BF40
     void WildlifeState::renderDebugDataMapData(int x, int y, int width, int height)
     {

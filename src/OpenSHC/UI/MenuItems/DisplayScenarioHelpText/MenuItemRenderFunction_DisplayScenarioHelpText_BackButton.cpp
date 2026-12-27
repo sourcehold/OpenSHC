@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuItems {
         namespace DisplayScenarioHelpText {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045F320
             // FUNCTION: STRONGHOLDCRUSADER 0x0045F120
             void MenuItemRenderFunction_DisplayScenarioHelpText_BackButton(int param_1)
             {

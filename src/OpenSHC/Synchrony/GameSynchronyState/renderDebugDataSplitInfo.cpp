@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047F0A0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047EED0
     void GameSynchronyState::renderDebugDataSplitInfo(int x, int y, int width, int height)
     {

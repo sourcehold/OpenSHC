@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_Unknown27CampaignUnk(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Unknown27CampaignUnk);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B0B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC80
 // OpenSHC::`dynamic initializer for 'Menu_Unknown27CampaignUnk''

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00484B90
     // FUNCTION: STRONGHOLDCRUSADER 0x00484960
     void Commands::ClickSelectSiegeEngine()
     {

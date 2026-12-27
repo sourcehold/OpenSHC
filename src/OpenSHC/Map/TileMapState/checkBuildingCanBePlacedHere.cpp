@@ -45,6 +45,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_OIL;
     using OpenSHC::Map::LogicHelpers::L_RIVER;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00503B30
     // FUNCTION: STRONGHOLDCRUSADER 0x005037B0
     void TileMapState::checkBuildingCanBePlacedHere(
         int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingSize)

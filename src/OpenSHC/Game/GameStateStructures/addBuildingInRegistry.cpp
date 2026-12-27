@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045B040
     // FUNCTION: STRONGHOLDCRUSADER 0x0045AE10
     void GameStateStructures::addBuildingInRegistry(int buildingID)
     {

@@ -38,6 +38,7 @@ namespace UI {
     using namespace OpenSHC::Text;
     using namespace OpenSHC::Game::Resources;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F52F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4F60
     void BottomLeftTextDisplayState::renderDisplayedText(int param_1)
     {

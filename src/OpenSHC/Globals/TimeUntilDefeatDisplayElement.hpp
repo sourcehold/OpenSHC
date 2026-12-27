@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4AC8
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4A30
 // OpenSHC::TimeUntilDefeatDisplayElement
 

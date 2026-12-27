@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500F30
     // FUNCTION: STRONGHOLDCRUSADER 0x00500BB0
     void TileMapState::setSignpostDistanceForCampaignMission()
     {

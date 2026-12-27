@@ -39,6 +39,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042AEC0
         // FUNCTION: STRONGHOLDCRUSADER 0x0042AE90
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_NonBoxedButtons(int buttonID)
         {

@@ -26,6 +26,7 @@ namespace Map {
         using Map::Units::UnitLogicState;
         using Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051BDB0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BA30
         void TroopValueState::placeTunnelForEveryTunneler(int attackWave)
         {

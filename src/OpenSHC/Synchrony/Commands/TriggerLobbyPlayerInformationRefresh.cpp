@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00489600
     // FUNCTION: STRONGHOLDCRUSADER 0x004894F0
     void Commands::TriggerLobbyPlayerInformationRefresh()
     {

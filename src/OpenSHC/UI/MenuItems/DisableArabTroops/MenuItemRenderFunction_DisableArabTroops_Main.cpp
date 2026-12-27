@@ -24,6 +24,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BB7F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004BB680
         void DisableArabTroops::MenuItemRenderFunction_DisableArabTroops_Main(int troopIndex)
         {

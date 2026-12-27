@@ -23,6 +23,7 @@ namespace UI {
     namespace MenuItems {
         namespace EditorMapTypeQuickChange {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AC1B0
             // FUNCTION: STRONGHOLDCRUSADER 0x004AC040
             void MenuItemRenderFunction_EditorMapTypeQuickChange_Main(int button)
             {

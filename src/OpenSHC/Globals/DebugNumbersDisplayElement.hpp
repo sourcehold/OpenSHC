@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4414
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF437C
 // OpenSHC::DebugNumbersDisplayElement
 

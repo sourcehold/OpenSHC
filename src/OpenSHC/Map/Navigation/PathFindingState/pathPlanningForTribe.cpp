@@ -26,6 +26,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A7B10
         // FUNCTION: STRONGHOLDCRUSADER 0x004A79A0
         void PathFindingState::pathPlanningForTribe(
             uint tribeID, undefined4 targetUnitID, uint x, uint y, int unitCount, dword area, int playerID)

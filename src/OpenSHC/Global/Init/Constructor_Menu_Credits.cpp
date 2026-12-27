@@ -5,5 +5,6 @@
 // definition.
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_Credits(OpenSHC::DAT_RenderingDefinedData.MenuItems_Credits);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B3B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF80
 // OpenSHC::`dynamic initializer for 'Menu_Credits''

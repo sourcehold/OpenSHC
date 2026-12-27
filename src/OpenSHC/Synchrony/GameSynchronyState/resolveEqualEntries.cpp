@@ -10,6 +10,7 @@ namespace Synchrony {
 
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E220
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E050
     void GameSynchronyState::resolveEqualEntries(GUID* pGUID)
     {

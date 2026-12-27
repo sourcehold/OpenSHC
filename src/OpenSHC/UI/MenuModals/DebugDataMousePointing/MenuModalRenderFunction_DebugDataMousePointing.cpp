@@ -9,6 +9,7 @@ namespace UI {
     namespace MenuModals {
         namespace DebugDataMousePointing {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AAC30
             // FUNCTION: STRONGHOLDCRUSADER 0x004AAAC0
             void MenuModalRenderFunction_DebugDataMousePointing(int x, int y, int width, int height)
             {

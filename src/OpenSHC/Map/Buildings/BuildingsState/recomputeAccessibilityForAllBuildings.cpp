@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424230
         // FUNCTION: STRONGHOLDCRUSADER 0x00424220
         void BuildingsState::recomputeAccessibilityForAllBuildings()
         {

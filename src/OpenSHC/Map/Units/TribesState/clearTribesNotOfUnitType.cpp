@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525D80
         // FUNCTION: STRONGHOLDCRUSADER 0x00525970
         void TribesState::clearTribesNotOfUnitType(int playerID, int unitType)
         {

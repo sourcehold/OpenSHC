@@ -5,6 +5,7 @@ namespace Map {
 
     using OpenSHC::Game::ScenarioEvents::IngameEventHeader;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BA990
     // FUNCTION: STRONGHOLDCRUSADER 0x004BA7D0
     void MapPropertiesState::sortEventsByDate()
     {

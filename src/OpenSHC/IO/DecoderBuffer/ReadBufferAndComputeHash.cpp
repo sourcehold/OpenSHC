@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace IO {
     namespace DecoderBuffer {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D490
         // FUNCTION: STRONGHOLDCRUSADER 0x0046D270
         unsigned int ReadBufferAndComputeHash(char* buf, unsigned int* size, void* param)
         {

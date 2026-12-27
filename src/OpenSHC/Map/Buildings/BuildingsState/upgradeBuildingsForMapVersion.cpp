@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00420C00
         // FUNCTION: STRONGHOLDCRUSADER 0x00420BF0
         void BuildingsState::upgradeBuildingsForMapVersion(
             int receivedMapVersion, PackagedFileMagicNum packagerMapVersion)

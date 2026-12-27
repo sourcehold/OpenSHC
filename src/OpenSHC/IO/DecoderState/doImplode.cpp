@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004726E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004724C0
     BOOLEnum DecoderState::doImplode(int* ptrHash, int* ptrSize, undefined* src, undefined* dst, int sizeUncompressed)
     {

@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00478A70
     // FUNCTION: STRONGHOLDCRUSADER 0x004788A0
     void BitMapState::loadFacesBMP()
     {

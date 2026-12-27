@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_UnusedExtremeAd(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedExtremeAd);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B0C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC90
 // OpenSHC::`dynamic initializer for 'Menu_UnusedExtremeAd''

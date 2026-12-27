@@ -29,6 +29,7 @@ namespace Map {
         using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0054B4F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0054B0D0
         BOOLEnum UnitsState::acquireShootTarget(int unitID)
 

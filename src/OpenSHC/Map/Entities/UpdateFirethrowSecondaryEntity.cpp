@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401CC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00401D20
     void Entities::UpdateFirethrowSecondaryEntity()
     {

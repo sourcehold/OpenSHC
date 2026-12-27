@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00533C30
         // FUNCTION: STRONGHOLDCRUSADER 0x00533810
         int UnitsState::findAndDestroyAdjacentEnemyLadder(int unitID, int checkOnly)
         {

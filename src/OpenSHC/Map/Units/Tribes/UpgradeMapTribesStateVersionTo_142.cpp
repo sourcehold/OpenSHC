@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::SomeTribeBehaviorType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00524180
         // FUNCTION: STRONGHOLDCRUSADER 0x00523E00
         void Tribes::UpgradeMapTribesStateVersionTo_142()
         {

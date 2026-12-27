@@ -7,6 +7,7 @@ namespace Map {
 
     using OpenSHC::Map::LandscapeState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3CC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3930
     LandscapeState::LandscapeState()
     {

@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::SomeMultiplayerInfoUn
     OpenSHC::DE::SHCDE::OST_PING_ERROR, 400, 10, 0,
     &OpenSHC::UI::DisplayElements::RenderPlayerNotRespondingDisplayElement, OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CAF0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C6C0
 // OpenSHC::`dynamic initializer for 'SomeMultiplayerInfoUnkDisplayElement28''

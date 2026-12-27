@@ -12,6 +12,7 @@ namespace Map {
 
         using AI::Tribes::AITribeType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523510
         // FUNCTION: STRONGHOLDCRUSADER 0x00523190
         int TribesState::createTribeWithSpawnedUnit(
             int someIndex, AITribeType tribeType, int x, int y, int playerID, UnitType unitType, int count)

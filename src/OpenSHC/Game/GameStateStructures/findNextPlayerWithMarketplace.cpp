@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458930
     // FUNCTION: STRONGHOLDCRUSADER 0x00458700
     int GameStateStructures::findNextPlayerWithMarketplace(int playerID)
     {

@@ -17,6 +17,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004181B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00418100
     void Buildings::UpdateCampGround()
     {

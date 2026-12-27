@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454B90
         // FUNCTION: STRONGHOLDCRUSADER 0x00454960
         void TextureRenderCore::setRenderingRectToGameResolution()
         {

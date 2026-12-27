@@ -71,6 +71,7 @@ namespace Map {
     using OpenSHC::UI::Enums::MenuViewType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0056C980
     // FUNCTION: STRONGHOLDCRUSADER 0x0056C560
     void Units::UpdateLord()
     {

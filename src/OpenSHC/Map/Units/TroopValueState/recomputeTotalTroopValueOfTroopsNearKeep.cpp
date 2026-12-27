@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051FDF0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FA70
         void TroopValueState::recomputeTotalTroopValueOfTroopsNearKeep()
         {

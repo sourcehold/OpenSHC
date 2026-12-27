@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CA80
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C850
         void TextureRenderCore::drawLoadingProgressBar(GmID currentGmId, int barLengthUnk)
         {

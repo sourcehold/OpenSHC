@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB790
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB540
     BOOLEnum AICState::aiShouldBuildPitchrig(int playerID)
     {

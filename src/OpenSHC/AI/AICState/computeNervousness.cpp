@@ -12,6 +12,7 @@ namespace AI {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D3B30
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3780
     void AICState::computeNervousness(int playerID)
     {

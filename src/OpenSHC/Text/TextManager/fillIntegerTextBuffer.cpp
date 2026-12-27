@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A1C0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469FA0
     void TextManager::fillIntegerTextBuffer(int numberInt)
     {

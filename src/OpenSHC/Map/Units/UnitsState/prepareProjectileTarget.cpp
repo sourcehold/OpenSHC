@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053CFF0
         // FUNCTION: STRONGHOLDCRUSADER 0x0053CBD0
         void UnitsState::prepareProjectileTarget(int shooterID, int targetID, int leadDistanceUnk)
         {

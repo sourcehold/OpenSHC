@@ -18,6 +18,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::Enums::GatePhaseByte;
         using OpenSHC::Map::Buildings::Enums::GP_CLOSED;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049A110
         // FUNCTION: STRONGHOLDCRUSADER 0x00499FA0
         void PathFindingState::updateGatePassagePathLinkage(int buildingID)
         {

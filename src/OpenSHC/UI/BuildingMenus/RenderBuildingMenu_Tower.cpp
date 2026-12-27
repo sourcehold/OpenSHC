@@ -23,6 +23,7 @@ namespace UI {
 
     // The argument temporaries mirror the original's evaluation order: written inline in the calls,
     // the positions are loaded after the text lookup and the match drops (measured).
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00447F60
     // FUNCTION: STRONGHOLDCRUSADER 0x00447D30
     void BuildingMenus::RenderBuildingMenu_Tower()
     {

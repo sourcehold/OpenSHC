@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466470
         // FUNCTION: STRONGHOLDCRUSADER 0x00466260
         void BuildingAndStatusMenu::ActionRepairTower(
             int playerID, int buildingID, int requiredWood, int requiredStone, int gameObjectID)

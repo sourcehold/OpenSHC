@@ -10,6 +10,7 @@ namespace Map {
         using OpenSHC::Map::Entities::EntityType;
         using OpenSHC::Map::Entities::EntityTypeShort;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004039C0
         // FUNCTION: STRONGHOLDCRUSADER 0x004039B0
         int EntityState::activateProjectileEntity(int entityID)
         {

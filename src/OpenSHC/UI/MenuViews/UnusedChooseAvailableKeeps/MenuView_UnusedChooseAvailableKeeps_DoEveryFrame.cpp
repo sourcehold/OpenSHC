@@ -26,6 +26,7 @@ namespace UI {
     namespace MenuViews {
         namespace UnusedChooseAvailableKeeps {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042FB70
             // FUNCTION: STRONGHOLDCRUSADER 0x0042FAC0
             void MenuView_UnusedChooseAvailableKeeps_DoEveryFrame()
             {

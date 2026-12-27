@@ -11,5 +11,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::KeepAndGranaryPlaceme
     &OpenSHC::UI::DisplayElements::RenderAndPlayKeepAndGranaryPlacementInfoDisplayElement,
     OpenSHC::UI::Enums::DEPM_TOWARDS_MID_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C9D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C5A0
 // OpenSHC::`dynamic initializer for 'KeepAndGranaryPlacementInfoDisplayElement''

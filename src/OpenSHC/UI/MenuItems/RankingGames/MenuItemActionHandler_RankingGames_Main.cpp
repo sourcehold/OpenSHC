@@ -30,6 +30,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D9AC0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D9730
         void RankingGames::MenuItemActionHandler_RankingGames_Main(int button)
         {

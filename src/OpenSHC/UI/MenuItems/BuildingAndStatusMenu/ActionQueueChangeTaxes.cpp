@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465910
         // FUNCTION: STRONGHOLDCRUSADER 0x00465700
         void BuildingAndStatusMenu::ActionQueueChangeTaxes()
         {

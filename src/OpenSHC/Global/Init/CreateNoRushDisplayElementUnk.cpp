@@ -9,5 +9,6 @@
 __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::NoRushDisplayElementUnk(OpenSHC::DE::SHCDE::OST_MESSAGE_BAR,
     0, 8, 0, &OpenSHC::UI::DisplayElements::RenderNoRushDisplayElement, OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CAB0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C680
 // OpenSHC::`dynamic initializer for 'NoRushDisplayElementUnk''

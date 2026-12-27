@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_NetworkOptions(O
     -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::NetworkOptions::MenuModalRenderFunction_NetworkOptions, &OpenSHC::Menu_NetworkOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B890
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B460
 // OpenSHC::`dynamic initializer for 'MenuModal_NetworkOptions''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D530
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D100
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_NetworkOptions''

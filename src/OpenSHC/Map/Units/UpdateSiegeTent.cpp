@@ -14,6 +14,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530BD0
     // FUNCTION: STRONGHOLDCRUSADER 0x005307B0
     void Units::UpdateSiegeTent()
     {

@@ -18,6 +18,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041B2C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0041B2B0
         BuildingEntranceSearchResult BuildingsState::determineBuildingEntranceFromCustomArea(
             int buildingID, int param_2, int param_3, int x, int y)

@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_SkirmishConnectionOptions(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_SkirmishConnectionOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AF70
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB40
 // OpenSHC::`dynamic initializer for 'Menu_SkirmishConnectionOptions''

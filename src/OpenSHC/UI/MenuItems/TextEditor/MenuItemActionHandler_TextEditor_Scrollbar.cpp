@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045EFF0
         // FUNCTION: STRONGHOLDCRUSADER 0x0045EDF0
         void TextEditor::MenuItemActionHandler_TextEditor_Scrollbar(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

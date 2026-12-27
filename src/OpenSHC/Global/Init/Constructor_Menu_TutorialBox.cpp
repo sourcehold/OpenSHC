@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_TutorialBox(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_TutorialBox);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B350
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF20
 // OpenSHC::`dynamic initializer for 'Menu_TutorialBox''

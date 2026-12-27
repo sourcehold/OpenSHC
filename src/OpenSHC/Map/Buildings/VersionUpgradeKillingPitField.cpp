@@ -13,6 +13,7 @@ namespace Map {
     using OpenSHC::Map::Buildings::BuildingLogicalState;
     using OpenSHC::Map::Buildings::BuildingType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A5D0
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A5C0
     void Buildings::VersionUpgradeKillingPitField()
     {

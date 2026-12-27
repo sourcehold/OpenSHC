@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Game/TroopDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00AB8FA4
 // GLOBAL: STRONGHOLDCRUSADER 0x00AB8E14
 // OpenSHC::DAT_TroopDefinedData
 

@@ -10,6 +10,7 @@ namespace Map {
 
     using OpenSHC::Map::Moat;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500A00
     // FUNCTION: STRONGHOLDCRUSADER 0x00500680
     void TileMapState::resetMoatArray()
     {

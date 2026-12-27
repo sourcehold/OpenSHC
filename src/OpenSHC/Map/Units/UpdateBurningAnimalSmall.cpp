@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530EB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00530A90
     void Units::UpdateBurningAnimalSmall()
     {

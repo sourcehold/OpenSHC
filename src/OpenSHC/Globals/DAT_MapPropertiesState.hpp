@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Map/MapPropertiesState.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x01F868A0
 // GLOBAL: STRONGHOLDCRUSADER 0x01653858
 // OpenSHC::DAT_MapPropertiesState
 

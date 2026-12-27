@@ -19,6 +19,7 @@ namespace UI {
 
         // The drawing loop is handwritten assembly in the original, transcribed here from the binary.
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044FA80
         // FUNCTION: STRONGHOLDCRUSADER 0x0044F850
         void TextureRenderCore::renderTgxInBlendedColor(
             int xPos, int yPos, int width, int height, ushort* imageSource, ushort fillColorUnk, int blendStrengthUnk)

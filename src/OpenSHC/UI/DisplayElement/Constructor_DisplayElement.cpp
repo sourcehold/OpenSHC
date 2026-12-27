@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF750
     // FUNCTION: STRONGHOLDCRUSADER 0x004AF5E0
     DisplayElement::DisplayElement(eOnScreenText elementID, int xPos, int yPos, dword elementState,
         DisplayElementRenderFunc* renderFunction, DisplayElementPositionModifier positionModifier)

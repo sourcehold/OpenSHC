@@ -42,6 +42,7 @@ namespace UI {
     using OpenSHC::UI::Enums::MMC_BUFFER_ROW_BYTES;
 
     // draws the minimap: the terrain picture, every unit as a dot in its player's colour, and the viewport's box
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B6830
     // FUNCTION: STRONGHOLDCRUSADER 0x004B66C0
     void MinimapViewState::drawMinimap(int xPos, int yPos, int width, int height, uint flags, int xOffset, int yOffset,
         int widthFactor, int heightFactor, int intoPreview)

@@ -16,6 +16,7 @@ namespace Text {
     using OpenSHC::Text::Enums::SFS_SMALL;
     using OpenSHC::Text::Enums::SFS_SMALL_ALT;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A4E0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A2C0
     void TextManager::renderSlantedNumberDigit(int numberToRenderUnk, int xPosUnk, int yPosUnk,
         int integerPartToRenderUnk, int bgr24, SlantedFontSetInt digitSet, BOOL useCurrentXOffsetUnk)

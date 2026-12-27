@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049D250
         // FUNCTION: STRONGHOLDCRUSADER 0x0049D0E0
         void PathFindingState::findFreeTileOnDefensiveStructure(int unitID, uint ySpace, uint y)
         {

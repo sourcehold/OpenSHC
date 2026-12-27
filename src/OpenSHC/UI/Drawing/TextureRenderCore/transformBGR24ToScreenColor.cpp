@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CE10
         // FUNCTION: STRONGHOLDCRUSADER 0x0044CBE0
         RGB15 TextureRenderCore::transformBGR24ToScreenColor(BGR24 color)
         {

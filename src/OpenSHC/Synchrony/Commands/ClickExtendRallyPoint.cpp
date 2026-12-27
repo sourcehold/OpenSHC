@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // shift+click units
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00484A80
     // FUNCTION: STRONGHOLDCRUSADER 0x00484850
     void Commands::ClickExtendRallyPoint()
     {

@@ -9,8 +9,10 @@
 __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_NewEvent(OpenSHC::UI::Enums::MMT_NEW_EVENT, -1, -1, 600,
     470, 512, 6, &OpenSHC::UI::MenuModals::NewEvent::MenuModalRenderFunction_NewEvent, &OpenSHC::Menu_NewEvent);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BED0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BAA0
 // OpenSHC::`dynamic initializer for 'MenuModal_NewEvent''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D6C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D290
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_NewEvent''

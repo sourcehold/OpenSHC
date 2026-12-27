@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_UnusedHelpTextEditor(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedHelpTextEditor);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B370
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF40
 // OpenSHC::`dynamic initializer for 'Menu_UnusedHelpTextEditor''

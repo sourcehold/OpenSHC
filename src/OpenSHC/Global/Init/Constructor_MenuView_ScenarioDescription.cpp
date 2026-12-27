@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_ScenarioDescriptio
     &OpenSHC::UI::MenuViews::ScenarioDescription::MenuView_ScenarioDescription_DoInitial,
     &OpenSHC::UI::MenuViews::ScenarioDescription::MenuView_ScenarioDescription_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AA40
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A610
 // OpenSHC::`dynamic initializer for 'MenuView_ScenarioDescription''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D2F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEC0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_ScenarioDescription''

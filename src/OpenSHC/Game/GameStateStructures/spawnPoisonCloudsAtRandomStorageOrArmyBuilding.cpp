@@ -12,6 +12,7 @@ namespace Game {
 
     using Map::Buildings::BuildingLogicalState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045C280
     // FUNCTION: STRONGHOLDCRUSADER 0x0045C050
     void GameStateStructures::spawnPoisonCloudsAtRandomStorageOrArmyBuilding(int playerID, int count)
     {

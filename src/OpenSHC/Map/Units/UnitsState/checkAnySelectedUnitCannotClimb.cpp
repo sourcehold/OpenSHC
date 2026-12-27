@@ -12,6 +12,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00536D90
         // FUNCTION: STRONGHOLDCRUSADER 0x00536970
         BOOLEnum UnitsState::checkAnySelectedUnitCannotClimb()
         {

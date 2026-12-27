@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053DDE0
         // FUNCTION: STRONGHOLDCRUSADER 0x0053D9C0
         uint UnitsState::getUnitInHitBox(UnitHitBoxFilter filterMode)
         {

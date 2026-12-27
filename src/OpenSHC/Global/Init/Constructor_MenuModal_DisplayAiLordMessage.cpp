@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisplayAiLordMes
     &OpenSHC::UI::MenuModals::DisplayAiLordMessage::MenuModalRenderFunction_DisplayAiLordMessage,
     &OpenSHC::Menu_DisplayAiLordMessage);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BC90
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B860
 // OpenSHC::`dynamic initializer for 'MenuModal_DisplayAiLordMessage''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D630
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D200
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DisplayAiLordMessage''

@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471C00
     // FUNCTION: STRONGHOLDCRUSADER 0x004719E0
     void GameCore::switchToScenarioDescriptionMenuView()
     {

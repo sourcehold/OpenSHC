@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471A80
     // FUNCTION: STRONGHOLDCRUSADER 0x00471860
     void LowLevelMemory::fillMemory_IntegerValue(size_t size, int value, void* destination)
     {
@@ -14,6 +15,7 @@ namespace IO {
         this->fillMemory_setMemoryToValue_0x004();
     }
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471AB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00471890
     void LowLevelMemory::fillMemory_ShortValue(size_t size, unsigned short value, void* destination)
     {
@@ -25,6 +27,7 @@ namespace IO {
         this->fillMemory_setMemoryToValue_0x002();
     }
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471AE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004718c0
     void LowLevelMemory::fillMemory_ByteValue(size_t size, unsigned char value, void* destination)
     {

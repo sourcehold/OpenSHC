@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465700
         // FUNCTION: STRONGHOLDCRUSADER 0x004654F0
         void BuildingAndStatusMenu::ActionGateOpenOrClose(
             undefined4 playerID, int buildingID, GateCommand newGateState, int buildingUID)

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00410930
         // FUNCTION: STRONGHOLDCRUSADER 0x00410920
         undefined4 BuildingsState::getBuildingFlammabilityFactor(int buildingID)
         {

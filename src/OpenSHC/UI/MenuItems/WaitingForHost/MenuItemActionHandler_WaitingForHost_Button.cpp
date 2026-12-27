@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E5B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047E3E0
         void WaitingForHost::MenuItemActionHandler_WaitingForHost_Button(int button)
         {

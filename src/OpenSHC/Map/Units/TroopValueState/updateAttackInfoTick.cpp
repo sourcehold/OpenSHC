@@ -19,6 +19,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00520200
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FE80
         void TroopValueState::updateAttackInfoTick()
         {

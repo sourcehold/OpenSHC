@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DA050
         // FUNCTION: STRONGHOLDCRUSADER 0x004D9CC0
         void DeleteGameRecord::MenuModalRenderFunctionMenuModal_DeleteGameRecord(int x, int y, int width, int height)
         {

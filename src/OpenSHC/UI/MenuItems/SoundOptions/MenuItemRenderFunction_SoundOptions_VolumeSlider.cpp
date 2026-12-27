@@ -25,6 +25,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00492B20
         // FUNCTION: STRONGHOLDCRUSADER 0x004929C0
         void SoundOptions::MenuItemRenderFunction_SoundOptions_VolumeSlider(
             int unused, int thumbXPos, int volume, int thumbWidth, BOOLEnum isDragged)

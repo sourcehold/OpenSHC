@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedChooseMess
     &OpenSHC::UI::MenuModals::UnusedChooseMessageBox::MenuModalRenderFunction_UnusedChooseMessageBox,
     &OpenSHC::Menu_UnusedChooseMessageBox);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BD50
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B920
 // OpenSHC::`dynamic initializer for 'MenuModal_UnusedChooseMessageBox''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D660
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D230
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_UnusedChooseMessageBox''

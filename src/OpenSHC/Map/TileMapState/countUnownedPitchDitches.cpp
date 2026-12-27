@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500B80
     // FUNCTION: STRONGHOLDCRUSADER 0x00500800
     int TileMapState::countUnownedPitchDitches()
     {

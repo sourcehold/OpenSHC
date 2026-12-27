@@ -13,6 +13,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051FCD0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051F950
         void TroopValueState::processSpottedEnemyTiles()
         {

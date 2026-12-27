@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D290
     // FUNCTION: STRONGHOLDCRUSADER 0x0046D070
     FilePackager::FilePackager()
     {

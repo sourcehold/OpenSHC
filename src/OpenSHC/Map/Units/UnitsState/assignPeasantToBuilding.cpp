@@ -14,6 +14,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052EC50
         // FUNCTION: STRONGHOLDCRUSADER 0x0052E830
         int UnitsState::assignPeasantToBuilding(UnitType unitType, int buildingID, int playerID, int workerIndex)
         {

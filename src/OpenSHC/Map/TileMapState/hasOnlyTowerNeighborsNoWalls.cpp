@@ -9,6 +9,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8C80
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8900
     BOOLEnum TileMapState::hasOnlyTowerNeighborsNoWalls(int tile, int y)
     {

@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004580B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00457E80
     int GameStateStructures::getWallTilesThatCanBeBuilt(int playerID, int wallMaterial)
     {

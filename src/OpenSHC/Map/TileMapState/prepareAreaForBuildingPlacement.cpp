@@ -25,6 +25,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_APPLE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00516440
     // FUNCTION: STRONGHOLDCRUSADER 0x005160C0
     BOOLEnum TileMapState::prepareAreaForBuildingPlacement(
         int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingWidthOrHeight)

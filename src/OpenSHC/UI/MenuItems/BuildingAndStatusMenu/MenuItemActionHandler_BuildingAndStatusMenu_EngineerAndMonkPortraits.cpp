@@ -23,6 +23,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467030
             // FUNCTION: STRONGHOLDCRUSADER 0x00466E20
             void MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits(int unitType)
             {

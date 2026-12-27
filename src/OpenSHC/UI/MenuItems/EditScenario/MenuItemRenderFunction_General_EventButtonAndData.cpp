@@ -27,6 +27,7 @@ namespace UI {
         using OpenSHC::Text::TextAlignment;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C0110
         // FUNCTION: STRONGHOLDCRUSADER 0x004BFFA0
         void EditScenario::MenuItemRenderFunction_General_EventButtonAndData(int param_1)
         {

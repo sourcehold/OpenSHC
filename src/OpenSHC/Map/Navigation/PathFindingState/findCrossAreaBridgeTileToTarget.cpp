@@ -30,6 +30,7 @@ namespace Map {
           with the minimum   Chebyshev distance to the target. Stores the source tile in ALG_TargetTile and the bridge
           tile in   ALG_ResultTile. Returns 1 on success, 0 if no bridge found.      renamed by: Claude Sonnet 4.6
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A6C20
         // FUNCTION: STRONGHOLDCRUSADER 0x004A6AB0
         BOOLEnum PathFindingState::findCrossAreaBridgeTileToTarget(int unitID, uint targetX, uint targetY)
         {

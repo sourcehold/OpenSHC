@@ -12,6 +12,7 @@ namespace UI {
 
             using OpenSHC::UI::Enums::DisplayElementID;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00430D70
             // FUNCTION: STRONGHOLDCRUSADER 0x00430CC0
             void MenuView_MapEditorLandscaping_Prepare()
             {

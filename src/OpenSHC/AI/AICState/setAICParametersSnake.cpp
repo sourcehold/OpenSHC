@@ -7,6 +7,7 @@ namespace AI {
 
     using AIC::AITC_BALANCED;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C7370
     // FUNCTION: STRONGHOLDCRUSADER 0x004C7120
     void AICState::setAICParametersSnake(int aicIndex)
     {

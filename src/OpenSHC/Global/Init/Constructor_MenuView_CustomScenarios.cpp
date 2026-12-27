@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_CustomScenarios(Op
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_BlackBoxDefaultBorderAndPicture,
     &OpenSHC::UI::MenuViews::CustomScenarios::MenuView_CustomScenarios_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059ABF0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A7C0
 // OpenSHC::`dynamic initializer for 'MenuView_CustomScenarios''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D380
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF50
 // OpenSHC::`dynamic atexit destructor for 'MenuView_CustomScenarios''

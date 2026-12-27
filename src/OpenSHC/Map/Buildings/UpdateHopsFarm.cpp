@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace Map {
 
     // growCounter is a signed short (cmp ax, 400; jle at JLE0x00416630). The flag frames are signed (jg).
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004166E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00416630
     void Buildings::UpdateHopsFarm()
     {

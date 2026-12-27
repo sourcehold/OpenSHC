@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044B0C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044AE90
         void SFXState::readVolumeFileAndSetupSoundVolumes()
         {

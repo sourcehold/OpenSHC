@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00403910
         // FUNCTION: STRONGHOLDCRUSADER 0x00403900
         void EntityState::removeEntityFromTileLinkedList(int entityID)
         {

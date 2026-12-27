@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004284B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00428480
         void LobbyMenu::PutPlayerIntoRandomSlot(int param_1)
         {

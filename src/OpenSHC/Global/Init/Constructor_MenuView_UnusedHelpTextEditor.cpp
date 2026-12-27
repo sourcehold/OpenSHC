@@ -13,8 +13,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedHelpTextEdit
     &OpenSHC::UI::MenuViews::EditScenario::MenuView_General_DoInitial_OnlySetMenuXY,
     &OpenSHC::UI::MenuViews::UnusedHelpTextEditor::MenuView_UnusedHelpTextEditor_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A890
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A460
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedHelpTextEditor''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D260
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE30
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedHelpTextEditor''

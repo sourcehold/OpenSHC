@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CF20
         // FUNCTION: STRONGHOLDCRUSADER 0x0044CCF0
         void TextureRenderCore::restoreMapSurfaceHeightRange()
         {

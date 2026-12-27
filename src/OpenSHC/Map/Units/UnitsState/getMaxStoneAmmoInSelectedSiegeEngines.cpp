@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00536790
         // FUNCTION: STRONGHOLDCRUSADER 0x00536370
         int UnitsState::getMaxStoneAmmoInSelectedSiegeEngines()
         {

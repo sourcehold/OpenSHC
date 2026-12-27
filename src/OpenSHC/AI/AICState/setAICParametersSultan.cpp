@@ -7,6 +7,7 @@ namespace AI {
 
     using OpenSHC::AI::AIC::AITargetChoice;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C8780
     // FUNCTION: STRONGHOLDCRUSADER 0x004C8530
     void AICState::setAICParametersSultan(int aicIndex)
     {

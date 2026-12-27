@@ -28,6 +28,7 @@ namespace Map {
 
     using OpenSHC::Game::Player::PlayerDataBuildingCategoryEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00514A50
     // FUNCTION: STRONGHOLDCRUSADER 0x005146D0
     void TileMapState::placeKeep(
         int playerID, uint x, uint y, BuildingType buildingType, uint buildingSize, int orientation, int averageHeight)

@@ -59,6 +59,7 @@ namespace Map {
         using OpenSHC::Map::Units::UT_S_TOWER;
         using OpenSHC::Map::Units::UT_S_TREBUCHET;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A0C90
         // FUNCTION: STRONGHOLDCRUSADER 0x004A0B20
         int PathFindingState::findMostThreateningEnemyUnitNearby(int playerID, int startX, int startY, int maxDistance)
         {

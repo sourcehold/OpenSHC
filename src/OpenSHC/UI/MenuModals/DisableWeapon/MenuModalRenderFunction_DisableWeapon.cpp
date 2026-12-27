@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace DisableWeapon {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ABE50
             // FUNCTION: STRONGHOLDCRUSADER 0x004ABCE0
             void MenuModalRenderFunction_DisableWeapon(int x, int y, int width, int height)
             {

@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace DisableTroops {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ABE20
             // FUNCTION: STRONGHOLDCRUSADER 0x004ABCB0
             void MenuModalRenderFunction_DisableTroops(int x, int y, int width, int height)
             {

@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534AF0
         // FUNCTION: STRONGHOLDCRUSADER 0x005346D0
         int UnitsState::selectNewBlessingTarget(int unitID)
         {

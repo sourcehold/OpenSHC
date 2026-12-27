@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown26_Campaign
     &OpenSHC::UI::MenuViews::Unknown26::MenuView_ScriptedSequence_DoInitial,
     &OpenSHC::UI::MenuViews::Unknown26::MenuView_ScriptedSequence_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A9E0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A5B0
 // OpenSHC::`dynamic initializer for 'MenuView_Unknown26_CampaignRelatedUnk''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D2D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEA0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown26_CampaignRelatedUnk''

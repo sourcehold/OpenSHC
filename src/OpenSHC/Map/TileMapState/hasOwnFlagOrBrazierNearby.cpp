@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501500
     // FUNCTION: STRONGHOLDCRUSADER 0x00501180
     int TileMapState::hasOwnFlagOrBrazierNearby(int playerID, uint x, uint y)
     {

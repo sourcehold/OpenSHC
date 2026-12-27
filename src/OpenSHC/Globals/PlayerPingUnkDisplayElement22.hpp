@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF445C
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF43C4
 // OpenSHC::PlayerPingUnkDisplayElement22
 

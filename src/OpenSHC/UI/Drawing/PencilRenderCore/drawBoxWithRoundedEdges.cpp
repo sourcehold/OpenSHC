@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004712C0
         // FUNCTION: STRONGHOLDCRUSADER 0x004710A0
         void PencilRenderCore::drawBoxWithRoundedEdges(
             int left, int top, int right, int bottom, RoundedBoxEdgeRoundingLevel roundingLevel)

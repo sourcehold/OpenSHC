@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Input {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468640
     // FUNCTION: STRONGHOLDCRUSADER 0x00468420
     void MouseState::beginPointSelectionBox()
     {

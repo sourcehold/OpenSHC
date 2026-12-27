@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00403700
         // FUNCTION: STRONGHOLDCRUSADER 0x004036F0
         void EntityState::calculateEntityDrawOffset(int entityID)
         {

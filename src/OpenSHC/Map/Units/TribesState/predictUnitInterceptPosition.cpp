@@ -14,6 +14,7 @@ namespace Map {
         using OpenSHC::Map::Units::UnitType;
 
         // The path plan byte is read signed (movsx at 0x52169E) although pathPlanStart is declared byte.
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521880
         // FUNCTION: STRONGHOLDCRUSADER 0x00521500
         void TribesState::predictUnitInterceptPosition(
             int targetUnitID, int unitID, int* unitCurrentX, int* unitCurrentY)

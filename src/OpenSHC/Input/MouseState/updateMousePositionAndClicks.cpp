@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Input {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468250
     // FUNCTION: STRONGHOLDCRUSADER 0x00468030
     void MouseState::updateMousePositionAndClicks(short xMousePos, short yMousePos, MouseClickInteraction clickType)
     {

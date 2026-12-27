@@ -15,6 +15,7 @@ namespace Map {
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::Location::Point8IntXY;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049DF30
         // FUNCTION: STRONGHOLDCRUSADER 0x0049DDC0
         void PathFindingState::budgetFloodFillOnCertainPathLayer(uint x, uint y, int marker, int budget)
         {

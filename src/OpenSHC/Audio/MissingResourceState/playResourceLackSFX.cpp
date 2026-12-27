@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Audio {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471940
     // FUNCTION: STRONGHOLDCRUSADER 0x00471720
     void MissingResourceState::playResourceLackSFX(int resourceTextElement, ResourceLackSFX resourceType)
     {

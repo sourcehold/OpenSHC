@@ -7,6 +7,7 @@ namespace UI {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F4FF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4C60
     void MenuHandlerState::setupBuildMenuState(dword const017, dword const516)
     {

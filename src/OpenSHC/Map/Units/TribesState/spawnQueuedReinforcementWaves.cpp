@@ -32,6 +32,7 @@ namespace Map {
         using Map::Units::UnitTypeInt;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00527860
         // FUNCTION: STRONGHOLDCRUSADER 0x00527440
         void TribesState::spawnQueuedReinforcementWaves()
         {

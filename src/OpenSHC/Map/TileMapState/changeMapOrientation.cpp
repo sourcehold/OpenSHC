@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501F10
     // FUNCTION: STRONGHOLDCRUSADER 0x00501B90
     void TileMapState::changeMapOrientation(MapOrientation mapOrientation)
     {

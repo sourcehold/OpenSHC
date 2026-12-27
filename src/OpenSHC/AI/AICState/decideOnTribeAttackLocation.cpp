@@ -23,6 +23,7 @@ namespace AI {
 
     using OpenSHC::Map::Units::UnitInstructionType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D1DB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D1A00
     void AICState::decideOnTribeAttackLocation(uint tribeID)
     {

@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_ReceiveMapFrom(O
     -1, -1, 408, 200, 512, 6, &OpenSHC::UI::MenuModals::ReceiveMapFrom::MenuModalRenderFunction_ReceiveMapFrom,
     &OpenSHC::Menu_ReceiveMapFrom);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C490
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C060
 // OpenSHC::`dynamic initializer for 'MenuModal_ReceiveMapFrom''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D830
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D400
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_ReceiveMapFrom''

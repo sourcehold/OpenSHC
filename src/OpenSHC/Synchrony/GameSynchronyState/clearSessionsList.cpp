@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E2B0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E0E0
     void GameSynchronyState::clearSessionsList()
     {

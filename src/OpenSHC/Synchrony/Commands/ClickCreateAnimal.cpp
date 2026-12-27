@@ -16,6 +16,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00482C70
     // FUNCTION: STRONGHOLDCRUSADER 0x00482AA0
     void Commands::ClickCreateAnimal()
     {

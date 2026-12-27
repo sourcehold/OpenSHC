@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00475870
     // FUNCTION: STRONGHOLDCRUSADER 0x00475690
     int FilePackager::unpackAIVFile(AIVSectionAddress* array, char* fileName)
     {

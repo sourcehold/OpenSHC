@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace BuildingMenus {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043AB10
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A8D0
         void RenderBuildingMenu_RecruitingBuilding()
         {

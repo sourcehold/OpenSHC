@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_TraderSettings(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_TraderSettings);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B440
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B010
 // OpenSHC::`dynamic initializer for 'Menu_TraderSettings''

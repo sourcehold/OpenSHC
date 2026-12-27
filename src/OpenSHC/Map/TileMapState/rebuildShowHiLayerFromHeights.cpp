@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F7D50
     // FUNCTION: STRONGHOLDCRUSADER 0x004F79D0
     void TileMapState::rebuildShowHiLayerFromHeights()
     {

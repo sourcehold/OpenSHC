@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_TriggerEventSlid
     &OpenSHC::UI::MenuModals::TriggerEventSlider::MenuModalRenderFunction_TriggerEventSlider,
     &OpenSHC::Menu_TriggerEventSlider);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C410
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BFE0
 // OpenSHC::`dynamic initializer for 'MenuModal_TriggerEventSlider''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D810
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D3E0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_TriggerEventSlider''

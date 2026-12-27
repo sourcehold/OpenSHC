@@ -36,6 +36,7 @@ namespace Map {
 
     using OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004205C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004205B0
     void Buildings::UpdateShieldBuilding()
     {

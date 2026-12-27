@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051D950
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D5D0
         void TroopValueState::decayTileMap1104Slice()
         {

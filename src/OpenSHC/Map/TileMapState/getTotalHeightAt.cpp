@@ -32,6 +32,7 @@ namespace Map {
     using OpenSHC::Map::Rocks::Enums::RT_3X3_A;
     using OpenSHC::Map::Rocks::Enums::RT_4X4_A;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FFF20
     // FUNCTION: STRONGHOLDCRUSADER 0x004FFBA0
     int TileMapState::getTotalHeightAt(int tile, int playerID)
     {

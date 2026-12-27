@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3BD0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3840
     void Rocks::VersionUpgradeRemoveOrphanedRocks()
     {

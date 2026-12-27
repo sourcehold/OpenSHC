@@ -5,5 +5,6 @@
 // definition.
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_BuildMenu(OpenSHC::DAT_RenderingDefinedData.MenuItems_BuildMenu);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B190
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD60
 // OpenSHC::`dynamic initializer for 'Menu_BuildMenu''

@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2610
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2280
     BOOLEnum LandscapeState::lightUpTree(int tileUnk, int playerID)
     {

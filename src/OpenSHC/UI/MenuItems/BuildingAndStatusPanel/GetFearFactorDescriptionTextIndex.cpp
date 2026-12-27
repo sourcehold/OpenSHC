@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043E7E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0043E5A0
         int BuildingAndStatusPanel::GetFearFactorDescriptionTextIndex()
         {

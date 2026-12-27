@@ -14,6 +14,7 @@ namespace Text {
     using OpenSHC::Text::Enums::SFS_SMALL;
     using OpenSHC::Text::Enums::SFS_SMALL_ALT;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A6F0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A4D0
     int TextManager::calcRenderedNumberWidth(int number, SlantedFontSetInt fontSet)
     {

@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045C180
     // FUNCTION: STRONGHOLDCRUSADER 0x0045BF50
     void GameStateStructures::updateTaxing()
     {

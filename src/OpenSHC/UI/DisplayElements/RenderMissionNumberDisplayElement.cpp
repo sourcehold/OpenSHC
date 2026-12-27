@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AFBF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004AFA80
     void DisplayElements::RenderMissionNumberDisplayElement(int posX, int posY, DWORD MissionNumPlus1Unk)
     {

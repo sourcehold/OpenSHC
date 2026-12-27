@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F23B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2020
     void LandscapeState::resetTreeWoodAndHealthForStage(int treeID, int stage)
     {

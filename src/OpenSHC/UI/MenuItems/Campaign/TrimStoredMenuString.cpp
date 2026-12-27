@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB690
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB300
         void Campaign::TrimStoredMenuString(int storedMenuStringIndex, undefined4 param_2, undefined4 param_3,
             int allowedWidth, undefined4 param_5, int fontSize)

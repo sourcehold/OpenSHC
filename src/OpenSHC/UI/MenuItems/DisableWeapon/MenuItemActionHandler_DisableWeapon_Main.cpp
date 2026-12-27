@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BB8B0
         // FUNCTION: STRONGHOLDCRUSADER 0x004BB740
         void DisableWeapon::MenuItemActionHandler_DisableWeapon_Main(int button)
         {

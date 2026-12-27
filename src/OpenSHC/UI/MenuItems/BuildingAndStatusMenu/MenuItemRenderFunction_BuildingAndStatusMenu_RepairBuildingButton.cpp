@@ -29,6 +29,7 @@ namespace UI {
 
             using WindowsHelper::Enums::BOOLEnum;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466530
             // FUNCTION: STRONGHOLDCRUSADER 0x00466320
             void MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton(int unused)
             {

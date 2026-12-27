@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CCF70
     // FUNCTION: STRONGHOLDCRUSADER 0x004CCD20
     int AICState::addUnitToSmallestBehaviourTypeTribe(
         undefined4 playerID, undefined4 unitID, undefined4 aiUnitBehaviourType)

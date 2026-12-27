@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522FD0
         // FUNCTION: STRONGHOLDCRUSADER 0x00522C50
         void TribesState::addRallyPoint(int tribeID, int destinationX, int destinationY, int step)
         {

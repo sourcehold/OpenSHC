@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_SelectCrusade(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_SelectCrusade);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AFD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ABA0
 // OpenSHC::`dynamic initializer for 'Menu_SelectCrusade''

@@ -21,6 +21,7 @@ namespace AI {
 
     using OpenSHC::Map::MappersEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CF220
     // FUNCTION: STRONGHOLDCRUSADER 0x004CEFD0
     void AICState::useAITribe_0x12_toPlaceSiegeTentsAndAssignEngineers(int playerID)
     {

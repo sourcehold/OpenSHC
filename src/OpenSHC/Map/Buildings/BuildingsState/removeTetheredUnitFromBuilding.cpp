@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00417500
         // FUNCTION: STRONGHOLDCRUSADER 0x00417450
         void BuildingsState::removeTetheredUnitFromBuilding(int buildingID, int unitID)
         {

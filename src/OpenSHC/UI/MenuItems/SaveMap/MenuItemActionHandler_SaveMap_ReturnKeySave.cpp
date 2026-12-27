@@ -9,6 +9,7 @@ namespace UI {
     namespace MenuItems {
         namespace SaveMap {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00494A80
             // FUNCTION: STRONGHOLDCRUSADER 0x00494920
             void MenuItemActionHandler_SaveMap_ReturnKeySave(int param_1)
             {

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048AB90
     // FUNCTION: STRONGHOLDCRUSADER 0x0048AA80
     void Commands::ResyncMoat()
     {

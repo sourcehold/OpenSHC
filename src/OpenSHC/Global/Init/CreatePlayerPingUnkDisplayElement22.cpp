@@ -9,5 +9,6 @@
 __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::PlayerPingUnkDisplayElement22(OpenSHC::DE::SHCDE::OST_PINGS,
     660, 40, 0, &OpenSHC::UI::DisplayElements::RenderPlayerPingDisplayElement, OpenSHC::UI::Enums::DEPM_TOWARDS_MID_X);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CA10
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C5E0
 // OpenSHC::`dynamic initializer for 'PlayerPingUnkDisplayElement22''

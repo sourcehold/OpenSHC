@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A4E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A310
         void SoundSystem::queueHappy2MusicAndFadeOut()
         {

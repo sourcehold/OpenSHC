@@ -18,6 +18,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00433E60
         // FUNCTION: STRONGHOLDCRUSADER 0x00433C20
         void InGamePanel::TransformAndRenderPercentage(int xPos, int yPos, int valueUnk, BOOLEnum otherImageFlagUnk)
         {

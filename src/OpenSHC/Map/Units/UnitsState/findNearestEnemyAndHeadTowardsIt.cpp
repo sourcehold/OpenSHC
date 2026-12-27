@@ -23,6 +23,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::UnitInstructionType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0054ABD0
         // FUNCTION: STRONGHOLDCRUSADER 0x0054A7B0
         dword UnitsState::findNearestEnemyAndHeadTowardsIt(int unitID)
         {

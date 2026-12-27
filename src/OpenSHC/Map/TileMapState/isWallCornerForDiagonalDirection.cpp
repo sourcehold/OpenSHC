@@ -7,6 +7,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8B00
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8780
     BOOLEnum TileMapState::isWallCornerForDiagonalDirection(int tile, int y, int direction)
     {

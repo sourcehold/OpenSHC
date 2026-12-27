@@ -4,6 +4,7 @@
 
 namespace OpenSHC {
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004871A0
 // FUNCTION: STRONGHOLDCRUSADER 0x00487090
 char IO::Base64Encode_CharacterLookup(char param_1)
 {
@@ -13,6 +14,7 @@ char IO::Base64Encode_CharacterLookup(char param_1)
     return DAT_ProtocolDefinedData.base64Alphabet[param_1];
 }
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004871C0
 // FUNCTION: STRONGHOLDCRUSADER 0x004870B0
 int IO::Base64Encode(char* input, int length, char* output, Base64State* state)
 {

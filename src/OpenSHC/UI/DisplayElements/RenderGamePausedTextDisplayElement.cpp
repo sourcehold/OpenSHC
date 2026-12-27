@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B1FD0
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1E60
         void RenderGamePausedTextDisplayElement(int posX, int posY, DWORD elementState)
         {

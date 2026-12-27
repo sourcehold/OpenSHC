@@ -4,6 +4,7 @@
 
 namespace OpenSHC {
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045AF40
 // FUNCTION: STRONGHOLDCRUSADER 0x0045AD10
 void Game::VersionUpgradeInitPopularityAndRecruitableDefaults()
 {

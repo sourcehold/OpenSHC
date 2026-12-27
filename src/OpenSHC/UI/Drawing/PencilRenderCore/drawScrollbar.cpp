@@ -24,6 +24,7 @@ namespace UI {
             SCROLLBAR_THUMB_END_HEIGHT = 10
         };
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469310
         // FUNCTION: STRONGHOLDCRUSADER 0x004690E0
         void PencilRenderCore::drawScrollbar(
             uint xPos, int yPos, int height, int thumbYPos, BOOLEnum isDragged, int thumbHeight, int blendStrength)

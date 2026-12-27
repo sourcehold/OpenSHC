@@ -17,6 +17,7 @@ namespace Map {
     using OpenSHC::Map::Enums::MO_NONE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005083B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00508030
     void TileMapState::placeOilsmelter(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int orientation, int averageHeight)

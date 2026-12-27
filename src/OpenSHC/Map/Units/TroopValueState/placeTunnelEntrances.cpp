@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051B8F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B570
         int TroopValueState::placeTunnelEntrances(int tribeID)
         {

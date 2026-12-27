@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046BF70
     // FUNCTION: STRONGHOLDCRUSADER 0x0046BD50
     void GameCore::recomputeTrailMissionStartDates(int trailNumber)
     {

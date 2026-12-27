@@ -33,6 +33,7 @@ namespace UI {
         using UI::Enums::MenuModalType;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BFF90
         // FUNCTION: STRONGHOLDCRUSADER 0x004BFE20
         void UnusedCreateMessageEvent::MenuItemActionHandler_UnusedCreateMessageEvent_MonthDeleteAndOkButtons(
             int param_1)

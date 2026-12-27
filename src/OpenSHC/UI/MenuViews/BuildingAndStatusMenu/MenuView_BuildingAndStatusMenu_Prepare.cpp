@@ -47,6 +47,7 @@ namespace UI {
         using OpenSHC::Map::Buildings::BuildingTypeShort;
         using OpenSHC::Map::Units::UnitTypeShort;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00446E30
         // FUNCTION: STRONGHOLDCRUSADER 0x00446C00
         void BuildingAndStatusMenu::MenuView_BuildingAndStatusMenu_Prepare()
         {

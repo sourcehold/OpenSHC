@@ -11,6 +11,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00536E10
         // FUNCTION: STRONGHOLDCRUSADER 0x005369F0
         BOOLEnum UnitsState::selectionHasUnmannedSiegeEngine(int unitID)
         {

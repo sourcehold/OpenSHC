@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2A50
     // FUNCTION: STRONGHOLDCRUSADER 0x004F26C0
     void Trees::UpdateAppleTree()
     {

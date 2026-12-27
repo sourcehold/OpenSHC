@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040CBA0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040CB90
         BOOLEnum BuildingsState::isFarmTileReadyForWheatStageChange(int buildingID)
         {

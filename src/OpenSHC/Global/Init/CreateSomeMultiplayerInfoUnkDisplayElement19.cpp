@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::SomeMultiplayerInfoUn
     OpenSHC::DE::SHCDE::OST_SPLIT_MESSAGE, 400, 10, 0,
     &OpenSHC::UI::DisplayElements::RenderConnectionLostResyncDisplayElement, OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C9B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C580
 // OpenSHC::`dynamic initializer for 'SomeMultiplayerInfoUnkDisplayElement19''

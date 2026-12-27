@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041BB40
         // FUNCTION: STRONGHOLDCRUSADER 0x0041BB30
         BOOLEnum BuildingsState::addResourceToStockpile(int buildingID, int buildingUID, ResourceType resourceType,
             int amount, int maxCapacity, int recomputeResources)

@@ -10,6 +10,7 @@ namespace Map {
         // Clears ChangedLayer on the visible tiles of every 40x40 section marked in mapping40x40 within the dirty
         // section bounds, then empties the bounds. With flag (or field_0x28) set it instead resets the bounds to the
         // whole map.
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049B0C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049AF50
         void PathFindingState::setChangedLayerZeroBasedOn40x40Layer(uint flag_and_offset)
         {

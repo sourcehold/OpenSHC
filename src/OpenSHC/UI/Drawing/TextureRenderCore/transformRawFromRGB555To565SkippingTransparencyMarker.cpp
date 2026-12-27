@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CB70
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C940
         void TextureRenderCore::transformRawFromRGB555To565SkippingTransparencyMarker(int imageOffset, int imageSize)
         {

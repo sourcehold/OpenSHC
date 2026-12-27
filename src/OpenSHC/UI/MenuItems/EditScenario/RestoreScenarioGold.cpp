@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B8380
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8210
         void EditScenario::RestoreScenarioGold()
         {

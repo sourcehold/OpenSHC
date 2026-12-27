@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040E050
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E040
         void BuildingsState::setupEngineersGuildParagroundPositions(int playerID)
         {

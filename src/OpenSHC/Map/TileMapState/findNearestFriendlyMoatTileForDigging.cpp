@@ -20,6 +20,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_MOAT;
     using OpenSHC::Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00511550
     // FUNCTION: STRONGHOLDCRUSADER 0x005111D0
     BOOLEnum TileMapState::findNearestFriendlyMoatTileForDigging(int playerID, int unitID, MoatStageInt stage)
     {

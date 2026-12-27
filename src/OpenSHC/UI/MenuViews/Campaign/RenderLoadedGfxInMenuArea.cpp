@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DA900
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA570
         void Campaign::RenderLoadedGfxInMenuArea(int loadedGfxIndex, int xPosInMenuRect, int yPosInMenuRect)
         {

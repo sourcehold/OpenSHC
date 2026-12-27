@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Input {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472CC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00472A90
     void MouseState::drawMouseBasedBox()
     {

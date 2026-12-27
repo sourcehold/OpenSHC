@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown21(OpenSHC:
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoEveryFrame_FirstGfxCentered);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A6E0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A2B0
 // OpenSHC::`dynamic initializer for 'MenuView_Unknown21''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D1D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDA0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown21''

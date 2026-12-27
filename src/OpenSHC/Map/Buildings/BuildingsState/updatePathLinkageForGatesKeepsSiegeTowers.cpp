@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00419C80
         // FUNCTION: STRONGHOLDCRUSADER 0x00419C70
         void BuildingsState::updatePathLinkageForGatesKeepsSiegeTowers()
         {

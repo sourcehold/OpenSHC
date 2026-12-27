@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8680
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8300
     void TileMapState::rotateFearFactorBuildingVariations()
     {

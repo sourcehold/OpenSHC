@@ -15,6 +15,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00481E50
     // FUNCTION: STRONGHOLDCRUSADER 0x00481C80
     void Commands::ClickRaiseHillOrMountain()
     {

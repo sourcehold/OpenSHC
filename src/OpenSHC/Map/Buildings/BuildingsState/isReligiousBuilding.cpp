@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040A4B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040A4A0
         BOOLEnum BuildingsState::isReligiousBuilding(int buildingID)
         {

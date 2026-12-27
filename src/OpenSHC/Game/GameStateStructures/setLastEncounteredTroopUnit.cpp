@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004567D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004565A0
     void GameStateStructures::setLastEncounteredTroopUnit(int playerID, int unitID)
     {

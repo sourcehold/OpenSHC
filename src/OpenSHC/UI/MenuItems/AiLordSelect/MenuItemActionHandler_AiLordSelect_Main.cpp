@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AE940
         // FUNCTION: STRONGHOLDCRUSADER 0x004AE7D0
         void AiLordSelect::MenuItemActionHandler_AiLordSelect_Main(int buttonID)
         {

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040BA20
         // FUNCTION: STRONGHOLDCRUSADER 0x0040BA10
         void BuildingsState::setupBuildingEntrancesOffset(int buildingSize, int nudge, int try_, int offset)
         {

@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004900E0
     // FUNCTION: STRONGHOLDCRUSADER 0x0048FFD0
     void Commands::HostRemoveAIPlayerBySlotID()
     {

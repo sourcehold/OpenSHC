@@ -8,6 +8,7 @@ namespace Map {
 
         using OpenSHC::IO::Graphics::GmID;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053A000
         // FUNCTION: STRONGHOLDCRUSADER 0x00539BE0
         GmID UnitsState::getPeasantGmID(int unitID)
         {

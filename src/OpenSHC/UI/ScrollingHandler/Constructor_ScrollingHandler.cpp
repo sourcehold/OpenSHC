@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468CB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00468A90
     ScrollingHandler::ScrollingHandler()
     {

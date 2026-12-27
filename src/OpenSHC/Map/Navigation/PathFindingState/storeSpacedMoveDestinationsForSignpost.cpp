@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A6690
         // FUNCTION: STRONGHOLDCRUSADER 0x004A6520
         void PathFindingState::storeSpacedMoveDestinationsForSignpost(int signpostID)
         {

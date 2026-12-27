@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CFD70
     // FUNCTION: STRONGHOLDCRUSADER 0x004CFB20
     void AICState::disbandAIPlayerSiegeUnits(int playerID)
     {

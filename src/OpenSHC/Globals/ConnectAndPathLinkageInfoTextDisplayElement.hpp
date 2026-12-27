@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4CC0
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4C28
 // OpenSHC::ConnectAndPathLinkageInfoTextDisplayElement
 

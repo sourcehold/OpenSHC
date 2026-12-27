@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523B10
         // FUNCTION: STRONGHOLDCRUSADER 0x00523790
         void TribesState::consumeFlaggedTribesOfType(int tribeType, int maxTribesToConsume)
         {

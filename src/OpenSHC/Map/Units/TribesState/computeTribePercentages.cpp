@@ -17,6 +17,7 @@ namespace Map {
           What is left is register allocation: the original keeps the loop index in ebp
           and spills `this`, where ours keeps `this` in ebp and spills the index.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00527510
         // FUNCTION: STRONGHOLDCRUSADER 0x005270F0
         void TribesState::computeTribePercentages(int tribeID)
         {

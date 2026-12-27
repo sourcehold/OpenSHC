@@ -15,6 +15,7 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00427030
             // FUNCTION: STRONGHOLDCRUSADER 0x00426F80
             void MenuView_UnusedStartMission_Prepare()
             {

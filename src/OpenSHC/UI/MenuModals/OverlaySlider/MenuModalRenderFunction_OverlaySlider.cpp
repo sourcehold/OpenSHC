@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AA5B0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AA440
         void OverlaySlider::MenuModalRenderFunction_OverlaySlider(int x, int y, int width, int height)
         {

@@ -14,6 +14,7 @@ namespace Map {
     using OpenSHC::Game::ScenarioEvents::Enums::SECI_LORD_KILLED;
     using OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BDAF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004BD980
     void MapPropertiesState::createScenarioEventForNextMonth()
     {

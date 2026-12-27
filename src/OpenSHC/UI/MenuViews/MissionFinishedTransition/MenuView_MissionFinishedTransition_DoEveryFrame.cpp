@@ -43,6 +43,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DC890
         // FUNCTION: STRONGHOLDCRUSADER 0x004DC500
         void MissionFinishedTransition::MenuView_MissionFinishedTransition_DoEveryFrame()
         {

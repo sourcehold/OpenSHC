@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3F20
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3B90
     int LandscapeState::findTree(int playerID, uint unitXPosition, uint unitYPosition)
     {

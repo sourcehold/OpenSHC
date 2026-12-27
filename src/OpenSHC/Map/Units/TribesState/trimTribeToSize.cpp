@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523270
         // FUNCTION: STRONGHOLDCRUSADER 0x00522EF0
         void TribesState::trimTribeToSize(int tribeID, int smallerSize)
         {

@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458C10
     // FUNCTION: STRONGHOLDCRUSADER 0x004589E0
     void GameStateStructures::processPeasantsForBuildings()
     {

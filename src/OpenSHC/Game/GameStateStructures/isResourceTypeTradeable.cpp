@@ -7,6 +7,7 @@ namespace Game {
 
     using Resources::ResourceType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458970
     // FUNCTION: STRONGHOLDCRUSADER 0x00458740
     BOOLEnum GameStateStructures::isResourceTypeTradeable(ResourceType resourceType)
     {

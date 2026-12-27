@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523B70
         // FUNCTION: STRONGHOLDCRUSADER 0x005237F0
         void TribesState::aiAssignNewUnitToTribe(int playerID, int unitType, int unitID)
         {

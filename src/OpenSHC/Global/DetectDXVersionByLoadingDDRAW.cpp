@@ -8,6 +8,7 @@ namespace OpenSHC {
 
 typedef HRESULT(WINAPI* DirectDrawCreateExFunc)(GUID* guid, void** directDraw, REFIID iid, IUnknown* unkOuter);
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046F710
 // FUNCTION: STRONGHOLDCRUSADER 0x0046F4F0
 Global::DirectDrawStatus Global::DetectDXVersionByLoadingDDRAW()
 {

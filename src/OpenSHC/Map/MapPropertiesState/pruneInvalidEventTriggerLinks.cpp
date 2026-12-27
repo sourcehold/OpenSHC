@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BBB00
     // FUNCTION: STRONGHOLDCRUSADER 0x004BB990
     void MapPropertiesState::pruneInvalidEventTriggerLinks()
     {

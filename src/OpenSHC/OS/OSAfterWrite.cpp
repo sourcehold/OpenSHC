@@ -3,11 +3,13 @@
 
 #ifdef OPEN_SHC_EXE
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x005824A0
 // LIBRARY: STRONGHOLDCRUSADER 0x00582050
 // memcpy
 #pragma comment(linker, "/alternatename:?_memcpy@OS@OpenSHC@@YAPAXPAX0I@Z=_memcpy")
 #pragma comment(linker, "/include:_memcpy")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0058291D
 // LIBRARY: STRONGHOLDCRUSADER 0x005824CD
 // toupper
 #pragma comment(linker, "/alternatename:?__toupper@OS@OpenSHC@@YAHH@Z=_toupper")
@@ -22,11 +24,13 @@
 
 #pragma comment(linker, "/include:__CxxThrowException@8")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00582B4B
 // LIBRARY: STRONGHOLDCRUSADER 0x005826FB
 // _tell
 #pragma comment(linker, "/alternatename:?_ucrt_tell@OS@OpenSHC@@YAHH@Z=__tell")
 #pragma comment(linker, "/include:__tell")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00582BCE
 // LIBRARY: STRONGHOLDCRUSADER 0x0058277E
 // _lseek
 #pragma comment(linker, "/alternatename:?_ucrt_lseek@OS@OpenSHC@@YAHHJK@Z=__lseek")
@@ -54,6 +58,7 @@
 
 #pragma comment(linker, "/include:__chkstk")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x005839DF
 // LIBRARY: STRONGHOLDCRUSADER 0x005835BB
 // _strnicmp
 #pragma comment(linker, "/alternatename:?__strnicmp@OS@OpenSHC@@YAHPBD0I@Z=__strnicmp")
@@ -63,11 +68,13 @@
 
 #pragma comment(linker, "/include:_strncpy")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00583B90
 // LIBRARY: STRONGHOLDCRUSADER 0x00583760
 // memmove
 #pragma comment(linker, "/alternatename:?_memmove@OS@OpenSHC@@YAPAXPAX0I@Z=_memmove")
 #pragma comment(linker, "/include:_memmove")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00584185
 // LIBRARY: STRONGHOLDCRUSADER 0x00583D55
 // exit
 #pragma comment(linker, "/alternatename:?_exit@OS@OpenSHC@@YAXH@Z=_exit")

@@ -31,6 +31,7 @@ namespace Map {
           reachable live enemy unit (different team to playerID) that is not invisible, not flagged   for removal, and
           not dying. Returns 0 if none found.      renamed by: Claude Sonnet 4.6
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A0820
         // FUNCTION: STRONGHOLDCRUSADER 0x004A06B0
         int PathFindingState::findNearestEnemyUnitWithinDistance(int playerID, int startX, int startY, int maxDistance)
         {

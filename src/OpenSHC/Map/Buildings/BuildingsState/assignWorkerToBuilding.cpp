@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F5D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F5C0
         void BuildingsState::assignWorkerToBuilding(int buildingID, int unitID, int workerIndex)
         {

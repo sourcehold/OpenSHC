@@ -11,6 +11,7 @@ namespace Map {
     namespace Units {
         // A bubble-sort pass ends at the first entry whose tile2 is 0 or whose successor has tile1 or tile2 0
         // (0x524A30..0x524A4C); unreached entries (cost 10000000) are compacted out afterwards.
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00524D40
         // FUNCTION: STRONGHOLDCRUSADER 0x00524930
         void TribesState::sortTribePathDestinationsByCost(int tribeID, int horseAndRamCount)
         {

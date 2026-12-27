@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace UI {
 
     // Draws the animated GID_FLOATS_NEW frames to the screen menu and, with the camera offset, to the map.
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BC900
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC790
     void Tutorial::RenderAnimatedTutorialFloatOverlay(int x, int y)
     {

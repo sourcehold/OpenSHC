@@ -9,6 +9,7 @@ namespace UI {
     namespace MenuItems {
         namespace MapEditorProperties {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042EEB0
             // FUNCTION: STRONGHOLDCRUSADER 0x0042EE80
             void MenuItemActionHandler_MapEditorProperties_MapDescriptionScrollbar(
                 int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

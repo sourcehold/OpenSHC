@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AFF10
         // FUNCTION: STRONGHOLDCRUSADER 0x004AFDA0
         void RenderMissionWinDefeatBannerDisplayElement(int posX, int posY, DWORD winDefeatState)
         {

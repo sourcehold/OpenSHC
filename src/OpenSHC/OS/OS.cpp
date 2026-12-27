@@ -27,21 +27,25 @@
 #ifdef OPEN_SHC_EXE
 
 // localtime() is an inline function of time.h that calls _localtime64
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0057FA1E
 // LIBRARY: STRONGHOLDCRUSADER 0x0057F5FE
 // _localtime64
 #pragma comment(linker, "/alternatename:?_localtime@OS@OpenSHC@@YAPAUtm@@PA_J@Z=__localtime64")
 #pragma comment(linker, "/include:__localtime64")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0057FA42
 // LIBRARY: STRONGHOLDCRUSADER 0x0057F622
 // _time64
 #pragma comment(linker, "/alternatename:?__time64@OS@OpenSHC@@YA_JPA_J@Z=__time64")
 #pragma comment(linker, "/include:__time64")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0057FA80
 // LIBRARY: STRONGHOLDCRUSADER 0x0057F660
 // memset
 #pragma comment(linker, "/alternatename:?_memset@OS@OpenSHC@@YAPAXPAXHI@Z=_memset")
 #pragma comment(linker, "/include:_memset")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0057FAFA
 // LIBRARY: STRONGHOLDCRUSADER 0x0057F6DA
 // sprintf
 #pragma comment(linker, "/alternatename:?_sprintf@OS@OpenSHC@@YAHPADPBDZZ=_sprintf")
@@ -49,92 +53,110 @@
 
 #pragma comment(linker, "/include:@__security_check_cookie@4")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0057FD0E
 // LIBRARY: STRONGHOLDCRUSADER 0x0057F8EE
 // _stricmp
 #pragma comment(linker, "/alternatename:?__stricmp@OS@OpenSHC@@YAHPBD0@Z=__stricmp")
 #pragma comment(linker, "/include:__stricmp")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0057FEAF
 // LIBRARY: STRONGHOLDCRUSADER 0x0057FA62
 // atexit
 #pragma comment(linker, "/alternatename:?_atexit@OS@OpenSHC@@YAHP6AXXZ@Z=_atexit")
 #pragma comment(linker, "/include:_atexit")
 
 // free(); operator delete jumps to it
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0057FEC1
 // LIBRARY: STRONGHOLDCRUSADER 0x0057FA74
 // free
 #pragma comment(linker, "/alternatename:?_free_base@OS@OpenSHC@@YAXPAX@Z=_free")
 #pragma comment(linker, "/include:_free")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00580066
 // LIBRARY: STRONGHOLDCRUSADER 0x0057FC19
 // tolower
 #pragma comment(linker, "/alternatename:?__tolower@OS@OpenSHC@@YAHH@Z=_tolower")
 #pragma comment(linker, "/include:_tolower")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x005800FF
 // LIBRARY: STRONGHOLDCRUSADER 0x0057FCB2
 // fclose
 #pragma comment(linker, "/alternatename:?_fclose@OS@OpenSHC@@YAHPAU_iobuf@@@Z=_fclose")
 #pragma comment(linker, "/include:_fclose")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00580417
 // LIBRARY: STRONGHOLDCRUSADER 0x0057FFCA
 // fread
 #pragma comment(linker, "/alternatename:?_fread@OS@OpenSHC@@YAIPAXIIPAU_iobuf@@@Z=_fread")
 #pragma comment(linker, "/include:_fread")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00580481
 // LIBRARY: STRONGHOLDCRUSADER 0x00580034
 // malloc
 #pragma comment(linker, "/alternatename:?_malloc@OS@OpenSHC@@YAPAXI@Z=_malloc")
 #pragma comment(linker, "/include:_malloc")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x005806DC
 // LIBRARY: STRONGHOLDCRUSADER 0x0058028F
 // ftell
 #pragma comment(linker, "/alternatename:?_ftell@OS@OpenSHC@@YAJPAU_iobuf@@@Z=_ftell")
 #pragma comment(linker, "/include:_ftell")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x005807D1
 // LIBRARY: STRONGHOLDCRUSADER 0x00580384
 // fseek
 #pragma comment(linker, "/alternatename:?_fseek@OS@OpenSHC@@YAHPAU_iobuf@@JK@Z=_fseek")
 #pragma comment(linker, "/include:_fseek")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0058091A
 // LIBRARY: STRONGHOLDCRUSADER 0x005804CD
 // fopen
 #pragma comment(linker, "/alternatename:?_fopen@OS@OpenSHC@@YAPAU_iobuf@@PBD0@Z=_fopen")
 #pragma comment(linker, "/include:_fopen")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x005809C4
 // LIBRARY: STRONGHOLDCRUSADER 0x00580577
 // _vswprintf
 #pragma comment(linker, "/alternatename:?__vswprintf@OS@OpenSHC@@YAHPA_W0PAD@Z=__vswprintf")
 #pragma comment(linker, "/include:__vswprintf")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00580B82
 // LIBRARY: STRONGHOLDCRUSADER 0x00580735
 // fgetwc
 #pragma comment(linker, "/alternatename:?_fgetwc@OS@OpenSHC@@YAGPAU_iobuf@@@Z=_fgetwc")
 #pragma comment(linker, "/include:_fgetwc")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00580BF5
 // LIBRARY: STRONGHOLDCRUSADER 0x005807A8
 // fwprintf
 #pragma comment(linker, "/alternatename:?_fwprintf@OS@OpenSHC@@YAHPAU_iobuf@@PB_WZZ=_fwprintf")
 #pragma comment(linker, "/include:_fwprintf")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00580DE8
 // LIBRARY: STRONGHOLDCRUSADER 0x0058099B
 // fwrite
 #pragma comment(linker, "/alternatename:?_fwrite@OS@OpenSHC@@YAIPAXIIPAU_iobuf@@@Z=_fwrite")
 #pragma comment(linker, "/include:_fwrite")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00580E6A
 // LIBRARY: STRONGHOLDCRUSADER 0x00580A1D
 // wcsncpy
 #pragma comment(linker, "/alternatename:?_wcsncpy@OS@OpenSHC@@YAPA_WPA_W0I@Z=_wcsncpy")
 #pragma comment(linker, "/include:_wcsncpy")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00580FB6
 // LIBRARY: STRONGHOLDCRUSADER 0x00580B69
 // _wcsicmp
 #pragma comment(linker, "/alternatename:?__wcsicmp@OS@OpenSHC@@YAHPB_W0@Z=__wcsicmp")
 #pragma comment(linker, "/include:__wcsicmp")
 
 // _wtol(), which _wtoi() below jumps to; the game calls only _wtoi()
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581047
 // LIBRARY: STRONGHOLDCRUSADER 0x00580BFA
 // _wtol
 
 // _wtoi()
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581058
 // LIBRARY: STRONGHOLDCRUSADER 0x00580C0B
 // _wtoi
 #pragma comment(linker, "/alternatename:?__wtol@OS@OpenSHC@@YAJPB_W@Z=__wtoi")
@@ -145,11 +167,13 @@
 #pragma comment(linker, "/include:??_7type_info@@6B@")
 
 // operator delete, which jumps to free()
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x0058120E SYMBOL
 // LIBRARY: STRONGHOLDCRUSADER 0x00580DC1 SYMBOL
 // ??3@YAXPAX@Z
 #pragma comment(linker, "/alternatename:?_free@OS@OpenSHC@@YAXPAX@Z=??3@YAXPAX@Z")
 #pragma comment(linker, "/include:??3@YAXPAX@Z")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581213
 // LIBRARY: STRONGHOLDCRUSADER 0x00580DC6
 // memcpy_s
 #pragma comment(linker, "/alternatename:?_memcpy_s@OS@OpenSHC@@YAHPAXI0I@Z=_memcpy_s")
@@ -158,42 +182,50 @@
 #pragma comment(linker, "/include:_memmove_s")
 
 // operator delete[], which jumps to operator delete
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x005812E9 SYMBOL
 // LIBRARY: STRONGHOLDCRUSADER 0x00580E9C SYMBOL
 // ??_V@YAXPAX@Z
 #pragma comment(linker, "/alternatename:?_free_cpp@OS@OpenSHC@@YAXPAX@Z=??_V@YAXPAX@Z")
 #pragma comment(linker, "/include:??_V@YAXPAX@Z")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581385
 // LIBRARY: STRONGHOLDCRUSADER 0x00580F38
 // _close
 #pragma comment(linker, "/alternatename:?_ucrt_close@OS@OpenSHC@@YAHH@Z=__close")
 #pragma comment(linker, "/include:__close")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581A13
 // LIBRARY: STRONGHOLDCRUSADER 0x005815C6
 // _read
 #pragma comment(linker, "/alternatename:?_ucrt_read@OS@OpenSHC@@YAHHPAXI@Z=__read")
 #pragma comment(linker, "/include:__read")
 
 // io.h's C++ overload _open(char const*, int, int); the C _open is not linked (/OPT:REF), so it has the name alone
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581B10
 // LIBRARY: STRONGHOLDCRUSADER 0x005816C3
 // _open
 #pragma comment(linker, "/alternatename:?_ucrt_open@OS@OpenSHC@@YAHPBDHH@Z=?_open@@YAHPBDHH@Z")
 #pragma comment(linker, "/include:?_open@@YAHPBDHH@Z")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581B3B
 // LIBRARY: STRONGHOLDCRUSADER 0x005816EE
 // srand
 #pragma comment(linker, "/alternatename:?_srand@OS@OpenSHC@@YAXK@Z=_srand")
 #pragma comment(linker, "/include:_srand")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581B48
 // LIBRARY: STRONGHOLDCRUSADER 0x005816FB
 // rand
 #pragma comment(linker, "/alternatename:?_rand@OS@OpenSHC@@YAHXZ=_rand")
 #pragma comment(linker, "/include:_rand")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581D38
 // LIBRARY: STRONGHOLDCRUSADER 0x005818EB
 // _strlwr
 #pragma comment(linker, "/alternatename:?__strlwr@OS@OpenSHC@@YAPADPAD@Z=__strlwr")
 #pragma comment(linker, "/include:__strlwr")
 
+// LIBRARY: STRONGHOLDCRUSADEREXTREME 0x005823BC
 // LIBRARY: STRONGHOLDCRUSADER 0x00581F6F
 // _write
 #pragma comment(linker, "/alternatename:?_ucrt_write@OS@OpenSHC@@YAHHPBXI@Z=__write")

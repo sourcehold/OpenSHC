@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053A8F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0053A4D0
         int UnitsState::findActiveSiegeEngineForTribe(int playerID)
         {

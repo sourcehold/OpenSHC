@@ -10,6 +10,7 @@ namespace Map {
 
         // The statistics are recomputed over all selected units of playerID, not over the tribe members.
         // maxUnitCount (uint) is compared signed (jle at 0x522B28).
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522E80
         // FUNCTION: STRONGHOLDCRUSADER 0x00522B00
         void TribesState::addUnitToTribeAndUpdateTribeMovementSpeed(int playerID, uint unitID, int tribeID)
         {

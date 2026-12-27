@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_CrusadeMap(OpenSHC
     &OpenSHC::UI::MenuViews::Campaign::MenuView_General_DoInitial_CrusadeAndRankMenu,
     &OpenSHC::UI::MenuViews::CrusadeMap::MenuView_CrusadeMap_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AE00
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A9D0
 // OpenSHC::`dynamic initializer for 'MenuView_CrusadeMap''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D430
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D000
 // OpenSHC::`dynamic atexit destructor for 'MenuView_CrusadeMap''

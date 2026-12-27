@@ -17,6 +17,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040E130
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E120
         int BuildingsState::findFreeEngineerAssemblyTile(int playerID, int unitID)
         {

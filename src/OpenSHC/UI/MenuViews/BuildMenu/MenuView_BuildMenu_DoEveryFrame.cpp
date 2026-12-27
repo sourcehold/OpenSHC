@@ -26,6 +26,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00433270
         // FUNCTION: STRONGHOLDCRUSADER 0x00433030
         void BuildMenu::MenuView_BuildMenu_DoEveryFrame()
         {

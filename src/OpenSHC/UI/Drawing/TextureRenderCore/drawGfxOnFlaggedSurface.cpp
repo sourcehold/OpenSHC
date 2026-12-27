@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00455B10
         // FUNCTION: STRONGHOLDCRUSADER 0x004558E0
         void TextureRenderCore::drawGfxOnFlaggedSurface(int gfxIndex, int xPos, int yPos)
         {

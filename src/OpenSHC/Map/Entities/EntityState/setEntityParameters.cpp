@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004012F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004012F0
         void EntityState::setEntityParameters(int entityID, undefined4 entityType, int gmLookupValue)
         {

@@ -24,6 +24,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00430CA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00430BF0
         void UnusedCreateSiege::MenuItemRenderFunction_UnusedCreateSiege_SiegeThat(int button)
         {

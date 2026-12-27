@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D43F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D4040
     void AICState::addEngineersToTribe(int playerID)
     {

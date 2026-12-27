@@ -7,6 +7,7 @@ namespace AI {
 
     using AIC::AITC_GOLD;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C7F70
     // FUNCTION: STRONGHOLDCRUSADER 0x004C7D20
     void AICState::setAICParametersSaladin(int aicIndex)
     {

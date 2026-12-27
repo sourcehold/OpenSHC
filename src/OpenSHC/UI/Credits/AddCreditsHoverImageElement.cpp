@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB190
         // FUNCTION: STRONGHOLDCRUSADER 0x004DAE00
         void AddCreditsHoverImageElement(
             int state, int xSpace, int x, int y, int width, int height, int fadeMode, int field7)

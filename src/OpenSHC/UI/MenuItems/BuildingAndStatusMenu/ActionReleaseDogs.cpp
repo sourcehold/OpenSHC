@@ -13,6 +13,7 @@ namespace UI {
 
         using namespace OpenSHC::Map::Units;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466640
         // FUNCTION: STRONGHOLDCRUSADER 0x00466430
         void BuildingAndStatusMenu::ActionReleaseDogs(int displayColor, int buildingID, int buildingUID)
         {

@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::Map::Entities::EntityType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401540
         // FUNCTION: STRONGHOLDCRUSADER 0x00401540
         int EntityState::getFireEntityIDAtTile(int tile)
         {

@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CB20
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C8F0
         void TextureRenderCore::transformGmColorTableFromRGB555To565IfRequired(int gmID)
         {

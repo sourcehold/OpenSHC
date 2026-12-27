@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051D540
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D1C0
         void TroopValueState::moveTribeToReachableNearbyTile(int tribeID)
         {

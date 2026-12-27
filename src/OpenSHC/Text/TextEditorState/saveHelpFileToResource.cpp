@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045DD40
     // FUNCTION: STRONGHOLDCRUSADER 0x0045DB40
     void TextEditorState::saveHelpFileToResource()
     {

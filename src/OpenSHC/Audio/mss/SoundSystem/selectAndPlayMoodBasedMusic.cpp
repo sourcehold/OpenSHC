@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A510
         // FUNCTION: STRONGHOLDCRUSADER 0x0047a340
         void SoundSystem::selectAndPlayMoodBasedMusic()
         {

@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F5010
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4C80
     void MenuHandlerState::startBuildMenuTransition(int transitionDuration)
     {

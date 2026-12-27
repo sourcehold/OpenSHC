@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00484C30
     // FUNCTION: STRONGHOLDCRUSADER 0x00484A00
     void Commands::SelectTribeUnits()
     {

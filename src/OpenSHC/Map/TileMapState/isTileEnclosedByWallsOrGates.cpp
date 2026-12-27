@@ -10,6 +10,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8930
     // FUNCTION: STRONGHOLDCRUSADER 0x004F85B0
     BOOLEnum TileMapState::isTileEnclosedByWallsOrGates(int tile, int y)
     {

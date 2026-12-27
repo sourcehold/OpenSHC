@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004268A0
         // FUNCTION: STRONGHOLDCRUSADER 0x004267F0
         void UnusedSetName::MenuItemActionHandler_UnusedSetName_OkAndChangeTitleButtons(int button)
         {

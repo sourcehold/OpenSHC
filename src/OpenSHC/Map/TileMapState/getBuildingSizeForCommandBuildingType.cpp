@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FA8D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA550
     int TileMapState::getBuildingSizeForCommandBuildingType(MappersEnum commandBuildingType)
     {

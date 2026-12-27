@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::TimeUntilVictoryDispl
     OpenSHC::DE::SHCDE::OST_WIN_TIMER, 0, 8, 0, &OpenSHC::UI::DisplayElements::RenderTimeUntilVictoryDisplayElement,
     OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CA90
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C660
 // OpenSHC::`dynamic initializer for 'TimeUntilVictoryDisplayElement''

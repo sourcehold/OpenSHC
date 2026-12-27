@@ -7,6 +7,7 @@ namespace UI {
     namespace MenuItems {
         namespace Chat {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00480170
             // FUNCTION: STRONGHOLDCRUSADER 0x0047FFA0
             void MenuItemActionHandler_Chat_SendMessageToPlayer(int receiver)
             {

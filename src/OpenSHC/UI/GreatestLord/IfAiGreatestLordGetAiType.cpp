@@ -10,6 +10,7 @@ namespace UI {
 
     using OpenSHC::AI::AIType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044BA00
     // FUNCTION: STRONGHOLDCRUSADER 0x0044B7D0
     int GreatestLord::IfAiGreatestLordGetAiType()
     {

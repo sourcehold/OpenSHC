@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052F490
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F070
         void UnitsState::makeUnitStopWalkingByClearingPathProgressState(int unitID)
         {

@@ -24,6 +24,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00514800
     // FUNCTION: STRONGHOLDCRUSADER 0x00514480
     void TileMapState::planMoat(undefined4 playerID, int tile, uint tileY)
     {

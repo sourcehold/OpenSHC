@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525F80
         // FUNCTION: STRONGHOLDCRUSADER 0x00525B70
         int TribesState::popUnitFromTribe(int tribeID)
         {

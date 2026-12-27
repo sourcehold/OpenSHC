@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A910
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A6E0
         void SFXState::playSFXWeAreUnderAttack()
         {

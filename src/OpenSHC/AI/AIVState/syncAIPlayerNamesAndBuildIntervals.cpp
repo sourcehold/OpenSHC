@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace AI {
 
     // restores the names of the AI players from the skirmish results and refreshes the AIC build intervals
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED1F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECE60
     void AIVState::syncAIPlayerNamesAndBuildIntervals()
     {

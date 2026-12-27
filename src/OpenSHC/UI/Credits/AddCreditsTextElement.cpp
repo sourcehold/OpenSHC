@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB220
     // FUNCTION: STRONGHOLDCRUSADER 0x004DAE90
     void Credits::AddCreditsTextElement(int elementType, int xSpace, int field20Unk, int field28Unk, int x, int y,
         int fadeMode, int width, int field24Unk)

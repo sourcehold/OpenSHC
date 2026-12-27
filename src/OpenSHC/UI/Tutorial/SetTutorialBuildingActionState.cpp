@@ -19,6 +19,7 @@ namespace UI {
        renamed by: Claude Sonnet 4.6
      */
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BC800
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC690
     void Tutorial::SetTutorialBuildingActionState(int actionState, BuildingType buildingType)
     {

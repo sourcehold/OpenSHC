@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_BuildingAvailabi
     &OpenSHC::UI::MenuModals::BuildingAvailability::MenuModalRenderFunction_BuildingAvailability,
     &OpenSHC::Menu_BuildingAvailability);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BFD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BBA0
 // OpenSHC::`dynamic initializer for 'MenuModal_BuildingAvailability''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D700
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D2D0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_BuildingAvailability''

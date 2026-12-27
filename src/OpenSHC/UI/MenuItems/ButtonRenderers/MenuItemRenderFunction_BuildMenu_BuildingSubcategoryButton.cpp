@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466B30
         // FUNCTION: STRONGHOLDCRUSADER 0x00466920
         void ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton(int buildingType)
         {

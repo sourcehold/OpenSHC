@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459E40
     // FUNCTION: STRONGHOLDCRUSADER 0x00459C10
     void GameStateStructures::assignSelectionToKey(int number, int tribeID)
     {

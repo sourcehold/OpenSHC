@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00456AE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004568B0
     void GameStateStructures::calculateAttackVectorsToCampFireOfPlayer(int playerID)
     {

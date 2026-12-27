@@ -12,6 +12,7 @@ namespace Map {
       Loads the map of a 1-based mission number (1-20), then sets up the lord for that mission. The map names are four
       chapters of five missions, which is why the original has four identical branches.
      */
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C69F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6880
     void MapPropertiesState::loadMissionMapAndSetLord(int missionNumber)
     {

@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469DC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469B90
     int FontSizeClass::getWordStartingFromPos(
         char* text, int startAndRunIndex, char* wordReceiver, int maxWordBufferSize, int* wordStartIndexOutPtr)

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535C60
         // FUNCTION: STRONGHOLDCRUSADER 0x00535840
         int UnitsState::selectionContainsShieldmenOnly()
         {

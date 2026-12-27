@@ -24,6 +24,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004334A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00433260
         void InGamePanel::RenderScribeFrame()
         {

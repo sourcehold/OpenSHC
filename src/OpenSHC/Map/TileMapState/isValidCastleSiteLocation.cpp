@@ -29,6 +29,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00502870
     // FUNCTION: STRONGHOLDCRUSADER 0x005024F0
     BOOLEnum TileMapState::isValidCastleSiteLocation(int x, int y, MappersEnum commandBuildingType)
     {

@@ -22,6 +22,7 @@ namespace Map {
         /*
           WARNING: Enum "MappersEnum": Some values do not have unique names
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00497640
         // FUNCTION: STRONGHOLDCRUSADER 0x004974D0
         BOOL PathFindingState::findNeighbourTileThatCanServeAsClimbPointClosestToXY(
             uint ySpace, uint y, uint x2, uint y2)

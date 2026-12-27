@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FCB40
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC7C0
     BOOLEnum TileMapState::isCliffDropInDirection(int tileUnk, undefined4 unused, int y)
     {

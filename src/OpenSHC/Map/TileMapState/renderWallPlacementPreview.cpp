@@ -16,6 +16,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FBD60
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB9E0
     void TileMapState::renderWallPlacementPreview(uint x, uint y, short rockKind)
     {

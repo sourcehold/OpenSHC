@@ -34,6 +34,7 @@ namespace Map {
         using OpenSHC::Map::Navigation::Algorithms::XYPair;
         using OpenSHC::Map::Navigation::Enums::PFC_SEARCH_GENERATION_LIMIT;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A8520
         // FUNCTION: STRONGHOLDCRUSADER 0x004A83B0
         void PathFindingState::populateDestinationsArrayWithWallTileAndFreeTilePairInSameArea(
             int tile, int maxDestinations, dword area, int playerID)

@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_CreditsScroll(Op
     400, 0, 400, 600, 64, OpenSHC::COL_BLACK.shortValue,
     &OpenSHC::UI::MenuModals::CreditsScroll::MenuModalRenderFunction_CreditsScroll, &OpenSHC::Menu_Credits);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C1D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BDA0
 // OpenSHC::`dynamic initializer for 'MenuModal_CreditsScroll''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D780
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D350
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_CreditsScroll''

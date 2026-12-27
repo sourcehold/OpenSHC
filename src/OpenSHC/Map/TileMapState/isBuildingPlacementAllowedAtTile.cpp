@@ -45,6 +45,7 @@ namespace Map {
     using OpenSHC::Map::Buildings::Enums::BTPR_BLOCKED;
     using OpenSHC::Map::Buildings::Enums::BTPR_OCCUPIED_BY_BUILDING;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F9DE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9A60
     BuildingTilePlacementResult TileMapState::isBuildingPlacementAllowedAtTile(
         int tile, int playerID, MappersEnum commandBuildingType, BOOLEnum ignoreFarmland)

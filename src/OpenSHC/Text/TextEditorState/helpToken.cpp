@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045F280
     // FUNCTION: STRONGHOLDCRUSADER 0x0045F080
     int TextEditorState::helpToken_getHelpTokenAdvanceLength(HelpTextToken token)
     {
@@ -24,6 +25,7 @@ namespace Text {
         }
     }
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045F2D0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045F0D0
     void TextEditorState::helpToken_insertSpaceForHelpTextToken(HelpTextToken token)
     {

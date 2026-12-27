@@ -7,6 +7,7 @@ namespace AI {
 
     using AIC::AITC_CLOSEST;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C7B60
     // FUNCTION: STRONGHOLDCRUSADER 0x004C7910
     void AICState::setAICParametersWolf(int aicIndex)
     {

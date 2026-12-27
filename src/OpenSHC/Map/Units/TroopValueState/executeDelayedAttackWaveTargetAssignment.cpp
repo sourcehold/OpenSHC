@@ -24,6 +24,7 @@ namespace Map {
         using Map::Units::SomeTribeBehaviorType;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521050
         // FUNCTION: STRONGHOLDCRUSADER 0x00520CD0
         void TroopValueState::executeDelayedAttackWaveTargetAssignment(int attackID)
         {

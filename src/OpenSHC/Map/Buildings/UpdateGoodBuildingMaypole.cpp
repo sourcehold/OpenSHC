@@ -20,6 +20,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004187F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00418740
     void Buildings::UpdateGoodBuildingMaypole()
     {

@@ -9,6 +9,7 @@ namespace Input {
 
     // TODO: We later also need to add the proper resources.
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00470C20
     // FUNCTION: STRONGHOLDCRUSADER 0x00470A00
     void MouseState::loadAndSetCursor(int notAniDefaultCursorRef, int notAniDeleteCursorRef,
         int notAniDeleteNotCursorRef, int unused1, int unused2, int unused3, int unused4, int notAniUnknownCursorRef)

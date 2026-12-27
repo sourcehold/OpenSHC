@@ -11,6 +11,7 @@ namespace Map {
     using OpenSHC::Map::Units::States::UnitState;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053CEE0
     // FUNCTION: STRONGHOLDCRUSADER 0x0053CAC0
     BOOLEnum Units::UpdateWorker_ConsiderTakingABreak(int unitID)
     {

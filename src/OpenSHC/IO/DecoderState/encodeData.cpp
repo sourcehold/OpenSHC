@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473E40
     // FUNCTION: STRONGHOLDCRUSADER 0x00473C10
     int DecoderState::encodeData(int sizeUncompressed, undefined* src, undefined* dst)
     {

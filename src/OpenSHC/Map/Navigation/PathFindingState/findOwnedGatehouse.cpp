@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A1B20
         // FUNCTION: STRONGHOLDCRUSADER 0x004A19B0
         dword PathFindingState::findOwnedGatehouse(int playerID, uint ySpace, uint y)
         {

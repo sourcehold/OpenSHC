@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00456B20
     // FUNCTION: STRONGHOLDCRUSADER 0x004568F0
     int GameStateStructures::countActiveSignposts()
     {

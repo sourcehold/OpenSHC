@@ -17,6 +17,7 @@ namespace Game {
 
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00456E80
     // FUNCTION: STRONGHOLDCRUSADER 0x00456C50
     void GameStateStructures::clearDataAndSignpostDataIfNecessary()
     {

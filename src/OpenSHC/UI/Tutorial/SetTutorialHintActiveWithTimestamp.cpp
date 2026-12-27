@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BC8E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC770
     void Tutorial::SetTutorialHintActiveWithTimestamp()
     {

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D5B10
         // FUNCTION: STRONGHOLDCRUSADER 0x004D5780
         int RankingGames::ComputeSkMasterScore(int playerID)
         {

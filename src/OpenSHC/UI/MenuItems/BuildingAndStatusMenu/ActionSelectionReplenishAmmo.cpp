@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004661A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00465F90
         short* BuildingAndStatusMenu::ActionSelectionReplenishAmmo(int playerID, int tribeID)
         {

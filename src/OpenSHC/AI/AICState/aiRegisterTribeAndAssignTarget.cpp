@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D1D00
     // FUNCTION: STRONGHOLDCRUSADER 0x004D1950
     void AICState::aiRegisterTribeAndAssignTarget(int tribeID, int tribeUID)
     {

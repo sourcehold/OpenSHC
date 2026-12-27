@@ -12,6 +12,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00524640
         // FUNCTION: STRONGHOLDCRUSADER 0x00524230
         BOOLEnum TribesState::selectionContainsHorses(int tribeID)
         {

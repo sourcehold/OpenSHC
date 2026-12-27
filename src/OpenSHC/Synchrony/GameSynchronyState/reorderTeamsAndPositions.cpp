@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048C8C0
     // FUNCTION: STRONGHOLDCRUSADER 0x0048C7B0
     BOOLEnum GameSynchronyState::reorderTeamsAndPositions()
     {

@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D670
     // FUNCTION: STRONGHOLDCRUSADER 0x0047D4A0
     void GameSynchronyState::getGUIDForSelectedProvider(GUID* guid)
     {

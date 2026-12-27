@@ -10,6 +10,7 @@ namespace UI {
     // The minimap is 200 by 200 pixels.
     enum { MINIMAP_SIZE = 200 };
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B53F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5280
     void MinimapViewState::renderMinimapPreview(int screenX, int screenY)
     {

@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051A6B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051A330
         int TroopValueState::findEnemyTowersOrGates(int unitID)
         {

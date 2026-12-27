@@ -16,6 +16,7 @@ namespace Map {
 
         using AI::Tribes::AITribeType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522C10
         // FUNCTION: STRONGHOLDCRUSADER 0x00522890
         int TribesState::createTribe(int playerID, int setAsCurrentTribeID)
         {

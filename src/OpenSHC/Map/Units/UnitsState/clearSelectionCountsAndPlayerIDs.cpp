@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537200
         // FUNCTION: STRONGHOLDCRUSADER 0x00536DE0
         void UnitsState::clearSelectionCountsAndPlayerIDs()
         {

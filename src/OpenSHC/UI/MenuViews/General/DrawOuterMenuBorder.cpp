@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424BF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00424BE0
         void General::DrawOuterMenuBorder()
         {

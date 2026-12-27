@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A0B0
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A0A0
     void Buildings::VersionUpgradeFirst9Buildings()
     {

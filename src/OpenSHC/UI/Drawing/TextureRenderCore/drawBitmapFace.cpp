@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CF70
         // FUNCTION: STRONGHOLDCRUSADER 0x0044CD40
         void TextureRenderCore::drawBitmapFace(int bitmapFaceIndex, int xPos, int yPos)
         {

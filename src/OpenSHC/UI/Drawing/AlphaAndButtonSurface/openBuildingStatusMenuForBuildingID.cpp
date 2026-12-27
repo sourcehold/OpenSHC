@@ -23,6 +23,7 @@ namespace UI {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00463520
         // FUNCTION: STRONGHOLDCRUSADER 0x00463310
         BOOLEnum AlphaAndButtonSurface::openBuildingStatusMenuForBuildingID(int buildingID)
         {

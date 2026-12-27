@@ -22,6 +22,7 @@ namespace Map {
       rally point in the tribe's rallyPointArray. Returns 1 on success, 0 if the start cell has no field_0x50 value
       (unreachable or unscored area).      renamed by: Claude Sonnet 4.6
      */
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052D400
     // FUNCTION: STRONGHOLDCRUSADER 0x0052CFE0
     BOOLEnum WildlifeState::buildRallyPointPathForTribe(int tribeID, int minimumScore)
     {

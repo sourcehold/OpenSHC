@@ -14,6 +14,7 @@ namespace UI {
         using OpenSHC::Map::Units::EuroRecruitableState;
         using OpenSHC::Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465090
         // FUNCTION: STRONGHOLDCRUSADER 0x00464E80
         EuroRecruitableState BuildingAndStatusMenu::GetUnitRecruitPermission(UnitType unitType)
         {

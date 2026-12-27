@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF5154
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF50BC
 // OpenSHC::MenuModal_TutorialBoxWithLeave
 

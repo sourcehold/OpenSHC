@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::UnknownDisplayElement
     OpenSHC::DE::SHCDE::OST_KING_OF_THE_HILL, 100, 10, 0,
     &OpenSHC::UI::DisplayElements::RenderPlayerSkirmishPointsDisplayElement, OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CA70
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C640
 // OpenSHC::`dynamic initializer for 'UnknownDisplayElement25''

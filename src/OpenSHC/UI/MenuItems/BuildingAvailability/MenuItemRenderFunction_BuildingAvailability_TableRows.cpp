@@ -21,6 +21,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAvailability {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BB550
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB3E0
             void MenuItemRenderFunction_BuildingAvailability_TableRows(int row)
             {

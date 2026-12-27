@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004927F0
         // FUNCTION: STRONGHOLDCRUSADER 0x00492690
         void SoundOptions::MenuItemRenderFunction_SoundOptions_Buttons(int button)
         {

@@ -12,6 +12,7 @@ namespace IO {
     //   The general sentiment expressed by these functions is added as a comment before the assembly code. Note, that
     //   actually using these would not result in the same binary.
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046AD10
     // FUNCTION: STRONGHOLDCRUSADER 0x0046AAF0
     void LowLevelMemory::copyData_0x001()
     {
@@ -48,6 +49,7 @@ namespace IO {
         }
     }
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046AD50
     // FUNCTION: STRONGHOLDCRUSADER 0x0046AB30
     void LowLevelMemory::copyData_0x010()
     {
@@ -102,6 +104,7 @@ namespace IO {
         this->size = localSize;
     }
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046ADC0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046ABA0
     void LowLevelMemory::copyData_0x100()
     {

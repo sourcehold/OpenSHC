@@ -24,6 +24,7 @@ namespace Game {
 
     using Map::Units::UnitType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045C3F0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045C1C0
     void GameStateStructures::migrateGameStateForMapVersion(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)

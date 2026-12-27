@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051B5C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B240
         int TroopValueState::getSiegeIndexForTile(int tile)
         {

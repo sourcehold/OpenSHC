@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005215C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00521240
         void TribesState::swapTribeOwnership(int playerA, int playerB)
         {

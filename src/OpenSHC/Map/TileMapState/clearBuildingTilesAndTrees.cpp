@@ -18,6 +18,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_WHEAT;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FAE30
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAAB0
     void TileMapState::clearBuildingTilesAndTrees(int buildingID, int surfaceArea)
     {

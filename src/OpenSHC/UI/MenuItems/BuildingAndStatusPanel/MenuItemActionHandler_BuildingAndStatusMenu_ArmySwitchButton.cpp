@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043FEC0
         // FUNCTION: STRONGHOLDCRUSADER 0x0043FC80
         void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_ArmySwitchButton()
         {

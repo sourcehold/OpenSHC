@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472320
     // FUNCTION: STRONGHOLDCRUSADER 0x00472100
     BOOLEnum ResourceManager::showSaveHelpFileDialog()
     {

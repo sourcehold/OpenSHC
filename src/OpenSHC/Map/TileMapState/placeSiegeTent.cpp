@@ -16,6 +16,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00507190
     // FUNCTION: STRONGHOLDCRUSADER 0x00506E10
     void TileMapState::placeSiegeTent(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)

@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace AI {
 
     // counts the grid cells around the campground that are usable for the resource buildings
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EEBC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004EE830
     void AIVState::recomputeAIAvailableGridTiles(int playerID)
     {

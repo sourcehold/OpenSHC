@@ -52,6 +52,7 @@ namespace Map {
     using OpenSHC::Game::GameMode;
     using OpenSHC::Game::GameMode2;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005127D0
     // FUNCTION: STRONGHOLDCRUSADER 0x00512450
     void TileMapState::prepareMap()
     {

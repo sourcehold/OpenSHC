@@ -18,6 +18,7 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041EDB0
     // FUNCTION: STRONGHOLDCRUSADER 0x0041EDA0
     void Buildings::UpdateTower4()
     {

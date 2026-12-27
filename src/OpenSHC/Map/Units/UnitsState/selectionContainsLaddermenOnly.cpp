@@ -9,6 +9,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535C00
         // FUNCTION: STRONGHOLDCRUSADER 0x005357E0
         BOOLEnum UnitsState::selectionContainsLaddermenOnly()
         {

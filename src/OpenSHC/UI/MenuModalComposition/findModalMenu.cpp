@@ -11,6 +11,7 @@ namespace UI {
     using OpenSHC::UI::MenuModal;
     using OpenSHC::UI::Enums::MenuModalType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AA020
     // FUNCTION: STRONGHOLDCRUSADER 0x004A9EB0
     MenuModal* MenuModalComposition::findModalMenu(MenuModalType menuModalID)
     {

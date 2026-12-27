@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530B40
     // FUNCTION: STRONGHOLDCRUSADER 0x00530720
     void Units::UpdateLaddermanSetClimbData(int unitID)
     {

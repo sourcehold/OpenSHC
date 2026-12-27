@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051BA40
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B6C0
         void TroopValueState::playAttackAlarmSound()
         {

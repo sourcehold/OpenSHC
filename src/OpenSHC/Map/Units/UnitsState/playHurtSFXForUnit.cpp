@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005304D0
         // FUNCTION: STRONGHOLDCRUSADER 0x005300B0
         void UnitsState::playHurtSFXForUnit(int unitID)
         {

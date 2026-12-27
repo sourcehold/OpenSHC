@@ -14,6 +14,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00518620
         // FUNCTION: STRONGHOLDCRUSADER 0x005182A0
         BOOLEnum TroopValueState::searchTribeWithProperties(int attackID)
         {

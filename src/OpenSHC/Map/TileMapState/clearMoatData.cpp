@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500650
     // FUNCTION: STRONGHOLDCRUSADER 0x005002D0
     void TileMapState::clearMoatData(uint moatID)
     {

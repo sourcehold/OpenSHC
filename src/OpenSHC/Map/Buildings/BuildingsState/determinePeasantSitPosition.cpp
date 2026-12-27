@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F470
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F460
         BOOLEnum BuildingsState::determinePeasantSitPosition(int campfireID, int availablePeasants)
         {

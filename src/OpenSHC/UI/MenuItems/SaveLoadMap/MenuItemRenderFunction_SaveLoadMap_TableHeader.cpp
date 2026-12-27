@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493130
         // FUNCTION: STRONGHOLDCRUSADER 0x00492FD0
         void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableHeader(int column)
         {

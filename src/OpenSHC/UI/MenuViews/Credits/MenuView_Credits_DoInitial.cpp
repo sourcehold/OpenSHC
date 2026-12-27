@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00426360
         // FUNCTION: STRONGHOLDCRUSADER 0x004262B0
         void Credits::MenuView_Credits_DoInitial()
         {

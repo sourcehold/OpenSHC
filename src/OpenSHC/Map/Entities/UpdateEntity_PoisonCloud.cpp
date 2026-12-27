@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401F90
     // FUNCTION: STRONGHOLDCRUSADER 0x00401FF0
     void Entities::UpdateEntity_PoisonCloud()
     {

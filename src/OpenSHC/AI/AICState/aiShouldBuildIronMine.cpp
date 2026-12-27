@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB720
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB4D0
     BOOLEnum AICState::aiShouldBuildIronMine(int playerID)
     {

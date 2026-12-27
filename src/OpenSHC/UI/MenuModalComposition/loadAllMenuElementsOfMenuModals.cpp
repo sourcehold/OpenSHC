@@ -12,6 +12,7 @@ namespace UI {
     using OpenSHC::UI::Menu;
     using OpenSHC::UI::MenuModal;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A9FF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004A9E80
     void MenuModalComposition::loadAllMenuElementsOfMenuModals()
     {

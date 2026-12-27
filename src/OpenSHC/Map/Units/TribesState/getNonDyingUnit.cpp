@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005239B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00523630
         int TribesState::getNonDyingUnit(int tribeID)
         {

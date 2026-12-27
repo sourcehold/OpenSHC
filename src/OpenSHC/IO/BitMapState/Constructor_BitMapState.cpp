@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C7A0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C580
     BitMapState::BitMapState()
     {

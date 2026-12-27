@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Audio {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044ACB0
     // FUNCTION: STRONGHOLDCRUSADER 0x0044AA80
     void SFX::ProcessUnitLossData(int lossValue, int playerID)
     {

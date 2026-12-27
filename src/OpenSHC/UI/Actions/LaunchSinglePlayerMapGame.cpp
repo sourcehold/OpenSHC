@@ -45,6 +45,7 @@ namespace OpenSHC {
 namespace UI {
 
     // Starts a single-player game on the map picked in the map choice, or on the one standaloneFilename already names.
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042C650
     // FUNCTION: STRONGHOLDCRUSADER 0x0042C620
     void Actions::LaunchSinglePlayerMapGame(int useStandaloneFilename)
     {

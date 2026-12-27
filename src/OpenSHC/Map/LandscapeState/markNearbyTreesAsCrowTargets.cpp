@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3460
     // FUNCTION: STRONGHOLDCRUSADER 0x004F30D0
     void LandscapeState::markNearbyTreesAsCrowTargets(int x, int y)
     {

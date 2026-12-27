@@ -8,6 +8,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildMenu {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004395D0
             // FUNCTION: STRONGHOLDCRUSADER 0x00439390
             void MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroopsDeselectHelper(int slotID)
             {

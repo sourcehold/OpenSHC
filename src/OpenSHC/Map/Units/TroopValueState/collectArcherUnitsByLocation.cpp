@@ -24,6 +24,7 @@ namespace Map {
         using Map::Units::UnitType;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051CDD0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CA50
         void TroopValueState::collectArcherUnitsByLocation()
         {

@@ -16,6 +16,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053E0E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0053DCC0
         BOOLEnum UnitsState::setDestinationNearTargetedBuilding(int unitID, int shortenedDistance)
         {

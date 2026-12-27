@@ -7,6 +7,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00502CD0
     // FUNCTION: STRONGHOLDCRUSADER 0x00502950
     int TileMapState::getMaxWallHeightInBrushArea(int tile, int y)
     {

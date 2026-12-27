@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040B550
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B540
         void BuildingsState::removeSiegeBuildings(int attackWave, int playerID)
         {

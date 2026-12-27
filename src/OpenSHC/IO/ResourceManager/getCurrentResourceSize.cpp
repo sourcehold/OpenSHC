@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004720D0
     // FUNCTION: STRONGHOLDCRUSADER 0x00471EB0
     int ResourceManager::getCurrentResourceSize()
     {

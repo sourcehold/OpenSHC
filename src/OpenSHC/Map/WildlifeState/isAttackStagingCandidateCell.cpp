@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052DAB0
     // FUNCTION: STRONGHOLDCRUSADER 0x0052D690
     BOOLEnum WildlifeState::isAttackStagingCandidateCell(int cellX, int cellY)
     {

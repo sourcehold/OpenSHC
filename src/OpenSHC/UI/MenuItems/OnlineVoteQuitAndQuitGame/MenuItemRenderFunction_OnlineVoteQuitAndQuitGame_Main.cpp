@@ -20,6 +20,7 @@ namespace UI {
 
         using OpenSHC::DE::SHCDE::eTextSections;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004939B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00493850
         void OnlineVoteQuitAndQuitGame::MenuItemRenderFunction_OnlineVoteQuitAndQuitGame_Main(int buttonID)
         {

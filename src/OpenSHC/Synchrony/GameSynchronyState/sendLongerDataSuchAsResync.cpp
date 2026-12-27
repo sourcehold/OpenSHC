@@ -14,6 +14,7 @@ namespace Synchrony {
     using Synchrony::GameCommandScheduling;
     using Synchrony::GameCommandState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004802B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004800E0
     int GameSynchronyState::sendLongerDataSuchAsResync(GameCommandType commandCategory)
     {

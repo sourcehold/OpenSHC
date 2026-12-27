@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CE0B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CDE60
     void AICState::setCurrentAttackStrength(int playerID)
     {

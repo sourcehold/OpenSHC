@@ -20,6 +20,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00542A50
     // FUNCTION: STRONGHOLDCRUSADER 0x00542630
     void Units::UpdateRabbit()
     {

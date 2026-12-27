@@ -22,6 +22,7 @@ namespace Map {
           reach, is a candidate; the one closest to the unit wins. pResultTile receives the building tile next to
           it. Returns the access tile, or 0 if there is none.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A89D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8860
         int PathFindingState::findBuildingAccessPoint(int unitID, int buildingID, int* pResultTile)
         {

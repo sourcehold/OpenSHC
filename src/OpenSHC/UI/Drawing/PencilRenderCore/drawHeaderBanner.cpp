@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469210
         // FUNCTION: STRONGHOLDCRUSADER 0x00468FE0
         void PencilRenderCore::drawHeaderBanner(int xPos, int yPos, int width, int unusedUnk)
         {

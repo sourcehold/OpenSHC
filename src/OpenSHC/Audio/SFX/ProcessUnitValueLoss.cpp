@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Audio {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044ACA0
     // FUNCTION: STRONGHOLDCRUSADER 0x0044aa70
     void SFX::ProcessUnitValueLoss(int value)
     {

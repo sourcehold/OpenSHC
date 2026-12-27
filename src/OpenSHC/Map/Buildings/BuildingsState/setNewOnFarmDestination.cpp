@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040EA10
         // FUNCTION: STRONGHOLDCRUSADER 0x0040EA00
         BOOLEnum BuildingsState::setNewOnFarmDestination(int buildingID)
         {

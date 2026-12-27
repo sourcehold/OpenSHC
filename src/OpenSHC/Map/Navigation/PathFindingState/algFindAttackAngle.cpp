@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049F6B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049F540
         int PathFindingState::algFindAttackAngle(int maxDistance200, uint x, uint y, int tribeID)
         {

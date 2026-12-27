@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E29C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004E2630
     void ViewportRenderState::renderAssassinClimbingOverlay(int unitID)
     {

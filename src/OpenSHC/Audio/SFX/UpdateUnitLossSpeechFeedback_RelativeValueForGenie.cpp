@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044ACE0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044AAB0
         int UpdateUnitLossSpeechFeedback_RelativeValueForGenie(int larger, int smaller)
         {

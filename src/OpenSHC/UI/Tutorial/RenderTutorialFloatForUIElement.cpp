@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace UI {
 
     // Shows the animated tutorial arrow next to one UI element, unless the current menu or state rules it out.
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BCA80
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC910
     void Tutorial::RenderTutorialFloatForUIElement(int uiElementID)
     {

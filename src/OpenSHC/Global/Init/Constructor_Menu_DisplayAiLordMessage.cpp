@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_DisplayAiLordMessage(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_DisplayAiLordMessage);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B340
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF10
 // OpenSHC::`dynamic initializer for 'Menu_DisplayAiLordMessage''

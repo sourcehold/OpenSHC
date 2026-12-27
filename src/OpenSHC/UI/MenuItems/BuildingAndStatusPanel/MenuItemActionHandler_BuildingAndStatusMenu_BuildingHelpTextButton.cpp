@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043AAA0
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A860
         void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton()
         {

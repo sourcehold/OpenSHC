@@ -8,6 +8,7 @@ namespace Game {
 
         using Enums::SET_WIN;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7910
         // FUNCTION: STRONGHOLDCRUSADER 0x004B77A0
         ScenarioEventCondition* InGameEventUnionVersion::initializeScenarioEvent()
         {

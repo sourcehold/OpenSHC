@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B60E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5F70
     void MinimapViewState::locatePlayerKeepPositionsOnMinimap(uint flags, int widthFactor, int heightFactor)
     {

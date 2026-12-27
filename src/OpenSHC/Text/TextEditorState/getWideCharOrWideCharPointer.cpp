@@ -7,6 +7,7 @@ namespace Text {
 
     // NOTE: Return is essentially a "union", however, it needs to be a value for the proper structure
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045D5C0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D3C0
     uint TextEditorState::getWideCharOrWideCharPointer(int* param_1)
     {

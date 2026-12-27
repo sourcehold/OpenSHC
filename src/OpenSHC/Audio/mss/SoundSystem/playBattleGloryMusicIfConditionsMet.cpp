@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A750
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A580
         void SoundSystem::playBattleGloryMusicIfConditionsMet()
         {

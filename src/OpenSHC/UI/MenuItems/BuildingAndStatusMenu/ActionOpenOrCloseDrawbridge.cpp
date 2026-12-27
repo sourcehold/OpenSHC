@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004655C0
         // FUNCTION: STRONGHOLDCRUSADER 0x004653B0
         void BuildingAndStatusMenu::ActionOpenOrCloseDrawbridge(
             undefined4 param_1, int buildingID, int value, int buildingUID)

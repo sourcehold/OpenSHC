@@ -21,6 +21,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004808E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00480710
     void Commands::AnnouncePlayerInformationSuchAsNameLordTypeAndAvailableAIVS()
     {

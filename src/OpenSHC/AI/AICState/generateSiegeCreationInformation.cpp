@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CC670
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC420
     void AICState::generateSiegeCreationInformation(int playerID, int buildingID, int unitID)
     {

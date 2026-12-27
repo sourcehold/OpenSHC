@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F7360
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6FD0
     void TileMapState::triggerLoweredView(OpenSHC::Map::Enums::LoweredViewTransitionInt requestedView)
     {

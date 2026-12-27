@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401B20
         // FUNCTION: STRONGHOLDCRUSADER 0x00401B20
         void EntityState::swapEntityOwnership(int playerA, int playerB)
         {

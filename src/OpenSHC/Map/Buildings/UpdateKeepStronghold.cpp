@@ -13,6 +13,7 @@ namespace Map {
 
     // Pending start gold (startResources[15]) moves into currentResources[15] every 4th tick in chunks of
     // 1 / 10 / 100 (signed compares against 0, 100 and 1000).
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00417B50
     // FUNCTION: STRONGHOLDCRUSADER 0x00417AA0
     void Buildings::UpdateKeepStronghold()
     {

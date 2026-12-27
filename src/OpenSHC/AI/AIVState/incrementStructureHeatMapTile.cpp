@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace AI {
 
     // records a structure in the 5x5 tile heat map cell of the given tile coordinates
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED740
     // FUNCTION: STRONGHOLDCRUSADER 0x004ED3B0
     void AIVState::incrementStructureHeatMapTile(int x, int y)
     {

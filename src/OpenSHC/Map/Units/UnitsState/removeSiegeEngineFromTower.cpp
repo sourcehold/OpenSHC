@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00538220
         // FUNCTION: STRONGHOLDCRUSADER 0x00537E00
         void UnitsState::removeSiegeEngineFromTower(int buildingID)
         {

@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED5D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004ED240
     void AIVState::aiPlaceFlag(int playerID)
     {

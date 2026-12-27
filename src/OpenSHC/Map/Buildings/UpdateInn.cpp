@@ -18,6 +18,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00415700
     // FUNCTION: STRONGHOLDCRUSADER 0x004156F0
     void Buildings::UpdateInn()
     {

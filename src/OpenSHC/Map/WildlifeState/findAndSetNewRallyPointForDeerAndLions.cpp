@@ -16,6 +16,7 @@ namespace Map {
 
     using AI::Tribes::AITribeType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052CED0
     // FUNCTION: STRONGHOLDCRUSADER 0x0052CAB0
     void WildlifeState::findAndSetNewRallyPointForDeerAndLions(int tribeID, int always2or3or5, int always0or1)
     {

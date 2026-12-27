@@ -11,6 +11,7 @@ namespace UI {
 
         using OpenSHC::Synchrony::GameCommandType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00429660
         // FUNCTION: STRONGHOLDCRUSADER 0x00429630
         void LobbyMenu::QueueChangeGameIntensityOrBalance()
         {

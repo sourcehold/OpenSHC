@@ -24,6 +24,7 @@ namespace Map {
           0.25f;      float t = vSin - gravityAccum;      float slope =       (height - (4.906f * t - t * t * velocity))
           /       (distance - dx * t);      float angle = atan(slope) * 180.0f / PI;
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004084B0
         // FUNCTION: STRONGHOLDCRUSADER 0x004084A0
         BOOLEnum EntityState::moveProjectileEntity(int entityID)
         {

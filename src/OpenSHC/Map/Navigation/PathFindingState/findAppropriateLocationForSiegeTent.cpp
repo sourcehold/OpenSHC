@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049F940
         // FUNCTION: STRONGHOLDCRUSADER 0x0049F7D0
         dword PathFindingState::findAppropriateLocationForSiegeTent(
             int distanceUnk, uint x, uint y, undefined4 selectionID, uint requiredDistanceFromAIZone, int playerID)

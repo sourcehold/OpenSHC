@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00403A30
         // FUNCTION: STRONGHOLDCRUSADER 0x00403A20
         void EntityState::initializeProjectileVelocities(
             int entityID, int x, int y, int height, int targetX, int targetY, int targetZ)

@@ -18,6 +18,7 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043BBD0
     // FUNCTION: STRONGHOLDCRUSADER 0x0043B990
     void BuildingMenus::RenderBuildingMenu_Poleturner()
     {

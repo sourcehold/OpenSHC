@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00524F40
         // FUNCTION: STRONGHOLDCRUSADER 0x00524B30
         BOOLEnum TribesState::isTribeUnitBlockedByOtherUnit(int tribeID)
         {

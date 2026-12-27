@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::Map::MappersEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00409F60
         // FUNCTION: STRONGHOLDCRUSADER 0x00409F50
         int BuildingsState::getSpriteID(MappersEnum commandBuildingType)
         {

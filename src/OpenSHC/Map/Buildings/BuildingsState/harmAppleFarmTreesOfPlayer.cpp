@@ -14,6 +14,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingLogicalState;
         using OpenSHC::Map::Buildings::BuildingType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F0A0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F090
         void BuildingsState::harmAppleFarmTreesOfPlayer(int param_1)
         {

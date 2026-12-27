@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401060
     // FUNCTION: STRONGHOLDCRUSADER 0x00401060
     HEADER_INLINE void TileMapState::processEntityDamageToBuildingCollateralWithoutUnit(
         int tile, uint x_2, uint y_2, int damage, int playerID, undefined4 unused)

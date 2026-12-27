@@ -36,6 +36,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingTypeInt;
         using OpenSHC::Map::Navigation::Algorithms::XYPair;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A80C0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A7F50
         void PathFindingState::findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance(
             int tile, int maxDestinations, int area, int playerID, int shortenedDistance, int direction)

@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424280
         // FUNCTION: STRONGHOLDCRUSADER 0x00424270
         void BuildingsState::updateHeatmapBasedOnBuildingAccessibility(int playerID)
         {

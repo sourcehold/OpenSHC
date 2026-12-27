@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D5520
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5180
     void Skirmish::WriteSkMasters2()
     {

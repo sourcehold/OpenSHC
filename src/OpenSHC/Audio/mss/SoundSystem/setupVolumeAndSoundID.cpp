@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A380
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A1B0
         void SoundSystem::setupVolumeAndSoundID(eMusicIDs soundID)
         {

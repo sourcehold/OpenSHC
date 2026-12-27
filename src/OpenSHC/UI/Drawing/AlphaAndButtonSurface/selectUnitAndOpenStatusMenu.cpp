@@ -20,6 +20,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00463C10
         // FUNCTION: STRONGHOLDCRUSADER 0x00463A00
         BOOLEnum AlphaAndButtonSurface::selectUnitAndOpenStatusMenu(int unitIndex)
         {

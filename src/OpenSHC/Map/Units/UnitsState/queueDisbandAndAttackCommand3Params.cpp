@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537550
         // FUNCTION: STRONGHOLDCRUSADER 0x00537130
         void UnitsState::queueDisbandAndAttackCommand3Params(int tribeID, UnitInstructionType instruction, int targetID)
         {

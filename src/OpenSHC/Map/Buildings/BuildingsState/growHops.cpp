@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040EC00
         // FUNCTION: STRONGHOLDCRUSADER 0x0040EBF0
         void BuildingsState::growHops(int buildingID)
         {

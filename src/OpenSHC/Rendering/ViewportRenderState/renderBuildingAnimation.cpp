@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E3C00
     // FUNCTION: STRONGHOLDCRUSADER 0x004E3870
     void ViewportRenderState::renderBuildingAnimation(
         int buildingID, int screenX, int screenY, int tile, BOOLEnum clipToBuilding)

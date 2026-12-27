@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004622F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004620F0
     void TextEditorState::setCustomHelpText(char* helpText, int bufferSize)
     {

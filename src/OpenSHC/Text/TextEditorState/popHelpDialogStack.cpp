@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00462350
     // FUNCTION: STRONGHOLDCRUSADER 0x00462150
     void TextEditorState::popHelpDialogStack()
     {

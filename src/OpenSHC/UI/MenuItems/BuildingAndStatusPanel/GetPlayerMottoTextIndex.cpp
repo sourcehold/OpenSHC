@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043E830
         // FUNCTION: STRONGHOLDCRUSADER 0x0043E5F0
         int BuildingAndStatusPanel::GetPlayerMottoTextIndex()
         {

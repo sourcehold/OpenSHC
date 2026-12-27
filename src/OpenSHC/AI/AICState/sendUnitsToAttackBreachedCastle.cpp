@@ -22,6 +22,7 @@ namespace AI {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D3490
     // FUNCTION: STRONGHOLDCRUSADER 0x004D30E0
     BOOLEnum AICState::sendUnitsToAttackBreachedCastle(int attackingPlayerIndex)
     {

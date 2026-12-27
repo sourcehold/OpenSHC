@@ -28,6 +28,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042F9F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0042F940
         void NewMapMapsize::MenuItemActionHandler_NewMapMapsize_Buttons(int button)
         {

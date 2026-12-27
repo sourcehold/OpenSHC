@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D5E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047D410
         void FindingNetworkSessions::MenuItemRenderFunction_FindingNetworkSessions_TableRows(int row)
         {

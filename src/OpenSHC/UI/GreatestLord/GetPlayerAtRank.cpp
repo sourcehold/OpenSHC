@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044B990
     // FUNCTION: STRONGHOLDCRUSADER 0x0044B760
     int GreatestLord::GetPlayerAtRank(int rankingPosition)
     {

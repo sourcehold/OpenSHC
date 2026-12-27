@@ -28,6 +28,7 @@ namespace UI {
     namespace MenuModals {
         namespace GreatestLord {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AE260
             // FUNCTION: STRONGHOLDCRUSADER 0x004AE0F0
             void MenuModalRenderFunction_GreatestLord(int x, int y, int width, int height)
             {

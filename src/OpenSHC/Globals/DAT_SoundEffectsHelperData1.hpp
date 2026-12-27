@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Audio/SoundEffectsHelperData1.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF3990
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF37F0
 // OpenSHC::DAT_SoundEffectsHelperData1
 

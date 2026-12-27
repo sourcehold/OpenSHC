@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00422380
         // FUNCTION: STRONGHOLDCRUSADER 0x00422370
         uint BuildingsState::getArmoryWithSpaceLeft(
             uint targetBuildingID, undefined4 producedItemTypeUnk, int playerID, int resourceToDeposit)

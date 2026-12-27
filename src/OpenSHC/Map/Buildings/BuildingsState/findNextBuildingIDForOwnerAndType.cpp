@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040ABA0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040AB90
         int BuildingsState::findNextBuildingIDForOwnerAndType(int playerID, int buildingType, int buildingID)
         {

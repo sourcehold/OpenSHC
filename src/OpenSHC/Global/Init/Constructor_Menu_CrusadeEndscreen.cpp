@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_CrusadeEndscreen(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_CrusadeEndscreen);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B130
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD00
 // OpenSHC::`dynamic initializer for 'Menu_CrusadeEndscreen''

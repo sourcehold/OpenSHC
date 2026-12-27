@@ -13,6 +13,7 @@ namespace Rendering {
 
     using OpenSHC::Rendering::ScreenResolutionEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E5F90
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5C00
     void ViewportRenderState::setViewportBasedOnMapSize()
     {

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F710
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F700
         int BuildingsState::getBuildingPriority(int buildingType, int hasBurningBuilding)
         {

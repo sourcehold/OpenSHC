@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::PlayerInfoOnHoverDisp
     OpenSHC::DE::SHCDE::OST_WHO_OWNS, 400, 430, 0, &OpenSHC::UI::DisplayElements::RenderPlayerInfoOnHoverDisplayElement,
     OpenSHC::UI::Enums::DEPM_TOWARDS_MID_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C9F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C5C0
 // OpenSHC::`dynamic initializer for 'PlayerInfoOnHoverDisplayElement''

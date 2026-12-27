@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047CA30
         // FUNCTION: STRONGHOLDCRUSADER 0x0047C860
         void ChooseNetworkServiceProvider::MenuModalRenderFunction_ChooseNetworkServiceProvider(
             int x, int y, int width, int height)

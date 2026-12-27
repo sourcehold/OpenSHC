@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459420
     // FUNCTION: STRONGHOLDCRUSADER 0x004591F0
     void GameStateStructures::despawnPeasantOrWorker(int playerID)
     {

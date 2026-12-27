@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E2A60
     // FUNCTION: STRONGHOLDCRUSADER 0x004E26D0
     void ViewportRenderState::scheduleUnitForBatchedRendering(
         int unitIDOrStatus, int drawX, int drawY, int imageID, int blendStrength, int gmID, int batchesEarlier)

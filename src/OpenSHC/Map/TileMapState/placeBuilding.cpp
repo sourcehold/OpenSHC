@@ -52,6 +52,7 @@ namespace Map {
     using OpenSHC::Map::Enums::MO_NONE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_EDGES;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00516650
     // FUNCTION: STRONGHOLDCRUSADER 0x005162D0
     void TileMapState::placeBuilding(
         int playerID, int x, int y, MappersEnum cbt, int buildingSize, int buildingOrientation)

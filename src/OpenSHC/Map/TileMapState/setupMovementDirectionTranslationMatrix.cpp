@@ -16,6 +16,7 @@ namespace Map {
     using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
     using OpenSHC::Map::Enums::CD_WEST;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F6EB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6B20
     void TileMapState::setupMovementDirectionTranslationMatrix()
     {

@@ -20,6 +20,7 @@ namespace Map {
 
     using Map::Entities::EntityType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004052F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004052E0
     uint Entities::IgniteFireAtMiniTile(
         int playerID, int miniTileX, int miniTileY, int tileHeightMin8, int two, int fireIntensity)

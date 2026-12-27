@@ -72,6 +72,7 @@ namespace Map {
           neutral. Writing the arms as helpers is a readability choice with a small price,
           not a way into the register allocation.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005280A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00527C80
         BOOLEnum TribesState::giveTribeAnInstruction(
             int tribeID, UnitInstructionType unitInstructionType, int id, int unitUID, int param_5)

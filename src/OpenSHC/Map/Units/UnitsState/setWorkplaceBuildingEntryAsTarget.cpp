@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534810
         // FUNCTION: STRONGHOLDCRUSADER 0x005343F0
         BOOLEnum UnitsState::setWorkplaceBuildingEntryAsTarget(int unitID, int entryAngleUnk)
         {

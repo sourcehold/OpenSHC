@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00408780
         // FUNCTION: STRONGHOLDCRUSADER 0x00408770
         void EntityState::handleMapVersionUpgrade(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)

@@ -23,6 +23,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BAB40
         // FUNCTION: STRONGHOLDCRUSADER 0x004BA980
         void UnusedCreateMessageEvent::MenuItemRenderFunction_UnusedCreateMessageEvent_Buttons(int button)
         {

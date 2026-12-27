@@ -13,6 +13,7 @@ namespace UI {
 
             using OpenSHC::UI::Enums::MenuViewType;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D7280
             // FUNCTION: STRONGHOLDCRUSADER 0x004D6EF0
             void MenuView_CampaignMapEngland_DoEveryFrame()
             {

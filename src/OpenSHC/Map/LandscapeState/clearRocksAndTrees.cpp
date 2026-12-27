@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F1FF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F1C60
     void LandscapeState::clearRocksAndTrees()
     {

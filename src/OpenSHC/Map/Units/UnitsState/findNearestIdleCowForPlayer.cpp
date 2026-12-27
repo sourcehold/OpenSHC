@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537E20
         // FUNCTION: STRONGHOLDCRUSADER 0x00537A00
         int UnitsState::findNearestIdleCowForPlayer(int playerID, int x, int y)
         {

@@ -14,6 +14,7 @@ namespace Rendering {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BEAD0
         // FUNCTION: STRONGHOLDCRUSADER 0x004BE960
         BOOLEnum AIMessageQueue::playNextStoredAIMessage()
         {

@@ -16,6 +16,7 @@ namespace Map {
 
         using OpenSHC::Map::Buildings::BuildingLogicalState;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00422C70
         // FUNCTION: STRONGHOLDCRUSADER 0x00422C60
         void BuildingsState::spreadFireRandomlyToBuildings(int playerID, int count)
         {

@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_SoundOptions(Ope
     -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::SoundOptions::MenuModalRenderFunction_SoundOptions, &OpenSHC::Menu_SoundOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B850
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B420
 // OpenSHC::`dynamic initializer for 'MenuModal_SoundOptions''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D520
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D0F0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_SoundOptions''

@@ -42,6 +42,7 @@ namespace Map {
 
         using OpenSHC::Map::Entities::EntityType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A3C90
         // FUNCTION: STRONGHOLDCRUSADER 0x004A3B20
         BOOLEnum PathFindingState::damageEnemyUnitsWithinRadius(
             int tile, int maxDistance, int playerID, int damage, bool isArrowVolley)

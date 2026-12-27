@@ -16,6 +16,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465840
         // FUNCTION: STRONGHOLDCRUSADER 0x00465630
         void BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_HorizontalSlider(
             int unused, int thumbXPos, int sliderValue, int thumbWidth, BOOLEnum isDragged)

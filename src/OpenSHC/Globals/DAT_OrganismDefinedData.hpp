@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Map/OrganismDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B47FA4
 // GLOBAL: STRONGHOLDCRUSADER 0x00B47E14
 // OpenSHC::DAT_OrganismDefinedData
 

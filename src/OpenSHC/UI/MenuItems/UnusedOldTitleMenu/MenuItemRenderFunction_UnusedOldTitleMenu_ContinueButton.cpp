@@ -22,6 +22,7 @@ namespace UI {
 
         using OpenSHC::Text::TextAlignment;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042DEE0
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DEB0
         void UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ContinueButton(int unused)
         {

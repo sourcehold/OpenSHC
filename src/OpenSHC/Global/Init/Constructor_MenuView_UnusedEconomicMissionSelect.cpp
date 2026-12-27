@@ -13,8 +13,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedEconomicMiss
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::MissionSelect::MenuView_MissionSelect_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A620
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A1F0
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedEconomicMissionSelect''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D190
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD60
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedEconomicMissionSelect''

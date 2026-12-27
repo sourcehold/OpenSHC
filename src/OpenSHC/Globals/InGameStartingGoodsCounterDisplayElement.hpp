@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4F30
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4E98
 // OpenSHC::InGameStartingGoodsCounterDisplayElement
 

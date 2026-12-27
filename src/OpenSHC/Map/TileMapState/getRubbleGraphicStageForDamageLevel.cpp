@@ -12,6 +12,7 @@ namespace Map {
     using OpenSHC::Map::Enums::MO_SOUTH;
     using OpenSHC::Map::Enums::MO_WEST;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FA7E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA460
     int TileMapState::getRubbleGraphicStageForDamageLevel(int fencePiece)
     {

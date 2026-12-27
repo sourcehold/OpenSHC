@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052E140
     // FUNCTION: STRONGHOLDCRUSADER 0x0052DD20
     int WildlifeState::getDistanceFromAttackSignpostToZoneProximity()
     {

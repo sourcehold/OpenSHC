@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_RankingGames(OpenS
     &OpenSHC::UI::MenuViews::Campaign::MenuView_General_DoInitial_CrusadeAndRankMenu,
     &OpenSHC::UI::MenuViews::RankingGames::MenuView_RankingGames_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AE30
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA00
 // OpenSHC::`dynamic initializer for 'MenuView_RankingGames''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D440
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D010
 // OpenSHC::`dynamic atexit destructor for 'MenuView_RankingGames''

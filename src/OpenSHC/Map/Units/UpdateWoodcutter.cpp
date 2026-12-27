@@ -32,6 +32,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0054CB30
     // FUNCTION: STRONGHOLDCRUSADER 0x0054C710
     void Units::UpdateWoodcutter()
     {

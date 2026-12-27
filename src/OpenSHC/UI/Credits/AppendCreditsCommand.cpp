@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DAB70
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA7E0
         void AppendCreditsCommand(int command)
         {

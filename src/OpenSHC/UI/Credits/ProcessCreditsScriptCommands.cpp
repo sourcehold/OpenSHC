@@ -36,6 +36,7 @@ namespace UI {
     using Audio::MSS::enums::SHC_SoundStream;
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E0DE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004E0A50
     void Credits::ProcessCreditsScriptCommands()
     {

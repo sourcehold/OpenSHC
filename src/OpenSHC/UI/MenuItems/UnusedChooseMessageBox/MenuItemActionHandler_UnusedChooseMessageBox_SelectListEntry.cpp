@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BF890
         // FUNCTION: STRONGHOLDCRUSADER 0x004BF720
         void UnusedChooseMessageBox::MenuItemActionHandler_UnusedChooseMessageBox_SelectListEntry(int row)
         {

@@ -14,6 +14,7 @@ namespace UI {
         using namespace OpenSHC::Game::Player::Enums;
         using namespace OpenSHC::Map::Units;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465100
         // FUNCTION: STRONGHOLDCRUSADER 0x00464EF0
         void BuildingAndStatusMenu::ActionRecruitUnit(int playerID, int unitType, undefined4 recruitmentBuildingID)
         {

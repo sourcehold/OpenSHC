@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedSetName(Op
     -1, -1, 500, 150, 16, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::UnusedSetName::MenuModalRenderFunction_UnusedSetName, &OpenSHC::Menu_UnusedSetName);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BD10
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B8E0
 // OpenSHC::`dynamic initializer for 'MenuModal_UnusedSetName''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D650
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D220
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_UnusedSetName''

@@ -14,6 +14,7 @@ namespace Map {
         using Map::Units::UnitLogicState;
         using Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051FD40
         // FUNCTION: STRONGHOLDCRUSADER 0x0051F9C0
         void TroopValueState::recountTotalTroopValue()
         {

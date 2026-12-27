@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_DeleteGameRecord(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_DeleteGameRecord);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B280
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE50
 // OpenSHC::`dynamic initializer for 'Menu_DeleteGameRecord''

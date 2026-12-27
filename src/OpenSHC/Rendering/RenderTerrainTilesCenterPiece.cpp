@@ -17,6 +17,7 @@ namespace OpenSHC {
 // One row of the 4056-pixel map surface, in bytes.
 enum { MAP_ROW = 4056 * 2 };
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00452B30
 // FUNCTION: STRONGHOLDCRUSADER 0x00452900
 void Rendering::RenderTerrainTilesCenterPiece()
 {

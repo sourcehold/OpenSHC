@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_OverlaySlider(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_OverlaySlider);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B010
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ABE0
 // OpenSHC::`dynamic initializer for 'Menu_OverlaySlider''

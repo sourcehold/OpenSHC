@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424710
         // FUNCTION: STRONGHOLDCRUSADER 0x00424700
         void SoundSystem::endSpeechStreamsAndResetLoopFlags()
         {

@@ -7,6 +7,7 @@ namespace Synchrony {
 
     using Game::GameMode;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047ECC0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047EAF0
     uint GameSynchronyState::translateMultiplayerIDsIntoPlayerIDs(int multiplayerID)
     {

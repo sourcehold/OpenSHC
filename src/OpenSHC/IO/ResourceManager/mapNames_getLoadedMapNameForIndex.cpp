@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C500
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C2E0
     char* ResourceManager::mapNames_getLoadedMapNameForIndex(int mapIndex)
     {

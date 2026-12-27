@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_TraderSettings(O
     -1, -1, 600, 390, 512, 6, &OpenSHC::UI::MenuModals::TraderSettings::MenuModalRenderFunction_TraderSettings,
     &OpenSHC::Menu_TraderSettings);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BD90
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B960
 // OpenSHC::`dynamic initializer for 'MenuModal_TraderSettings''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D670
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D240
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_TraderSettings''

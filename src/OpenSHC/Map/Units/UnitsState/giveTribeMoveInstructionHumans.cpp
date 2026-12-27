@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537490
         // FUNCTION: STRONGHOLDCRUSADER 0x00537070
         void UnitsState::giveTribeMoveInstructionHumans(
             int tribeID, uint x, uint y, int rallyBool, MatchSpeedInstructionEnum speedMatching)

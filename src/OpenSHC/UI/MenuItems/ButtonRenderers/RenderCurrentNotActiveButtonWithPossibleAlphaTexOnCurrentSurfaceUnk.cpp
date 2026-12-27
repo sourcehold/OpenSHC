@@ -20,6 +20,7 @@ namespace UI {
 
         using IO::Graphics::GmID;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004642E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004640D0
         void ButtonRenderers::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk()
         {

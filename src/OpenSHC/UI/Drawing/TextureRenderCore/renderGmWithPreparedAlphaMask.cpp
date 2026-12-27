@@ -23,6 +23,7 @@ namespace UI {
 
         // The two drawing loops are handwritten assembly in the original, transcribed here from the binary.
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044F3A0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044F170
         void TextureRenderCore::renderGmWithPreparedAlphaMask(
             int x, int y, int width, int height, ushort* imageDataPtr, int blendStrength)

@@ -18,6 +18,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00481750
     // FUNCTION: STRONGHOLDCRUSADER 0x00481580
     void Commands::ClickHeightEqualize()
     {

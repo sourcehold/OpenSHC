@@ -23,6 +23,7 @@ namespace UI {
 
             using Map::Units::UnitType;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00446B50
             // FUNCTION: STRONGHOLDCRUSADER 0x00446920
             void MenuItemActionHandler_BuildMenu_UnitActionButtons(int button)
             {

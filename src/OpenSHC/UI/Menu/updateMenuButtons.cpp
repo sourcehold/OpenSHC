@@ -11,6 +11,7 @@ namespace UI {
     using OpenSHC::UI::MenuItem;
     using OpenSHC::UI::Enums::MenuItemHandleState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F6800
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6470
     void Menu::updateMenuButtons()
     {

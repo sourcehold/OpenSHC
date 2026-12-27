@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::GamePausedTextDisplay
     OpenSHC::DE::SHCDE::OST_GAME_PAUSED, 400, 230, 0, &OpenSHC::UI::DisplayElements::RenderGamePausedTextDisplayElement,
     OpenSHC::UI::Enums::DEPM_MAIN_MENU_X_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CA30
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C600
 // OpenSHC::`dynamic initializer for 'GamePausedTextDisplayElement''

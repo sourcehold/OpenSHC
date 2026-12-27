@@ -23,6 +23,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004632E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004630D0
         BOOLEnum AlphaAndButtonSurface::isMouseOnOpaqueButtonPixel()
         {

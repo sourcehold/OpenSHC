@@ -32,6 +32,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00502A00
     // FUNCTION: STRONGHOLDCRUSADER 0x00502680
     void TileMapState::useTerrainHeightBrush(int tile, int y, uint brush, TerrainHeightBrushModeShort mode)
     {

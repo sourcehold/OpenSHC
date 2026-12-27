@@ -18,6 +18,7 @@ namespace UI {
             using OpenSHC::UI::Enums::BuildMenuTabType;
             using OpenSHC::UI::Enums::MenuViewType;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00433440
             // FUNCTION: STRONGHOLDCRUSADER 0x00433200
             void MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced(int param_1)
             {

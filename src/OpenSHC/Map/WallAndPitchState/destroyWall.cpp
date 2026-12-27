@@ -17,6 +17,7 @@ namespace Map {
 
     using OpenSHC::Game::Resources::ResourceType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005011A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00500E20
     void WallAndPitchState::destroyWall(int playerID, int count, int amount, int param_4)
     {

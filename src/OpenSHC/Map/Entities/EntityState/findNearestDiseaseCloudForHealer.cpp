@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004016E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004016E0
         int EntityState::findNearestDiseaseCloudForHealer(int unitID)
         {

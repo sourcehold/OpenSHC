@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046AA50
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A830
     void LowLevelMemory::copyThreeBytes(void* src, void* dst)
     {

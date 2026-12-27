@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047EA00
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E830
     int GameSynchronyState::countActiveHumanPlayers()
     {

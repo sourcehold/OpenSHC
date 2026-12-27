@@ -21,6 +21,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00425F50
         // FUNCTION: STRONGHOLDCRUSADER 0x00425EA0
         void CustomScenarios::MenuView_CustomScenarios_Prepare()
         {

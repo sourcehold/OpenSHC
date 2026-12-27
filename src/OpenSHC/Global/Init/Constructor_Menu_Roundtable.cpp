@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_Roundtable(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Roundtable);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B000
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ABD0
 // OpenSHC::`dynamic initializer for 'Menu_Roundtable''

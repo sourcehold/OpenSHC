@@ -17,6 +17,7 @@ namespace AI {
     using namespace OpenSHC::Map::Buildings;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CBCA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CBA50
     void AICState::planToBuyWhenLowOnResourceAndSnoozeBuildings(int playerID)
     {

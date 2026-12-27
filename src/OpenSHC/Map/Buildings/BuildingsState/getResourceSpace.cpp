@@ -13,6 +13,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingLogicalState;
         using OpenSHC::Map::Buildings::BuildingType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040C200
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C1F0
         int BuildingsState::getResourceSpace(int param_1, ResourceType resource)
         {

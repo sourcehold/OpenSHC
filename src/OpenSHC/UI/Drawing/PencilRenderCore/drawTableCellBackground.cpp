@@ -26,6 +26,7 @@ namespace UI {
         int const TABLE_CELL_STRIPE_PICTURES = 69;
         int const TABLE_CELL_PIECE_WIDTH = 20;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469510
         // FUNCTION: STRONGHOLDCRUSADER 0x004692E0
         void PencilRenderCore::drawTableCellBackground(BOOLEnum isSelected, int indexToGetStripes, int blendStrength)
         {

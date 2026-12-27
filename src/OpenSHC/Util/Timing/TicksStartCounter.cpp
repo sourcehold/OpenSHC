@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Util {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D130
     // FUNCTION: STRONGHOLDCRUSADER 0x0046CF10
     void Timing::TicksStartCounter()
     {

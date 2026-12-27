@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00409380
         // FUNCTION: STRONGHOLDCRUSADER 0x00409370
         BuildingType BuildingsState::convertCommandBuildingTypeToBuildingType(MappersEnum commandBuildingType)
         {

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00486270
     // FUNCTION: STRONGHOLDCRUSADER 0x00486040
     void Commands::AddAIPlayer()
     {

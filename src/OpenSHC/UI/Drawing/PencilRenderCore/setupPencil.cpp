@@ -12,6 +12,7 @@ namespace UI {
         // The map surface is 4056 pixels wide.
         enum { MAP_SURFACE_WIDTH = 4056 };
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468EB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00468C80
         BOOLEnum PencilRenderCore::setupPencil(int left, int top, int right, int bottom, ushort color)
         {

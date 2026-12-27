@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CCB60
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC910
     int AICState::createTribeForUnitType(int playerID, int unitSelectionTypeIndex)
     {

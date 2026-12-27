@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049A450
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A2E0
         void PathFindingState::linkPlacedSiegeTowerPathLinkage(int buildingID)
         {

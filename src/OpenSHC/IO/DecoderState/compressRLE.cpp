@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D370
     // FUNCTION: STRONGHOLDCRUSADER 0x0046D150
     int DecoderState::compressRLE(char* src, void* dst, int inputSize)
     {

@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049CC70
         // FUNCTION: STRONGHOLDCRUSADER 0x0049CB00
         void PathFindingState::computeNextRallyPointDestination(int unitID, uint xPos, uint yPos)
         {

@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B8110
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7FA0
     int MapPropertiesState::sumUnitPoints()
     {

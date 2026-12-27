@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471E30
     // FUNCTION: STRONGHOLDCRUSADER 0x00471C10
     void ResourceManager::mapNames_syncLoadedMapNames()
     {

@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049E680
         // FUNCTION: STRONGHOLDCRUSADER 0x0049E510
         void PathFindingState::floodFillAIInfoLayerFlag(int someMax, uint x, uint y, undefined4 param_4)
         {

@@ -9,6 +9,7 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530F60
     // FUNCTION: STRONGHOLDCRUSADER 0x00530B40
     void Units::IncrementWorkTimerAndOptionallyUpdateAverage(int unitID, BOOLEnum updateAV)
     {

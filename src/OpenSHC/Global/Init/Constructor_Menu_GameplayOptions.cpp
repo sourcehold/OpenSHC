@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_GameplayOptions(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_GameplayOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B1E0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ADB0
 // OpenSHC::`dynamic initializer for 'Menu_GameplayOptions''

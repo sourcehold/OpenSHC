@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Input/ModifierKeyState.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00F22968
 // GLOBAL: STRONGHOLDCRUSADER 0x00F224E8
 // OpenSHC::DAT_ModifierKeyState
 

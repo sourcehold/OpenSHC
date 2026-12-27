@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040B850
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B840
         BOOLEnum BuildingsState::isBuildingPathBlockerOrDamageable(uint param_1, int param_2)
         {

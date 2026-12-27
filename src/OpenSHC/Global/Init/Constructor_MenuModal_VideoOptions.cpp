@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_VideoOptions(Ope
     -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::VideoOptions::MenuModalRenderFunction_VideoOptions, &OpenSHC::Menu_VideoOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B810
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B3E0
 // OpenSHC::`dynamic initializer for 'MenuModal_VideoOptions''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D510
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D0E0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_VideoOptions''

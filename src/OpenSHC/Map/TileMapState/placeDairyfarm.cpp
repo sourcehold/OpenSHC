@@ -25,6 +25,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
     using OpenSHC::Map::LogicHelpers::L_NONE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00515850
     // FUNCTION: STRONGHOLDCRUSADER 0x005154D0
     void TileMapState::placeDairyfarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)

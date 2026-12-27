@@ -20,6 +20,7 @@ namespace UI {
 
         using OpenSHC::Rendering::Enums::RenderTarget;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00463CA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00463A90
         void AlphaAndButtonSurface::renderBasicButton(int reverseOrBlendStrength, RenderTarget renderSurface)
         {

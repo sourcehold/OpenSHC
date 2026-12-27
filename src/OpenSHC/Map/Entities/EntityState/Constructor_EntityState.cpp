@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00403990
         // FUNCTION: STRONGHOLDCRUSADER 0x00403980
         EntityState::EntityState()
         {

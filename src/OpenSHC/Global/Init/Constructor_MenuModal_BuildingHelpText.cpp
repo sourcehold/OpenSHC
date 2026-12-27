@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_BuildingHelpText
     OpenSHC::UI::Enums::MMT_BUILDING_HELP_TEXT, -1, -1, 704, 336, 32, OpenSHC::COL_BLACK.shortValue,
     &OpenSHC::UI::MenuModals::TextEditor::MenuModalRenderFunction_TextEditor, &OpenSHC::Menu_BuildingHelpText);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BB50
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B720
 // OpenSHC::`dynamic initializer for 'MenuModal_BuildingHelpText''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D5E0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1B0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_BuildingHelpText''

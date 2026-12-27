@@ -31,6 +31,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049DCA0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049DB30
         BOOLEnum PathFindingState::checkEnemyBuildingOrDefensiveStructureWithin12Tiles(int playerID, uint x, uint y)
         {

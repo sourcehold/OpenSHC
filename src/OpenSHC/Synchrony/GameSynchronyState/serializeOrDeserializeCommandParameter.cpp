@@ -12,6 +12,7 @@ namespace Synchrony {
     using Synchrony::GameCommandParameterLocation;
     using Synchrony::GameCommandParameterReadWrite;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004807A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004805D0
     void GameSynchronyState::serializeOrDeserializeCommandParameter(void* destination, size_t size,
         GameCommandParameterLocation srcSwitch, GameCommandParameterReadWrite destSwitch)

@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_OnlineQuitGame(O
     -1, -1, 400, 235, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::OnlineQuitGame::MenuModalRenderFunction_OnlineQuitGame, &OpenSHC::Menu_OnlineQuitGame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C2D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BEA0
 // OpenSHC::`dynamic initializer for 'MenuModal_OnlineQuitGame''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D7C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D390
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_OnlineQuitGame''

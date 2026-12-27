@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::NoTreeGrowthTextDispl
     (OpenSHC::DE::SHCDE::eOnScreenText)14, 200, 34, 0,
     &OpenSHC::UI::DisplayElements::RenderNoTreeGrowthTextDisplayElement, OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C950
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C520
 // OpenSHC::`dynamic initializer for 'NoTreeGrowthTextDisplayElement''

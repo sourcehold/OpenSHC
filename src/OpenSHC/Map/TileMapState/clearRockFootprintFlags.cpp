@@ -8,6 +8,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FBCF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB970
     void TileMapState::clearRockFootprintFlags(int rockID)
     {

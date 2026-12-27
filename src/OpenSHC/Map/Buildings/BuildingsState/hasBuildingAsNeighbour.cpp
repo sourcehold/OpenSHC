@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041B950
         // FUNCTION: STRONGHOLDCRUSADER 0x0041B940
         BOOLEnum BuildingsState::hasBuildingAsNeighbour(int playerID, int x, int y, int size, BuildingType type)
         {

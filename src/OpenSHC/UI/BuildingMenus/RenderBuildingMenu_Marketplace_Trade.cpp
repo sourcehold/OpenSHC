@@ -22,6 +22,7 @@ namespace UI {
 
     using OpenSHC::Game::Resources::ResourceType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043D4C0
     // FUNCTION: STRONGHOLDCRUSADER 0x0043D280
     void BuildingMenus::RenderBuildingMenu_Marketplace_Trade()
     {

@@ -19,6 +19,7 @@
 
 namespace OpenSHC {
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0057BDE0
 // FUNCTION: STRONGHOLDCRUSADER 0x0057B9C0
 void Global::PlayJokeVideoBasedOnCurrentTimeAndPlayTime()
 {

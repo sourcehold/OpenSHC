@@ -73,6 +73,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_WHEAT;
     using OpenSHC::Map::Units::States::UnitState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00516F00
     // FUNCTION: STRONGHOLDCRUSADER 0x00516B80
     BOOLEnum TileMapState::processDamageToBuilding(int tile, uint xPosition, uint yPosition, int damageUnk,
         int suppressDamage, int playerID, BOOLEnum aiBuildDelayRelated, int unitID)

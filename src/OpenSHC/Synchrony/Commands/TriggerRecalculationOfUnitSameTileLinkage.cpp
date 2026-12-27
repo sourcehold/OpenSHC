@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00485040
     // FUNCTION: STRONGHOLDCRUSADER 0x00484E10
     void Commands::TriggerRecalculationOfUnitSameTileLinkage()
     {

@@ -23,6 +23,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F9820
     // FUNCTION: STRONGHOLDCRUSADER 0x004F94A0
     void TileMapState::validateWallPlacementAtTile(int playerID, uint x, uint y, short mapperCommand)
     {

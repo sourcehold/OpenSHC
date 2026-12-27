@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00431A40
         // FUNCTION: STRONGHOLDCRUSADER 0x00431990
         void General::ResetInGameInterfaceState()
         {

@@ -26,6 +26,7 @@ namespace Map {
     using Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE;
     using Map::Units::UnitLogicState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BDFB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004BDE40
     void MapPropertiesState::computeMissionCompletionScore()
     {

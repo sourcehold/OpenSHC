@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::InGameWinDefeatWindow
     OpenSHC::DE::SHCDE::OST_MP_GAME_OVER, 400, 240, 0,
     &OpenSHC::UI::DisplayElements::RenderInGameWinDefeatWindowDisplayElement, OpenSHC::UI::Enums::DEPM_MAIN_MENU_X_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C970
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C540
 // OpenSHC::`dynamic initializer for 'InGameWinDefeatWindowDisplayElement''

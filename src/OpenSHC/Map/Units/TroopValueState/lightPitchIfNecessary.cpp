@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C520
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C1A0
         void TroopValueState::lightPitchIfNecessary(int unitID, int unitID2)
         {

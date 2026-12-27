@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_IntroLogos(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_IntroLogos);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AEA0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA70
 // OpenSHC::`dynamic initializer for 'Menu_IntroLogos''

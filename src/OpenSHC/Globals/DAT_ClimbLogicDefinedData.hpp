@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Map/Units/Climbing/ClimbLogicDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B3920C
 // GLOBAL: STRONGHOLDCRUSADER 0x00B3907C
 // OpenSHC::DAT_ClimbLogicDefinedData
 

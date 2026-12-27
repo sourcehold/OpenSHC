@@ -53,6 +53,7 @@ namespace Map {
     using OpenSHC::Map::Entities::EntityType;
     using OpenSHC::Map::Units::States::UnitState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00517B10
     // FUNCTION: STRONGHOLDCRUSADER 0x00517790
     void TileMapState::processEntityDamageToBuildingCollateral(
         int tile, uint x, int y, int damage, int playerID, undefined4 unused, int unitID)

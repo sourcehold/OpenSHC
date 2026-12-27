@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041BAC0
         // FUNCTION: STRONGHOLDCRUSADER 0x0041BAB0
         int BuildingsState::findAccessibleAreaNearBuildingLocation(int x, int y, int buildingSize)
         {

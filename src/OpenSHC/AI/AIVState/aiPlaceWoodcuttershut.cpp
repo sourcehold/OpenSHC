@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EFE40
     // FUNCTION: STRONGHOLDCRUSADER 0x004EFAB0
     void AIVState::aiPlaceWoodcuttershut(int playerID)
     {

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048AC50
     // FUNCTION: STRONGHOLDCRUSADER 0x0048AB40
     void Commands::ResyncTeleClimb()
     {

@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049A750
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A5E0
         void PathFindingState::reverseCurrentPathPlan()
         {

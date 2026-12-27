@@ -43,6 +43,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045CF20
     // FUNCTION: STRONGHOLDCRUSADER 0x0045CD10
     void GameStateStructures::processGameTick()
     {

@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF45E4
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF454C
 // OpenSHC::MenuModal_EnterTitleOnGameStart
 

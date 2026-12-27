@@ -18,6 +18,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00405140
     // FUNCTION: STRONGHOLDCRUSADER 0x00405130
     uint Entities::IgniteBoilingOilFire(int playerID, int x, int y, int height, int fireStrength)
     {

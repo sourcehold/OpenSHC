@@ -19,6 +19,7 @@ namespace Map {
         using Map::Units::UnitLogicState;
         using Map::Units::States::UnitState;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C090
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BD10
         void TroopValueState::exitSiegeEquipmentForWave(int wave)
         {

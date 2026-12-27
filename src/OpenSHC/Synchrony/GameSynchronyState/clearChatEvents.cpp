@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047F9B0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047F7E0
     void GameSynchronyState::clearChatEvents()
     {

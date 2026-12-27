@@ -5,11 +5,13 @@
 __declspec(selectany) OpenSHC::Map::Navigation::DirectionAlgorithmState OpenSHC::DAT_DirectionAlgorithmState;
 
 // clang-format off
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CD30
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C900
 // OpenSHC::`dynamic initializer for 'DAT_DirectionAlgorithmState''
 // clang-format on
 
 // clang-format off
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059DA00
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D5D0
 // OpenSHC::`dynamic atexit destructor for 'DAT_DirectionAlgorithmState''
 // clang-format on

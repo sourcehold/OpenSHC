@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D11E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0F90
     void AICState::playJokeBikFromAIToHuman(int playerID, int aiType)
     {

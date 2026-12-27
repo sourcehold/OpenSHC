@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_UnusedSiegeAttackingForceUnk(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedSiegeAttackingForceUnk);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B460
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B030
 // OpenSHC::`dynamic initializer for 'Menu_UnusedSiegeAttackingForceUnk''

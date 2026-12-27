@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::InGameChatDisplayElem
     4, 367, 1, &OpenSHC::UI::DisplayElements::RenderInGameChatDisplayElement,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)6);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C890
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C460
 // OpenSHC::`dynamic initializer for 'InGameChatDisplayElement''

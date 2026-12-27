@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004835C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004833F0
     void Commands::AcknowledgeMapExistence()
     {

@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace OnlineQuitGame {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493910
             // FUNCTION: STRONGHOLDCRUSADER 0x004937B0
             void MenuModalRenderFunction_OnlineQuitGame(int x, int y, int width, int height)
             {

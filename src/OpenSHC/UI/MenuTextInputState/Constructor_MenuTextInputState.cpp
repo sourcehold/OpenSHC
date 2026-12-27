@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004917E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00491680
     MenuTextInputState::MenuTextInputState()
     {

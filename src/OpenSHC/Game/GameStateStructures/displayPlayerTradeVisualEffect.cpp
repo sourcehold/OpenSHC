@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004582A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00458070
     void GameStateStructures::displayPlayerTradeVisualEffect(
         int playerID, int param_2, int amount, undefined4 resourceType)

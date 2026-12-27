@@ -44,6 +44,7 @@ namespace Map {
 
     using OpenSHC::Map::Units::States::UnitState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0055F530
     // FUNCTION: STRONGHOLDCRUSADER 0x0055F110
     void Units::UpdatePikeman()
     {

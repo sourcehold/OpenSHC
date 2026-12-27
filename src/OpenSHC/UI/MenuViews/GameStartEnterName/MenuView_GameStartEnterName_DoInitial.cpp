@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00440930
         // FUNCTION: STRONGHOLDCRUSADER 0x004406F0
         void GameStartEnterName::MenuView_GameStartEnterName_DoInitial()
         {

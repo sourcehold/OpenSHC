@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535E50
         // FUNCTION: STRONGHOLDCRUSADER 0x00535A30
         int UnitsState::createUnitSelection()
         {

@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469C60
     // FUNCTION: STRONGHOLDCRUSADER 0x00469A30
     void FontSizeClass::setupFontSizeClassObject(GmID fontGmID, int numberOfFontStartInGm, FontRenderType renderType,
         int baselineOffset, int lineHeight, int letterSpacing, int whiteSpaceWidth)

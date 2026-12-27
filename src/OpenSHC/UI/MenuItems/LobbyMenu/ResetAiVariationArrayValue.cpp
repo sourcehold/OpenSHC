@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00428080
         // FUNCTION: STRONGHOLDCRUSADER 0x00428050
         void LobbyMenu::ResetAiVariationArrayValue(int playerID)
         {

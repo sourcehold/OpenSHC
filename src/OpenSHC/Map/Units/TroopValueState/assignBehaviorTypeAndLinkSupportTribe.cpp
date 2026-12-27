@@ -13,6 +13,7 @@ namespace Map {
 
         using AI::Tribes::AITribeType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00518D90
         // FUNCTION: STRONGHOLDCRUSADER 0x00518A10
         void TroopValueState::assignBehaviorTypeAndLinkSupportTribe(
             int param_1, int param_2, SomeTribeBehaviorType param_3, undefined4 param_4, undefined4 param_5)

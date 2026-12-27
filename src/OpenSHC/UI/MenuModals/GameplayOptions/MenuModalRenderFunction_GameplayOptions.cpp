@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace GameplayOptions {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00491FE0
             // FUNCTION: STRONGHOLDCRUSADER 0x00491E80
             void MenuModalRenderFunction_GameplayOptions(int x, int y, int width, int height)
             {

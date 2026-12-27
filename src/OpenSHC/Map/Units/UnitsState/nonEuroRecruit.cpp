@@ -17,6 +17,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052F030
         // FUNCTION: STRONGHOLDCRUSADER 0x0052EC10
         int UnitsState::nonEuroRecruit(
             UnitType unitType, int recruitmentBuildingID, int playerID, int onlyCheckAvailability)

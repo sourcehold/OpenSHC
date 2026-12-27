@@ -11,6 +11,7 @@ namespace UI {
     namespace MenuItems {
         using OpenSHC::Map::Units::UnitTypeInt;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00439600
         // FUNCTION: STRONGHOLDCRUSADER 0x004393C0
         void BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops(int slotID)
         {

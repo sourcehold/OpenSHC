@@ -20,6 +20,7 @@ namespace Map {
 
         // Copies the linkage bits of tile to its eight neighbours: a neighbour gets the bit pointing back at tile set
         // when tile links towards it, and cleared otherwise. Border tiles and blocked tiles are left alone.
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00499F30
         // FUNCTION: STRONGHOLDCRUSADER 0x00499DC0
         void PathFindingState::mirrorPathLinkageToNeighbours(int tile, int y)
         {

@@ -5,5 +5,6 @@
 // definition.
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_Chat(OpenSHC::DAT_RenderingDefinedData.MenuItems_Chat);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B2B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE80
 // OpenSHC::`dynamic initializer for 'Menu_Chat''

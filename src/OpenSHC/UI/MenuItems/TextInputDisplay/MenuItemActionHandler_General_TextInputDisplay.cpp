@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047CDE0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CC10
         void TextInputDisplay::MenuItemActionHandler_General_TextInputDisplay(int field)
         {

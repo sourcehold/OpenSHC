@@ -24,6 +24,7 @@ namespace Game {
     using Map::Buildings::BuildingType;
     using Map::Units::UnitType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004584B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00458280
     void GameStateStructures::spawnMotherOrChild()
     {

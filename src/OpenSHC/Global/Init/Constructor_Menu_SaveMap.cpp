@@ -5,5 +5,6 @@
 // definition.
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_SaveMap(OpenSHC::DAT_RenderingDefinedData.MenuItems_SaveMap);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B250
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE20
 // OpenSHC::`dynamic initializer for 'Menu_SaveMap''

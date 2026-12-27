@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_ExtendedAiLordSelect(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_ExtendedAiLordSelect);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AFF0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ABC0
 // OpenSHC::`dynamic initializer for 'Menu_ExtendedAiLordSelect''

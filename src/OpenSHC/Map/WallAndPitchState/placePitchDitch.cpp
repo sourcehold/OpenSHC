@@ -10,6 +10,7 @@ namespace Map {
 
     using OpenSHC::Game::GameMode2;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501150
     // FUNCTION: STRONGHOLDCRUSADER 0x00500DD0
     void WallAndPitchState::placePitchDitch(int pitchID)
     {

@@ -10,6 +10,7 @@ namespace Game {
 
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458990
     // FUNCTION: STRONGHOLDCRUSADER 0x00458760
     BOOLEnum GameStateStructures::anyGoodsAreAllowedForSale()
     {

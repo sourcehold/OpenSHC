@@ -12,5 +12,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::ConnectAndPathLinkage
     &OpenSHC::UI::MenuViews::InGamePanel::RenderConnectAndPathLinkageInfoTextDisplayElement,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)9);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C870
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C440
 // OpenSHC::`dynamic initializer for 'ConnectAndPathLinkageInfoTextDisplayElement''

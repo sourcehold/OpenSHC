@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471E00
     // FUNCTION: STRONGHOLDCRUSADER 0x00471BE0
     ResourceManager::ResourceManager()
     {

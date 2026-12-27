@@ -21,6 +21,7 @@ namespace Map {
 // frame-pointer omission off for this function only: the original never uses the frame pointer as a register here
 #pragma optimize("y", off)
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005494B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00549090
     void Units::UpdateJuggler()
     {

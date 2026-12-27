@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004918B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00491750
     void MenuTextInputState::clearAnyOtherModalDialogs()
     {

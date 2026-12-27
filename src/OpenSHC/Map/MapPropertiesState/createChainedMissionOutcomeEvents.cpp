@@ -18,6 +18,7 @@ namespace Map {
     using OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE;
     using OpenSHC::Game::ScenarioEvents::Enums::SET_WIN;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BDBF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004BDA80
     void MapPropertiesState::createChainedMissionOutcomeEvents(int playerSlotID)
     {

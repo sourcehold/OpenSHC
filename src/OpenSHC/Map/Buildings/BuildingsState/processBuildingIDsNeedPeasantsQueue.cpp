@@ -16,6 +16,7 @@ namespace Map {
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F9E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F9D0
         void BuildingsState::processBuildingIDsNeedPeasantsQueue(undefined4 playerID)
         {

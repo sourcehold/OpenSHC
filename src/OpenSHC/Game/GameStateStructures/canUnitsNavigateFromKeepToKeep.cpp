@@ -12,6 +12,7 @@ namespace Game {
 
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004579A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00457770
     BOOLEnum GameStateStructures::canUnitsNavigateFromKeepToKeep(int playerID, int targetPlayerID)
     {

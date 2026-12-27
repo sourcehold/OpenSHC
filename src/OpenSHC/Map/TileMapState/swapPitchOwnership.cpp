@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500CC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00500940
     void TileMapState::swapPitchOwnership(int playerID, int otherPlayerID)
     {

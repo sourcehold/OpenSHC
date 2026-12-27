@@ -11,6 +11,7 @@ namespace Rendering {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00408E80
         // FUNCTION: STRONGHOLDCRUSADER 0x00408E70
         void BinkControlClass::setBinkSndStreamAndStartTime(int binkObjIndex, SHC_SoundStream soundStreamIndexUnk)
         {

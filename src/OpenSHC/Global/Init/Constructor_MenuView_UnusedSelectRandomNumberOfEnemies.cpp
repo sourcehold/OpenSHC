@@ -13,8 +13,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedSelectRandom
     &OpenSHC::UI::MenuViews::UnusedSelectRandomNumberOfEnemies::
         MenuView_UnusedSelectRandomNumberOfEnemies_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AD70
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A940
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedSelectRandomNumberOfEnemies''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D400
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CFD0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedSelectRandomNumberOfEnemies''

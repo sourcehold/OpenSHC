@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458B40
     // FUNCTION: STRONGHOLDCRUSADER 0x00458910
     int GameStateStructures::getSellPrice(int playerID, int resourceType, int amount)
     {

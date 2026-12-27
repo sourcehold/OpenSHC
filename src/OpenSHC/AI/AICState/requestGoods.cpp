@@ -15,6 +15,7 @@ namespace AI {
     using OpenSHC::AI::AIType;
     using OpenSHC::Game::Resources::ResourceType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D22B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D1F00
     void AICState::requestGoods(int playerID, ResourceType resourceType, int amount)
     {

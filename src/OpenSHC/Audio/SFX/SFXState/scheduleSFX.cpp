@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00449E70
         // FUNCTION: STRONGHOLDCRUSADER 0x00449C40
         void SFXState::scheduleSFX(SoundEffectID sfxOffsetInArray)
         {

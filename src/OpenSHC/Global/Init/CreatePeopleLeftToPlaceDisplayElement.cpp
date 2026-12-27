@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::PeopleLeftToPlaceDisp
     OpenSHC::DE::SHCDE::OST_PEOPLE_LEFT, 400, 10, 0,
     &OpenSHC::UI::DisplayElements::RenderPeopleLeftToPlaceDisplayElement, OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CB10
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C6E0
 // OpenSHC::`dynamic initializer for 'PeopleLeftToPlaceDisplayElement''

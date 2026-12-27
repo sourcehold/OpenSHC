@@ -24,6 +24,7 @@ namespace UI {
         // The drawing loops are handwritten assembly in the original, transcribed here from the binary. They jump
         // through two tables of handlers, one per pixel count, which the asm fills on the first call.
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044FE20
         // FUNCTION: STRONGHOLDCRUSADER 0x0044fbf0
         void TextureRenderCore::renderUnitAnimation(
             int xPosition, int yPosition, int width, int height, byte* imageAddress)

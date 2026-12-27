@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051AC20
         // FUNCTION: STRONGHOLDCRUSADER 0x0051A8A0
         int TroopValueState::findNearestDiggableMoatPoint(int unitID)
         {

@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_NewEventAction(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_NewEventAction);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B4B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B080
 // OpenSHC::`dynamic initializer for 'Menu_NewEventAction''

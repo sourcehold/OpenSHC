@@ -34,6 +34,7 @@ namespace Map {
           (logicalState != 0 and != 3), not on fire, and has a valid fire-related building parameter.   Returns 0 if
           none found. renamed by: Claude Sonnet 4.6
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A05D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A0460
         int PathFindingState::findNearestEnemyBuildingWithinDistance(
             int playerID, int startX, int startY, int maxDistance)

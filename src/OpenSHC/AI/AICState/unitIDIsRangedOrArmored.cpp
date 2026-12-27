@@ -10,6 +10,7 @@ namespace AI {
 
     using OpenSHC::Game::Skirmish::SkirmishDefinedData;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CCB20
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC8D0
     BOOLEnum AICState::unitIDIsRangedOrArmored(int unitID)
     {

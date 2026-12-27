@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::ResourceMissing1Displ
     OpenSHC::DE::SHCDE::OST_FEEDBACK_1, 10, 403, 0, &OpenSHC::UI::DisplayElements::RenderResourceMissing1DisplayElement,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)6);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C8B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C480
 // OpenSHC::`dynamic initializer for 'ResourceMissing1DisplayElement''

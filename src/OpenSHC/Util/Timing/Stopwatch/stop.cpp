@@ -8,6 +8,7 @@ namespace Util {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D110
         // FUNCTION: STRONGHOLDCRUSADER 0x0046CEF0
         void Stopwatch::stop()
         {

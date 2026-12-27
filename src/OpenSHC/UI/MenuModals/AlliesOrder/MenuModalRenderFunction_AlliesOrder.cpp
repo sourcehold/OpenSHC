@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AD420
         // FUNCTION: STRONGHOLDCRUSADER 0x004AD2B0
         void AlliesOrder::MenuModalRenderFunction_AlliesOrder(int x, int y, int width, int height)
         {

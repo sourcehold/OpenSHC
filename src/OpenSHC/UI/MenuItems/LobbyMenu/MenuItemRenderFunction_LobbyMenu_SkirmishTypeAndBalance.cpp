@@ -32,6 +32,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042A4B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0042A480
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance(int buttonID)
         {

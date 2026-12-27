@@ -16,6 +16,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041BD80
         // FUNCTION: STRONGHOLDCRUSADER 0x0041BD70
         void BuildingsState::processResourceLoss(int playerID, ResourceType resourceType, int amount, int param_4)
         {

@@ -24,6 +24,7 @@ namespace UI {
 
     using namespace OpenSHC::UI::Enums;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F6830
     // FUNCTION: STRONGHOLDCRUSADER 0x004F64A0
     void Menu::renderConstructionMenu()
     {

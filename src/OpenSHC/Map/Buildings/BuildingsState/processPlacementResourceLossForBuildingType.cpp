@@ -22,6 +22,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041BFE0
         // FUNCTION: STRONGHOLDCRUSADER 0x0041BFD0
         void BuildingsState::processPlacementResourceLossForBuildingType(
             int playerID, BuildingType buildingType, BOOLEnum dryRun)

@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454BF0
         // FUNCTION: STRONGHOLDCRUSADER 0x004549C0
         BOOLEnum TextureRenderCore::checkIfGfxTgxStartsWithTransparentPixels(int gfxIndex)
         {

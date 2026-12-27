@@ -19,6 +19,7 @@ namespace Synchrony {
 
     using namespace OpenSHC::Map::Buildings;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00482110
     // FUNCTION: STRONGHOLDCRUSADER 0x00481F40
     void Commands::ClickDestroyBuilding()
     {

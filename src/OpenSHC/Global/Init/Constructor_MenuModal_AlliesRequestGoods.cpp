@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_AlliesRequestGoo
     &OpenSHC::UI::MenuModals::AlliesRequestGoods::MenuModalRenderFunction_AlliesRequestGoods,
     &OpenSHC::Menu_AlliesRequestGoods);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C630
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C200
 // OpenSHC::`dynamic initializer for 'MenuModal_AlliesRequestGoods''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D890
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D460
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_AlliesRequestGoods''

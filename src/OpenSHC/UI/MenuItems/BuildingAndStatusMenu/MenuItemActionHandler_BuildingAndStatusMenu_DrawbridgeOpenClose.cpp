@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465570
         // FUNCTION: STRONGHOLDCRUSADER 0x00465360
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_DrawbridgeOpenClose(int openOrClose)
         {

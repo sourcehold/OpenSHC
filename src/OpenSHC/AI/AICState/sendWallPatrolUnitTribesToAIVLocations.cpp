@@ -16,6 +16,7 @@ namespace AI {
     using OpenSHC::AI::AIVUnitType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D46F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D4340
     void AICState::sendWallPatrolUnitTribesToAIVLocations(int playerID)
     {

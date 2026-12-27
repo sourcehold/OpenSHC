@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedChooseAvaila
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_ScreenToBlack,
     &OpenSHC::UI::MenuViews::UnusedChooseAvailableKeeps::MenuView_UnusedChooseAvailableKeeps_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A950
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A520
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedChooseAvailableKeeps''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D2A0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE70
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedChooseAvailableKeeps''

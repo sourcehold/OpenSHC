@@ -15,6 +15,7 @@ namespace Map {
 
     // renderAnimation = (owner fearFactorLevel >= 3) (signed setge at 0x41973E). Frame table entry read with
     // movsx; <= 0 (jg at 0x41975E) restarts the animation at index 0, frame 1.
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004196C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004196D0
     void Buildings::UpdateGoodBuildingDancingBear()
     {

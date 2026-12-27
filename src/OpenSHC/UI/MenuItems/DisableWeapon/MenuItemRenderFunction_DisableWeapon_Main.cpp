@@ -25,6 +25,7 @@ namespace UI {
     namespace MenuItems {
         namespace DisableWeapon {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BB920
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB7B0
             void MenuItemRenderFunction_DisableWeapon_Main(int button)
             {

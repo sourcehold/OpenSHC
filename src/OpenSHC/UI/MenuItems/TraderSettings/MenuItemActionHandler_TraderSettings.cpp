@@ -12,6 +12,7 @@ namespace UI {
     namespace MenuItems {
         namespace TraderSettings {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BA940
             // FUNCTION: STRONGHOLDCRUSADER 0x004BA780
             void MenuItemActionHandler_TraderSettings(int button)
             {

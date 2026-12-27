@@ -13,8 +13,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_CrusadeMissionIntr
     &OpenSHC::UI::MenuViews::Campaign::MenuView_General_DoInitial_CrusadeAndRankMenu,
     &OpenSHC::UI::MenuViews::CrusadeMissionIntro::MenuView_CrusadeMissionIntro_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059ADD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A9A0
 // OpenSHC::`dynamic initializer for 'MenuView_CrusadeMissionIntro''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D420
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CFF0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_CrusadeMissionIntro''

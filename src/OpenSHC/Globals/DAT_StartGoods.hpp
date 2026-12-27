@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Game/Skirmish/StartingResourceStructureInt.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00615388
 // GLOBAL: STRONGHOLDCRUSADER 0x006151F8
 // OpenSHC::DAT_StartGoods
 

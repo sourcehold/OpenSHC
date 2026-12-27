@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D780
     // FUNCTION: STRONGHOLDCRUSADER 0x0047D5B0
     BOOLEnum __stdcall EnumConnectionsCallback(LPCGUID lpguidSP, LPVOID lpConnection, DWORD dwConnectionSize,
         LPCDPNAME lpName, DWORD dwFlags, LPVOID lpContext)

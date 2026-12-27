@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00498190
         // FUNCTION: STRONGHOLDCRUSADER 0x00498020
         BOOLEnum PathFindingState::findPathUsingClimbingWithHeightMargin16(
             uint x, uint y, uint x2, uint y2, int budget, BOOLEnum continueSearch)

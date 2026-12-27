@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005334C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005330A0
         void UnitsState::setRandomShootLocation(int unitID, int microX, int microY, int z)
         {

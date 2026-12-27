@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040CAD0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040CAC0
         BOOLEnum BuildingsState::hasEnoughGoldForMoat()
         {

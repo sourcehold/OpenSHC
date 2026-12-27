@@ -16,6 +16,7 @@ namespace Game {
     using Player::PlayerDataBuildingCategoryEnum;
     using UI::Enums::MenuViewType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00457200
     // FUNCTION: STRONGHOLDCRUSADER 0x00456FD0
     void GameStateStructures::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding(
         uint buildingID, int playerID, PlayerDataBuildingCategoryEnum category)

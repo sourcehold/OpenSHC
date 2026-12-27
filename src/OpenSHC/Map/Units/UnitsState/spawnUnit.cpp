@@ -23,6 +23,7 @@ namespace Map {
         using OpenSHC::Map::Units::UnitLogicState;
         using OpenSHC::Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053E860
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E440
         int UnitsState::spawnUnit(int playerID, int displayColor, int microXPosition, int microYPosition,
             int terrainHeight, UnitType unitType)

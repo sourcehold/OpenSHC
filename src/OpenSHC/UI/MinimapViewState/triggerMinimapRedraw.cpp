@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B5470
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5300
     void MinimapViewState::triggerMinimapRedraw(int unknown)
     {

@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F550
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F540
         BOOLEnum BuildingsState::hasWorker(int buildingID, int workerSlot)
         {

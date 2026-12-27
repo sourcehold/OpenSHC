@@ -21,6 +21,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00415CA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00415C90
     void Buildings::UpdateMarketplace()
     {

@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00421D80
         // FUNCTION: STRONGHOLDCRUSADER 0x00421D70
         void BuildingsState::giveBackResourceForDestroyedBuilding(
             int buildingIDORIfNegResourceType, int playerID, int returnPercentage)

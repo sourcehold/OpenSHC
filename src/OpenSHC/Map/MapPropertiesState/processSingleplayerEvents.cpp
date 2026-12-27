@@ -125,6 +125,7 @@ namespace Map {
     using UI::Enums::MenuViewType;
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C3310
     // FUNCTION: STRONGHOLDCRUSADER 0x004C31A0
     void MapPropertiesState::processSingleplayerEvents()
     {

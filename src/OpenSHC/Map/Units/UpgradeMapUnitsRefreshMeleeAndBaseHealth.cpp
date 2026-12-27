@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053B680
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B260
     void Units::UpgradeMapUnitsRefreshMeleeAndBaseHealth()
     {

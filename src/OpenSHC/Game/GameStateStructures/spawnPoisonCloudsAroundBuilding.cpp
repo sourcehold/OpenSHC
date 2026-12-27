@@ -23,6 +23,7 @@ namespace Game {
 
     using namespace Map::LogicHelpers;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459C50
     // FUNCTION: STRONGHOLDCRUSADER 0x00459A20
     void GameStateStructures::spawnPoisonCloudsAroundBuilding(int buildingID)
     {

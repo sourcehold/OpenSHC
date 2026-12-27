@@ -22,6 +22,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005085D0
     // FUNCTION: STRONGHOLDCRUSADER 0x00508250
     void TileMapState::placeQuarry(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)

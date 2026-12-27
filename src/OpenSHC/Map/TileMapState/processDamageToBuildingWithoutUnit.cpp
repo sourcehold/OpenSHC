@@ -7,6 +7,7 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00409310
     // FUNCTION: STRONGHOLDCRUSADER 0x00409300
     BOOLEnum TileMapState::processDamageToBuildingWithoutUnit(int targetedTile, uint targetedTileX, uint targetedTileY,
         int damage, int param_5, int playerID, BOOLEnum aiBuildDelayRelated)

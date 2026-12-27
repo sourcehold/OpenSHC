@@ -24,6 +24,7 @@ namespace UI {
 
         using OpenSHC::DE::SHCDE::eTextSections;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DBB00
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB7B0
         void HistoricMissionIntro::MenuView_HistoricMissionIntro_Prepare()
         {

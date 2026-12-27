@@ -24,6 +24,7 @@ namespace Game {
     using Audio::SFX::SoundEffectID;
     using Map::Units::UnitType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045A070
     // FUNCTION: STRONGHOLDCRUSADER 0x00459E40
     void GameStateStructures::handleActivateTacticalPowers(int playerID, int powerType, int tile)
     {

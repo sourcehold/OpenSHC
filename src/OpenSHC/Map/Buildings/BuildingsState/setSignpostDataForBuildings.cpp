@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F1F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F1E0
         void BuildingsState::setSignpostDataForBuildings()
         {

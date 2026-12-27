@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/MenuView.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B9669C
 // GLOBAL: STRONGHOLDCRUSADER 0x00B964FC
 // OpenSHC::MenuView_Unknown61ReturnToSkrimishMenuUnk
 

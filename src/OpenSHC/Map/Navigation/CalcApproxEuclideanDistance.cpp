@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049BA30
     // FUNCTION: STRONGHOLDCRUSADER 0x0049B8C0
     int __cdecl Navigation::CalcApproxEuclideanDistance(int x1, int x2, int y1, int y2)
     {

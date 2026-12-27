@@ -16,6 +16,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053A210
         // FUNCTION: STRONGHOLDCRUSADER 0x00539DF0
         BOOLEnum UnitsState::chooseHusbandAndWife(int* husbandID, int* wifeID)
         {

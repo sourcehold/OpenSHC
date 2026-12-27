@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044ADE0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044ABB0
         void SFXState::tweakVolume(int param_1, float param_2, int currentStreamID)
         {

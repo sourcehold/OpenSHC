@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454BC0
         // FUNCTION: STRONGHOLDCRUSADER 0x00454990
         void TextureRenderCore::setRenderingRect(int xPos, int yPos, int width, int height)
         {

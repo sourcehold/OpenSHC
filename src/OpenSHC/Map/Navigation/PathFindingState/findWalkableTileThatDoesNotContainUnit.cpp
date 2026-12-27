@@ -27,6 +27,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_SEA;
         using OpenSHC::Map::LogicHelpers::L_TREE;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049D4B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049D340
         void PathFindingState::findWalkableTileThatDoesNotContainUnit(int unitID, uint x, uint y, int considerUnits)
         {

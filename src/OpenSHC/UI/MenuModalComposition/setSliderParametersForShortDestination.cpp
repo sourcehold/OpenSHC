@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AA6B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004AA540
     void MenuModalComposition::setSliderParametersForShortDestination(
         dword minimum, dword maximum, dword value, dword destination, NoArgCallback* callbackFunction)

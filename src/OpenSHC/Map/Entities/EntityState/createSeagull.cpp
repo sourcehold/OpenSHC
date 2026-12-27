@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00406660
         // FUNCTION: STRONGHOLDCRUSADER 0x00406650
         int EntityState::createSeagull(int x, int y)
         {

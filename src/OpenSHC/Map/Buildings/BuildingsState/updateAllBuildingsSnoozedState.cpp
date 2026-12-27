@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::Map::Buildings::BuildingLogicalState;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F760
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F750
         void BuildingsState::updateAllBuildingsSnoozedState(int playerID, int buildingType)
         {

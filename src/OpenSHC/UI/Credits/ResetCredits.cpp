@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DA690
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA300
         void ResetCredits()
         {

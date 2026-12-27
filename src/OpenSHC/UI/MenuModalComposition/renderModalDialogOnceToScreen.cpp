@@ -21,6 +21,7 @@ namespace UI {
 
     using OpenSHC::UI::Enums::MenuModalType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B2990
     // FUNCTION: STRONGHOLDCRUSADER 0x004B2820
     void MenuModalComposition::renderModalDialogOnceToScreen(MenuModalType modalDialogID)
     {

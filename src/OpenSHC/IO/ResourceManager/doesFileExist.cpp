@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C640
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C420
     BOOLEnum ResourceManager::doesFileExist(char* filename)
     {

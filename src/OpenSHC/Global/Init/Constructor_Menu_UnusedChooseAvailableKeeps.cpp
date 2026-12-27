@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_UnusedChooseAvailableKeeps(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedChooseAvailableKeeps);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B070
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC40
 // OpenSHC::`dynamic initializer for 'Menu_UnusedChooseAvailableKeeps''

@@ -24,6 +24,7 @@ namespace AI {
 
     using OpenSHC::AI::AICState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D1570
     // FUNCTION: STRONGHOLDCRUSADER 0x004D1320
     void AICState::renderDebugDataAiInfo(int x, int y, int width, int height)
     {

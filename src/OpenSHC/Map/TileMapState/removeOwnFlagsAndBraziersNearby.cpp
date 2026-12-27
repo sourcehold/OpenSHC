@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501520
     // FUNCTION: STRONGHOLDCRUSADER 0x005011A0
     void TileMapState::removeOwnFlagsAndBraziersNearby(int playerID, uint x, uint y)
     {

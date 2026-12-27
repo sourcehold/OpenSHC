@@ -11,6 +11,7 @@ namespace Map {
 
     using OpenSHC::Map::Rocks::Rock;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3C90
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3900
     void Rocks::VersionUpgradeClearRocks2000To3999()
     {

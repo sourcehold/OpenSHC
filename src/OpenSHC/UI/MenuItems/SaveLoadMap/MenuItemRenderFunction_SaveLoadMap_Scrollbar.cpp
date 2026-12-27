@@ -15,6 +15,7 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00492DC0
             // FUNCTION: STRONGHOLDCRUSADER 0x00492C60
             void MenuItemRenderFunction_SaveLoadMap_Scrollbar(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOLEnum isDragged)

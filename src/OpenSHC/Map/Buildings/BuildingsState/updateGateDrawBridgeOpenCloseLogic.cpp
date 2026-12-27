@@ -29,6 +29,7 @@ namespace Map {
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00422500
         // FUNCTION: STRONGHOLDCRUSADER 0x004224F0
         void BuildingsState::updateGateDrawBridgeOpenCloseLogic()
         {

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004857F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004855C0
     void Commands::NotifyLaggingPlayer()
     {

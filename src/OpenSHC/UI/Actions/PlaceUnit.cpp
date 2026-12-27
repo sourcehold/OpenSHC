@@ -34,6 +34,7 @@ namespace UI {
     using OpenSHC::Map::Units::UnitType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00438410
     // FUNCTION: STRONGHOLDCRUSADER 0x004381D0
     void Actions::PlaceUnit()
     {

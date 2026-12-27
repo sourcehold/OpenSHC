@@ -12,6 +12,7 @@ namespace Map {
     namespace Units {
 
         // Slots 4..11 read [i*4 + 0x117F094] (0x52356C) = mapAndTime.signpostIDs[i - 4].
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005238A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00523520
         BOOLEnum TribesState::hasAvailableSpawnSlotForWildlifeOrMercs()
         {

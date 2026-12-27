@@ -19,6 +19,7 @@ namespace UI {
 
         using OpenSHC::IO::Graphics::GmID;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004643B0
         // FUNCTION: STRONGHOLDCRUSADER 0x004641A0
         void ButtonRenderers::RenderButtonImageWithBlending()
         {

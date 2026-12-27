@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00486CA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00486A70
     int GameSynchronyState::getLordTypeForPlayer(int playerID)
     {

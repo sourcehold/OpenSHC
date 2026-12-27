@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Text/UserTextHandler.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x01F85788
 // GLOBAL: STRONGHOLDCRUSADER 0x01652740
 // OpenSHC::DAT_UserTextHandlerState
 

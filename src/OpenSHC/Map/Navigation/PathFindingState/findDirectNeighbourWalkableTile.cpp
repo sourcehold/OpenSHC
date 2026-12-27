@@ -14,6 +14,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049CED0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049CD60
         BOOLEnum PathFindingState::findDirectNeighbourWalkableTile(uint ySpace, uint y)
         {

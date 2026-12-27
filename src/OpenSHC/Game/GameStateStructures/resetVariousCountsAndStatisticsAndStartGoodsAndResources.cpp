@@ -18,6 +18,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00456040
     // FUNCTION: STRONGHOLDCRUSADER 0x00455E10
     void GameStateStructures::resetVariousCountsAndStatisticsAndStartGoodsAndResources()
     {

@@ -7,6 +7,7 @@ namespace Map {
 
     using OpenSHC::Map::Moat;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005009C0
     // FUNCTION: STRONGHOLDCRUSADER 0x00500640
     void TileMapState::updateMoatCountdownTimers()
     {

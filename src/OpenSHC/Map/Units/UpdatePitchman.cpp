@@ -24,6 +24,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00551DA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00551980
     void Units::UpdatePitchman()
     {

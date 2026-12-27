@@ -26,6 +26,7 @@ namespace Map {
         using Map::Units::Behavior::UnitStanceEnum;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C8F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C570
         BOOLEnum TroopValueState::ifNecessaryThrowOilAutomatically(int unitID)
         {

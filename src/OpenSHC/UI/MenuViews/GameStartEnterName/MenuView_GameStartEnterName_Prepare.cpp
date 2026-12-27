@@ -40,6 +40,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004407A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00440560
         void GameStartEnterName::MenuView_GameStartEnterName_Prepare()
         {

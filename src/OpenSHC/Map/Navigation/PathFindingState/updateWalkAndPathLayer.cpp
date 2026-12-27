@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049AC40
         // FUNCTION: STRONGHOLDCRUSADER 0x0049AAD0
         void PathFindingState::updateWalkAndPathLayer(int param_1, uint xPosition, uint yPosition)
         {

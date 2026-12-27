@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_OnlineVoteQuitGa
     &OpenSHC::UI::MenuModals::OnlineVoteQuitGame::MenuModalRenderFunction_OnlineVoteQuitGame,
     &OpenSHC::Menu_OnlineVoteQuitGame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C310
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BEE0
 // OpenSHC::`dynamic initializer for 'MenuModal_OnlineVoteQuitGame''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D7D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D3A0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_OnlineVoteQuitGame''

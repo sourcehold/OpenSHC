@@ -17,6 +17,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00489990
     // FUNCTION: STRONGHOLDCRUSADER 0x00489880
     void Commands::AutoSaveTriggered()
     {

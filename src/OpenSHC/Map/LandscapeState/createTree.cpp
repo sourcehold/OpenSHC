@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     using Map::Trees::TreeTypeShort;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2070
     // FUNCTION: STRONGHOLDCRUSADER 0x004F1CE0
     int LandscapeState::createTree(
         int x, int y, TreeType treeType, short size, int stageRelatedValue, short param_6, int stage)

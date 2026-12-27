@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ABE90
         // FUNCTION: STRONGHOLDCRUSADER 0x004ABD20
         void Chat::MenuModalRenderFunction_Chat(int x, int y, int width, int height)
         {

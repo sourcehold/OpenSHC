@@ -25,6 +25,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467AC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00467890
     void Drawing::InitializeColors()
     {

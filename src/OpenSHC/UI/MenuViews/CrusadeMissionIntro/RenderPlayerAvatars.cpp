@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D8E70
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8AE0
         void CrusadeMissionIntro::RenderPlayerAvatars(int playerID, int x, int y)
         {

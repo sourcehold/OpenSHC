@@ -37,6 +37,7 @@ namespace Map {
 
     using OpenSHC::Map::Units::States::UnitState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0057AF70
     // FUNCTION: STRONGHOLDCRUSADER 0x0057AB50
     void Units::UpdateHorseArcher()
     {

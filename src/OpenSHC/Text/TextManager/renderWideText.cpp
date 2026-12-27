@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00474520
     // FUNCTION: STRONGHOLDCRUSADER 0x004742F0
     void TextManager::renderWideText(LPWSTR wideText, int xPos, int yPos, TextAlignment alignment, uint color,
         int fontSize, BOOL keepXOffset, int blendStrength)

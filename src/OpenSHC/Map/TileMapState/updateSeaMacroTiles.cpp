@@ -18,6 +18,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MLT_PLAIN;
     using OpenSHC::Map::LogicHelpers::MLT_VARIANT_STEP;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FF400
     // FUNCTION: STRONGHOLDCRUSADER 0x004FF080
     void TileMapState::updateSeaMacroTiles()
     {

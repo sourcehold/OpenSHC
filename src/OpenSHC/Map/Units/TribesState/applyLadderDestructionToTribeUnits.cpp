@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525230
         // FUNCTION: STRONGHOLDCRUSADER 0x00524E20
         void TribesState::applyLadderDestructionToTribeUnits(int tribeID)
         {

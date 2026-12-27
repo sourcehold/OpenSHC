@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace AI {
 
     // breadth first search for the closest free grid cell
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EEF60
     // FUNCTION: STRONGHOLDCRUSADER 0x004EEBD0
     void AIVState::findSuitableGridLocationFittingCriteria(uint gridX, uint gridY)
     {

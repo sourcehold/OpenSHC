@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB510
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB180
         void Campaign::BuildIntroLogoSequence(undefined4, undefined4)
         {

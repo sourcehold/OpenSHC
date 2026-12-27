@@ -5,5 +5,6 @@
 // definition.
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_Empty10(OpenSHC::DAT_RenderingDefinedData.MenuItems_Empty10);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B3F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AFC0
 // OpenSHC::`dynamic initializer for 'Menu_Empty10''

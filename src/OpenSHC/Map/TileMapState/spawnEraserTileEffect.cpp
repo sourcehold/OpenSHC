@@ -24,6 +24,7 @@ namespace Map {
 
     using OpenSHC::Map::Entities::EntityType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FA280
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9F00
     void TileMapState::spawnEraserTileEffect(undefined4 unused, int tile)
     {

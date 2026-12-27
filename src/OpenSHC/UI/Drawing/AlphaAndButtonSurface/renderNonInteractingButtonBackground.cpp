@@ -12,6 +12,7 @@ namespace UI {
         using OpenSHC::Rendering::Enums::RenderTarget;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004246F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004246E0
         void AlphaAndButtonSurface::renderNonInteractingButtonBackground(int blendStrength)
         {

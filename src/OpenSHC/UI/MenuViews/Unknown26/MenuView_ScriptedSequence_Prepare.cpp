@@ -12,6 +12,7 @@ namespace UI {
     namespace MenuViews {
         namespace Unknown26 {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DD000
             // FUNCTION: STRONGHOLDCRUSADER 0x004DCC70
             void MenuView_ScriptedSequence_Prepare()
             {

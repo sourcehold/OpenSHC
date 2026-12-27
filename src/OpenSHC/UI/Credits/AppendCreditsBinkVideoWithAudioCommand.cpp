@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DAF10
         // FUNCTION: STRONGHOLDCRUSADER 0x004DAB80
         void AppendCreditsBinkVideoWithAudioCommand(char* fileName, int binkObjIndex, int noLoop, int volume)
         {

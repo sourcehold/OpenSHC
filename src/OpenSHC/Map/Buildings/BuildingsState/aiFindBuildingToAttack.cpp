@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00419EC0
         // FUNCTION: STRONGHOLDCRUSADER 0x00419EB0
         int BuildingsState::aiFindBuildingToAttack(int playerID, int x, int y, int radius)
         {

@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004722E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004720C0
     BOOLEnum ResourceManager::showOpenHelpFileDialog(LPCSTR param_1)
     {

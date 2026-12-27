@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_BuildMenu(OpenSHC:
     &OpenSHC::UI::MenuViews::BuildMenu::MenuView_BuildMenu_DoInitial,
     &OpenSHC::UI::MenuViews::BuildMenu::MenuView_BuildMenu_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A830
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A400
 // OpenSHC::`dynamic initializer for 'MenuView_BuildMenu''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D240
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE10
 // OpenSHC::`dynamic atexit destructor for 'MenuView_BuildMenu''

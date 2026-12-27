@@ -16,6 +16,7 @@ namespace IO {
         FILETIME ft_struct;
     } FILETIME_UNION;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004780A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00477EE0
     void ResourceManager::discoverMapFiles(char const* param_1)
     {

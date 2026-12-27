@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Rendering/Bink/BinkControlClass.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x02BEAA18
 // GLOBAL: STRONGHOLDCRUSADER 0x02157518
 // OpenSHC::DAT_BinkControlState
 

@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_ChooseRandomNumb
     &OpenSHC::UI::MenuModals::ChooseRandomNumberOfEnemies::MenuModalRenderFunction_ChooseRandomNumberOfEnemies,
     &OpenSHC::Menu_ChooseRandomNumberOfEnemies);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C6F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C2C0
 // OpenSHC::`dynamic initializer for 'MenuModal_ChooseRandomNumberOfEnemies''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D8C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D490
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_ChooseRandomNumberOfEnemies''

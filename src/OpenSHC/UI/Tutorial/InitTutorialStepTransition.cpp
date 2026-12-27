@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BC760
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC5F0
     void Tutorial::InitTutorialStepTransition(int transition)
     {

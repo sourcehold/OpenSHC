@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535DE0
         // FUNCTION: STRONGHOLDCRUSADER 0x005359C0
         uint UnitsState::getSelectedLordIDIfOwnedByCurrentPlayer()
         {

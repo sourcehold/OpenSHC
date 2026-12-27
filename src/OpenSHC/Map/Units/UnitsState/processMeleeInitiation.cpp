@@ -21,6 +21,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0054A090
         // FUNCTION: STRONGHOLDCRUSADER 0x00549C70
         void UnitsState::processMeleeInitiation(int unitID)
 

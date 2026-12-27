@@ -12,6 +12,7 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00531060
     // FUNCTION: STRONGHOLDCRUSADER 0x00530C40
     BOOLEnum Units::ConsiderHavingABreakNow(int unitID, int nextUnitState)
     {

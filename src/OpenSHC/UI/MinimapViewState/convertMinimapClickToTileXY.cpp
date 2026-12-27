@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B5310
     // FUNCTION: STRONGHOLDCRUSADER 0x004B51A0
     void MinimapViewState::convertMinimapClickToTileXY(int* tileX, int* tileY)
     {

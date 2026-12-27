@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041B7D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0041B7C0
         void BuildingsState::computeBuildingEntranceFlagsForOrientations(int buildingID)
         {

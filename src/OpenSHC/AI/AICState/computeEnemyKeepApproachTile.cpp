@@ -18,6 +18,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CE450
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE200
     void AICState::computeEnemyKeepApproachTile(int playerID)
     {

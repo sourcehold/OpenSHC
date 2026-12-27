@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E110
     // FUNCTION: STRONGHOLDCRUSADER 0x0047DF40
     BOOLEnum __stdcall EnumSessionsCallback_addSession_async(
         LPCDPSESSIONDESC2 lpThisSD, LPDWORD lpdwTimeOut, DWORD dwFlags, LPVOID lpContext)

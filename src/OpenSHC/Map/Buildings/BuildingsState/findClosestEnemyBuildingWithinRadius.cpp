@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00419FB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00419FA0
         int BuildingsState::findClosestEnemyBuildingWithinRadius(int playerID, int x, int y, int radius)
         {

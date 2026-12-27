@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B6760
         // FUNCTION: STRONGHOLDCRUSADER 0x004B65F0
         void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield(int unused)
         {

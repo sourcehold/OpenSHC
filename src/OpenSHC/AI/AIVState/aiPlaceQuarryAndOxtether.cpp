@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F0260
     // FUNCTION: STRONGHOLDCRUSADER 0x004EFED0
     void AIVState::aiPlaceQuarryAndOxtether(int playerID)
     {

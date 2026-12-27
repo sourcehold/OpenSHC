@@ -9,6 +9,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535980
         // FUNCTION: STRONGHOLDCRUSADER 0x00535560
         BOOLEnum UnitsState::selectionHasArchers()
         {

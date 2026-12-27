@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051A8D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051A550
         void TroopValueState::countAvailableWideValueSlots(BOOLEnum includeAll, int playerID)
         {

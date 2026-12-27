@@ -20,6 +20,7 @@ namespace Map {
 
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FA650
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA2D0
     void TileMapState::checkDrawbridgePlacement(int x, int y)
     {

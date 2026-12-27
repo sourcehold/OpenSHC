@@ -35,6 +35,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049B720
         // FUNCTION: STRONGHOLDCRUSADER 0x0049B5B0
         void PathFindingState::algTunnelerFindTarget(
             int playerID, int targetPlayerID, int distance, int originX, int originY)

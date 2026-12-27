@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown61ReturnToS
     &OpenSHC::UI::MenuViews::Unknown61ReturnToSkrimishMenuUnk::MenuView_ReturnToSkirmishSetup_DoInitial,
     &OpenSHC::UI::MenuViews::Unknown61ReturnToSkrimishMenuUnk::MenuView_ReturnToSkirmishSetup_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A770
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A340
 // OpenSHC::`dynamic initializer for 'MenuView_Unknown61ReturnToSkrimishMenuUnk''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D200
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDD0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown61ReturnToSkrimishMenuUnk''

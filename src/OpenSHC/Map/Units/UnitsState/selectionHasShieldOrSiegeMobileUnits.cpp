@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535C90
         // FUNCTION: STRONGHOLDCRUSADER 0x00535870
         BOOLEnum UnitsState::selectionHasShieldOrSiegeMobileUnits()
         {

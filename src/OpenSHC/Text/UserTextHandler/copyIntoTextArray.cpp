@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472E60
     // FUNCTION: STRONGHOLDCRUSADER 0x00472C30
     void UserTextHandler::copyIntoTextArray(char const* text)
     {

@@ -11,6 +11,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052F9D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F5B0
         BOOLEnum UnitsState::ifAnyUnitOnSameTileIsLadderInRightDirection(int tile, int y)
         {

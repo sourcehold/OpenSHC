@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Rendering/MapRenderDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B443AC
 // GLOBAL: STRONGHOLDCRUSADER 0x00B4421C
 // OpenSHC::DAT_MapRenderDefinedData
 

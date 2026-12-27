@@ -33,6 +33,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C0E60
         // FUNCTION: STRONGHOLDCRUSADER 0x004C0CF0
         void SiegeAttackingForceAndStartGoods::MenuItemRenderFunction_SiegeAttackingForceAndStartGoods_Main(int button)
         {

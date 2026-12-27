@@ -19,6 +19,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004746B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00474480
     void FilePackager::writeMapOrSaveFile(MapSectionAddress* mapSectionAddressArray)
     {

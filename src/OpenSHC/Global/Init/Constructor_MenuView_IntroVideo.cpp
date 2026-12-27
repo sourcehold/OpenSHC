@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_IntroVideo(OpenSHC
     &OpenSHC::UI::MenuViews::EditScenario::MenuView_General_DoInitial_OnlySetMenuXY,
     &OpenSHC::UI::MenuViews::IntroVideo::MenuView_IntroVideo_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AC80
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A850
 // OpenSHC::`dynamic initializer for 'MenuView_IntroVideo''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D3B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF80
 // OpenSHC::`dynamic atexit destructor for 'MenuView_IntroVideo''

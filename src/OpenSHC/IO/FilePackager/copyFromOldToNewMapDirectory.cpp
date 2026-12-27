@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D2B0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046D090
     void FilePackager::copyFromOldToNewMapDirectory()
     {

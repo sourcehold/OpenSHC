@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B1200
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1090
         void UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_Options(int value)
         {

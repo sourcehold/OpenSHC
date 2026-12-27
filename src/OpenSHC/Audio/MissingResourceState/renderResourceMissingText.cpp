@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Audio {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004763B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004761E0
     void MissingResourceState::renderResourceMissingText(int posX, int posY, dword textGroup, dword unusedUnk)
     {

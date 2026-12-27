@@ -8,6 +8,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00512B30
     // FUNCTION: STRONGHOLDCRUSADER 0x005127B0
     void TileMapState::resetAreaBasedOnLogicalLayer()
     {

@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049CFB0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049CE40
         void PathFindingState::findPathableTileWithoutUnitWithBuildingAtXY(int unitID, uint ySpace, uint y)
         {

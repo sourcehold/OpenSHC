@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2C80
     // FUNCTION: STRONGHOLDCRUSADER 0x004F28F0
     void Trees::UpdatePipeCactus()
     {

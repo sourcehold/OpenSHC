@@ -10,6 +10,7 @@
 
 namespace OpenSHC {
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501570
 // FUNCTION: STRONGHOLDCRUSADER 0x005011F0
 void Map::UpgradeMapLogicClearStaleRaisedGatehouseFlags()
 {

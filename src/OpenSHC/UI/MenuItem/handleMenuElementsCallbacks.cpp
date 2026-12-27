@@ -34,6 +34,7 @@ namespace UI {
     using OpenSHC::UI::Enums::MenuItemType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F4620
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4290
     int MenuItem::handleMenuElementsCallbacks()
     {

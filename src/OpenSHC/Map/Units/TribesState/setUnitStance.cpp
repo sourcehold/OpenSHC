@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::Behavior::UnitStanceEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522FA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00522C20
         void TribesState::setUnitStance(int tribeID, UnitStanceEnum unitStance)
         {

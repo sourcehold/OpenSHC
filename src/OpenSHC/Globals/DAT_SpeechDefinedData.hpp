@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Audio/Speech/SpeechDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x006183E4
 // GLOBAL: STRONGHOLDCRUSADER 0x00618254
 // OpenSHC::DAT_SpeechDefinedData
 

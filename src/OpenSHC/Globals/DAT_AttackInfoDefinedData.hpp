@@ -10,6 +10,7 @@
 
 #include "OpenSHC/AI/AttackInfo/AttackInfoDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B4C894
 // GLOBAL: STRONGHOLDCRUSADER 0x00B4C704
 // OpenSHC::DAT_AttackInfoDefinedData
 

@@ -14,6 +14,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FB770
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB3F0
     void TileMapState::spawnFloatingNumberAroundTile(int x, int y, int type)
     {

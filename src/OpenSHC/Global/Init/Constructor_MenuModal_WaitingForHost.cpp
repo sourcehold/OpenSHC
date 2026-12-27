@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_WaitingForHost(O
     -1, -1, 500, 100, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::WaitingForHost::MenuModalRenderFunction_WaitingForHost, &OpenSHC::Menu_WaitingForHost);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BCD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B8A0
 // OpenSHC::`dynamic initializer for 'MenuModal_WaitingForHost''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D640
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D210
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_WaitingForHost''

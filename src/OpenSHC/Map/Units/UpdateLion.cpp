@@ -22,6 +22,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0056B500
     // FUNCTION: STRONGHOLDCRUSADER 0x0056B0E0
     void Units::UpdateLion()
     {

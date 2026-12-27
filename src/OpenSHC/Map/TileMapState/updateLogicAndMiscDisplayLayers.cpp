@@ -43,6 +43,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_PILLAR_SIDESUnk;
     using OpenSHC::Map::LogicHelpers::MD_PILLAR_SOUTH_SIDEUnk;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F7470
     // FUNCTION: STRONGHOLDCRUSADER 0x004F70F0
     void TileMapState::updateLogicAndMiscDisplayLayers()
     {

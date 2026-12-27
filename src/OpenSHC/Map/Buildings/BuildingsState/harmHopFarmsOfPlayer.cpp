@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040EF50
         // FUNCTION: STRONGHOLDCRUSADER 0x0040EF40
         void BuildingsState::harmHopFarmsOfPlayer(int param_1)
         {

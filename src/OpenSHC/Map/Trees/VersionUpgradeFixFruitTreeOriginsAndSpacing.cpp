@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3B40
     // FUNCTION: STRONGHOLDCRUSADER 0x004F37B0
     void Trees::VersionUpgradeFixFruitTreeOriginsAndSpacing()
     {

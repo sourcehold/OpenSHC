@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D9EC0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D9B30
         void RankingGames::MenuItemActionHandler_RankingGames_Scrollbar(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

@@ -24,6 +24,7 @@ namespace Map {
         using DE::SHCDE::eSFX;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00406910
         // FUNCTION: STRONGHOLDCRUSADER 0x00406900
         void EntityState::processSeaGulls(int seagullID)
         {

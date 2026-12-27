@@ -38,6 +38,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D7A30
         // FUNCTION: STRONGHOLDCRUSADER 0x004D76A0
         int ScenarioDescription::RenderMissionObjectives()
         {

@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FC1F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FBE70
     BOOLEnum TileMapState::isTileSuitableForBrushPlacement(int tile, uint x, uint y)
     {

@@ -13,6 +13,7 @@ namespace Audio {
         // The tested flag here ("FLAG_SOUND_LOWER_MUSIC_VOLUME" currently) might indicate that playing this sample
         // should lower the music volume, or that the music volume is currently lowered
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00479D40
         // FUNCTION: STRONGHOLDCRUSADER 0x00479B70
         void SoundSystem::restoreMusicVolumeAfterSpeechEnds()
         {

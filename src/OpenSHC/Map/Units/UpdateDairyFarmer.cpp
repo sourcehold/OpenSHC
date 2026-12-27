@@ -23,6 +23,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00554920
     // FUNCTION: STRONGHOLDCRUSADER 0x00554500
     void Units::UpdateDairyFarmer()
     {

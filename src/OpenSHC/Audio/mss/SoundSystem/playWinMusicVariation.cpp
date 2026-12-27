@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A800
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A630
         void SoundSystem::playWinMusicVariation()
         {

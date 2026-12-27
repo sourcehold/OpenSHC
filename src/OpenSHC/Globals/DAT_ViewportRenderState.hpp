@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Rendering/ViewportRenderState.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x02C420D8
 // GLOBAL: STRONGHOLDCRUSADER 0x021AEBD8
 // OpenSHC::DAT_ViewportRenderState
 

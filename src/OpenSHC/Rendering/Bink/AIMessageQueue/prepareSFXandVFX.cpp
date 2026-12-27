@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Rendering {
     namespace Bink {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BEA10
         // FUNCTION: STRONGHOLDCRUSADER 0x004BE8A0
         void AIMessageQueue::prepareSFXandVFX(
             char* messageText, char* messageVfxFile, char* messageSfxFile, int unknownValue2)

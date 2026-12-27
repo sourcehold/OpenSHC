@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051A4C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051A140
         int TroopValueState::calculateTile2PeoplValueClosestToUnit(int unitID)
         {

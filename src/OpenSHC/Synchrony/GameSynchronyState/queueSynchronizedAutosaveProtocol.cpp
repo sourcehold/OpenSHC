@@ -18,6 +18,7 @@ namespace Synchrony {
     using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048C770
     // FUNCTION: STRONGHOLDCRUSADER 0x0048C660
     void GameSynchronyState::queueSynchronizedAutosaveProtocol()
     {

@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F24D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2140
     int LandscapeState::createRock(int x, int y, RockType rockType, int size, int orientation)
     {

@@ -42,6 +42,7 @@ namespace Map {
 
     using Game::GameMode2Int;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C6430
     // FUNCTION: STRONGHOLDCRUSADER 0x004C62C0
     void MapPropertiesState::loadMap(char* mapName)
     {

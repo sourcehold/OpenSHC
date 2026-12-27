@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004244D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004244C0
     int TextManager::computeMultilineTextHeightFromTextGroup(
         eTextSections textOffsetIndex, int textNumInGroup, int maxWidth, int fontSize)

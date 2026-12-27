@@ -12,6 +12,7 @@ namespace UI {
 
         using OpenSHC::IO::Graphics::GmImageTypeInt;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00455B60
         // FUNCTION: STRONGHOLDCRUSADER 0x00455930
         void TextureRenderCore::adaptGmColorsToRGB565IfRequired(int gmID, int imageIndex)
         {

@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataMapData
     OpenSHC::UI::Enums::MMT_DEBUG_DATA_MAP_DATA, 4, 4, 600, 414, 14, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::DebugDataMapData::MenuModalRenderFunction_DebugDataMapData, &OpenSHC::Menu_DebugModals);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B790
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B360
 // OpenSHC::`dynamic initializer for 'MenuModal_DebugDataMapData''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D4F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D0C0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DebugDataMapData''

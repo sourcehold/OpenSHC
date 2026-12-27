@@ -23,6 +23,7 @@ namespace UI {
     namespace MenuItems {
         namespace GameplayOptions {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004921E0
             // FUNCTION: STRONGHOLDCRUSADER 0x00492080
             void MenuItemRenderFunction_GameplayOptions_SpeedSlider(
                 int unused, int thumbXPos, int speed, int thumbWidth, BOOLEnum isDragged)

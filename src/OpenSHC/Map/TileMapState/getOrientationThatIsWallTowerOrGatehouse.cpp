@@ -12,6 +12,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8ED0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8B50
     CardinalDirection TileMapState::getOrientationThatIsWallTowerOrGatehouse(uint x, uint y)
     {

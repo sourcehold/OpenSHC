@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046BF40
     // FUNCTION: STRONGHOLDCRUSADER 0x0046BD20
     BOOLEnum GameCore::isGameHaltingMenuOpen()
     {

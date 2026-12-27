@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E2330
     // FUNCTION: STRONGHOLDCRUSADER 0x004E1FA0
     ViewportRenderState::ViewportRenderState()
     {

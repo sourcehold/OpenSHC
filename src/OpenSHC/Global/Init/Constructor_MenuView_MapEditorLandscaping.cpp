@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_MapEditorLandscapi
     &OpenSHC::UI::MenuViews::MapEditorLandscaping::MenuView_MapEditorLandscaping_DoInitial,
     &OpenSHC::UI::MenuViews::MapEditorLandscaping::MenuView_MapEditorLandscaping_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A800
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A3D0
 // OpenSHC::`dynamic initializer for 'MenuView_MapEditorLandscaping''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D230
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE00
 // OpenSHC::`dynamic atexit destructor for 'MenuView_MapEditorLandscaping''

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040A9C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040A9B0
         int BuildingsState::countBuildingsForPlayer(int playerID, BuildingType buildingType, BOOLEnum excludeAIVPlaced)
         {

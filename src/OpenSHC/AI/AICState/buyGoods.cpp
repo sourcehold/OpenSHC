@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CC250
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC000
     BOOLEnum AICState::buyGoods(int playerID, ResourceType resourceType, int amount)
     {

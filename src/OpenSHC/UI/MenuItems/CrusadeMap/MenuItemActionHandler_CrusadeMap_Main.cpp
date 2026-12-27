@@ -24,6 +24,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D9250
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8EC0
         void CrusadeMap::MenuItemActionHandler_CrusadeMap_Main(int button)
         {

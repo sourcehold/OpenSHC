@@ -12,6 +12,7 @@ namespace AI {
     using OpenSHC::AI::AIType;
     using OpenSHC::AI::AITypeInt;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D4CF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D4940
     void AICState::updateTribeLocations(int playerID)
     {

@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A140
         // FUNCTION: STRONGHOLDCRUSADER 0x00449F10
         void SFXState::playSFXAtLocationFullVolume(int xPosition, int yPosition, int sfxOffsetInArray)
         {

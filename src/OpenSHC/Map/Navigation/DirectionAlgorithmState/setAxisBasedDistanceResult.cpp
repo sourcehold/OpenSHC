@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046CEA0
         // FUNCTION: STRONGHOLDCRUSADER 0x0046CC80
         int DirectionAlgorithmState::setAxisBasedDistanceResult(
             int destinationXPosition, int destinationYPosition, int fromXPosition, int fromYPosition)

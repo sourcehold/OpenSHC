@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472010
     // FUNCTION: STRONGHOLDCRUSADER 0x00471DF0
     void ResourceManager::resetOpenFileNameStruct()
     {

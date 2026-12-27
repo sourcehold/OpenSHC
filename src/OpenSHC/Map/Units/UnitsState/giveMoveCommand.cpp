@@ -26,6 +26,7 @@ namespace Map {
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537250
         // FUNCTION: STRONGHOLDCRUSADER 0x00536E30
         void UnitsState::giveMoveCommand(int tribeID, int x, int y, int patrol, int matchUnitSpeeds)
         {

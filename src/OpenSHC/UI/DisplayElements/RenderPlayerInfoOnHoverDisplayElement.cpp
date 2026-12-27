@@ -44,6 +44,7 @@ namespace UI {
     using OpenSHC::UI::Enums::MenuViewType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B0500
     // FUNCTION: STRONGHOLDCRUSADER 0x004B0390
     void DisplayElements::RenderPlayerInfoOnHoverDisplayElement(int posX, int posY, DWORD elementState)
     {

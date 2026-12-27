@@ -33,6 +33,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C11E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004C1070
         void TraderSettings::MenuItemRenderFunction_TraderSettings(int button)
         {

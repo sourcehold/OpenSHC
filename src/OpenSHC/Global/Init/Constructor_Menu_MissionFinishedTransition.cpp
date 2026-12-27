@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_MissionFinishedTransition(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_MissionFinishedTransition);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B140
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD10
 // OpenSHC::`dynamic initializer for 'Menu_MissionFinishedTransition''

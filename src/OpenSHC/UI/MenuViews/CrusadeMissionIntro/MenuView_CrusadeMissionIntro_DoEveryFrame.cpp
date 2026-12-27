@@ -40,6 +40,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DDB40
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD7B0
         void CrusadeMissionIntro::MenuView_CrusadeMissionIntro_DoEveryFrame()
         {

@@ -12,6 +12,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00439AD0
         // FUNCTION: STRONGHOLDCRUSADER 0x00439890
         void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback()
         {

@@ -15,6 +15,7 @@ namespace UI {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00434A30
         // FUNCTION: STRONGHOLDCRUSADER 0x004347F0
         BOOLEnum InGameMenu::IsUnitNotBehindHoveredWallTile(int unitID)
         {

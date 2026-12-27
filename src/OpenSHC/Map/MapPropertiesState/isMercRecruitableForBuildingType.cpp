@@ -9,6 +9,7 @@ namespace Map {
 
     using OpenSHC::Game::GameMode2;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BB220
     // FUNCTION: STRONGHOLDCRUSADER 0x004BB0B0
     int MapPropertiesState::isMercRecruitableForBuildingType(int buildingType)
     {

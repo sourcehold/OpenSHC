@@ -11,6 +11,7 @@ namespace UI {
     namespace MenuViews {
         namespace General {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042B990
             // FUNCTION: STRONGHOLDCRUSADER 0x0042BB70
             void MenuView_General_Prepare_SwordShieldAndBorder()
             {

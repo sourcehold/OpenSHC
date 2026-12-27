@@ -19,6 +19,7 @@ namespace Map {
         using OpenSHC::Map::Navigation::Enums::PLC_SOUTH;
         using OpenSHC::Map::Navigation::Enums::PLC_WEST;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049A330
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A1C0
         void PathFindingState::linkKeepEntrancePathLinkage(int buildingID)
         {

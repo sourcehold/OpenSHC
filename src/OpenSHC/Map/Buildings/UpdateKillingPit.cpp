@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041E660
     // FUNCTION: STRONGHOLDCRUSADER 0x0041E650
     void Buildings::UpdateKillingPit()
     {

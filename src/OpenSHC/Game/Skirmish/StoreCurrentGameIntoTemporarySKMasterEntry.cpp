@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Game {
     namespace Skirmish {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D1950
         // FUNCTION: STRONGHOLDCRUSADER 0x004D1700
         BOOLEnum StoreCurrentGameIntoTemporarySKMasterEntry(int score)
         {

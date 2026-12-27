@@ -95,6 +95,7 @@ using WindowsHelper::Enums::BOOLEnum;
 
 // The window procedure (WindowProc of the Windows API): it handles input and is in theory the main communication
 // point with the OS. SHC also gathers input data using other C functions.
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B2C50
 // FUNCTION: STRONGHOLDCRUSADER 0x004B2AE0
 LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT message, WPARAM wParam, LPARAM lParam)
 {

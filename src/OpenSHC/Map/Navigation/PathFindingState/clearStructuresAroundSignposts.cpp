@@ -55,6 +55,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A8C20
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8AB0
         void PathFindingState::clearStructuresAroundSignposts(int maxDistance)
         {

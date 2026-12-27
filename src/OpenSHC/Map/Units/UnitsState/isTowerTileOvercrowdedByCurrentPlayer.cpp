@@ -19,6 +19,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingTypeShort;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00536BA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00536780
         BOOLEnum UnitsState::isTowerTileOvercrowdedByCurrentPlayer(int tile)
         {

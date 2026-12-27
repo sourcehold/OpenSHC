@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00421BF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00421BE0
         BuildingEntranceSearchResult BuildingsState::resolveBuildingEntryAccessibility(
             int buildingID, int workerIndexPlus1, int x, int y)

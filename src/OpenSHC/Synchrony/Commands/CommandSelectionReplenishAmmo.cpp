@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00485250
     // FUNCTION: STRONGHOLDCRUSADER 0x00485020
     void Commands::CommandSelectionReplenishAmmo()
     {

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A470
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A240
         int SFXState::getSoundVolumeForFilename(char const* soundFileName)
         {

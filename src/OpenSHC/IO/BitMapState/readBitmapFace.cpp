@@ -14,6 +14,7 @@ namespace IO {
     // making the face 66x64, but the loop structure manages these in a different size. Maybe optimization? Was unable
     // to produce it, though.
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C7C0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C5A0
     void BitMapState::readBitmapFace(unsigned char* surface, int x, int y, int faceIndex)
     {

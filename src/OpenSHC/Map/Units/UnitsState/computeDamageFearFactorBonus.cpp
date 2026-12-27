@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00531610
         // FUNCTION: STRONGHOLDCRUSADER 0x005311F0
         int UnitsState::computeDamageFearFactorBonus(int damage, int playerID)
         {

@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466A20
         // FUNCTION: STRONGHOLDCRUSADER 0x00466810
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_OutpostSliderDelay(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

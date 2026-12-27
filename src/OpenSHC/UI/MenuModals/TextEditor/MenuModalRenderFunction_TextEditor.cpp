@@ -9,6 +9,7 @@ namespace UI {
     namespace MenuModals {
         namespace TextEditor {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AACB0
             // FUNCTION: STRONGHOLDCRUSADER 0x004AAB40
             void MenuModalRenderFunction_TextEditor(int x, int y, int width, int height)
             {

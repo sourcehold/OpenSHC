@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedDemoBuyItScr
     &OpenSHC::UI::MenuViews::UnusedDemoBuyItScreen::MenuView_UnusedDemoBuyItScreen_DoInitial,
     &OpenSHC::UI::MenuViews::UnusedDemoBuyItScreen::MenuView_UnusedDemoBuyItScreen_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AC50
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A820
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedDemoBuyItScreen''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D3A0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF70
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedDemoBuyItScreen''

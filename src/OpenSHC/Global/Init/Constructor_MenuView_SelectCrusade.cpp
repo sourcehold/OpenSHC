@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_SelectCrusade(Open
     &OpenSHC::UI::MenuViews::SelectCrusade::MenuView_SelectCrusade_DoInitial,
     &OpenSHC::UI::MenuViews::SelectCrusade::MenuView_SelectCrusade_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059ADA0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A970
 // OpenSHC::`dynamic initializer for 'MenuView_SelectCrusade''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D410
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CFE0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_SelectCrusade''

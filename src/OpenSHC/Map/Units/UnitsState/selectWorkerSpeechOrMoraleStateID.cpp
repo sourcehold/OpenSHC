@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053E1F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0053DDD0
         int UnitsState::selectWorkerSpeechOrMoraleStateID(int unitID)
         {

@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DC4D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DC140
         int UnusedExtremeAd::FindCampaignMapHotspotAtMouse()
         {

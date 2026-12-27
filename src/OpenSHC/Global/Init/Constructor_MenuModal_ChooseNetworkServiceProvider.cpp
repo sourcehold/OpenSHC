@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_ChooseNetworkSer
     &OpenSHC::UI::MenuModals::ChooseNetworkServiceProvider::MenuModalRenderFunction_ChooseNetworkServiceProvider,
     &OpenSHC::Menu_ChooseNetworkServiceProvider);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BC10
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B7E0
 // OpenSHC::`dynamic initializer for 'MenuModal_ChooseNetworkServiceProvider''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D610
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1E0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_ChooseNetworkServiceProvider''

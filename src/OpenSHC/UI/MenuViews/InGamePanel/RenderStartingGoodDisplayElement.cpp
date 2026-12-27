@@ -28,6 +28,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00433FE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00433DA0
         void InGamePanel::RenderStartingGoodDisplayElement(int posX, int posY, DWORD elementState)
         {

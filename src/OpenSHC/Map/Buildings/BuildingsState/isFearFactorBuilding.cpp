@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040A410
         // FUNCTION: STRONGHOLDCRUSADER 0x0040A400
         BOOLEnum BuildingsState::isFearFactorBuilding(int buildingID)
         {

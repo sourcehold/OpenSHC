@@ -26,6 +26,7 @@ namespace UI {
     namespace MenuViews {
         namespace UnusedChooseGameType {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00430200
             // FUNCTION: STRONGHOLDCRUSADER 0x00430150
             void MenuView_UnusedChooseGameType_DoEveryFrame()
             {

@@ -19,6 +19,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00502050
     // FUNCTION: STRONGHOLDCRUSADER 0x00501CD0
     void TileMapState::increaseHeightForTunnelWithBrush(int tile, int x, int y, int increment)
     {

@@ -5,5 +5,6 @@
 // definition.
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_SendMapTo(OpenSHC::DAT_RenderingDefinedData.MenuItems_SendMapTo);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AF90
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB60
 // OpenSHC::`dynamic initializer for 'Menu_SendMapTo''

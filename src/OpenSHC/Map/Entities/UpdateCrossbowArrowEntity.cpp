@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401D50
     // FUNCTION: STRONGHOLDCRUSADER 0x00401DB0
     void Entities::UpdateCrossbowArrowEntity()
     {

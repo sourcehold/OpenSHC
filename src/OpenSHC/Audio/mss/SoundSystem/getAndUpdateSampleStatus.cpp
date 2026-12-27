@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00479F60
         // FUNCTION: STRONGHOLDCRUSADER 0x00479D90
         BOOLEnum SoundSystem::getAndUpdateSampleStatus(int soundIndex)
         {

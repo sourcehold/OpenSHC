@@ -23,6 +23,7 @@ namespace UI {
 
             using Game::Resources::ResourceType;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467250
             // FUNCTION: STRONGHOLDCRUSADER 0x00467040
             void MenuItemActionHandler_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int button)
             {

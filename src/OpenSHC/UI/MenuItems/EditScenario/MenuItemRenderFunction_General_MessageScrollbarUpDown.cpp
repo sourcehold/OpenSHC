@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BAFF0
         // FUNCTION: STRONGHOLDCRUSADER 0x004BAE80
         void EditScenario::MenuItemRenderFunction_General_MessageScrollbarUpDown(int button)
         {

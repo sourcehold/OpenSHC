@@ -15,6 +15,7 @@ namespace UI {
             using OpenSHC::UI::Enums::MenuModalType;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BB6B0
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB540
             void MenuItemActionHandler_DisableEuroTroops_Main(int troopIndex)
             {

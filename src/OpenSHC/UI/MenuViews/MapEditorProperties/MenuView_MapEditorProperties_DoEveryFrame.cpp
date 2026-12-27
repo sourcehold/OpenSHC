@@ -36,6 +36,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042E100
         // FUNCTION: STRONGHOLDCRUSADER 0x0042E0D0
         void MapEditorProperties::MenuView_MapEditorProperties_DoEveryFrame()
         {

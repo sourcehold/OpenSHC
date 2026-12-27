@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040EE00
         // FUNCTION: STRONGHOLDCRUSADER 0x0040EDF0
         void BuildingsState::updateHopsFieldTileGraphics(int buildingID)
         {

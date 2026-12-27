@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040C0E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C0D0
         int BuildingsState::computeArmoryRemainingCapacity(int buildingID, int param_2)
         {

@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A280
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A050
         void SFXState::Constructor_SFXState_resetAmbientEventCounters()
         {

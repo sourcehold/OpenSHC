@@ -24,6 +24,7 @@ namespace Map {
     using Game::Player::PlayerData;
     using Map::Entities::EntityType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F34E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3150
     void LandscapeState::spawnCrowFromNearbyTree(int unitID)
     {

@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047B230
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B060
         void SoundSystem::playSoundStream(
             SHC_SoundStream sndStreamIndex, char* filename, SoundFlagsAndLoopCount flagsAndLoopCount)

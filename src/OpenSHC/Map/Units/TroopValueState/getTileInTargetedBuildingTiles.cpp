@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00519CE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00519960
         BOOLEnum TroopValueState::getTileInTargetedBuildingTiles(int tile)
         {

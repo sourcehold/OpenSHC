@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Synchrony/GameSynchronyState.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x023547D8
 // GLOBAL: STRONGHOLDCRUSADER 0x0191D768
 // OpenSHC::DAT_GameSynchronyState
 

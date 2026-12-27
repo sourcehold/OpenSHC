@@ -52,6 +52,7 @@ namespace UI {
 
         using OpenSHC::Map::Buildings::BuildingTypeShort;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C18E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004C1770
         void EditScenario::MenuItemActionHandler_General_CreateEventCallbackFunction(int action)
         {

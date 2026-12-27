@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_GameStartEnterName
     &OpenSHC::UI::MenuViews::GameStartEnterName::MenuView_GameStartEnterName_DoInitial,
     &OpenSHC::UI::MenuViews::GameStartEnterName::MenuView_GameStartEnterName_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AB30
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A700
 // OpenSHC::`dynamic initializer for 'MenuView_GameStartEnterName''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D340
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF10
 // OpenSHC::`dynamic atexit destructor for 'MenuView_GameStartEnterName''

@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_Chat(OpenSHC::UI
     512, OpenSHC::COL_BLACK.shortValue, &OpenSHC::UI::MenuModals::Chat::MenuModalRenderFunction_Chat,
     &OpenSHC::Menu_Chat);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C190
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BD60
 // OpenSHC::`dynamic initializer for 'MenuModal_Chat''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D770
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D340
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_Chat''

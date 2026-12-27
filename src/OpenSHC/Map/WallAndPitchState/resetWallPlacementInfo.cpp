@@ -13,6 +13,7 @@ namespace Map {
     using OpenSHC::Game::GameMode2;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005010B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00500D30
     void WallAndPitchState::resetWallPlacementInfo()
     {

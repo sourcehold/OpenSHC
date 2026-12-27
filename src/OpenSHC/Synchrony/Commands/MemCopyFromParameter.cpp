@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00488590
     // FUNCTION: STRONGHOLDCRUSADER 0x00488480
     void Commands::MemCopyFromParameter(char* dest, size_t size, undefined4 playerID)
     {

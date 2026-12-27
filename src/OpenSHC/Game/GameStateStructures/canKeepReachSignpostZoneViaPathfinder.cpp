@@ -13,6 +13,7 @@ namespace Game {
 
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00457B20
     // FUNCTION: STRONGHOLDCRUSADER 0x004578F0
     BOOLEnum GameStateStructures::canKeepReachSignpostZoneViaPathfinder(int playerID, int param_2, int signpostSlot)
     {

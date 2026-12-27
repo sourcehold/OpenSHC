@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00F989A0
 // GLOBAL: STRONGHOLDCRUSADER 0x00F98520
 // OpenSHC::DAT_BuildingsState
 

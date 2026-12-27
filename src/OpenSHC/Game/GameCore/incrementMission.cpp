@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471C20
     // FUNCTION: STRONGHOLDCRUSADER 0x00471A00
     void GameCore::incrementMission()
     {

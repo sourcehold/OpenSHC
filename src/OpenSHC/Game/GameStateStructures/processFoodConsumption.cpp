@@ -36,6 +36,7 @@ namespace Game {
  */
 #define PLAYER (*(Player::PlayerData*)((char*)foodClockSpeed - offsetof(Player::PlayerData, foodClockSpeed)))
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458D00
     // FUNCTION: STRONGHOLDCRUSADER 0x00458AD0
     void GameStateStructures::processFoodConsumption()
     {

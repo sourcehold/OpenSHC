@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::DebugNumbersDisplayEl
     730, 9, 0, &OpenSHC::UI::DisplayElements::RenderDebugNumbersDisplayElement,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)9);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C8F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C4C0
 // OpenSHC::`dynamic initializer for 'DebugNumbersDisplayElement''

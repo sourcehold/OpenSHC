@@ -14,6 +14,7 @@ namespace Map {
     using OpenSHC::Map::Buildings::BT_MANORHOUSE;
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FAAE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA760
     void TileMapState::demolishBuildingsInKeepsConstructionFootprint(
         int playerID, int x, int y, BuildingTypeShort buildingType, int size, int orientation, int height)

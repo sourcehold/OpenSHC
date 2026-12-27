@@ -14,6 +14,7 @@ namespace Map {
     using OpenSHC::Map::Units::UnitType;
     using OpenSHC::Map::Units::UnitTypeShort;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053B950
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B530
     void Units::UpgradeMapUnitsTo_130()
     {

@@ -11,6 +11,7 @@ namespace Map {
     using OpenSHC::Map::Buildings::Building;
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A0E0
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A0D0
     void Buildings::VersionUpgradeSetBuildingUidWhenPlaced()
     {

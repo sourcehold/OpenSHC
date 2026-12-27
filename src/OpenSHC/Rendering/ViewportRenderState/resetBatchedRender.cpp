@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E2990
     // FUNCTION: STRONGHOLDCRUSADER 0x004E2600
     int ViewportRenderState::resetBatchedRender()
     {

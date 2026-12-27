@@ -23,6 +23,7 @@ namespace Map {
           continuePreviousSearch keeps the queue and the search generation of the previous call.
           Returns TRUE when the target tile was dequeued.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004978B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00497740
         BOOLEnum PathFindingState::findLinkageBasedPathOrWalkRadius(
             uint x, uint y, uint x2, uint y2, int maxIterations, BOOLEnum continuePreviousSearch)

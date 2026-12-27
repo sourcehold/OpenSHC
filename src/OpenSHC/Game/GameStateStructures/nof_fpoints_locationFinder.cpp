@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00456AA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00456870
     void GameStateStructures::nof_fpoints_locationFinder()
     {

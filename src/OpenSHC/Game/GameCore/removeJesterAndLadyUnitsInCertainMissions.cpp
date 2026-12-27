@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046BDF0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046BBD0
     void GameCore::removeJesterAndLadyUnitsInCertainMissions()
     {

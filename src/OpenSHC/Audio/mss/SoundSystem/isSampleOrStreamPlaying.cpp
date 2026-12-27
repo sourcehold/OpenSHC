@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00479C30
         // FUNCTION: STRONGHOLDCRUSADER 0x00479A60
         BOOLEnum SoundSystem::isSampleOrStreamPlaying(SHC_SoundStream streamIndex)
         {

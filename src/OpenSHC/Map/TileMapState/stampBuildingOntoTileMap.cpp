@@ -10,6 +10,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005073E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00507060
     void TileMapState::stampBuildingOntoTileMap(int playerID, uint x, uint y, BuildingTypeShort buildingType,
         short variation, uint buildingSize, int orientation, int averageHeight)

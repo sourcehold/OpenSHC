@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BAAD0
         // FUNCTION: STRONGHOLDCRUSADER 0x004BA910
         void EditScenario::RenderScenarioButtonWithText(int textNumInGroup)
         {

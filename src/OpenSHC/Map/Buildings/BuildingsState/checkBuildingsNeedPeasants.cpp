@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00422B90
         // FUNCTION: STRONGHOLDCRUSADER 0x00422B80
         void BuildingsState::checkBuildingsNeedPeasants(int playerID)
         {

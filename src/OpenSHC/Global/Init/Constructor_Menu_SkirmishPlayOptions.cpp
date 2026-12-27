@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_SkirmishPlayOptions(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_SkirmishPlayOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AF80
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB50
 // OpenSHC::`dynamic initializer for 'Menu_SkirmishPlayOptions''

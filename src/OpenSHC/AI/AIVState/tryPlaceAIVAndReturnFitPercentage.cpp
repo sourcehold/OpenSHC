@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F1880
     // FUNCTION: STRONGHOLDCRUSADER 0x004F14F0
     int AIVState::tryPlaceAIVAndReturnFitPercentage(int aivID, int castleID)
     {

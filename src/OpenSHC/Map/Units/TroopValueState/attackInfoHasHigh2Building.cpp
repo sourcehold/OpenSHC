@@ -12,6 +12,7 @@ namespace Map {
         using OpenSHC::Map::AttackInfoSubArrayElement1;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051B000
         // FUNCTION: STRONGHOLDCRUSADER 0x0051AC80
         BOOLEnum TroopValueState::attackInfoHasHigh2Building(int buildingID)
         {

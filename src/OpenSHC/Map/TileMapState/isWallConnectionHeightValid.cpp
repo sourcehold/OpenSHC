@@ -9,6 +9,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8BC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8840
     BOOLEnum TileMapState::isWallConnectionHeightValid(int tile, int y, int direction)
     {

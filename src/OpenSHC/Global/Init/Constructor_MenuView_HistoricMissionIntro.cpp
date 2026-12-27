@@ -13,8 +13,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_HistoricMissionInt
     &OpenSHC::UI::MenuViews::Campaign::MenuView_General_DoInitial_BlackBorderAndGfx,
     &OpenSHC::UI::MenuViews::HistoricMissionIntro::MenuView_HistoricMissionIntro_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059ACE0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A8B0
 // OpenSHC::`dynamic initializer for 'MenuView_HistoricMissionIntro''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D3D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CFA0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_HistoricMissionIntro''

@@ -14,6 +14,7 @@ namespace UI {
 
             using OpenSHC::Game::GameMode2;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00434470
             // FUNCTION: STRONGHOLDCRUSADER 0x00434230
             void MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton(int param_1)
             {

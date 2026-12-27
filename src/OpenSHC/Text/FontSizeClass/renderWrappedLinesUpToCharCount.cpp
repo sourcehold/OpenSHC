@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004735D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004733A0
     void FontSizeClass::renderWrappedLinesUpToCharCount(
         int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, BGR24 color)

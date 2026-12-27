@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004745C0
     // FUNCTION: STRONGHOLDCRUSADER 0x00474390
     void TextManager::renderNumberWithShadow(int number, int xPosition, int yPosition, TextAlignment alignment,
         uint foregroundColor, uint backgroundColor, int fontSize, BOOLEnum keepOffsetX, int blendStrength)

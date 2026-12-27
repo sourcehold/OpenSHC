@@ -17,6 +17,7 @@ namespace UI {
 
         using OpenSHC::Map::Buildings::BuildingType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465AA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00465820
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations(int rations)
         {

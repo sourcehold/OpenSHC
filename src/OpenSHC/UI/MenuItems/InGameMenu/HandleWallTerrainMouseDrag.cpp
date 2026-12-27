@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00437F00
         // FUNCTION: STRONGHOLDCRUSADER 0x00437CC0
         void InGameMenu::HandleWallTerrainMouseDrag()
         {

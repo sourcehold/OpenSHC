@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_GreatestLord(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_GreatestLord);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B300
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AED0
 // OpenSHC::`dynamic initializer for 'Menu_GreatestLord''

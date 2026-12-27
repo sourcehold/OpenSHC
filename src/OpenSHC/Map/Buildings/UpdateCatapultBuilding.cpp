@@ -32,6 +32,7 @@ namespace Map {
     using OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND;
     using OpenSHC::Game::Player::Enums::BEIE_KEEP;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041F3C0
     // FUNCTION: STRONGHOLDCRUSADER 0x0041F3B0
     void Buildings::UpdateCatapultBuilding()
     {

@@ -17,6 +17,7 @@ namespace Map {
         // compared signed (jge 0x1F4 at 0x524DCF); UnitLayer is read signed (movsx, 0x524DD5). The tribe size is
         // re-read every iteration (0x524D80). All failure exits share the return block at 0x524CD7 except the
         // occupied-tileUnk exit (0x524E00).
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005250B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00524CA0
         BOOLEnum TribesState::isTribePathToDestinationClear(int tribeID, uint fromX, uint fromY, uint destX, uint destY)
         {

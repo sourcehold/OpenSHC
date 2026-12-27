@@ -16,6 +16,7 @@ namespace Map {
     using OpenSHC::Map::Enums::CD_EAST;
     using OpenSHC::Map::Enums::CD_NORTH;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A4FB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004A4E40
     void __cdecl Navigation::UpdateClimbDataGatehouseLarge()
     {

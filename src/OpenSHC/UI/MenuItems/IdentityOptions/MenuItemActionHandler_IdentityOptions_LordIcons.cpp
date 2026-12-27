@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00491E40
         // FUNCTION: STRONGHOLDCRUSADER 0x00491CE0
         void IdentityOptions::MenuItemActionHandler_IdentityOptions_LordIcons(int button)
         {

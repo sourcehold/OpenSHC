@@ -7,6 +7,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_PLAIN1_AND_FARM;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FB0A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAD20
     void TileMapState::unmarkBuildingFootprintFlag(int x, int y, int buildingSize)
     {

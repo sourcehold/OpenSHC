@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004554C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00455290
         void TextureRenderCore::transformTilesetToRGB565(int imageIndex)
         {

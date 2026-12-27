@@ -15,6 +15,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00457D00
     // FUNCTION: STRONGHOLDCRUSADER 0x00457AD0
     void GameStateStructures::swapOwnership(int playerID_1, int playerID_2)
     {

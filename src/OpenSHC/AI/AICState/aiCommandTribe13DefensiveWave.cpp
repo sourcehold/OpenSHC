@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CF4C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CF270
     void AICState::aiCommandTribe13DefensiveWave(int playerID)
     {

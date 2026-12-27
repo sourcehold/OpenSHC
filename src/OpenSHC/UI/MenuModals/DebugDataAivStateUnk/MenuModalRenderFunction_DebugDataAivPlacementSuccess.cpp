@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF630
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF4C0
         void DebugDataAivStateUnk::MenuModalRenderFunction_DebugDataAivPlacementSuccess(
             int x, int y, int width, int height)

@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00438DA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00438B60
         void InGameMenu::MenuItemActionHandler_InGameMenu_RightDragCameraGestures(int unused)
         {

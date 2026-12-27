@@ -13,6 +13,7 @@ namespace OpenSHC {
 
 using WindowsHelper::Enums::BOOLEnum;
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E330
 // FUNCTION: STRONGHOLDCRUSADER 0x0047E160
 BOOLEnum __stdcall Synchrony::EnumModemAddressCallback(GUID* guidDataType, DWORD dataSize, char* data, void* context)
 {

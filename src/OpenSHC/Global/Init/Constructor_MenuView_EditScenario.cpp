@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_EditScenario(OpenS
     &OpenSHC::UI::MenuViews::EditScenario::MenuView_General_DoInitial_OnlySetMenuXY,
     &OpenSHC::UI::MenuViews::EditScenario::MenuView_EditScenario_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AB00
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A6D0
 // OpenSHC::`dynamic initializer for 'MenuView_EditScenario''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D330
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF00
 // OpenSHC::`dynamic atexit destructor for 'MenuView_EditScenario''

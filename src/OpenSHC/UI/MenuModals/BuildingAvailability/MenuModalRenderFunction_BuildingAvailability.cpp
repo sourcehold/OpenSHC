@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ABD10
         // FUNCTION: STRONGHOLDCRUSADER 0x004ABBA0
         void BuildingAvailability::MenuModalRenderFunction_BuildingAvailability(int x, int y, int width, int height)
         {

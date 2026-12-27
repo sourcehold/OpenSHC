@@ -27,6 +27,7 @@ namespace UI {
     namespace MenuViews {
         namespace MapEditorProperties {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042E000
             // FUNCTION: STRONGHOLDCRUSADER 0x0042DFD0
             void MenuView_MapEditorProperties_Prepare()
             {

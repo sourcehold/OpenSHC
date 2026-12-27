@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_InGameHelpText(
     OpenSHC::UI::Enums::MMT_IN_GAME_HELP_TEXT, -1, -1, 768, 432, 32, OpenSHC::COL_BLACK.shortValue,
     &OpenSHC::UI::MenuModals::TextEditor::MenuModalRenderFunction_TextEditor, &OpenSHC::Menu_InGameHelpText);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BB90
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B760
 // OpenSHC::`dynamic initializer for 'MenuModal_InGameHelpText''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D5F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1C0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_InGameHelpText''

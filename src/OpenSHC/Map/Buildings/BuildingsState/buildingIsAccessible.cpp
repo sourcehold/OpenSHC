@@ -18,6 +18,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00421A50
         // FUNCTION: STRONGHOLDCRUSADER 0x00421A40
         int BuildingsState::buildingIsAccessible(int buildingID, int amountUnk)
         {

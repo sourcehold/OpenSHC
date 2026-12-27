@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459E10
     // FUNCTION: STRONGHOLDCRUSADER 0x00459BE0
     void GameStateStructures::fillWith0xFF()
     {

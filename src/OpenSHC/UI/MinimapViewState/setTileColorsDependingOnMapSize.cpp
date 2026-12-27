@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B67F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004B6680
     void MinimapViewState::setTileColorsDependingOnMapSize(int x, uint y)
     {

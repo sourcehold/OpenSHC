@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465770
         // FUNCTION: STRONGHOLDCRUSADER 0x00465560
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_TaxSlider(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

@@ -25,6 +25,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BA580
         // FUNCTION: STRONGHOLDCRUSADER 0x004BA3C0
         void EditScenario::MenuItemRenderFunction_General_EventSlider(
             int slider, int thumbYPos, int value, int thumbHeight, BOOL isDragged)

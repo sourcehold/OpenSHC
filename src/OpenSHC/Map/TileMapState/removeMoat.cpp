@@ -12,6 +12,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_MOAT;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00511770
     // FUNCTION: STRONGHOLDCRUSADER 0x005113F0
     BOOLEnum TileMapState::removeMoat(uint moatID, int unused)
     {

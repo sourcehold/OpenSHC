@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB470
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB220
     BOOLEnum AICState::aiShouldBuildFarm(int playerID)
     {

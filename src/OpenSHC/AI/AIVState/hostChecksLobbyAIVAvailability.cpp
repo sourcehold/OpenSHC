@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ECF50
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECBC0
     void AIVState::hostChecksLobbyAIVAvailability()
     {

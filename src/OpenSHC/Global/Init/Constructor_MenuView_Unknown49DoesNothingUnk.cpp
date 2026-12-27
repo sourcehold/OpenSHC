@@ -9,8 +9,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown49DoesNothi
     OpenSHC::UI::Enums::MVT_RESTARTING_MAP, &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing,
     &OpenSHC::Global::DoNothing);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A7D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A3A0
 // OpenSHC::`dynamic initializer for 'MenuView_Unknown49DoesNothingUnk''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D220
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDF0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown49DoesNothingUnk''

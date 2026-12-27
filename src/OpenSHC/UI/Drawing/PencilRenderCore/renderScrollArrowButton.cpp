@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004694C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00469290
         void PencilRenderCore::renderScrollArrowButton(int isDownButtonUnk, int blendStrengthUnk)
         {

@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_SkirmishPlayOpti
     &OpenSHC::UI::MenuModals::SkirmishPlayOptions::MenuModalRenderFunction_SkirmishPlayOptions,
     &OpenSHC::Menu_SkirmishPlayOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C290
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BE60
 // OpenSHC::`dynamic initializer for 'MenuModal_SkirmishPlayOptions''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D7B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D380
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_SkirmishPlayOptions''

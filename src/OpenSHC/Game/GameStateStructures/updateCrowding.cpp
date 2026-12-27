@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459090
     // FUNCTION: STRONGHOLDCRUSADER 0x00458E60
     void GameStateStructures::updateCrowding()
     {

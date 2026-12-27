@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042F310
         // FUNCTION: STRONGHOLDCRUSADER 0x0042F2B0
         void NewMapMaptype::MenuItemActionHandler_NewMapMaptype_Buttons(int button)
         {

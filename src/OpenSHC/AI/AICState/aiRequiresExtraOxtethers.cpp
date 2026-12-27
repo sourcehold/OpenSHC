@@ -13,6 +13,7 @@ namespace AI {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB5F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB3A0
     BOOLEnum AICState::aiRequiresExtraOxtethers(int playerID)
     {

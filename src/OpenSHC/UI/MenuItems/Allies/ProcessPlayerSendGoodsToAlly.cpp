@@ -22,6 +22,7 @@ namespace UI {
 
         using namespace OpenSHC::Game::Resources;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ADF40
         // FUNCTION: STRONGHOLDCRUSADER 0x004ADDD0
         void Allies::ProcessPlayerSendGoodsToAlly(
             int receiverPlayerID, ResourceType requestedResource, int amount, int senderPlayerID)

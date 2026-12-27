@@ -16,6 +16,7 @@ namespace UI {
         using OpenSHC::Text::TextAlignment;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AFBC0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AFA50
         void RenderAIAttackRecomputeTimeDisplayElement(int posX, int posY, DWORD elementState)
         {

@@ -13,6 +13,7 @@ namespace UI {
             PATTERN_DARK_GREY = (7 << 11) | (14 << 5) | 7
         };
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004691A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00468F70
         void PencilRenderCore::drawPixelPattern4x4(int drawX, int drawY)
         {

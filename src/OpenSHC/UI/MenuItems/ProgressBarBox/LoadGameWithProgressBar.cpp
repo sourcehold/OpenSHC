@@ -12,6 +12,7 @@ namespace UI {
 
         using OpenSHC::UI::Enums::MenuModalType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004959A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00495840
         void ProgressBarBox::LoadGameWithProgressBar()
         {

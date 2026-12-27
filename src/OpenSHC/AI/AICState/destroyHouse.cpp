@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CBA60
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB810
     BOOLEnum AICState::destroyHouse(int playerID)
     {

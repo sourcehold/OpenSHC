@@ -20,6 +20,7 @@ namespace Rendering {
         using OpenSHC::Audio::MSS::enums::SHC_SoundStream;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00408FD0
         // FUNCTION: STRONGHOLDCRUSADER 0x00408FC0
         void BinkControlClass::copyBinkToVideoBuffer(dword param_1)
         {

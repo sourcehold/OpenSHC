@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004038C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004038B0
     void Entities::VersionUpgradeSetFlagEntityColor()
     {

@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467DF0
     // FUNCTION: STRONGHOLDCRUSADER 0x00467BC0
     HRESULT __stdcall Drawing::EnumDisplayModesCallback(DDSURFACEDESC* displayDesc, LPVOID userParam)
     {

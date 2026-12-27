@@ -16,6 +16,7 @@ namespace AI {
     using OpenSHC::AI::AITypeInt;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CEFE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CED90
     BOOLEnum AICState::percentageNonMovingTribesGTEAICSpecified(int playerID)
     {

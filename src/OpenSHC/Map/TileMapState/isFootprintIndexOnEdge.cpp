@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F9CB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9930
     BOOLEnum TileMapState::isFootprintIndexOnEdge(int counter, int size)
     {

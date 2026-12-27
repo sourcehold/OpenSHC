@@ -11,6 +11,7 @@ namespace Synchrony {
 
     using Game::GameMode;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00487F40
     // FUNCTION: STRONGHOLDCRUSADER 0x00487E30
     void GameSynchronyState::sendMatchTimeSyncPacket(undefined4 syncPacketType2)
     {

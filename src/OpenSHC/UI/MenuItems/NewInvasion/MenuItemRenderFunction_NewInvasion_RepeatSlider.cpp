@@ -23,6 +23,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B96F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004B9530
         void NewInvasion::MenuItemRenderFunction_NewInvasion_RepeatSlider(
             int unused, int thumbXPos, int sliderValue, int thumbWidth, BOOLEnum isDragged)

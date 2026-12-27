@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E570
         // FUNCTION: STRONGHOLDCRUSADER 0x0047E3A0
         void WaitingForHost::MenuModalRenderFunction_WaitingForHost(int x, int y, int width, int height)
         {

@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace AI {
 
     // breadth first search for a grid cell whose eight neighbours are all free
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EF1A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004EEE10
     void AIVState::findAppropriateGridLocationForBuilding(uint gridX, uint gridY)
     {

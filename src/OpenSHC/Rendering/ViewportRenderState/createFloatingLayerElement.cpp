@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E6730
     // FUNCTION: STRONGHOLDCRUSADER 0x004E63A0
     void ViewportRenderState::createFloatingLayerElement(
         GmID gmID, int imageID, int imageX, int imageY, int tile, int variation)

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00486760
     // FUNCTION: STRONGHOLDCRUSADER 0x00486530
     void Commands::ActiveTacticalPowers()
     {

@@ -12,6 +12,7 @@ namespace Synchrony {
 
     using Game::GameMode;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047EAC0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E8F0
     int GameSynchronyState::checkPlayerSetValid()
     {

@@ -21,6 +21,7 @@ namespace Map {
 
     // Active only while the worker is in unit state 2 (cmp word, 2 at 0x415AD8). The frame table is signed and only a
     // negative entry wraps (cmp byte, 0; jge at 0x415B26); updateBuildingGraphicsLayer gets the cached id (push edi).
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00415A90
     // FUNCTION: STRONGHOLDCRUSADER 0x00415A80
     void Buildings::UpdateApothecary()
     {

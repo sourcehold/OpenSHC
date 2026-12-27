@@ -7,6 +7,7 @@ namespace AI {
 
     using AIC::AITC_PLAYER;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C6FB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6D60
     void AICState::setAICParametersRat(int aicIndex)
     {

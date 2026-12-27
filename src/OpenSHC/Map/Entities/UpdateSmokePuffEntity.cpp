@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402490
     // FUNCTION: STRONGHOLDCRUSADER 0x004024F0
     void Entities::UpdateSmokePuffEntity()
     {

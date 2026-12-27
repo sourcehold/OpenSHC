@@ -4,6 +4,7 @@
 
 namespace OpenSHC {
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045D270
 // FUNCTION: STRONGHOLDCRUSADER 0x0045D060
 void Global::PrintToDestination(wchar_t* destination, wchar_t const* format, ...)
 {

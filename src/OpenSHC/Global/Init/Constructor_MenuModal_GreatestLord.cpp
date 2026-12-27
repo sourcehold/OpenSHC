@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_GreatestLord(Ope
     -1, 600, 408, 512, OpenSHC::COL_BLACK.shortValue,
     &OpenSHC::UI::MenuModals::GreatestLord::MenuModalRenderFunction_GreatestLord, &OpenSHC::Menu_GreatestLord);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C670
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C240
 // OpenSHC::`dynamic initializer for 'MenuModal_GreatestLord''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D8A0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D470
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_GreatestLord''

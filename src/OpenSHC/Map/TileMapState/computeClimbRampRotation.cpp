@@ -5,6 +5,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FCB90
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC810
     int TileMapState::computeClimbRampRotation(int tile, uint x, uint y)
     {

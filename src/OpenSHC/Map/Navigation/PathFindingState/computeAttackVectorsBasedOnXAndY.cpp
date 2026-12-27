@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A6B60
         // FUNCTION: STRONGHOLDCRUSADER 0x004A69F0
         void PathFindingState::computeAttackVectorsBasedOnXAndY(int playerID)
         {

@@ -13,6 +13,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00511840
     // FUNCTION: STRONGHOLDCRUSADER 0x005114C0
     void TileMapState::updatePitchDitches()
     {

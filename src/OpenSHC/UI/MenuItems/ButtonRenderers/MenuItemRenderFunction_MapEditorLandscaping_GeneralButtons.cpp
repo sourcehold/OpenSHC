@@ -22,6 +22,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00464A70
         // FUNCTION: STRONGHOLDCRUSADER 0x00464860
         void ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons(int mapper)
         {

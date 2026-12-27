@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataCurrent
     &OpenSHC::UI::MenuModals::DebugDataCurrentPlayerData::MenuModalRenderFunction_DebugDataCurrentPlayerData,
     &OpenSHC::Menu_DebugModals);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B5D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B1A0
 // OpenSHC::`dynamic initializer for 'MenuModal_DebugDataCurrentPlayerData''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D480
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D050
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DebugDataCurrentPlayerData''

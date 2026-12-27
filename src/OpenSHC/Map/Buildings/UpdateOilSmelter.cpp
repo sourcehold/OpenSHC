@@ -21,6 +21,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00415F30
     // FUNCTION: STRONGHOLDCRUSADER 0x00415E80
     void Buildings::UpdateOilSmelter()
     {

@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace NetworkOptions {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00492BC0
             // FUNCTION: STRONGHOLDCRUSADER 0x00492A60
             void MenuModalRenderFunction_NetworkOptions(int x, int y, int width, int height)
             {

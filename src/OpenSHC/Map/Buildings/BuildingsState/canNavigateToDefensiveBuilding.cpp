@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040AC90
         // FUNCTION: STRONGHOLDCRUSADER 0x0040AC80
         int BuildingsState::canNavigateToDefensiveBuilding(
             int playerID, int buildingXPosition, int buildingYPosition, int buildingID)

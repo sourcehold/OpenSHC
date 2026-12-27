@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00487B40
     // FUNCTION: STRONGHOLDCRUSADER 0x00487A30
     int GameSynchronyState::determineGameTicksToPerform(int currentPlayerSlotID)
     {

@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2400
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2070
     void LandscapeState::removeTree(int treeID)
     {

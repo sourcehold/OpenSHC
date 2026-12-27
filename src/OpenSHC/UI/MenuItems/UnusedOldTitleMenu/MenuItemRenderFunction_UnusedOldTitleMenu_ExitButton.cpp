@@ -20,6 +20,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042DE50
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DE20
         void UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton(int unused)
         {

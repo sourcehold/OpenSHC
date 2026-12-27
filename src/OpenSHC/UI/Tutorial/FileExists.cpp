@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BC720
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC5B0
     BOOLEnum Tutorial::FileExists(char* param_1)
     {

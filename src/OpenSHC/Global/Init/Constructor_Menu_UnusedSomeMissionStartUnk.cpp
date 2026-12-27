@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_UnusedSomeMissionStartUnk(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedSomeMissionStartUnk);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AF10
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AAE0
 // OpenSHC::`dynamic initializer for 'Menu_UnusedSomeMissionStartUnk''

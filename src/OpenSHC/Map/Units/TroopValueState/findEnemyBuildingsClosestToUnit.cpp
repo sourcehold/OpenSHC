@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051A330
         // FUNCTION: STRONGHOLDCRUSADER 0x00519FB0
         int TroopValueState::findEnemyBuildingsClosestToUnit(int unitID)
         {

@@ -62,6 +62,7 @@ namespace Map {
             tests `isAnimalTribe`, and the tribe address then takes ebp from `tribeID` in that loop.
           - The locals are declared in the order of the original's stores at entry.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005267C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005263A0
         undefined4 TribesState::giveTribeMoveInstruction(
             int tribeID, uint x1, uint y1, int rallyBool, int storeAsRallyPoint, UnitMatchSpeedEnum speedMatching)

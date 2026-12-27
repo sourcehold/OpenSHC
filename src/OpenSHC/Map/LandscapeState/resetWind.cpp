@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3A90
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3700
     void LandscapeState::resetWind()
     {

@@ -14,6 +14,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_RIVER;
     using OpenSHC::Map::LogicHelpers::L_SEA;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FC6C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC340
     void TileMapState::collectCliffEdgeTilesForClimbData()
     {

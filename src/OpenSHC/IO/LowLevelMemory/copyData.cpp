@@ -7,6 +7,7 @@ namespace IO {
     //   content of these functions. The most likely thing is that these functions shared a file. It does therefore only
     //   work if the resolvers are active.
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471A50
     // FUNCTION: STRONGHOLDCRUSADER 0x00471830
     void LowLevelMemory::copyData(size_t size, void* src, void* destination)
     {

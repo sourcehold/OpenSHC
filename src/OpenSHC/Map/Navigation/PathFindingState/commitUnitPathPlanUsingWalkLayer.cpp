@@ -16,6 +16,7 @@ namespace Map {
 
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00499140
         // FUNCTION: STRONGHOLDCRUSADER 0x00498FD0
         uint PathFindingState::commitUnitPathPlanUsingWalkLayer(
             uint searchBudgetLevel, int allowReturnPhase, int skipEqualDistance)

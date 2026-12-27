@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535A00
         // FUNCTION: STRONGHOLDCRUSADER 0x005355E0
         BOOLEnum UnitsState::selectionHasMixedAssaultAndInfantry()
         {

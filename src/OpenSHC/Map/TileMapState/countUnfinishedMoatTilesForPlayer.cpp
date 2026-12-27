@@ -5,6 +5,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_MOAT;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500500
     // FUNCTION: STRONGHOLDCRUSADER 0x00500180
     int TileMapState::countUnfinishedMoatTilesForPlayer(int playerID)
     {

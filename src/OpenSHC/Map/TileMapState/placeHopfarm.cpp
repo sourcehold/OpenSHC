@@ -19,6 +19,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00515540
     // FUNCTION: STRONGHOLDCRUSADER 0x005151C0
     void TileMapState::placeHopfarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)

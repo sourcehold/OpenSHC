@@ -33,6 +33,7 @@ namespace Map {
         using Map::Units::Instructions::UnitMatchSpeedEnum;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051CB80
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C800
         void TroopValueState::commandUnitsToMoveToKeep()
         {

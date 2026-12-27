@@ -10,6 +10,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005070C0
     // FUNCTION: STRONGHOLDCRUSADER 0x00506D40
     void TileMapState::placeSiegetowerPlaced(int playerID, uint x, uint y, BuildingTypeShort buildingType,
         uint buildingSize, int variation, int averageHeight)

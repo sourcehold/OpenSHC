@@ -15,6 +15,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00489D90
     // FUNCTION: STRONGHOLDCRUSADER 0x00489C80
     void Commands::CommandLoadMapHeader()
     {

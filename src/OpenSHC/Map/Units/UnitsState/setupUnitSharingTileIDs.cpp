@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052F860
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F440
         void UnitsState::setupUnitSharingTileIDs(int unitID, int unitCurrentTilePosition)
         {

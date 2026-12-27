@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00418ED0
         // FUNCTION: STRONGHOLDCRUSADER 0x00418EC0
         int BuildingsState::getRequiredEngineersCount(int buildingID)
         {

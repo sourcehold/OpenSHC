@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047F870
     // FUNCTION: STRONGHOLDCRUSADER 0x0047F6A0
     void GameSynchronyState::addChatMessageToDisplayList(int subjectPlayerID, int objectPlayerID)
     {

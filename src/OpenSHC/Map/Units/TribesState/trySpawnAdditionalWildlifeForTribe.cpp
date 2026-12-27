@@ -17,6 +17,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005264C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005260B0
         BOOLEnum TribesState::trySpawnAdditionalWildlifeForTribe(
             int tribeID, int spawnIntervalTicks, int maxUnitsOfType, int unitType)

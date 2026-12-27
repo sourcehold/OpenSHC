@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005244E0
         // FUNCTION: STRONGHOLDCRUSADER 0x005240D0
         int TribesState::getFirstUnitInTribeThatIsOnXTerrain(int selectionID)
         {

@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::IO::PackagedFileMagicNum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00526780
         // FUNCTION: STRONGHOLDCRUSADER 0x00526370
         void TribesState::upgradeMapTribesState(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)

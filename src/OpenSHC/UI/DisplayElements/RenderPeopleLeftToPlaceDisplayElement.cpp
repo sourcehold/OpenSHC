@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B0C30
         // FUNCTION: STRONGHOLDCRUSADER 0x004B0AC0
         void RenderPeopleLeftToPlaceDisplayElement(int posX, int posY, DWORD elementState)
         {

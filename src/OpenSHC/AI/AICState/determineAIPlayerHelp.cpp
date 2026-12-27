@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D3C00
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3850
     BOOLEnum AICState::determineAIPlayerHelp(int playerID, int requestedByPlayerID)
     {

@@ -59,6 +59,7 @@ namespace Map {
         using OpenSHC::UI::Enums::MenuViewType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00420D30
         // FUNCTION: STRONGHOLDCRUSADER 0x00420D20
         int BuildingsState::setupBuildingData(int playerID, uint x, uint y, int averageHeight,
             BuildingType buildingType, uint width, int playerID_dup, int variationIndex)

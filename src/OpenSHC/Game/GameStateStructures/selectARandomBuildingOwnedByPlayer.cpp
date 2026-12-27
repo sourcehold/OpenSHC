@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045B0E0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045AEB0
     int GameStateStructures::selectARandomBuildingOwnedByPlayer(int playerID)
     {

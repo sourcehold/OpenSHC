@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040BEF0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040BEE0
         void BuildingsState::extendResourceCountdownForPlayerBuildingsOfType(
             BuildingType buildingType, int someCountdown, int playerID)

@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_ChooseNetworkServiceProvider(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_ChooseNetworkServiceProvider);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B160
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD30
 // OpenSHC::`dynamic initializer for 'Menu_ChooseNetworkServiceProvider''

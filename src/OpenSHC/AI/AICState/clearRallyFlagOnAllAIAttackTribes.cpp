@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CE9E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE790
     void AICState::clearRallyFlagOnAllAIAttackTribes(int playerID)
     {

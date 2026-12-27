@@ -12,6 +12,7 @@ namespace Map {
     using OpenSHC::Map::Units::Unit;
     using OpenSHC::Map::Units::UnitLogicState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053BA00
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B5E0
     void Units::UpgradeMapUnitsTo_155()
     {

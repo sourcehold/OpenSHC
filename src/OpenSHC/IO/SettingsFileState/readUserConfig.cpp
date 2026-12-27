@@ -24,6 +24,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00495B90
     // FUNCTION: STRONGHOLDCRUSADER 0x00495A30
     void SettingsFileState::readUserConfig()
     {

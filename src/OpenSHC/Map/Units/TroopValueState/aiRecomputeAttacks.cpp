@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00520630
         // FUNCTION: STRONGHOLDCRUSADER 0x005202B0
         void TroopValueState::aiRecomputeAttacks(int retryCount, int attackID)
         {

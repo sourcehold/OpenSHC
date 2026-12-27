@@ -8,6 +8,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00533D80
         // FUNCTION: STRONGHOLDCRUSADER 0x00533960
         BOOLEnum UnitsState::isAtSecondaryDestination(int unitID)
         {

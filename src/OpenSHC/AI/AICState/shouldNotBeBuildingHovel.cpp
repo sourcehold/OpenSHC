@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB800
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB5B0
     BOOLEnum AICState::shouldNotBeBuildingHovel(int playerID, Map::MappersEnum mapper)
     {

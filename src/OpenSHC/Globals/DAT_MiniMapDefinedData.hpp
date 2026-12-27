@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/MiniMap/MiniMapDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B394F4
 // GLOBAL: STRONGHOLDCRUSADER 0x00B39364
 // OpenSHC::DAT_MiniMapDefinedData
 

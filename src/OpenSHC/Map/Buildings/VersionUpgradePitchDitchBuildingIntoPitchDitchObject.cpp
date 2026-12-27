@@ -19,6 +19,7 @@ namespace Map {
     using OpenSHC::Map::Buildings::Building;
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A530
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A520
     void Buildings::VersionUpgradePitchDitchBuildingIntoPitchDitchObject()
     {

@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053B9C0
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B5A0
     void Units::UpgradeMapUnitsTo_154()
     {

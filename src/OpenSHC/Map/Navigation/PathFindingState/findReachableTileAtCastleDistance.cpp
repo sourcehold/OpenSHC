@@ -24,6 +24,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A0090
         // FUNCTION: STRONGHOLDCRUSADER 0x0049FF20
         int PathFindingState::findReachableTileAtCastleDistance(
             uint x, uint y, int playerID, uint distanceUnk, int usePenalty)

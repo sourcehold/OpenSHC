@@ -26,6 +26,7 @@ namespace UI {
     namespace MenuItems {
         namespace CustomScenarios {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00426110
             // FUNCTION: STRONGHOLDCRUSADER 0x00426060
             void MenuItemRenderFunction_CustomScenarios_Main(int button)
             {

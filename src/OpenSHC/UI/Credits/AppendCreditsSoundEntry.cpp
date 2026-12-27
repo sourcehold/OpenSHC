@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DAB30
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA7A0
         void AppendCreditsSoundEntry(SHC_SoundStreamInt soundStream, int x)
         {

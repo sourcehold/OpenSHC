@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045D400
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D200
     LPWSTR TextEditorState::parseHLPPart(FILE* filePointer)
     {

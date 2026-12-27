@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501490
     // FUNCTION: STRONGHOLDCRUSADER 0x00501110
     void HoveredState::createHoverStateElement(int x, int y, MappersEnum type, int size, int flag)
     {

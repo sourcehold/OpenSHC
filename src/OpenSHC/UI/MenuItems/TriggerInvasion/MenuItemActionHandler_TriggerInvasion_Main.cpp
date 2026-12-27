@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BBF00
         // FUNCTION: STRONGHOLDCRUSADER 0x004bbd90
         void __cdecl TriggerInvasion::MenuItemActionHandler_TriggerInvasion_Main(int param_1)
         {

@@ -14,6 +14,7 @@ namespace Map {
     using OpenSHC::Game::GameMode2;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501030
     // FUNCTION: STRONGHOLDCRUSADER 0x00500CB0
     void WallAndPitchState::startEntityDestructionConfirmation(int entityID)
     {

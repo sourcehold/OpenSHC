@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00497030
         // FUNCTION: STRONGHOLDCRUSADER 0x00496EC0
         int PathFindingState::findClosestTileToStartingTile(int param_1)
         {

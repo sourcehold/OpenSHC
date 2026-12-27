@@ -32,6 +32,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_DECORATION_ENTITY;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500290
     // FUNCTION: STRONGHOLDCRUSADER 0x004FFF10
     uint TileMapState::getHeightAtTileIncludingOwnersBuildings(int tile, int playerID)
     {

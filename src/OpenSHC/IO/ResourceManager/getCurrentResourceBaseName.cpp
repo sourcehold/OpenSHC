@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471F50
     // FUNCTION: STRONGHOLDCRUSADER 0x00471D30
     char* ResourceManager::getCurrentResourceBaseName()
     {

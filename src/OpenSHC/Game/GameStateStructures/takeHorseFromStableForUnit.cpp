@@ -14,6 +14,7 @@ namespace Game {
 
     // NOTE: returns stable where the horse was taken from?
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459B60
     // FUNCTION: STRONGHOLDCRUSADER 0x00459930
     int GameStateStructures::takeHorseFromStableForUnit(int playerID, int unitID)
     {

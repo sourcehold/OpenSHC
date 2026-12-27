@@ -11,6 +11,7 @@ namespace Map {
     using OpenSHC::Map::Buildings::Building;
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A600
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A5F0
     void Buildings::VersionUpgradeClearBuildingCapturingPlayer()
     {

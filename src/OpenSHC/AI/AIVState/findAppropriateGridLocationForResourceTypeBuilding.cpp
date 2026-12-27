@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace AI {
 
     // breadth first search from the campground for a grid cell with enough of the given resource
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EE7C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004EE430
     void AIVState::findAppropriateGridLocationForResourceTypeBuilding(
         int playerID, AIGridComputationResourceType resourceType)

@@ -11,5 +11,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::UnknownDisplayElement
     (OpenSHC::UI::DisplayElementRenderFunc*)&OpenSHC::Global::DoNothing,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)5);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C830
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C400
 // OpenSHC::`dynamic initializer for 'UnknownDisplayElement18''

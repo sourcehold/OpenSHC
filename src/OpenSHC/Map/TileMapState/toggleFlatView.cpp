@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F7440
     // FUNCTION: STRONGHOLDCRUSADER 0x004F70B0
     void TileMapState::toggleFlatView(BOOLEnum flatView)
     {

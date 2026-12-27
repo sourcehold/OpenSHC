@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C1A0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BE20
         int TroopValue::FindFirstOpponentWithKeep()
         {

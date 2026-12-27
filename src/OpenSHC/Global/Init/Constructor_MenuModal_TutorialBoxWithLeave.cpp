@@ -13,8 +13,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_TutorialBoxWithL
     &OpenSHC::UI::MenuModals::TutorialBox::MenuModalRenderFunction_TutorialBox_Thunk,
     &OpenSHC::Menu_TutorialBoxWithLeave);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C110
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BCE0
 // OpenSHC::`dynamic initializer for 'MenuModal_TutorialBoxWithLeave''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D750
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D320
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_TutorialBoxWithLeave''

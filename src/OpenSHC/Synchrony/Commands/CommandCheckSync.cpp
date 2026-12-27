@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Synchrony {
     namespace Commands {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00480CE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00480B10
         void __cdecl CommandCheckSync()
         {

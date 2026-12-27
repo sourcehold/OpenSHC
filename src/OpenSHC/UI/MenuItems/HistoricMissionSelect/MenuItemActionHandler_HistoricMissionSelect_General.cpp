@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00426BA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00426B80
         void HistoricMissionSelect::MenuItemActionHandler_HistoricMissionSelect_General(int button)
         {

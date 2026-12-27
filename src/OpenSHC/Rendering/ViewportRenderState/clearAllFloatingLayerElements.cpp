@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E66D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004E6340
     void ViewportRenderState::clearAllFloatingLayerElements()
     {

@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004717C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004715A0
     void UserTextHandler::handleBackspace()
     {

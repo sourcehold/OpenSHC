@@ -59,6 +59,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00495210
         // FUNCTION: STRONGHOLDCRUSADER 0x004950B0
         void ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(int button)
         {

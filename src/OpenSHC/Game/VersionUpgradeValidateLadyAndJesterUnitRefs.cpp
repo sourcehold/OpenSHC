@@ -7,6 +7,7 @@
 
 namespace OpenSHC {
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045AEF0
 // FUNCTION: STRONGHOLDCRUSADER 0x0045ACC0
 void Game::VersionUpgradeValidateLadyAndJesterUnitRefs()
 {

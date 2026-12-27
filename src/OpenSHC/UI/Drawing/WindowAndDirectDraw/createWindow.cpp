@@ -9,6 +9,7 @@ namespace UI {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467CC0
         // FUNCTION: STRONGHOLDCRUSADER 0x00467A90
         BOOLEnum WindowAndDirectDraw::createWindow(LPCSTR windowName, uint iconResource)
         {

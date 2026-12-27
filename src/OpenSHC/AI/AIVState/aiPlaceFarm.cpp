@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EFDF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004EFA60
     BOOLEnum AIVState::aiPlaceFarm(int playerID, MappersEnum buildingType)
     {

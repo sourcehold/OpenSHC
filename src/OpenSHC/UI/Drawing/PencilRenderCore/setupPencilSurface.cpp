@@ -10,6 +10,7 @@ namespace UI {
 
         using OpenSHC::Rendering::Enums::RenderTarget;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468E80
         // FUNCTION: STRONGHOLDCRUSADER 0x00468C50
         void PencilRenderCore::setupPencilSurface()
         {

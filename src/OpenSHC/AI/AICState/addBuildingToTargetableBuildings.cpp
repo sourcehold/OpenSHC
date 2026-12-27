@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CDCA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CDA50
     void AICState::addBuildingToTargetableBuildings(int buildingID)
     {

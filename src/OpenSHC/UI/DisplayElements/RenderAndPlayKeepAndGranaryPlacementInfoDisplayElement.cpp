@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B1DA0
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1C30
         void RenderAndPlayKeepAndGranaryPlacementInfoDisplayElement(int posX, int posY, DWORD whichBuildingIsMissing)
         {

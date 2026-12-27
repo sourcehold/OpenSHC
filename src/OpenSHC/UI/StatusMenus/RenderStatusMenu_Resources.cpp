@@ -19,6 +19,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043FF70
     // FUNCTION: STRONGHOLDCRUSADER 0x0043FD30
     void StatusMenus::RenderStatusMenu_Resources()
     {

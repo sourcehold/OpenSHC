@@ -17,6 +17,7 @@ namespace UI {
             using OpenSHC::UI::Enums::MenuModalType;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DA0F0
             // FUNCTION: STRONGHOLDCRUSADER 0x004D9D60
             void MenuItemActionHandler_DeleteGameRecord_Main(int action)
             {

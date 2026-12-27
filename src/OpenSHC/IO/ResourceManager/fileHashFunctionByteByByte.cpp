@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004723A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00472180
     int ResourceManager::fileHashFunctionByteByByte()
     {

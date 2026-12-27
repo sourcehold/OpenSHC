@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedCreateSiege(
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::UnusedCreateSiege::MenuView_UnusedCreateSiege_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A9B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A580
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedCreateSiege''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D2C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE90
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedCreateSiege''

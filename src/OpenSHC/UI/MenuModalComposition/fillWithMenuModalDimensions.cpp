@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AA550
     // FUNCTION: STRONGHOLDCRUSADER 0x004AA3E0
     void MenuModalComposition::fillWithMenuModalDimensions(int* xPtr, int* yPtr, int* widthPtr, int* heightPtr)
     {

@@ -7,6 +7,7 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3370
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2FE0
     BOOLEnum LandscapeState::isTreeAdult(int treeID, int treeUID)
     {

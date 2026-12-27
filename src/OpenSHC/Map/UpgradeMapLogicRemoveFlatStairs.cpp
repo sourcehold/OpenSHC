@@ -7,6 +7,7 @@
 
 namespace OpenSHC {
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005016D0
 // FUNCTION: STRONGHOLDCRUSADER 0x00501350
 void Map::UpgradeMapLogicRemoveFlatStairs()
 {

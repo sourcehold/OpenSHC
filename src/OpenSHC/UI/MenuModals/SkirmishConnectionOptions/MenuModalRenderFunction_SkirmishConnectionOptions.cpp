@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace SkirmishConnectionOptions {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ABFC0
             // FUNCTION: STRONGHOLDCRUSADER 0x004ABE50
             void MenuModalRenderFunction_SkirmishConnectionOptions(int x, int y, int width, int height)
             {

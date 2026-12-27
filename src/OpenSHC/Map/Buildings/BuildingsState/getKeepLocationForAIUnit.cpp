@@ -22,6 +22,7 @@ namespace Map {
         using OpenSHC::Game::GameMode;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040D9D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040D9C0
         BOOLEnum BuildingsState::getKeepLocationForAIUnit(int playerID, int group, int unitID)
         {

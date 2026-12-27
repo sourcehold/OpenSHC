@@ -10,6 +10,7 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4338
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF42A0
 // OpenSHC::BOOL_RelatedToInitialGranaryAndKeepPlacement
 

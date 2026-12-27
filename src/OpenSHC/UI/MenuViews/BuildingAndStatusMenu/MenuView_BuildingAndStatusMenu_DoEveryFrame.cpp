@@ -37,6 +37,7 @@ namespace UI {
     namespace MenuViews {
         namespace BuildingAndStatusMenu {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00449710
             // FUNCTION: STRONGHOLDCRUSADER 0x004494E0
             void MenuView_BuildingAndStatusMenu_DoEveryFrame()
             {

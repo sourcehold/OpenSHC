@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00455530
         // FUNCTION: STRONGHOLDCRUSADER 0x00455300
         void TextureRenderCore::renderGM(eGM gmID, int imageID, int drawX, int drawY)
         {

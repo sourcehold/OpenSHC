@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EE090
     // FUNCTION: STRONGHOLDCRUSADER 0x004EDD00
     int AIVState::computeLargestSeparateArea()
     {

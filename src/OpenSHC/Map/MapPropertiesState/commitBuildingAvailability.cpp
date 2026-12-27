@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BB030
     // FUNCTION: STRONGHOLDCRUSADER 0x004BAEC0
     void MapPropertiesState::commitBuildingAvailability()
     {

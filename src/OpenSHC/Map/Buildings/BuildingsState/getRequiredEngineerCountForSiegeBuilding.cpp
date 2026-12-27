@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00410210
         // FUNCTION: STRONGHOLDCRUSADER 0x00410200
         undefined4 BuildingsState::getRequiredEngineerCountForSiegeBuilding(int buildingID)
         {

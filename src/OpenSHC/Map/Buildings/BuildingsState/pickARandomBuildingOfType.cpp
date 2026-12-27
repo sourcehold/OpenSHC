@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040AF00
         // FUNCTION: STRONGHOLDCRUSADER 0x0040AEF0
         int BuildingsState::pickARandomBuildingOfType(int playerID, BuildingType buildingType)
         {

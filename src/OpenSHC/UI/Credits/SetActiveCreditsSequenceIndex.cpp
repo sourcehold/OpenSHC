@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D9600
         // FUNCTION: STRONGHOLDCRUSADER 0x004D9270
         void __cdecl SetActiveCreditsSequenceIndex(undefined4 sequenceIndex)
         {

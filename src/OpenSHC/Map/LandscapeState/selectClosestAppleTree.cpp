@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F39A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3610
     int LandscapeState::selectClosestAppleTree(int xPosition, int yPosition, int param_3)
     {

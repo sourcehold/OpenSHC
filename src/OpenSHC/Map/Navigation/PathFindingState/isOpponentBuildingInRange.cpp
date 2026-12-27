@@ -19,6 +19,7 @@ namespace Map {
         // Flood fill over the four straight neighbours from (x, y), up to range steps and around borders: TRUE when
         // an ownable enemy building or an enemy wall is reached, or else (with keepRange other than -1) when the tile
         // is within keepRange of an enemy keep.
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A9370
         // FUNCTION: STRONGHOLDCRUSADER 0x004A9200
         BOOLEnum PathFindingState::isOpponentBuildingInRange(
             int playerID, int x, int y, int range, int param_5, int param_6, int keepRange)

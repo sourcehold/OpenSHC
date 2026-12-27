@@ -14,6 +14,7 @@ namespace Game {
       table — likely called when the player deletes a saved skirmish   result from the UI.      decompilerscript:
       committed: 2025-01-30 21:57:43.216000
      */
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D5700
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5370
     void Skirmish::SkirmishLeaderboard_DeleteEntry(int index)
     {

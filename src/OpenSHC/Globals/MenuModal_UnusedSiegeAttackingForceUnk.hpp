@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4E40
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4DA8
 // OpenSHC::MenuModal_UnusedSiegeAttackingForceUnk
 

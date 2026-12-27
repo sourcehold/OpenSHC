@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040ADC0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040ADB0
         int BuildingsState::findNextReachableDefensiveBuildingForPlayer(
             int playerID, int buildingXPosition, int buildingYPosition, int buildingID)

@@ -13,6 +13,7 @@ namespace Audio {
         // naked: the original's object was built by Visual C++ 6, which fills a function up to 16 bytes with nops; the
         // runtime's code follows right behind them
         // clang-format off
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0057E590
         // FUNCTION: STRONGHOLDCRUSADER 0x0057E170
         __declspec(naked) void AIL_shutdown_proxy()
         {

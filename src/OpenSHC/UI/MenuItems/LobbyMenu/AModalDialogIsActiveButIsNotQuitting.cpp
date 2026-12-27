@@ -12,6 +12,7 @@ namespace UI {
         using OpenSHC::UI::Enums::MenuModalType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00427290
         // FUNCTION: STRONGHOLDCRUSADER 0x00427210
         BOOLEnum LobbyMenu::AModalDialogIsActiveButIsNotQuitting()
         {

@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_LobbyMenu(OpenSHC:
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::LobbyMenu::MenuView_LobbyMenu_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A710
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A2E0
 // OpenSHC::`dynamic initializer for 'MenuView_LobbyMenu''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D1E0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDB0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_LobbyMenu''

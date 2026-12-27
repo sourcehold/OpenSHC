@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045DC20
     // FUNCTION: STRONGHOLDCRUSADER 0x0045DA20
     int TextEditorState::getNextHelpColorEntryIndex(int param_1)
     {

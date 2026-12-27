@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004846D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004844A0
     void Commands::ClickRepairTower()
     {

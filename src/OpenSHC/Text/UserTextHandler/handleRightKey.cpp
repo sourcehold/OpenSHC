@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469AB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469880
     void UserTextHandler::handleRightKey()
     {

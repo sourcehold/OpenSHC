@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CAEC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CAC70
     void AICState::clearAIDataOfNonAIPlayers()
     {

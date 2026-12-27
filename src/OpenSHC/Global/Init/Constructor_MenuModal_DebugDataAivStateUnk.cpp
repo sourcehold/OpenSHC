@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataAivStat
     &OpenSHC::UI::MenuModals::DebugDataAivStateUnk::MenuModalRenderFunction_DebugDataAivPlacementSuccess,
     &OpenSHC::Menu_DebugModals);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C7B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C380
 // OpenSHC::`dynamic initializer for 'MenuModal_DebugDataAivStateUnk''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D8F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D4C0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DebugDataAivStateUnk''

@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401DC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00401E20
     void Entities::UpdateBallistaBoltEntity()
     {

@@ -16,6 +16,7 @@ namespace Map {
         /*
           called when pathfinding with walls
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A4AA0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4930
         int PathFindingState::setClimbBasedOnClosestClimbData(int unitID, int ladderWallGroup, int ladderArea)
         {

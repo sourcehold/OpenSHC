@@ -8,6 +8,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004632C0
         // FUNCTION: STRONGHOLDCRUSADER 0x004630B0
         int ButtonGmData::getPictureNumberInGm(BOOLEnum buttonIsInteracting)
         {

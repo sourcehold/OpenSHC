@@ -13,6 +13,7 @@ namespace UI {
 
             using OpenSHC::UI::Enums::MenuModalType;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042AC70
             // FUNCTION: STRONGHOLDCRUSADER 0x0042AC40
             void MenuItemRenderFunction_LobbyMenu_DisplayConditionalText(int textID)
             {

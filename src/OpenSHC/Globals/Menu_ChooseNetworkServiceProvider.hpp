@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/Menu.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B97990
 // GLOBAL: STRONGHOLDCRUSADER 0x00B977F0
 // OpenSHC::Menu_ChooseNetworkServiceProvider
 

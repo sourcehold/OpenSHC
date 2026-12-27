@@ -28,6 +28,7 @@ using OpenSHC::Rendering::Enums::RC_MAP_ROW;
 // One row of a map image: 15 dwords.
 enum { IMAGE_ROW = 60 };
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00453D30
 // FUNCTION: STRONGHOLDCRUSADER 0x00453B00
 void Rendering::BlitMapImageWithVerticalClip()
 {

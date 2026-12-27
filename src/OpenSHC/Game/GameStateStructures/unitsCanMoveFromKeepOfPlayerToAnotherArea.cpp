@@ -12,6 +12,7 @@ namespace Game {
 
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00457A30
     // FUNCTION: STRONGHOLDCRUSADER 0x00457800
     BOOLEnum GameStateStructures::unitsCanMoveFromKeepOfPlayerToAnotherArea(int playerID)
     {

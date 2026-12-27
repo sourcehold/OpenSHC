@@ -13,6 +13,7 @@ namespace Game {
 
     // NOTE: currentTick is a value in 0-199 used for load balancing
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004568A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00456670
     void GameStateStructures::updateDateAndTime(BOOLEnum startOfWeekAsCurrentTickIs0, int currentTick)
     {

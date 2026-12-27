@@ -14,6 +14,7 @@ namespace UI {
 
         // The copy loop is handwritten assembly in the original, transcribed here from the binary.
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00455130
         // FUNCTION: STRONGHOLDCRUSADER 0x00454F00
         void TextureRenderCore::moveOverlappingMenuPartsToMapSurface()
         {

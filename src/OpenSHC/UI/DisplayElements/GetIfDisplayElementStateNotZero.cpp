@@ -12,6 +12,7 @@ namespace UI {
         using OpenSHC::UI::Enums::DisplayElementID;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF850
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF6E0
         BOOLEnum GetIfDisplayElementStateNotZero(DisplayElementID displayElementID)
         {

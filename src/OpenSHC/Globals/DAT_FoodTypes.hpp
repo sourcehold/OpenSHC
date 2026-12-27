@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Game/Resources/ResourceTypeInt.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x006181B0
 // GLOBAL: STRONGHOLDCRUSADER 0x00618020
 // OpenSHC::DAT_FoodTypes
 

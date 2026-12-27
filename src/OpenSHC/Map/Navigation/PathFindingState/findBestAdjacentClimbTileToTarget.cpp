@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A5F10
         // FUNCTION: STRONGHOLDCRUSADER 0x004A5DA0
         undefined4 PathFindingState::findBestAdjacentClimbTileToTarget(
             int param_1, uint param_2, uint param_3, uint param_4, uint param_5)

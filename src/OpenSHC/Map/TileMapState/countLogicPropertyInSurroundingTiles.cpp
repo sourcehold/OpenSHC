@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F88B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8530
     void TileMapState::countLogicPropertyInSurroundingTiles(int tile, int y, uint logic1)
     {

@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CFB70
     // FUNCTION: STRONGHOLDCRUSADER 0x004CF920
     BOOLEnum AICState::assignBuildingAttackTargetToTribe(int tribeIndex, int tribeType)
     {

@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_IntroVideo(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_IntroVideo);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AEB0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA80
 // OpenSHC::`dynamic initializer for 'Menu_IntroVideo''

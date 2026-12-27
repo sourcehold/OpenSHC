@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00463200
         // FUNCTION: STRONGHOLDCRUSADER 0x00462FF0
         void AlphaAndButtonSurface::prepareButtonAndAlphaSurface()
         {

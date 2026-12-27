@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataSplitIn
     &OpenSHC::UI::MenuModals::DebugDataSplitInfo::MenuModalRenderFunction_DebugDataSplitInfo,
     &OpenSHC::Menu_DebugModals);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B750
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B320
 // OpenSHC::`dynamic initializer for 'MenuModal_DebugDataSplitInfo''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D4E0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D0B0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_DebugDataSplitInfo''

@@ -26,6 +26,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00441010
         // FUNCTION: STRONGHOLDCRUSADER 0x00440E50
         void LobbyMenu::MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons(int buttonID)
         {

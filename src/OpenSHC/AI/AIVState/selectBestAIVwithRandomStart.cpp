@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace AI {
 
     // starts at a random castle and picks the first one that fits perfectly, otherwise the best fitting one
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F1780
     // FUNCTION: STRONGHOLDCRUSADER 0x004F13F0
     void AIVState::selectBestAIVwithRandomStart(int aivID)
     {

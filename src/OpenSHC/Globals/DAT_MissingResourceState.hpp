@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Audio/MissingResourceState.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00EE1518
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE1098
 // OpenSHC::DAT_MissingResourceState
 

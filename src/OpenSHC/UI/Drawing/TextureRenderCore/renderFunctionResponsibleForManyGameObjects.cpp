@@ -26,6 +26,7 @@ namespace UI {
         // A TGX token byte's run type (top three bits) and run length minus one (low five bits).
         enum { TGX_STREAM = 0, TGX_SKIP = 32, TGX_REPEAT = 64, TGX_TYPE_MASK = 224, TGX_LENGTH_MASK = 31 };
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044D600
         // FUNCTION: STRONGHOLDCRUSADER 0x0044D3D0
         void TextureRenderCore::renderFunctionResponsibleForManyGameObjects(
             int drawX, int drawY, int imageWidth, int imageHeight, ushort* imageAddress)

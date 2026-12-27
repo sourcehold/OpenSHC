@@ -32,6 +32,7 @@ namespace AI {
     using OpenSHC::Map::Buildings::BuildingType;
     using OpenSHC::Map::Units::UnitType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D23B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2000
     void AICState::aiCreateSiegeUnits(int playerID)
     {

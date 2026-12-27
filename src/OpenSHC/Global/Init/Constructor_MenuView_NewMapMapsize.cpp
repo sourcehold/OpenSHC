@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_NewMapMapsize(Open
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::NewMapMapsize::MenuView_NewMapMapsize_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A920
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A4F0
 // OpenSHC::`dynamic initializer for 'MenuView_NewMapMapsize''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D290
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE60
 // OpenSHC::`dynamic atexit destructor for 'MenuView_NewMapMapsize''

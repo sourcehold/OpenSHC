@@ -34,6 +34,7 @@ namespace UI {
     enum { BUFFER_ROW_BYTES = Map::MC_MAP_XY_LIMIT / 2 * sizeof(ushort) };
 
     // Draws a strip of the screen tile rows into the second minimap buffer: what stands on each tile, in its light.
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B54A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5330
     void MinimapViewState::renderMinimapTileStripWithLuminescence(
         uint flags, int widthFactor, int heightFactor, uint stripStart, int stripLength)

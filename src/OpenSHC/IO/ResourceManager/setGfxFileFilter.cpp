@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C670
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C450
     void ResourceManager::setGfxFileFilter()
     {

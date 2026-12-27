@@ -16,6 +16,7 @@ namespace Map {
           maybe fromArea is the third argument, and toArea is the second?   decompilerscript: committed: 2025-01-30
           21:57:43.216000
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A5490
         // FUNCTION: STRONGHOLDCRUSADER 0x004A5320
         int PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea(
             int playerID, dword fromArea, dword toArea, int permitClimb)

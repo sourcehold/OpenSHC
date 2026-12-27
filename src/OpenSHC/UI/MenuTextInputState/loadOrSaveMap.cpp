@@ -19,6 +19,7 @@ namespace UI {
 
     using OpenSHC::UI::Enums::MenuModalType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493C20
     // FUNCTION: STRONGHOLDCRUSADER 0x00493AC0
     void MenuTextInputState::loadOrSaveMap(MenuModalType dialogType)
     {

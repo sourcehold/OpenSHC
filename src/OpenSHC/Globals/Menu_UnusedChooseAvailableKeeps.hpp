@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/Menu.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B96AA8
 // GLOBAL: STRONGHOLDCRUSADER 0x00B96908
 // OpenSHC::Menu_UnusedChooseAvailableKeeps
 

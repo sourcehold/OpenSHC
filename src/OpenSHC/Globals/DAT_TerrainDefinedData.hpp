@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Map/TerrainDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B490E4
 // GLOBAL: STRONGHOLDCRUSADER 0x00B48F54
 // OpenSHC::DAT_TerrainDefinedData
 

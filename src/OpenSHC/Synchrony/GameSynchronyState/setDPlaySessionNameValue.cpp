@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047DC40
     // FUNCTION: STRONGHOLDCRUSADER 0x0047DA70
     void GameSynchronyState::setDPlaySessionNameValue()
     {

@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_StartGoods(OpenS
     600, 390, 512, 6, &OpenSHC::UI::MenuModals::StartGoods::MenuModalRenderFunction_StartGoods,
     &OpenSHC::Menu_StartGoods);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BDD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B9A0
 // OpenSHC::`dynamic initializer for 'MenuModal_StartGoods''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D680
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D250
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_StartGoods''

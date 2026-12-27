@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A960
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A790
         void SoundSystem::refillMusicBuffer()
         {

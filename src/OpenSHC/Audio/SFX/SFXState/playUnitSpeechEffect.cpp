@@ -18,6 +18,7 @@ namespace Audio {
 
         // TODO: Confirm: Seems to be for engineers speech, triggers on them and has switch for second campaign
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A4C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A290
         void SFXState::playUnitSpeechEffect(uint speechEffectID)
         {

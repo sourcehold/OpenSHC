@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_GameLost(OpenSHC::
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::GameLost::MenuView_GameLost_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AAA0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A670
 // OpenSHC::`dynamic initializer for 'MenuView_GameLost''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D310
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEE0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_GameLost''

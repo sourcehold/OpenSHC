@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F9910
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9590
     void TileMapState::setupBuildingSizeIndexMappingForBuildingWithSize(int buildingSize)
     {

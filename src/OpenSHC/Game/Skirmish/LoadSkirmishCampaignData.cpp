@@ -25,6 +25,7 @@ namespace Game {
 
     using Game::CampaignTrailMission;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C6C90
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6B20
     void Skirmish::LoadSkirmishCampaignData(int missionID)
     {

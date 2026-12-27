@@ -15,6 +15,7 @@ namespace UI {
 
         using Map::Units::EuroRecruitableState;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00464FB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00464DA0
         EuroRecruitableState BuildingAndStatusMenu::GetEuroUnitRecruitState(int unitType)
         {

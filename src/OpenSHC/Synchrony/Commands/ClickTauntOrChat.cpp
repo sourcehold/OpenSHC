@@ -27,6 +27,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004896F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004895E0
     void Commands::ClickTauntOrChat()
     {

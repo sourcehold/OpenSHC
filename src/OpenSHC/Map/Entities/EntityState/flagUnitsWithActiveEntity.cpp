@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401690
         // FUNCTION: STRONGHOLDCRUSADER 0x00401690
         void EntityState::flagUnitsWithActiveEntity()
         {

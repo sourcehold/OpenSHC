@@ -14,6 +14,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00511D50
     // FUNCTION: STRONGHOLDCRUSADER 0x005119D0
     void HoveredState::calculateHoveredTile()
     {

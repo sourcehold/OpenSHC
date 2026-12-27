@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005233B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00523030
         dword TribesState::spawnUnitsIntoNewTribe(undefined4 counter, int tribeType, int x, int y, int playerID,
             UnitType unitType, UnitType unitType2, int unitType1Count, int unitType2Count)

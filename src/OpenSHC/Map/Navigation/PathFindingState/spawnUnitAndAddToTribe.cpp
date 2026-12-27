@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A6940
         // FUNCTION: STRONGHOLDCRUSADER 0x004A67D0
         void PathFindingState::spawnUnitAndAddToTribe(
             int playerID, int displayColor, int count, UnitType unitType, int tribeID)

@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/MenuView.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B97B54
 // GLOBAL: STRONGHOLDCRUSADER 0x00B979B4
 // OpenSHC::MenuView_UnusedEconomicGametypeSelect
 

@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004301B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00430100
         void General::MenuView_General_DoInitial_ScreenToBlack()
         {

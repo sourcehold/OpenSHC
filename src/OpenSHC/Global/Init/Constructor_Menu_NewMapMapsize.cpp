@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_NewMapMapsize(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_NewMapMapsize);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B060
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC30
 // OpenSHC::`dynamic initializer for 'Menu_NewMapMapsize''

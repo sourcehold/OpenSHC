@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040BFE0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040BFD0
         BuildingType BuildingsState::getBuildingStorageTypeForResourceType(ResourceType resourceType)
         {

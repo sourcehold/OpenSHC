@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525540
         // FUNCTION: STRONGHOLDCRUSADER 0x00525130
         void TribesState::applyMovementDistanceToUnitsInTribe(int tribeID)
         {

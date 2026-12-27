@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF5214
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF517C
 // OpenSHC::BottomLeftDateDisplayElement
 

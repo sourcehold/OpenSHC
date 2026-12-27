@@ -22,6 +22,7 @@ namespace UI {
     namespace MenuViews {
         namespace HistoricMissionPicture {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB950
             // FUNCTION: STRONGHOLDCRUSADER 0x004DB600
             void MenuView_HistoricMissionPicture_DoEveryFrame()
             {

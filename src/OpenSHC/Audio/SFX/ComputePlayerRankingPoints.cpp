@@ -11,6 +11,7 @@ namespace Audio {
 
         using namespace OpenSHC::Game::Resources;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044AA60
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A830
         int ComputePlayerRankingPoints(int playerID)
         {

@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046CEF0
         // FUNCTION: STRONGHOLDCRUSADER 0x0046CCD0
         int DirectionAlgorithmState::getMouseVectorLengthBasedOnDirection(
             int storedScreenSpaceX, int storedScreenSpaceY, int screenSpaceX, int screenSpaceY, int orientation)

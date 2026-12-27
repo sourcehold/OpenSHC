@@ -9,6 +9,7 @@ namespace Synchrony {
     using Synchrony::GameCommandState;
     using Synchrony::GameCommandStateByte;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00480750
     // FUNCTION: STRONGHOLDCRUSADER 0x00480580
     int GameSynchronyState::getPendingGameCommandsCount()
     {

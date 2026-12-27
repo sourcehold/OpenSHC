@@ -30,6 +30,7 @@ namespace UI {
         using OpenSHC::UI::Enums::BuildingsAndStatusMenuTabType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004478E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004476B0
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus(int param_1)
         {

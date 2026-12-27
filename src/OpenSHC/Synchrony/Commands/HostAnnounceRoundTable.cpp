@@ -15,6 +15,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00486150
     // FUNCTION: STRONGHOLDCRUSADER 0x00485F20
     void Commands::HostAnnounceRoundTable()
     {

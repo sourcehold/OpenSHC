@@ -45,6 +45,7 @@ namespace UI {
 
     using OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043C8E0
     // FUNCTION: STRONGHOLDCRUSADER 0x0043C6A0
     void BuildingMenus::RenderBuildingMenu_Stockpile()
     {

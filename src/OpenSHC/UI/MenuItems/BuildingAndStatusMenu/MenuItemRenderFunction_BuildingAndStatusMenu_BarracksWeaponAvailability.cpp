@@ -26,6 +26,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00464BE0
             // FUNCTION: STRONGHOLDCRUSADER 0x004649D0
             void MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability(int resourceType)
             {

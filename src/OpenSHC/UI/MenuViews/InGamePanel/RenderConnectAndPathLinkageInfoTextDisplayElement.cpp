@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00433E00
         // FUNCTION: STRONGHOLDCRUSADER 0x00433BC0
         void InGamePanel::RenderConnectAndPathLinkageInfoTextDisplayElement(int posX, int posY, DWORD tileType)
         {

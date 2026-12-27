@@ -9,6 +9,7 @@ namespace UI {
     namespace MenuViews {
         namespace UnusedHelpTextEditor {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00440640
             // FUNCTION: STRONGHOLDCRUSADER 0x00440400
             void MenuView_UnusedHelpTextEditor_DoEveryFrame() { DAT_TextEditorState.renderHelpDialogIfOpen(); }
 

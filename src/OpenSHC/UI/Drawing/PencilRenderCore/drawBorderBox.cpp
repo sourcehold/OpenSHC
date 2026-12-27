@@ -8,6 +8,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004713D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004711B0
         void PencilRenderCore::drawBorderBox(int left, int top, int right, int bottom, short color)
         {

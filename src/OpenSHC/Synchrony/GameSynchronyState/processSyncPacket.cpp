@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00488120
     // FUNCTION: STRONGHOLDCRUSADER 0x00488010
     void GameSynchronyState::processSyncPacket(int param_1)
     {

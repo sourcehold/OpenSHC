@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DBF10
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB5C0
         void Campaign::MenuView_General_DoInitial_BlackBorderAndGfx()
         {

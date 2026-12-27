@@ -15,6 +15,7 @@ namespace UI {
 
         using OpenSHC::Text::Enums::HelpTextToken;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00461770
         // FUNCTION: STRONGHOLDCRUSADER 0x00461570
         void TextEditor::MenuItemActionHandler_TextEditor_ProcessKeyboardInput()
         {

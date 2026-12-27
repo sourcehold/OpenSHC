@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_EnterTitleOnGame
     &OpenSHC::UI::MenuModals::EnterTitleOnGameStart::MenuModalRenderFunction_EnterTitleOnGameStart,
     &OpenSHC::Menu_EnterTitleOnGameStart);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BAD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B6A0
 // OpenSHC::`dynamic initializer for 'MenuModal_EnterTitleOnGameStart''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D5C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D190
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_EnterTitleOnGameStart''

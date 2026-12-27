@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401430
         // FUNCTION: STRONGHOLDCRUSADER 0x00401430
         void EntityState::tickEntityDecayCounter(int entityID)
         {

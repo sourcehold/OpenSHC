@@ -6,6 +6,7 @@
 
 namespace OpenSHC {
 
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501AE0
 // FUNCTION: STRONGHOLDCRUSADER 0x00501760
 void Map::UpgradeMapLogicCompleteDugMoats()
 {

@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530D10
         // FUNCTION: STRONGHOLDCRUSADER 0x005308F0
         void UnitsState::setMissionNumberSpecificLord(int missionNumber)
         {

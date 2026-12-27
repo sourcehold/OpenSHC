@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_LoadMap(OpenSHC:
     397, 512, OpenSHC::COL_WHITE.shortValue, &OpenSHC::UI::MenuModals::LoadMap::MenuModalRenderFunction_LoadMap,
     &OpenSHC::Menu_LoadMap);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B8D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B4A0
 // OpenSHC::`dynamic initializer for 'MenuModal_LoadMap''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D540
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D110
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_LoadMap''

@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004219A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00421990
         void BuildingsState::destroyBuildingAndLinkedDuplicates(uint param_1)
         {

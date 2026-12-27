@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467D70
         // FUNCTION: STRONGHOLDCRUSADER 0x00467B40
         void WindowAndDirectDraw::getDeviceCapsAndSetup()
         {

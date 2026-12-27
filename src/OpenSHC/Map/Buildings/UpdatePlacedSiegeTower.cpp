@@ -11,6 +11,7 @@ namespace Map {
 
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00418970
     // FUNCTION: STRONGHOLDCRUSADER 0x004188C0
     void Buildings::UpdatePlacedSiegeTower()
     {

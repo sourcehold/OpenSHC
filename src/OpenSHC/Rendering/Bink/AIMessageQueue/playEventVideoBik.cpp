@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Rendering {
     namespace Bink {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BE950
         // FUNCTION: STRONGHOLDCRUSADER 0x004BE7E0
         void AIMessageQueue::playEventVideoBik(char* eventText, char* eventVideoBik, char* eventWavFile)
         {

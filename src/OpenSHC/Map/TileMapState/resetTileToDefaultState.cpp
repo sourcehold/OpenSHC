@@ -15,6 +15,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8550
     // FUNCTION: STRONGHOLDCRUSADER 0x004F81D0
     void TileMapState::resetTileToDefaultState(int tile, uint x, uint y)
     {

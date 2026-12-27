@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005374E0
         // FUNCTION: STRONGHOLDCRUSADER 0x005370C0
         void UnitsState::extendRallyPoint(int tribeID, int mouseX, int mouseY, int rallyCount)
         {

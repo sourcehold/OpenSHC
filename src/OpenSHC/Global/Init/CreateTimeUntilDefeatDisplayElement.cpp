@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::TimeUntilDefeatDispla
     OpenSHC::DE::SHCDE::OST_TIMETODEFEAT, 0, 8, 0, &OpenSHC::UI::DisplayElements::RenderTimeUntilDefeatDisplayElement,
     OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CAD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C6A0
 // OpenSHC::`dynamic initializer for 'TimeUntilDefeatDisplayElement''

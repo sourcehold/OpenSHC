@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B1170
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1000
         void UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_CloseOnClickOutside(int unused)
         {

@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004019D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004019D0
         void EntityState::destroyEntitiesOnTile(int tile)
         {

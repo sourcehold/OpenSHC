@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535AA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00535680
         uint UnitsState::getSelectedEngineerCarryingResource()
         {

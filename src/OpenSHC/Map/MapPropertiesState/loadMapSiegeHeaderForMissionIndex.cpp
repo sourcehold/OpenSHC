@@ -10,6 +10,7 @@ namespace Map {
       five missions, which is why the original has four identical branches. Does nothing when the number is out of
       range.
      */
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C6990
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6820
     void MapPropertiesState::loadMapSiegeHeaderForMissionIndex(int missionNumber)
     {

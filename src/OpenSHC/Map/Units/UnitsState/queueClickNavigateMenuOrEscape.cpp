@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005370E0
         // FUNCTION: STRONGHOLDCRUSADER 0x00536CC0
         void UnitsState::queueClickNavigateMenuOrEscape(undefined4 commandParam1)
         {

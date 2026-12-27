@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00479C80
         // FUNCTION: STRONGHOLDCRUSADER 0x00479AB0
         BOOLEnum SoundSystem::shouldSoundXNotBePlaying()
         {

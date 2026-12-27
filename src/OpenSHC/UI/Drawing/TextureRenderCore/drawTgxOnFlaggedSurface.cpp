@@ -18,6 +18,7 @@ namespace UI {
 
         // The drawing loop is handwritten assembly in the original, transcribed here from the binary.
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454C90
         // FUNCTION: STRONGHOLDCRUSADER 0x00454A60
         void TextureRenderCore::drawTgxOnFlaggedSurface(
             int xPos, int yPos, int gfxWidth, int gfxHeight, ushort* tgxSourcePtr)

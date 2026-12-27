@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040E910
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E900
         BOOLEnum BuildingsState::isEngineerNotAtAssignedWorkTile(int param_1, int param_2, int param_3)
         {

@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D0220
     // FUNCTION: STRONGHOLDCRUSADER 0x004CFFD0
     BOOLEnum AICState::hasNoTroopsOrAllAreDiggers(int playerID)
     {

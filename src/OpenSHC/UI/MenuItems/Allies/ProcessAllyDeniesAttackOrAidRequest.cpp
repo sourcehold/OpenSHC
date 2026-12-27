@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AD350
         // FUNCTION: STRONGHOLDCRUSADER 0x004AD1E0
         void Allies::ProcessAllyDeniesAttackOrAidRequest(int receiverID, int requesterID)
         {

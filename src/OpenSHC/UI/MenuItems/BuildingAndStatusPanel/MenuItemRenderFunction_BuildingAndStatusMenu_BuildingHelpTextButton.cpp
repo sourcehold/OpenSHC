@@ -14,6 +14,7 @@ namespace UI {
 
         using OpenSHC::UI::Enums::BuildingsAndStatusMenuTabType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043AAC0
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A880
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton(int param_1)
         {

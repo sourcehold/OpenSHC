@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB2E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DAF50
         void Campaign::LoadScoresFileToMemory(char* filename)
         {

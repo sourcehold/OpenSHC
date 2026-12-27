@@ -20,6 +20,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00502110
     // FUNCTION: STRONGHOLDCRUSADER 0x00501D90
     void TileMapState::raiseLand(int tile, int y, uint brush, int change)
     {

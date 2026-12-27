@@ -18,6 +18,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004818C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004816F0
     void Commands::ClickTerrainHeightMinOrMax()
     {

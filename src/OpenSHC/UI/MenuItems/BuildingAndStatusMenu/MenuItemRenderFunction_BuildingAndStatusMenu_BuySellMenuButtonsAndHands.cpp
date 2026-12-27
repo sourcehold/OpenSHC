@@ -23,6 +23,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465C30
             // FUNCTION: STRONGHOLDCRUSADER 0x00465A20
             void MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int button)
             {

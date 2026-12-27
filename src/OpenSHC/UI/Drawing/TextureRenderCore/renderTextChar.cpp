@@ -19,6 +19,7 @@ namespace UI {
         using IO::Graphics::GmID;
         using Text::FontRenderType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00455770
         // FUNCTION: STRONGHOLDCRUSADER 0x00455540
         void TextureRenderCore::renderTextChar(int xPos, int yPos, int imageId, FontRenderType renderType,
             int lineHeight, ushort fillColor, int blendStrength)

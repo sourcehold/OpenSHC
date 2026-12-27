@@ -11,6 +11,7 @@ namespace UI {
 
         using OpenSHC::UI::Menu;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B81C0
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8050
         void EditScenario::MenuView_General_DoInitial_OnlySetMenuXY()
         {

@@ -10,6 +10,7 @@ namespace Game {
 
     using Map::Buildings::BuildingLogicalState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459AE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004598B0
     void GameStateStructures::recountStablesAndHorses()
     {

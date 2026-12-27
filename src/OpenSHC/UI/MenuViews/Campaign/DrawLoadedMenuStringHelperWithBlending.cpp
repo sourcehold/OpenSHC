@@ -14,6 +14,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DAA70
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA6E0
         void Campaign::DrawLoadedMenuStringHelperWithBlending(int loadedMenuStringIndex, int xPos, int yPos,
             int maxWidth, uint color, int fontSize, BOOLEnum isSingleLine, int blendStrength)

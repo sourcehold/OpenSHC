@@ -60,6 +60,7 @@ namespace UI {
 
         // No argument, as in the original: MSVC tail-calls a one-argument call by reusing the caller's own argument
         // slot, so with one the warning and scribe calls became jumps; the argument-free calls stay tail calls.
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004453F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004451C0
         void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand()
         {

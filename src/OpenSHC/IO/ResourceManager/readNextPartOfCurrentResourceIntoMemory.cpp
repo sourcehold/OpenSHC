@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004721E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00471FC0
     BOOLEnum ResourceManager::readNextPartOfCurrentResourceIntoMemory(
         void* destination, int partSize, char* fileExtension)

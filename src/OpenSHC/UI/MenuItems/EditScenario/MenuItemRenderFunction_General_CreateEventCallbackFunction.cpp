@@ -25,6 +25,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BBBD0
         // FUNCTION: STRONGHOLDCRUSADER 0x004BBA60
         void EditScenario::MenuItemRenderFunction_General_CreateEventCallbackFunction(int textNumInGroup)
         {

@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005242C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00523EB0
         void Tribes::UpgradeMapTribesStateRefreshHasUnitsFlags()
         {

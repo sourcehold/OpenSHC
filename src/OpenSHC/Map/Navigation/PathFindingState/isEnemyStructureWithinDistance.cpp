@@ -29,6 +29,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A1EA0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A1D30
         BOOLEnum PathFindingState::isEnemyStructureWithinDistance(int playerID, uint x, uint y, int maxDistance)
         {

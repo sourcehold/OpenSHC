@@ -16,6 +16,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005148A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00514520
     void TileMapState::placeKillingPit(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)

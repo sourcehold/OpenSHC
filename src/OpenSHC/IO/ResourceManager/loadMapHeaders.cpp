@@ -17,6 +17,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00478CB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00478AE0
     void ResourceManager::loadMapHeaders(BOOLEnum drawLoadingBar)
     {

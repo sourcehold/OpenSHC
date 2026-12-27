@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BAF30
         // FUNCTION: STRONGHOLDCRUSADER 0x004BAD70
         void EditScenario::MenuItemActionHandler_General_MessageScrollbar(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

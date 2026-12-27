@@ -11,6 +11,7 @@ namespace Audio {
     /*
       variable _playerPointsArray made by gynt   decompilerscript: committed: 2025-01-30 21:57:43.216000
      */
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044B8B0
     // FUNCTION: STRONGHOLDCRUSADER 0x0044B680
     int SFX::ComputePlayerRanking(int playerID)
     {

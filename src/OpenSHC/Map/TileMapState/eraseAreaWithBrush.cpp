@@ -24,6 +24,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00509240
     // FUNCTION: STRONGHOLDCRUSADER 0x00508EC0
     void TileMapState::eraseAreaWithBrush(int x, int y, uint brush)
     {

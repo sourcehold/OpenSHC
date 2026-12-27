@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_AlliesOrder(Open
     -1, 768, 240, 512, OpenSHC::COL_BLACK.shortValue,
     &OpenSHC::UI::MenuModals::AlliesOrder::MenuModalRenderFunction_AlliesOrder, &OpenSHC::Menu_AlliesOrder);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C5F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C1C0
 // OpenSHC::`dynamic initializer for 'MenuModal_AlliesOrder''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D880
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D450
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_AlliesOrder''

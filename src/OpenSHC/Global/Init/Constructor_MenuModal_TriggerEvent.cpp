@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_TriggerEvent(Ope
     -1, 408, 442, 512, 6, &OpenSHC::UI::MenuModals::TriggerEvent::MenuModalRenderFunction_TriggerEvent,
     &OpenSHC::Menu_TriggerEvent);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C390
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BF60
 // OpenSHC::`dynamic initializer for 'MenuModal_TriggerEvent''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D7F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D3C0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_TriggerEvent''

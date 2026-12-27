@@ -20,6 +20,7 @@ namespace UI {
             using OpenSHC::UI::Enums::MenuViewType;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00491D80
             // FUNCTION: STRONGHOLDCRUSADER 0x00491C20
             void MenuItemActionHandler_EnterTitleOnGameStart_Button(int param_1)
             {

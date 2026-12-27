@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CD4A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD250
     BOOLEnum AICState::canNavigateUnitsFromTileToTargetTile(int tribeID, int tile)
     {

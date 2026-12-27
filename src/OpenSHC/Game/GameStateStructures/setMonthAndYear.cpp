@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00456980
     // FUNCTION: STRONGHOLDCRUSADER 0x00456750
     void GameStateStructures::setMonthAndYear(int month, int year)
     {

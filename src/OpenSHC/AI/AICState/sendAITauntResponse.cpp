@@ -16,6 +16,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D1300
     // FUNCTION: STRONGHOLDCRUSADER 0x004D10B0
     void AICState::sendAITauntResponse()
     {

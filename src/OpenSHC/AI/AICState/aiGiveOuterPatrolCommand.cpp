@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D2C60
     // FUNCTION: STRONGHOLDCRUSADER 0x004D28B0
     void AICState::aiGiveOuterPatrolCommand(int playerID)
     {

@@ -39,6 +39,7 @@ namespace Map {
 
     using OpenSHC::Map::Units::States::UnitState;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00576060
     // FUNCTION: STRONGHOLDCRUSADER 0x00575C40
     void Units::UpdateArabianSwordsman()
     {

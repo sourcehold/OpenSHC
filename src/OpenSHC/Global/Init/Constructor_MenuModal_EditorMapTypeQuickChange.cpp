@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_EditorMapTypeQui
     OpenSHC::UI::Enums::MMT_EDITOR_MAP_TYPE_QUICK_CHANGE, -1, -1, 400, 300, 512, OpenSHC::COL_BLACK.shortValue,
     (OpenSHC::UI::MenuModalRenderFunction*)&OpenSHC::Global::DoNothing, &OpenSHC::Menu_EditorMapTypeQuickChange);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C210
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BDE0
 // OpenSHC::`dynamic initializer for 'MenuModal_EditorMapTypeQuickChange''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D790
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D360
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_EditorMapTypeQuickChange''

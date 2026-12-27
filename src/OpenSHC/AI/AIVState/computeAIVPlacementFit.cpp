@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace AI {
 
     // returns the lowest AIV step (minus one) that can not be placed, 999999 is a perfect fit
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EFC50
     // FUNCTION: STRONGHOLDCRUSADER 0x004EF8C0
     int AIVState::computeAIVPlacementFit(int playerID)
     {

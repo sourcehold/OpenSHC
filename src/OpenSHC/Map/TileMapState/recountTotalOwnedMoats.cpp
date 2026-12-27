@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500420
     // FUNCTION: STRONGHOLDCRUSADER 0x005000A0
     void TileMapState::recountTotalOwnedMoats()
     {

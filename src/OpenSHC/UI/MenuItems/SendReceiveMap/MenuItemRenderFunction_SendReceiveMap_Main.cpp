@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AC5B0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AC440
         void SendReceiveMap::MenuItemRenderFunction_SendReceiveMap_Main(int buttonID)
         {

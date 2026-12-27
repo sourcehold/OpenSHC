@@ -19,6 +19,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00499750
         // FUNCTION: STRONGHOLDCRUSADER 0x004995E0
         BOOLEnum PathFindingState::updateSeparateAreaTileMap(BOOLEnum forceUpdate)
         {

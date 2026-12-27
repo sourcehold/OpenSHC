@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053DD20
         // FUNCTION: STRONGHOLDCRUSADER 0x0053D900
         void UnitsState::exitLadder(int unitID)
         {

@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/MenuView.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B96BAC
 // GLOBAL: STRONGHOLDCRUSADER 0x00B96A0C
 // OpenSHC::MenuView_HistoricMissionSelect
 

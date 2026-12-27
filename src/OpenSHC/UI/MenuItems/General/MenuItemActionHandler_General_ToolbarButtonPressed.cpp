@@ -45,6 +45,7 @@ namespace UI {
 
         using OpenSHC::Map::MappersEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00444640
         // FUNCTION: STRONGHOLDCRUSADER 0x00444410
         void General::MenuItemActionHandler_General_ToolbarButtonPressed(MappersEnum buttonID)
         {

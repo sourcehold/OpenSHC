@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053A980
         // FUNCTION: STRONGHOLDCRUSADER 0x0053A560
         int UnitsState::getLivingSelectableUnit(int playerID)
         {

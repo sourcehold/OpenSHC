@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00527320
         // FUNCTION: STRONGHOLDCRUSADER 0x00526F00
         BOOLEnum TribesState::commandUnitsToLocation(
             int tribeID, uint destinationX, uint destinationY, bool matchUnitSpeeds)

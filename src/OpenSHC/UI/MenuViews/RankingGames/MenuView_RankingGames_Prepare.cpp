@@ -16,6 +16,7 @@ namespace UI {
     namespace MenuViews {
         namespace RankingGames {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D9A90
             // FUNCTION: STRONGHOLDCRUSADER 0x004D9700
             void MenuView_RankingGames_Prepare()
             {

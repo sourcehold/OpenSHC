@@ -22,6 +22,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004937F0
         // FUNCTION: STRONGHOLDCRUSADER 0x00493690
         void ProgressBarBox::RenderLoadAndSaveBar(int progressValueUnk)
         {

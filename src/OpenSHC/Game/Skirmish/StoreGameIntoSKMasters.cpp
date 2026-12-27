@@ -12,6 +12,7 @@ namespace Game {
 
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D5630
     // FUNCTION: STRONGHOLDCRUSADER 0x004D52A0
     void Skirmish::StoreGameIntoSKMasters(int score)
     {

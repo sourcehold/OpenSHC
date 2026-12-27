@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7C20
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7AB0
     int MapPropertiesState::getDifficultyMultipliedValue(int value)
     {

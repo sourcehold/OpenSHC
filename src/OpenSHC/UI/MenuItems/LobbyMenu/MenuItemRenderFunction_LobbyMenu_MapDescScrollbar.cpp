@@ -19,6 +19,7 @@ namespace UI {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00428A90
         // FUNCTION: STRONGHOLDCRUSADER 0x00428A60
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapDescScrollbar(
             int unused, int thumbYPos, int sliderValue, int thumbHeight, BOOLEnum isDragged)

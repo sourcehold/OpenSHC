@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402390
     // FUNCTION: STRONGHOLDCRUSADER 0x004023F0
     void Entities::UpdateSeagullEntity()
     {

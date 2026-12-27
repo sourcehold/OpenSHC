@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A730
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A500
         void SFXState::playOnSpeechSfxStream(char* filename)
         {

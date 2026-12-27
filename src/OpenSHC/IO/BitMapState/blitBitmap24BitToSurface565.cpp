@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C8A0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C680
     void BitMapState::blitBitmap24BitToSurface565(int addExtra)
     {

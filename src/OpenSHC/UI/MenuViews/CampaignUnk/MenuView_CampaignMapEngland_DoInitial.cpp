@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DD450
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD0C0
         void CampaignUnk::MenuView_CampaignMapEngland_DoInitial()
         {

@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Input {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00470DE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00470BC0
     void MouseState::updateRightDragCameraControl()
     {

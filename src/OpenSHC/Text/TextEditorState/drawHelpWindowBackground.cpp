@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045D940
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D740
     void TextEditorState::drawHelpWindowBackground()
     {

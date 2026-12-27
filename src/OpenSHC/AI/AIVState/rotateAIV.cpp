@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace AI {
 
     // rotates the loaded AIV grid to the keep orientation
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED440
     // FUNCTION: STRONGHOLDCRUSADER 0x004ED0B0
     void AIVState::rotateAIV(int orientation)
     {

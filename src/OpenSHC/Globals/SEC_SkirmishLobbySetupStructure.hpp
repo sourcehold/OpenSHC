@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Game/Skirmish/SkirmishLobbySetupStructure.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF3E18
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4118
 // OpenSHC::SEC_SkirmishLobbySetupStructure
 

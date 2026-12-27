@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Util/Timing/Stopwatch.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x01F85764
 // GLOBAL: STRONGHOLDCRUSADER 0x0165271C
 // OpenSHC::DAT_GameLoopStopwatch
 

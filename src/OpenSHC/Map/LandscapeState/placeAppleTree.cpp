@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F38F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3560
     void LandscapeState::placeAppleTree(int buildingID, undefined4 treeX, undefined4 treeY)
     {

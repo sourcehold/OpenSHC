@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053EE10
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E9F0
         void UnitsState::commitMimmicLocation(int unitID)
         {

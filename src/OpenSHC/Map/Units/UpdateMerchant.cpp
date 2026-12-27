@@ -17,6 +17,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00541AD0
     // FUNCTION: STRONGHOLDCRUSADER 0x005416B0
     void Units::UpdateMerchant()
     {

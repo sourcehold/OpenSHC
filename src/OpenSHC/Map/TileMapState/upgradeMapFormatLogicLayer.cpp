@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005120F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00511D70
     void TileMapState::upgradeMapFormatLogicLayer(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)

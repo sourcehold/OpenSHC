@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00511BD0
     // FUNCTION: STRONGHOLDCRUSADER 0x00511850
     void TileMapState::updateSignpostNoBuildDistanceGrowth()
     {

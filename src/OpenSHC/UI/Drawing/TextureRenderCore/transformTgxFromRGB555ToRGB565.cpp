@@ -13,6 +13,7 @@ namespace UI {
         using OpenSHC::IO::Graphics::TT_TGX_PIXEL_LENGTH;
         using OpenSHC::IO::Graphics::TT_TRANSPARENT_PIXELS;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CBF0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C9C0
         void TextureRenderCore::transformTgxFromRGB555ToRGB565(ushort* tgxDataPtr, int tgxByteSize)
         {

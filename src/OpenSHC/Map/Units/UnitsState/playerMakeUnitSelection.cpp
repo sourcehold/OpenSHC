@@ -20,6 +20,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535FE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00535BC0
         void UnitsState::playerMakeUnitSelection(int playerID, int tribeID)
         {

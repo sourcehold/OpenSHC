@@ -23,6 +23,7 @@ namespace UI {
         using Game::ScenarioEvents::Enums::SET_WIN;
         using Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D7590
         // FUNCTION: STRONGHOLDCRUSADER 0x004D7200
         void ScenarioDescription::LoadMissionObjectivesFromWinEvent()
         {

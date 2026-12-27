@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2DA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2A10
     int LandscapeState::getRandomRockImageOffset(int index)
     {

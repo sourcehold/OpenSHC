@@ -12,6 +12,7 @@ namespace Map {
     namespace Units {
 
         // The tribe size is re-read every iteration (0x524906).
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00524CA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00524890
         BOOLEnum TribesState::stopTribeMovementAndCheckIdle(int tribeID)
         {

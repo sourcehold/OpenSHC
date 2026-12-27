@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_YesNoDialog(Open
     -1, 450, 150, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::YesNoDialog::MenuModalRenderFunction_YesNoDialog, &OpenSHC::Menu_YesNoDialog);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B950
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B520
 // OpenSHC::`dynamic initializer for 'MenuModal_YesNoDialog''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D560
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D130
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_YesNoDialog''

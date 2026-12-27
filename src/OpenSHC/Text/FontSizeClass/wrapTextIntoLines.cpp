@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469E70
     // FUNCTION: STRONGHOLDCRUSADER 0x00469C40
     void FontSizeClass::wrapTextIntoLines(char* text, int allowedWidth)
     {

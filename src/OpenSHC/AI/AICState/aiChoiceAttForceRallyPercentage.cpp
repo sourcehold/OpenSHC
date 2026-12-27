@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CEED0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CEC80
     BOOLEnum AICState::aiChoiceAttForceRallyPercentage(int playerID)
     {

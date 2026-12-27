@@ -14,6 +14,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EF460
     // FUNCTION: STRONGHOLDCRUSADER 0x004EF0D0
     void AIVState::applyAIV(int aivID, int playerID)
     {

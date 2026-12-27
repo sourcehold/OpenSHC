@@ -109,6 +109,7 @@ namespace Rendering {
     // the unused constant; it goes where _bad_alloc_Message does (pch.h) and moves nothing.
     __declspec(allocate(UNUSED_CONSTANTS_SECTION)) static char const* const braceClose = S_BRACE_CLOSE_005A2778;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E9080
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8CF0
     void ViewportRenderState::renderMap()
     {

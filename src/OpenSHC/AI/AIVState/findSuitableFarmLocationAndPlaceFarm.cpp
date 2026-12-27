@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace AI {
 
     // breadth first search from the campground for an oasis grid cell and places the farm there
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EE180
     // FUNCTION: STRONGHOLDCRUSADER 0x004EDDF0
     BOOLEnum AIVState::findSuitableFarmLocationAndPlaceFarm(int playerID, MappersEnum farmType)
     {

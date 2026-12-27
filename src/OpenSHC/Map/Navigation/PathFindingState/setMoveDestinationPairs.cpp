@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A6840
         // FUNCTION: STRONGHOLDCRUSADER 0x004A66D0
         void PathFindingState::setMoveDestinationPairs(int playerIDmin1, int playerID, int maxCost)
         {

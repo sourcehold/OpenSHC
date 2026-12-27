@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00407170
     // FUNCTION: STRONGHOLDCRUSADER 0x00407160
     void Entities::SetPlaceOnFire(int playerID, int x, int y, int height, int param_5)
     {

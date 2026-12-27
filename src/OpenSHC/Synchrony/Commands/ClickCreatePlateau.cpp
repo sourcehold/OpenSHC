@@ -20,6 +20,7 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // called when setting terrain to plateau
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00481A30
     // FUNCTION: STRONGHOLDCRUSADER 0x00481860
     void Commands::ClickCreatePlateau()
     {

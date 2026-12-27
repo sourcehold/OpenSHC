@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // called when placing a wall in the editor
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00481BA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004819D0
     void Commands::ClickPlaceWall()
     {

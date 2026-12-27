@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace UnusedSiegeAttackingForceUnk {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AB680
             // FUNCTION: STRONGHOLDCRUSADER 0x004AB510
             void MenuModalRenderFunction_UnusedSiegeAttackingForce(int x, int y, int width, int height)
             {

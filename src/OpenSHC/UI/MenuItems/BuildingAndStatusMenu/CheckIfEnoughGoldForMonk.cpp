@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004652B0
         // FUNCTION: STRONGHOLDCRUSADER 0x004650A0
         void BuildingAndStatusMenu::CheckIfEnoughGoldForMonk()
         {

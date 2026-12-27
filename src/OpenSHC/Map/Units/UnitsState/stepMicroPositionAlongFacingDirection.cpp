@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534510
         // FUNCTION: STRONGHOLDCRUSADER 0x005340F0
         void UnitsState::stepMicroPositionAlongFacingDirection(int unitID)
         {

@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458150
     // FUNCTION: STRONGHOLDCRUSADER 0x00457F20
     void GameStateStructures::showPopAndGoldPopup()
     {

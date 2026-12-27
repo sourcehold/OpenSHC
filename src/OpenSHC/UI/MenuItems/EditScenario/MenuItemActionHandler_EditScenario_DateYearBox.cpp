@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B8B00
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8990
         void EditScenario::MenuItemActionHandler_EditScenario_DateYearBox(int box)
         {

@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424330
     // FUNCTION: STRONGHOLDCRUSADER 0x00424320
     void TextManager::renderInGameText(char const* textAddress, int xParam, int yParam, TextAlignment alignment,
         uint color1, uint color2, int fontSize, BOOLEnum keepOffsetX)

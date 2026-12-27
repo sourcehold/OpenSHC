@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00478520
     // FUNCTION: STRONGHOLDCRUSADER 0x00478360
     void ResourceManager::resolveResourceFileName(FileResourceType resourceType, char const* shortFileName)
     {

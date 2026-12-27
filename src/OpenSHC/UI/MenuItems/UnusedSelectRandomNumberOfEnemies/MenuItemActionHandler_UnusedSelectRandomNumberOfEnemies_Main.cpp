@@ -27,6 +27,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042BAA0
         // FUNCTION: STRONGHOLDCRUSADER 0x0042BA50
         void UnusedSelectRandomNumberOfEnemies::MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main(
             int enemyCount)

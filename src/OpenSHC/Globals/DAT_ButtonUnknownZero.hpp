@@ -10,6 +10,7 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00ED364C
 // GLOBAL: STRONGHOLDCRUSADER 0x00ED31CC
 // OpenSHC::DAT_ButtonUnknownZero
 

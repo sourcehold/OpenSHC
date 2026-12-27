@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A0A50
         // FUNCTION: STRONGHOLDCRUSADER 0x004A08E0
         int PathFindingState::findNearestEnemyGatehouse(int param_1, int param_2, int param_3, int maxDistance)
         {

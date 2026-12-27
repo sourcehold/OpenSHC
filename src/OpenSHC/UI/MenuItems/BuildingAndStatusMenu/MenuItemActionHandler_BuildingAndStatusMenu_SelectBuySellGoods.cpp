@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465BF0
         // FUNCTION: STRONGHOLDCRUSADER 0x004659E0
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods(int resourceType)
         {

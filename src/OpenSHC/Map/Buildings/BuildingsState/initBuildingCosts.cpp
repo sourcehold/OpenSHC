@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00419790
         // FUNCTION: STRONGHOLDCRUSADER 0x00419780
         void BuildingsState::initBuildingCosts()
         {

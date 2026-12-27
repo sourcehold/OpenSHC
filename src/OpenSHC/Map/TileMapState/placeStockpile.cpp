@@ -22,6 +22,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005088C0
     // FUNCTION: STRONGHOLDCRUSADER 0x00508540
     void TileMapState::placeStockpile(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)

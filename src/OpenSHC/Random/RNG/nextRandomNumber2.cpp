@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Random {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A9F0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046a7d0
     void RNG::nextRandomNumber2()
     {

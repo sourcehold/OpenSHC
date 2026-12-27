@@ -17,6 +17,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D0820
     // FUNCTION: STRONGHOLDCRUSADER 0x004D05D0
     void AICState::shareGoldAmongTeamMembers(int playerID, int gold)
     {

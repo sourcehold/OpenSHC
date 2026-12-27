@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472070
     // FUNCTION: STRONGHOLDCRUSADER 0x00471E50
     BOOLEnum ResourceManager::readCurrentResourceIntoDestination(void* destination, size_t size)
     {

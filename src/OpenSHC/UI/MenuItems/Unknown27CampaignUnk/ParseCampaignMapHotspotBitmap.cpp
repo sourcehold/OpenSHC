@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D72F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D6F60
         void Unknown27CampaignUnk::ParseCampaignMapHotspotBitmap()
         {

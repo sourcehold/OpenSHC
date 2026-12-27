@@ -11,6 +11,7 @@ namespace Synchrony {
     using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048F4E0
     // FUNCTION: STRONGHOLDCRUSADER 0x0048F3D0
     void GameSynchronyState::advanceSyncStatusAndKickLaggers()
     {

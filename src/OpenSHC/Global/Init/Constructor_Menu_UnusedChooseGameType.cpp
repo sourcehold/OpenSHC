@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_UnusedChooseGameType(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedChooseGameType);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B080
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC50
 // OpenSHC::`dynamic initializer for 'Menu_UnusedChooseGameType''

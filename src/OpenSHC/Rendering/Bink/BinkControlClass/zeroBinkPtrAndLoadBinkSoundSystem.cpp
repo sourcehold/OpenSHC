@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Rendering {
     namespace Bink {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00408E20
         // FUNCTION: STRONGHOLDCRUSADER 0x00408E10
         void BinkControlClass::zeroBinkPtrAndLoadBinkSoundSystem(HDIGDRIVER drvrPtr)
         {

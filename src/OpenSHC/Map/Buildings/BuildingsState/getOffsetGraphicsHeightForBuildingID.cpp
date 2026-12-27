@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00409E90
         // FUNCTION: STRONGHOLDCRUSADER 0x00409E80
         undefined4 BuildingsState::getOffsetGraphicsHeightForBuildingID(int buildingID)
         {

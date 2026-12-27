@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_MainMenuOptions(
     OpenSHC::UI::Enums::MMT_MAIN_MENU_OPTIONS, -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::OptionsMenu::MenuModalRenderFunction_OptionsMenu, &OpenSHC::Menu_MainMenuOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BA10
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B5E0
 // OpenSHC::`dynamic initializer for 'MenuModal_MainMenuOptions''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D590
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D160
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_MainMenuOptions''

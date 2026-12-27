@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00419BF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00419BE0
         void BuildingsState::rebuildTileLogicLayerForKeeps()
         {

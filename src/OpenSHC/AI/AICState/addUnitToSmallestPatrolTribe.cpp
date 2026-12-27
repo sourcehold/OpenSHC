@@ -10,6 +10,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D2AE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2730
     void AICState::addUnitToSmallestPatrolTribe(int unitID)
     {

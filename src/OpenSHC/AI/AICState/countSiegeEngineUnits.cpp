@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CFE10
     // FUNCTION: STRONGHOLDCRUSADER 0x004CFBC0
     int AICState::countSiegeEngineUnits(int playerID)
     {

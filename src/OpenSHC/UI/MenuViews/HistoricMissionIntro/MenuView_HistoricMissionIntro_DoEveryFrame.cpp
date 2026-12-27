@@ -40,6 +40,7 @@ namespace UI {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DBC00
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB8B0
         void HistoricMissionIntro::MenuView_HistoricMissionIntro_DoEveryFrame()
         {

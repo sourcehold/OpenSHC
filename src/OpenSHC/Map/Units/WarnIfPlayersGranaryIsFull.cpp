@@ -15,6 +15,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00531220
     // FUNCTION: STRONGHOLDCRUSADER 0x00530E00
     void Units::WarnIfPlayersGranaryIsFull()
     {

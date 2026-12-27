@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B75D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7460
     void MinimapViewState::renderMinimapLandscaping(int xPos, int yPos, int width, int height)
     {

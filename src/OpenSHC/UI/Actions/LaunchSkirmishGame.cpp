@@ -77,6 +77,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00441430
     // FUNCTION: STRONGHOLDCRUSADER 0x00441270
     void Actions::LaunchSkirmishGame(int* whichCastle)
     {

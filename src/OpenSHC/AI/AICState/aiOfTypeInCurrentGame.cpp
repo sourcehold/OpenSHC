@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D07D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0580
     BOOLEnum AICState::aiOfTypeInCurrentGame(int aicIndex)
     {

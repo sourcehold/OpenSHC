@@ -53,6 +53,7 @@ namespace UI {
             y, maxWidth, color, fontSize, blendStrength);
     }
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043C420
     // FUNCTION: STRONGHOLDCRUSADER 0x0043C1E0
     void BuildingMenus::RenderBuildingMenu_ChapelAndChurch()
     {

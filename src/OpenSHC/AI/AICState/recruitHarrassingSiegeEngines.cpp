@@ -34,6 +34,7 @@ namespace AI {
     using OpenSHC::Map::MappersEnum;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CD4F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD2A0
     void AICState::recruitHarrassingSiegeEngines(int playerID)
     {

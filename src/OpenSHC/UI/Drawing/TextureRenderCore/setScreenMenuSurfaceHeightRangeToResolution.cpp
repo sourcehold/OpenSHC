@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CF60
         // FUNCTION: STRONGHOLDCRUSADER 0x0044cd30
         void TextureRenderCore::setScreenMenuSurfaceHeightRangeToResolution()
         {

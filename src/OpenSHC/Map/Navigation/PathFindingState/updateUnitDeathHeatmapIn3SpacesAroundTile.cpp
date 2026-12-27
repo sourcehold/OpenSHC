@@ -18,6 +18,7 @@ namespace Map {
 
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049E240
         // FUNCTION: STRONGHOLDCRUSADER 0x0049E0D0
         void PathFindingState::updateUnitDeathHeatmapIn3SpacesAroundTile(uint x, uint y)
         {

@@ -15,6 +15,7 @@ namespace Map {
 
         using Map::Units::SomeTribeBehaviorType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00518700
         // FUNCTION: STRONGHOLDCRUSADER 0x00518380
         void TroopValueState::sortAttackInfoTribeIDArrayBasedOn(
             int attackWave, int shrinkSize, int tribeSizeSumLimit, SomeTribeBehaviorType someTribeTypeIdentifier)

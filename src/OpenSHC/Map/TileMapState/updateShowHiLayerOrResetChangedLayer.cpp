@@ -13,6 +13,7 @@ namespace Map {
     using OpenSHC::Map::Enums::LVT_SET_LOWERED;
     using OpenSHC::Map::Enums::LVT_SET_NORMAL;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501DA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00501A20
     void TileMapState::updateShowHiLayerOrResetChangedLayer()
     {

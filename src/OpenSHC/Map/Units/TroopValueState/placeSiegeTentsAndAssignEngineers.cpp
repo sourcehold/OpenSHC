@@ -28,6 +28,7 @@ namespace Map {
         using Map::Units::UnitLogicState;
         using Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051BA90
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B710
         void TroopValueState::placeSiegeTentsAndAssignEngineers(int param_1, int param_2)
         {

@@ -20,6 +20,7 @@ namespace UI {
         using OpenSHC::Rendering::CCM_RGB_BLUE;
 
         // Draws a face bitmap blended by a strength out of 32 (0: drawn plainly, 32: not drawn).
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044D0E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044CEB0
         void TextureRenderCore::drawBitmapFaceWithBlend(
             int bitmapFaceIndex, int xPos, int yPos, int colorOrBlendOrGammaUnk)

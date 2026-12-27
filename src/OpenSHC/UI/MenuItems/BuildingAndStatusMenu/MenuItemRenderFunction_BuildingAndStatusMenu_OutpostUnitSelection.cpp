@@ -20,6 +20,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466830
             // FUNCTION: STRONGHOLDCRUSADER 0x00466620
             void MenuItemRenderFunction_BuildingAndStatusMenu_OutpostUnitSelection(int bitIndex)
             {

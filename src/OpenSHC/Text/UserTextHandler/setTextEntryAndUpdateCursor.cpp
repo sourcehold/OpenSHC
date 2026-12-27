@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469A30
     // FUNCTION: STRONGHOLDCRUSADER 0x00469800
     void UserTextHandler::setTextEntryAndUpdateCursor(int textIndex, char* text)
     {

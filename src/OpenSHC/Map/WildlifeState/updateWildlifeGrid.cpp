@@ -28,6 +28,7 @@ namespace Map {
     using Map::Trees::TreeTypeShort;
     using Map::Units::UnitTypeShort;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052BE30
     // FUNCTION: STRONGHOLDCRUSADER 0x0052BA10
     void WildlifeState::updateWildlifeGrid(int gridY)
     {

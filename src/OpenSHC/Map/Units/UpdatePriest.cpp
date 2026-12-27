@@ -25,6 +25,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00566B70
     // FUNCTION: STRONGHOLDCRUSADER 0x00566750
     void Units::UpdatePriest()
     {

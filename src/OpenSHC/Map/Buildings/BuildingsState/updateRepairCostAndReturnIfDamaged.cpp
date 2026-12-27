@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00410330
         // FUNCTION: STRONGHOLDCRUSADER 0x00410320
         BOOLEnum BuildingsState::updateRepairCostAndReturnIfDamaged(int buildingIndex)
         {

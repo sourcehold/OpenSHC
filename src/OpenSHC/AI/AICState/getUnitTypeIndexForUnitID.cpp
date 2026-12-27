@@ -17,6 +17,7 @@ namespace AI {
     using OpenSHC::Map::Units::UnitTypeInt;
     using OpenSHC::Map::Units::UnitTypeShort;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CC5E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC390
     AIVUnitType AICState::getUnitTypeIndexForUnitID(int unitID, int allowSlaveSlotForRanged)
     {

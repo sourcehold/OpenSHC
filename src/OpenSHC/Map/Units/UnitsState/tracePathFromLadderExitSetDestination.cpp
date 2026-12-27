@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005340C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00533CA0
         void UnitsState::tracePathFromLadderExitSetDestination(int unitID)
         {

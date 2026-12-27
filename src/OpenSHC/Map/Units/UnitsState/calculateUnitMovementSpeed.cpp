@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052FC00
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F7E0
         void UnitsState::calculateUnitMovementSpeed(int unitID)
         {

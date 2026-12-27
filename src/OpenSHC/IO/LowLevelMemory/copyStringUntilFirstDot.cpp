@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046B070
     // FUNCTION: STRONGHOLDCRUSADER 0x0046AE50
     void LowLevelMemory::copyStringUntilFirstDot(char* source, char* destination)
     {

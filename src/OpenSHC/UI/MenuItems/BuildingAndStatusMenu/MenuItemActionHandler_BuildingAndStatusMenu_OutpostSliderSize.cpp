@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466940
         // FUNCTION: STRONGHOLDCRUSADER 0x00466730
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_OutpostSliderSize(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

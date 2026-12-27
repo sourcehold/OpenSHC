@@ -39,6 +39,7 @@ namespace UI {
             alignment, color, fontSize, keepOffsetX, blendStrength);
     }
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00447C80
     // FUNCTION: STRONGHOLDCRUSADER 0x00447A50
     void StatusMenus::RenderStatusMenu_Chimp()
     {

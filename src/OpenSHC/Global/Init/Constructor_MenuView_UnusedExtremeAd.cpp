@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedExtremeAd(Op
     &OpenSHC::UI::MenuViews::UnusedExtremeAd::MenuView_UnusedExtremeAd_DoInitial,
     &OpenSHC::UI::MenuViews::UnusedExtremeAd::MenuView_UnusedExtremeAd_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AAD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A6A0
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedExtremeAd''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D320
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEF0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedExtremeAd''

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004874A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00487390
     void GameSynchronyState::restartDPlaySessionEnumeration(BOOLEnum respectTimeout)
     {

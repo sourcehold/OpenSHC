@@ -10,6 +10,7 @@ namespace Map {
 
         using OpenSHC::Game::Resources::ResourceType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040A8B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040A8A0
         int BuildingsState::chooseProductionItemType(int playerID, BuildingType buildingType)
         {

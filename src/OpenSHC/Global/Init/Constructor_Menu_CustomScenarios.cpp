@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_CustomScenarios(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_CustomScenarios);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AF00
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AAD0
 // OpenSHC::`dynamic initializer for 'Menu_CustomScenarios''

@@ -17,6 +17,7 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043C360
     // FUNCTION: STRONGHOLDCRUSADER 0x0043C120
     void BuildingMenus::RenderBuildingMenu_Applefarm()
     {

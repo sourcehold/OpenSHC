@@ -13,6 +13,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00536E80
         // FUNCTION: STRONGHOLDCRUSADER 0x00536A60
         int UnitsState::selectionContainsCombatUnit(uint unitID)
         {

@@ -16,6 +16,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004754B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004752D0
     void FilePackager::readMapHeader(BOOLEnum loadPreviewUnk)
     {

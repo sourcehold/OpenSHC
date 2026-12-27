@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530CA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00530880
         void UnitsState::setRandomNumberOnCows(int playerID)
         {

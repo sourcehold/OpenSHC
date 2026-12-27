@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_RankingGames(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_RankingGames);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B120
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ACF0
 // OpenSHC::`dynamic initializer for 'Menu_RankingGames''

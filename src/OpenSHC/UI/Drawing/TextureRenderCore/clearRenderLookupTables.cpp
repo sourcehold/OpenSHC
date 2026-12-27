@@ -13,6 +13,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CE60
         // FUNCTION: STRONGHOLDCRUSADER 0x0044CC30
         void TextureRenderCore::clearRenderLookupTables()
         {

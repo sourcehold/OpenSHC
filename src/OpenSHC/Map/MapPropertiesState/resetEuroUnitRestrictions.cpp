@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BBA70
     // FUNCTION: STRONGHOLDCRUSADER 0x004BB900
     void MapPropertiesState::resetEuroUnitRestrictions()
     {

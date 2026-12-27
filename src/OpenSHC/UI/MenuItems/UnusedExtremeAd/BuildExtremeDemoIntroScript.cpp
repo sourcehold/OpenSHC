@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DC550
         // FUNCTION: STRONGHOLDCRUSADER 0x004DC1C0
         void UnusedExtremeAd::BuildExtremeDemoIntroScript()
         {

@@ -15,6 +15,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CDB40
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD8F0
     void AICState::giveMoveCommandToSortieUnits(int playerID)
     {

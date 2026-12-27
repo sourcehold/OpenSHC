@@ -17,6 +17,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00485370
     // FUNCTION: STRONGHOLDCRUSADER 0x00485140
     void Commands::VoteKick_K_D_B_G_J()
     {

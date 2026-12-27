@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F7320
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6F90
     void TileMapState::setMapSize(int size)
     {

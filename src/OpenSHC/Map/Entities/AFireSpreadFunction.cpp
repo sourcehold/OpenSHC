@@ -17,6 +17,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004054F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004054E0
     void Entities::AFireSpreadFunction(int playerID, int x, int y, int height, int fireStrength, int fireIntensity)
     {

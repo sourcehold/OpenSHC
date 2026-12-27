@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040E9A0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E990
         uint BuildingsState::getActiveEngineerForBuilding(int buildingID)
         {

@@ -21,6 +21,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB720
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB390
         void RenderScrollingCreditsTextFrame(float frameTime)
         {

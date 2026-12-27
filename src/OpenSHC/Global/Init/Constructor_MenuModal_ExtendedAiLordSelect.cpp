@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_ExtendedAiLordSe
     OpenSHC::UI::Enums::MMT_EXTENDED_AI_LORD_SELECT, 200, 200, 648, 364, 4160, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::AiLordSelect::MenuModalRenderFunction_AiLordSelect, &OpenSHC::Menu_ExtendedAiLordSelect);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C520
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C0F0
 // OpenSHC::`dynamic initializer for 'MenuModal_ExtendedAiLordSelect''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D850
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D420
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_ExtendedAiLordSelect''

@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BC7A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC630
     void Tutorial::RecordTutorialPlayerAction(int action)
     {

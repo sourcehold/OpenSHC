@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_BuildingHelpText(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_BuildingHelpText);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B380
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF50
 // OpenSHC::`dynamic initializer for 'Menu_BuildingHelpText''

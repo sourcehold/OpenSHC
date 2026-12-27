@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00456D00
     // FUNCTION: STRONGHOLDCRUSADER 0x00456AD0
     int GameStateStructures::pickRandomAccessibleSignpostEntry()
     {

@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468080
         // FUNCTION: STRONGHOLDCRUSADER 0x00467E50
         void WindowAndDirectDraw::clipBltRectsToScreenInWindowedMode(LPRECT destinationRect, LPRECT sourceRect)
         {

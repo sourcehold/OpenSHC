@@ -16,6 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049BAB0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049B940
         void PathFindingState::findMapBorderEdgeTileAndStoreInSignpostData(
             int signpostID, int maxDistance, uint x, uint y)

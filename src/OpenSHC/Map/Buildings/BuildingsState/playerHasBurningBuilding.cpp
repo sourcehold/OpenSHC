@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00410C50
         // FUNCTION: STRONGHOLDCRUSADER 0x00410C40
         BOOLEnum BuildingsState::playerHasBurningBuilding(int playerID)
         {

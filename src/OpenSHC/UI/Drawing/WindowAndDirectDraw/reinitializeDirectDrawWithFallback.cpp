@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004701D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0046FFB0
         void WindowAndDirectDraw::reinitializeDirectDrawWithFallback()
         {

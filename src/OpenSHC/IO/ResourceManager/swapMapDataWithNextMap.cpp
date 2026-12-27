@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471E70
     // FUNCTION: STRONGHOLDCRUSADER 0x00471C50
     void ResourceManager::swapMapDataWithNextMap(int _mapFileIndex)
     {

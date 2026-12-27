@@ -44,6 +44,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BD320
     // FUNCTION: STRONGHOLDCRUSADER 0x004BD1B0
     void Tutorial::UpdateTutorialStepAndProgress()
     {

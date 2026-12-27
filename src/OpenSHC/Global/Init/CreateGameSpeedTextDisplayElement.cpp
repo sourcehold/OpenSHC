@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::GameSpeedTextDisplayE
     OpenSHC::DE::SHCDE::OST_GAME_SPEED, 770, 9, 0, &OpenSHC::UI::DisplayElements::RenderGameSpeedTextDisplayElement,
     OpenSHC::UI::Enums::DEPM_MAIN_MENU_X_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059CA50
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C620
 // OpenSHC::`dynamic initializer for 'GameSpeedTextDisplayElement''

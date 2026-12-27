@@ -23,6 +23,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00496570
     // FUNCTION: STRONGHOLDCRUSADER 0x00496400
     void SettingsFileState::writeUserConfig()
     {

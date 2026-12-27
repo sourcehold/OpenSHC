@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_UnusedChooseMessageBox(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedChooseMessageBox);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B430
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B000
 // OpenSHC::`dynamic initializer for 'Menu_UnusedChooseMessageBox''

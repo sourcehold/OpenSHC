@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043E720
         // FUNCTION: STRONGHOLDCRUSADER 0x0043E4E0
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons(int tabType)
         {

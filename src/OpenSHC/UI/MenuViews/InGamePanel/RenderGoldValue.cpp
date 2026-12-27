@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004339C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00433780
         void InGamePanel::RenderGoldValue()
         {

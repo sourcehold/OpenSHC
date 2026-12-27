@@ -39,6 +39,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00512480
     // FUNCTION: STRONGHOLDCRUSADER 0x00512100
     void TileMapState::setupAllMapSections()
     {

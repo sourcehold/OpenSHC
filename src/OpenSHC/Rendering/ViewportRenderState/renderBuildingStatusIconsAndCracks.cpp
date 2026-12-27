@@ -34,6 +34,7 @@ namespace Rendering {
     using OpenSHC::Map::Buildings::BuildingTypeShort;
     using OpenSHC::UI::Enums::MenuViewType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E2E60
     // FUNCTION: STRONGHOLDCRUSADER 0x004E2AD0
     void ViewportRenderState::renderBuildingStatusIconsAndCracks(int buildingID, int screenX, int screenY, int tile)
     {

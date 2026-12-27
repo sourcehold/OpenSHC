@@ -17,6 +17,7 @@ namespace UI {
     using OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1;
     using OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DA510
     // FUNCTION: STRONGHOLDCRUSADER 0x004DA180
     void Credits::StopCreditsPlaybackAndSounds()
     {

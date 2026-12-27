@@ -10,6 +10,7 @@ namespace UI {
 
         using OpenSHC::UI::DisplayElement;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF7A0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF630
         DisplayElement* FindDisplayElementWithID(int elementID)
         {

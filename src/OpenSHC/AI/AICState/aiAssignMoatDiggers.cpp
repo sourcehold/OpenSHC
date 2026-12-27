@@ -12,6 +12,7 @@ namespace AI {
 
     using namespace OpenSHC::Map::Units;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D42D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3F20
     void AICState::aiAssignMoatDiggers(int playerID)
     {

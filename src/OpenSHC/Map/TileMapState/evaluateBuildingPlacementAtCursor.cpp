@@ -36,6 +36,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_DESTROY_PENDING;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00504DB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00504A30
     void TileMapState::evaluateBuildingPlacementAtCursor(int playerID, uint x, uint y)
     {

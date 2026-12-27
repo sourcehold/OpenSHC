@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005343E0
         // FUNCTION: STRONGHOLDCRUSADER 0x00533FC0
         void UnitsState::despawnUnreachableUnit(int unitID)
         {

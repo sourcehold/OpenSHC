@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040D410
         // FUNCTION: STRONGHOLDCRUSADER 0x0040D400
         void BuildingsState::setupMercenaryPostCampgroundPositions(int playerID)
         {

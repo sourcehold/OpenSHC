@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048DD60
     // FUNCTION: STRONGHOLDCRUSADER 0x0048DC50
     void GameSynchronyState::broadcastDesyncResyncCommands()
     {

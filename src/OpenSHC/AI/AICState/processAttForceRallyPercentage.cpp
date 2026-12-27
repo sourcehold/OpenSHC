@@ -19,6 +19,7 @@ namespace AI {
     using OpenSHC::Map::Units::Behavior::UnitStanceEnum;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CF0F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CEEA0
     BOOLEnum AICState::processAttForceRallyPercentage(int playerID)
     {

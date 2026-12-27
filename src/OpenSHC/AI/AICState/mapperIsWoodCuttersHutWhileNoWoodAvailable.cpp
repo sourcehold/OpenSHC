@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ECE40
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECAB0
     BOOLEnum AICState::mapperIsWoodCuttersHutWhileNoWoodAvailable(
         undefined4 playerID, Map::MappersEnum commandBuildingType)

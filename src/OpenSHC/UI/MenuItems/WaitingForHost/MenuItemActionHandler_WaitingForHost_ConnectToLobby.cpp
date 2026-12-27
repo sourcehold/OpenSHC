@@ -24,6 +24,7 @@ namespace UI {
     namespace MenuItems {
         namespace WaitingForHost {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00491630
             // FUNCTION: STRONGHOLDCRUSADER 0x004914D0
             void __cdecl MenuItemActionHandler_WaitingForHost_ConnectToLobby()
             {

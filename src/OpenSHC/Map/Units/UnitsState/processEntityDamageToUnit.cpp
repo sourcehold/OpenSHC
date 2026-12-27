@@ -31,6 +31,7 @@ namespace Map {
         using OpenSHC::Map::Entities::EntityTypeShort;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00531D40
         // FUNCTION: STRONGHOLDCRUSADER 0x00531920
         BOOLEnum UnitsState::processEntityDamageToUnit(int unitID, int entityID, int tileDistance)
 

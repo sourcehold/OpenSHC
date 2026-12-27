@@ -32,6 +32,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_BORDER;
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A2C00
         // FUNCTION: STRONGHOLDCRUSADER 0x004A2A90
         BOOLEnum PathFindingState::findOrRemoveOwnFlagsAndBraziersNearby(
             int playerID, uint x, uint y, int maxDistance, int destroyFound)

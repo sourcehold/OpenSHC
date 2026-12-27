@@ -46,6 +46,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_GATEHOUSE_RAISED;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00512CC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00512940
     void TileMapState::setTerrain(int playerID, int tile, uint yParam, uint brushType, Logic1 flags1, Logic2 flags2)
     {

@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_FindingNetworkSessions(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_FindingNetworkSessions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B170
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD40
 // OpenSHC::`dynamic initializer for 'Menu_FindingNetworkSessions''

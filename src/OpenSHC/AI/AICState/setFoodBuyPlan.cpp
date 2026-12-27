@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB2B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB060
     void AICState::setFoodBuyPlan(int playerID)
     {

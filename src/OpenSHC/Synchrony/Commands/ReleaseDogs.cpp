@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00484CA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00484A70
     void Commands::ReleaseDogs()
     {

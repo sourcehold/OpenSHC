@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C6F80
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6D30
     void AICState::wipeAICMemory()
     {

@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DA6F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA360
         void Campaign::ColorEntireScreen(ushort color)
         {

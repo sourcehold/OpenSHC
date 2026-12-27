@@ -11,6 +11,7 @@ namespace Map {
 
     using OpenSHC::Game::GameMode2;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005010E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00500D60
     void WallAndPitchState::addWallPlacementInfoForTile(int tile)
     {

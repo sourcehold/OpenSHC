@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040B0A0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B090
         int BuildingsState::pickARandomPositiveFearFactorBuilding(int playerID)
         {

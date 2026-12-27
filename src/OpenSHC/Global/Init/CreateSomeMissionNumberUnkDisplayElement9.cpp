@@ -10,5 +10,6 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::SomeMissionNumberUnkD
     (OpenSHC::DE::SHCDE::eOnScreenText)9, 290, 225, 0, &OpenSHC::UI::DisplayElements::RenderMissionNumberDisplayElement,
     OpenSHC::UI::Enums::DEPM_MAIN_MENU_X_Y);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C930
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C500
 // OpenSHC::`dynamic initializer for 'SomeMissionNumberUnkDisplayElement9''

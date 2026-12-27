@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530610
         // FUNCTION: STRONGHOLDCRUSADER 0x005301F0
         int UnitsState::countLivingNondyingUnitsForPlayer(int unitType)
         {

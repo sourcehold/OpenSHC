@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004337E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004335A0
         void InGameMenu::MenuItemActionHandler_InGameMenu_ViewToKeeps(int unused)
         {

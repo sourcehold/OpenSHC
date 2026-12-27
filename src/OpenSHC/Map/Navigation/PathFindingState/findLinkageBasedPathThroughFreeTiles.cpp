@@ -15,6 +15,7 @@ namespace Map {
 
         using OpenSHC::Map::Navigation::Enums::PFC_SEARCH_GENERATION_LIMIT;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00497CF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00497B80
         BOOLEnum PathFindingState::findLinkageBasedPathThroughFreeTiles(
             int x, int y, int x2, int y2, int maxIterations, BOOLEnum continuePreviousSearch)

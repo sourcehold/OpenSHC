@@ -11,6 +11,7 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004652D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004650C0
         BOOLEnum BuildingAndStatusMenu::CheckGoldResource(UnitType unitIndex)
         {

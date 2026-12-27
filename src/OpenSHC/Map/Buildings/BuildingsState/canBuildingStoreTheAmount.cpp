@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040BF50
         // FUNCTION: STRONGHOLDCRUSADER 0x0040BF40
         int BuildingsState::canBuildingStoreTheAmount(int buildingID, ResourceType resourceType, int storageLimit)
         {

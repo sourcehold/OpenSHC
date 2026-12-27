@@ -40,6 +40,7 @@ namespace Map {
         static uint const IMPASSABLE_LOGIC = L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
             | L_CRENEL_MERLON | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00499B30
         // FUNCTION: STRONGHOLDCRUSADER 0x004999C0
         BOOLEnum PathFindingState::computePathLinkageAtTile(int yUnk, int tile)
         {

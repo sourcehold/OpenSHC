@@ -13,6 +13,7 @@ namespace UI {
         using OpenSHC::IO::FileResourceType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454B00
         // FUNCTION: STRONGHOLDCRUSADER 0x004548D0
         BOOLEnum TextureRenderCore::checkGfxResourceExists(char* fileName)
         {

@@ -24,6 +24,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00532FC0
         // FUNCTION: STRONGHOLDCRUSADER 0x00532BA0
         void UnitsState::recomputeTroopValuesForPlayer(int playerID)
         {

@@ -14,6 +14,7 @@ namespace Map {
 
         using OpenSHC::Map::Entities::EntityType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040A270
         // FUNCTION: STRONGHOLDCRUSADER 0x0040A260
         void BuildingsState::spawnDemolitionSmokeForBuilding(int buildingID)
         {

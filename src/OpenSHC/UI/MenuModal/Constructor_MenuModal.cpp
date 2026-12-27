@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A9F70
     // FUNCTION: STRONGHOLDCRUSADER 0x004A9E00
     MenuModal::MenuModal(MenuModalType menuModalId, int xPos, int yPos, int width, int height, int borderStyle,
         int backgroundColourIndex, MenuModalRenderFunction* renderFunctionPtr, Menu* menuPtr)

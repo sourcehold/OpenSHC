@@ -23,6 +23,7 @@ namespace Synchrony {
     using OpenSHC::IO::Enums::BC_FACE_SIZE;
     using OpenSHC::IO::Enums::BC_FACE_WIDTH;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048F980
     // FUNCTION: STRONGHOLDCRUSADER 0x0048F870
     void Commands::AskForPlayerSlotAssignment()
     {

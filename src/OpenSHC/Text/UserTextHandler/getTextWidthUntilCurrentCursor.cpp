@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471790
     // FUNCTION: STRONGHOLDCRUSADER 0x00471570
     int UserTextHandler::getTextWidthUntilCurrentCursor()
     {

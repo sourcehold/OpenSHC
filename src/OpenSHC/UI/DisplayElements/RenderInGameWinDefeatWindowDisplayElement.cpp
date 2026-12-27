@@ -21,6 +21,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AFCA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004AFB30
     void DisplayElements::RenderInGameWinDefeatWindowDisplayElement(int posX, int posY, DWORD elementState)
     {

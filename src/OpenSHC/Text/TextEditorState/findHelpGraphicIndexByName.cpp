@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045DA90
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D890
     int TextEditorState::findHelpGraphicIndexByName(char* param_1)
     {

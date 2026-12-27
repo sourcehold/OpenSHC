@@ -18,6 +18,7 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00532880
         // FUNCTION: STRONGHOLDCRUSADER 0x00532460
         BOOLEnum UnitsState::processFireDamageToUnit(int unitID, int playerID, int halfTheDamage)
         {

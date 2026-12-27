@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00F2CC3C
 // GLOBAL: STRONGHOLDCRUSADER 0x00F2C7BC
 // OpenSHC::AlphaAndButtonSurfaceObj
 

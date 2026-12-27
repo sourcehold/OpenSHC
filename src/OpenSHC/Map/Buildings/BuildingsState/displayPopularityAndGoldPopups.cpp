@@ -17,6 +17,7 @@ namespace Map {
         using OpenSHC::Map::Entities::EntityType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040A070
         // FUNCTION: STRONGHOLDCRUSADER 0x0040A060
         void BuildingsState::displayPopularityAndGoldPopups(
             int buildingID, BOOLEnum isSale, int amount, undefined4 resourceType)

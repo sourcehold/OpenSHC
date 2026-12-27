@@ -19,6 +19,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465600
             // FUNCTION: STRONGHOLDCRUSADER 0x004653F0
             void MenuItemRenderFunction_BuildingAndStatusMenu_GatehouseOpenClose(int openOrClose)
             {

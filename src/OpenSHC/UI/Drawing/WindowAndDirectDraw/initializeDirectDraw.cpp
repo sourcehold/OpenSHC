@@ -30,6 +30,7 @@ namespace UI {
         }
 #endif
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046FC90
         // FUNCTION: STRONGHOLDCRUSADER 0x0046FA70
         BOOLEnum WindowAndDirectDraw::initializeDirectDraw()
         {

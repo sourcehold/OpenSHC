@@ -22,6 +22,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00558390
     // FUNCTION: STRONGHOLDCRUSADER 0x00557F70
     void Units::UpdateBlacksmith()
     {

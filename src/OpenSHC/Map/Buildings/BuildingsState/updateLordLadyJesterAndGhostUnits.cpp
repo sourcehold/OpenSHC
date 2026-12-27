@@ -37,6 +37,7 @@ namespace Map {
         using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040FC50
         // FUNCTION: STRONGHOLDCRUSADER 0x0040FC40
         void BuildingsState::updateLordLadyJesterAndGhostUnits(int playerID)
         {

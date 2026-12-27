@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401E40
     // FUNCTION: STRONGHOLDCRUSADER 0x00401EA0
     void Entities::UpdateDustCloudEntity()
     {

@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CFA10
     // FUNCTION: STRONGHOLDCRUSADER 0x004CF7C0
     void AICState::commandFourTribesToMove(int playerID)
     {

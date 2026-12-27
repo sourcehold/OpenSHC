@@ -18,6 +18,7 @@ namespace Map {
 
         using DE::SHCDE::eSFX;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00404000
         // FUNCTION: STRONGHOLDCRUSADER 0x00403FF0
         void EntityState::handleProjectileWallBounce(int param_1)
         {

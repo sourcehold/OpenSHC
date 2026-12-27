@@ -33,6 +33,7 @@ namespace Map {
           ballista (isFireBallista) ignores walls and only aims at flammable buildings that do not burn yet.
           The best tile is written to ALG_TargetX, ALG_TargetY and ALG_TargetTile.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A6180
         // FUNCTION: STRONGHOLDCRUSADER 0x004A6010
         void PathFindingState::findBestAttackTargetTileWithHeightAndOwner(int maxDistance, uint x, uint y,
             int direction, int heightMargin, int attackFacingDirection, int targetPlayerID, int maxZoneDistance,

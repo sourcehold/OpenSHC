@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedChooseGameTy
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_ScreenToBlack,
     &OpenSHC::UI::MenuViews::UnusedChooseGameType::MenuView_UnusedChooseGameType_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A980
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A550
 // OpenSHC::`dynamic initializer for 'MenuView_UnusedChooseGameType''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D2B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE80
 // OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedChooseGameType''

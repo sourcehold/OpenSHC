@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FC9D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC650
     int TileMapState::computeWallCornerRenderRotation(uint x)
     {

@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048C090
     // FUNCTION: STRONGHOLDCRUSADER 0x0048BF80
     void GameSynchronyState::initializeMultiplayerLobby()
     {

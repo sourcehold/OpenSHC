@@ -46,6 +46,7 @@ namespace Map {
         using Map::Units::UnitType;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004071A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00407190
         undefined4 EntityState::processEntityHitBuildingOrUnit(int entityID)
         {

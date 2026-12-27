@@ -19,6 +19,7 @@ namespace Map {
     using OpenSHC::Map::Rocks::Enums::RT_3X3_A;
     using OpenSHC::Map::Rocks::Enums::RT_4X4_A;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FFD10
     // FUNCTION: STRONGHOLDCRUSADER 0x004FF990
     uint TileMapState::getTileHeightIncludingObstacles(int tile, int ignoreHuntersHut)
     {

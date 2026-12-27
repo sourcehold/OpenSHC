@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2D00
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2970
     void Trees::UpdateCycad()
     {

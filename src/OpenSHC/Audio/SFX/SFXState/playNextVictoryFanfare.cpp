@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A850
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A620
         void SFXState::playNextVictoryFanfare()
         {

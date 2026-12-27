@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Map/LandscapeState.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00F2D0B8
 // GLOBAL: STRONGHOLDCRUSADER 0x00F2CC38
 // OpenSHC::DAT_LandscapeState
 

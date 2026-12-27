@@ -21,6 +21,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00404AF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00404AE0
         uint EntityState::spawnProjectileEntity(int unitID, undefined4 ownerPlayerID, uint ownerColorUnk, int microX,
             int microY, int totalHeight, int targetX, int targetY, int targetZUnk, EntityType entityType, int variant)

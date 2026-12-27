@@ -14,6 +14,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_MARSH;
     using OpenSHC::Map::LogicHelpers::L_NONE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005113A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00511020
     void TileMapState::updateMacroLayer()
     {

@@ -17,6 +17,7 @@ namespace Map {
         using Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
         using Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051CF50
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CBD0
         void TroopValueState::redeployArchersToDefensivePositions()
         {

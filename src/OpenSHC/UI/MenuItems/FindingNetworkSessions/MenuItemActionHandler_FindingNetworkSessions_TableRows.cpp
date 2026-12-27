@@ -7,6 +7,7 @@ namespace UI {
     namespace MenuItems {
         namespace FindingNetworkSessions {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D5C0
             // FUNCTION: STRONGHOLDCRUSADER 0x0047D3F0
             void MenuItemActionHandler_FindingNetworkSessions_TableRows(int row)
             {

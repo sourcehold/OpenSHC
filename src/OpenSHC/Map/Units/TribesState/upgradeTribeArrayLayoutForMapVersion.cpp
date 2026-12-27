@@ -8,6 +8,7 @@ namespace Map {
 
         // Map versions below 169 store each tribe in 620 bytes: a 100-word unit bitmask, and the rest of the
         // record (364 bytes) at offset 256.
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00524300
         // FUNCTION: STRONGHOLDCRUSADER 0x00523EF0
         void TribesState::upgradeTribeArrayLayoutForMapVersion(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)

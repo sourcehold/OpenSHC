@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F5190
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4E00
     void BottomLeftTextDisplayState::setBottomLeftTextDisplayText(int messageTypeUnk, int textGroupIndex,
         int textNumInGroup, int associatedTypeUnk, int importanceUnk, int displayDurationUnk)

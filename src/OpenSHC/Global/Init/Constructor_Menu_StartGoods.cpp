@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_StartGoods(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_StartGoods);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B450
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B020
 // OpenSHC::`dynamic initializer for 'Menu_StartGoods''

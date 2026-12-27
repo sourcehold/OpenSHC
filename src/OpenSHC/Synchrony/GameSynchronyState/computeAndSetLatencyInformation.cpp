@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004883B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004882A0
     void GameSynchronyState::computeAndSetLatencyInformation()
     {

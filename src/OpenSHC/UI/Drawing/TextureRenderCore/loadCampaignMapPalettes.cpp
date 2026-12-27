@@ -15,6 +15,7 @@ namespace UI {
         // magenta as RGB555 with the top bit set, and as RGB565
         enum { MAGENTA_555 = 1 << 15 | 31 << 10 | 31, MAGENTA_565 = 31 << 11 | 31 };
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454EE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00454CB0
         void TextureRenderCore::loadCampaignMapPalettes()
         {

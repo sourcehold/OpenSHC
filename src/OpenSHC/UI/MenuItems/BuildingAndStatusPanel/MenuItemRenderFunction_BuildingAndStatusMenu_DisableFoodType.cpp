@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043FE30
         // FUNCTION: STRONGHOLDCRUSADER 0x0043FBF0
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_DisableFoodType(int foodType)
         {

@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004592B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00459080
     int GameStateStructures::calculateTaxIncomeForPlayer(int playerIndex, int taxStep, int currentPeasants)
     {

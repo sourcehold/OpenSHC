@@ -29,6 +29,7 @@ namespace UI {
     namespace MenuViews {
         namespace Credits {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004263F0
             // FUNCTION: STRONGHOLDCRUSADER 0x00426340
             void MenuView_Credits_DoEveryFrame()
             {

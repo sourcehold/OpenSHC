@@ -6,5 +6,6 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_YesNoDialog(
     OpenSHC::DAT_RenderingDefinedData.MenuItem_YesNoDialog);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B260
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE30
 // OpenSHC::`dynamic initializer for 'Menu_YesNoDialog''

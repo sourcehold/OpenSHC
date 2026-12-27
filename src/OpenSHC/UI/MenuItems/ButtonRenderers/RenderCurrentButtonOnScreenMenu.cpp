@@ -19,6 +19,7 @@ namespace UI {
 
         using IO::Graphics::GmID;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00464510
         // FUNCTION: STRONGHOLDCRUSADER 0x00464300
         void ButtonRenderers::RenderCurrentButtonOnScreenMenu()
         {

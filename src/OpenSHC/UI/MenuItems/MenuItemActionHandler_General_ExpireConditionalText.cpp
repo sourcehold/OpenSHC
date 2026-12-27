@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace UI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F6E00
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6A70
     void MenuItems::MenuItemActionHandler_General_ExpireConditionalText(int param_1)
     {

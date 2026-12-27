@@ -10,6 +10,7 @@ namespace Text {
 
     using OpenSHC::Text::Enums::TIC_FULL;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00474340
     // FUNCTION: STRONGHOLDCRUSADER 0x00474110
     void UserTextHandler::handleCharacterCode(ushort characterCode)
     {

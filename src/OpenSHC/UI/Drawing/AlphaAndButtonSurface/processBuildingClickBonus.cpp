@@ -15,6 +15,7 @@ namespace UI {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::Map::Buildings::BuildingTypeShort;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00463480
         // FUNCTION: STRONGHOLDCRUSADER 0x00463270
         void AlphaAndButtonSurface::processBuildingClickBonus(int buildingIndex)
         {

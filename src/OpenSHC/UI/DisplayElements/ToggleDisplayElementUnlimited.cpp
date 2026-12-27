@@ -11,6 +11,7 @@ namespace UI {
         using OpenSHC::UI::DisplayElement;
         using OpenSHC::UI::Enums::DisplayElementID;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF820
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF6B0
         void ToggleDisplayElementUnlimited(DisplayElementID displayElementID, uint toggleValue)
         {

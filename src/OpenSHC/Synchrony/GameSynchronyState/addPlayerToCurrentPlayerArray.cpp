@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047ED50
     // FUNCTION: STRONGHOLDCRUSADER 0x0047EB80
     int GameSynchronyState::addPlayerToCurrentPlayerArray(int playerFullID)
     {

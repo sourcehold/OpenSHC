@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_MapDescriptionEd
     OpenSHC::UI::Enums::MMT_MAP_DESCRIPTION_EDITOR, -1, -1, 400, 230, 32, OpenSHC::COL_BLACK.shortValue,
     &OpenSHC::UI::MenuModals::TextEditor::MenuModalRenderFunction_TextEditor, &OpenSHC::Menu_MapDescriptionEditor);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BBD0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B7A0
 // OpenSHC::`dynamic initializer for 'MenuModal_MapDescriptionEditor''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D600
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1D0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_MapDescriptionEditor''

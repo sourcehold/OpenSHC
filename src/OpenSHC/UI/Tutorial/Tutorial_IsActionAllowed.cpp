@@ -27,6 +27,7 @@ namespace UI {
     using Map::Buildings::BT_WOODCUTTERSHUT;
     using WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BD970
     // FUNCTION: STRONGHOLDCRUSADER 0x004BD800
     BOOLEnum Tutorial::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
     {

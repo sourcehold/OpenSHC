@@ -34,6 +34,7 @@ namespace Rendering {
     using OpenSHC::Map::Buildings::BuildingType;
     using OpenSHC::UI::Enums::MenuViewType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E3D10
     // FUNCTION: STRONGHOLDCRUSADER 0x004E3980
     void ViewportRenderState::renderGmOverlayBuilding(int tileIndex, int xUnk, int yUnk, int param_4)
     {

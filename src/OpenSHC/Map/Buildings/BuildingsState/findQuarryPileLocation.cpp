@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041B8A0
         // FUNCTION: STRONGHOLDCRUSADER 0x0041B890
         void BuildingsState::findQuarryPileLocation(undefined4 playerID, int x, int y, int buildingSize, int pileSize,
             int tryUnk, MappersEnum commandBuildingType)

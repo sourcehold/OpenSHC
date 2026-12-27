@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AB7F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AB680
         void UnusedCreateMessageEvent::MenuModalRenderFunction_UnusedCreateMessageEvent(
             int x, int y, int width, int height)

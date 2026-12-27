@@ -12,8 +12,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_MissionFinishedTra
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::MissionFinishedTransition::MenuView_MissionFinishedTransition_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AA70
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A640
 // OpenSHC::`dynamic initializer for 'MenuView_MissionFinishedTransition''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D300
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CED0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_MissionFinishedTransition''

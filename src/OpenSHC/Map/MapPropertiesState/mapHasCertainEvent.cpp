@@ -7,6 +7,7 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7A00
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7890
     BOOLEnum MapPropertiesState::mapHasCertainEvent()
     {

@@ -33,6 +33,7 @@ namespace UI {
         using OpenSHC::Map::Units::EuroRecruitableState;
         using OpenSHC::Map::Units::UnitType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004676D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004674C0
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits(int unitType)
         {

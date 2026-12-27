@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_IntroLogos(OpenSHC
     &OpenSHC::UI::MenuViews::IntroLogos::MenuView_IntroLogos_DoInitial,
     &OpenSHC::UI::MenuViews::IntroLogos::MenuView_IntroLogos_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A5C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A190
 // OpenSHC::`dynamic initializer for 'MenuView_IntroLogos''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D170
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD40
 // OpenSHC::`dynamic atexit destructor for 'MenuView_IntroLogos''

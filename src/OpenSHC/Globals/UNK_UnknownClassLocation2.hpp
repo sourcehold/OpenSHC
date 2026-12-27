@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Global/UnknownClass1.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x02F40AB8
 // GLOBAL: STRONGHOLDCRUSADER 0x024036F8
 // OpenSHC::UNK_UnknownClassLocation2
 

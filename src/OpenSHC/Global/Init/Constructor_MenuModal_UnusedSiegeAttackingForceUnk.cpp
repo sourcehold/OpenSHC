@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedSiegeAttac
     &OpenSHC::UI::MenuModals::UnusedSiegeAttackingForceUnk::MenuModalRenderFunction_UnusedSiegeAttackingForce,
     &OpenSHC::Menu_UnusedSiegeAttackingForceUnk);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BE10
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B9E0
 // OpenSHC::`dynamic initializer for 'MenuModal_UnusedSiegeAttackingForceUnk''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D690
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D260
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_UnusedSiegeAttackingForceUnk''

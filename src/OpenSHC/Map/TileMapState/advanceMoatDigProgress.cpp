@@ -15,6 +15,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500880
     // FUNCTION: STRONGHOLDCRUSADER 0x00500500
     BOOLEnum TileMapState::advanceMoatDigProgress(int moatID)
     {

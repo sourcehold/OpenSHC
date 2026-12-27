@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005349C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005345A0
         int UnitsState::findEligibleUnitByTimeAndLocation(
             int unitID, int playerID, int unitXPosition, int unitYPosition, int zero1, int zero2)

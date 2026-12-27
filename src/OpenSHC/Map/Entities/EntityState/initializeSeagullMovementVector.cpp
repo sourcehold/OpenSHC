@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004037A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00403790
         void EntityState::initializeSeagullMovementVector(int seagullID, int x, int y, int targetX, int targetY)
         {

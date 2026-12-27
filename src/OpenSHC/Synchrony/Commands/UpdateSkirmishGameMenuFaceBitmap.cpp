@@ -17,6 +17,7 @@ namespace Synchrony {
     using OpenSHC::IO::Enums::BC_FACE_SIZE;
     using OpenSHC::IO::Enums::BC_FACE_WIDTH;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004865D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004863A0
     void Commands::UpdateSkirmishGameMenuFaceBitmap()
     {

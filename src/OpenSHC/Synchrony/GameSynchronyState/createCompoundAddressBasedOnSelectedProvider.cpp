@@ -21,6 +21,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D870
     // FUNCTION: STRONGHOLDCRUSADER 0x0047D6A0
     int GameSynchronyState::createCompoundAddressBasedOnSelectedProvider(
         LPVOID* pCompoundAddress, SIZE_T* compoundAddressSize)

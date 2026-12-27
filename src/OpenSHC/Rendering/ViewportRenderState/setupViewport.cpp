@@ -15,6 +15,7 @@ namespace Rendering {
     using OpenSHC::UI::Enums::BuildingsAndStatusMenuTabType;
     using OpenSHC::UI::Enums::MenuViewType;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E6A80
     // FUNCTION: STRONGHOLDCRUSADER 0x004E66F0
     void ViewportRenderState::setupViewport(int windowX, int windowY, int screenPixelWidth, int screenPixelHeight)
     {

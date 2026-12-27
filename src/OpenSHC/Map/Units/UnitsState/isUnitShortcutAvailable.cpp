@@ -14,6 +14,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005364C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005360A0
         BOOLEnum UnitsState::isUnitShortcutAvailable(int unitHotKeyNumber)
         {

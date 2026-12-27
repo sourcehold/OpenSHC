@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2CB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2920
     void Trees::UpdateSucculent()
     {

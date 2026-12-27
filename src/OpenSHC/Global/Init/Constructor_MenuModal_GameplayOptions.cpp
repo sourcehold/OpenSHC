@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_GameplayOptions(
     OpenSHC::UI::Enums::MMT_GAMEPLAY_OPTIONS, -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::GameplayOptions::MenuModalRenderFunction_GameplayOptions, &OpenSHC::Menu_GameplayOptions);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BA50
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B620
 // OpenSHC::`dynamic initializer for 'MenuModal_GameplayOptions''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D5A0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D170
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_GameplayOptions''

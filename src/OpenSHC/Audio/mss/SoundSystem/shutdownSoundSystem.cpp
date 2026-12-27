@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A860
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A690
         void SoundSystem::shutdownSoundSystem()
         {

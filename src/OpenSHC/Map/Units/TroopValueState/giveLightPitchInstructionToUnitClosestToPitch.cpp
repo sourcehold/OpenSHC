@@ -25,6 +25,7 @@ namespace Map {
         using Map::Units::States::UnitState;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C2F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BF70
         BOOLEnum TroopValueState::giveLightPitchInstructionToUnitClosestToPitch(int tile)
         {

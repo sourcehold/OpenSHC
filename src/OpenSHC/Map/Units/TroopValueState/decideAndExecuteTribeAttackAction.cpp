@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051D630
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D2B0
         void TroopValueState::decideAndExecuteTribeAttackAction(int tribeID)
         {

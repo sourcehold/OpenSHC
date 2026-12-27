@@ -22,6 +22,7 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041CC80
     // FUNCTION: STRONGHOLDCRUSADER 0x0041CC70
     void Buildings::UpdateIronMine()
     {

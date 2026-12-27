@@ -23,6 +23,7 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043D410
     // FUNCTION: STRONGHOLDCRUSADER 0x0043D1D0
     void BuildingMenus::RenderBuildingMenu_Marketplace_Weapons()
     {

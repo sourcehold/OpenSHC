@@ -8,6 +8,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EFF20
     // FUNCTION: STRONGHOLDCRUSADER 0x004EFB90
     BOOLEnum AIVState::findSpotNearEngineersGuild(int playerID)
     {

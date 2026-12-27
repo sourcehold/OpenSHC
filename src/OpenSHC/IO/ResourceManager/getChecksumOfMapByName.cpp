@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C4A0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C280
     dword ResourceManager::getChecksumOfMapByName(char* mapNameAddress)
     {

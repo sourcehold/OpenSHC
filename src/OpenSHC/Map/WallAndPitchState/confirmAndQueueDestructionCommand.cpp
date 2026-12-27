@@ -15,6 +15,7 @@ namespace Map {
     using OpenSHC::Synchrony::GameCommandType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00511C40
     // FUNCTION: STRONGHOLDCRUSADER 0x005118C0
     void WallAndPitchState::confirmAndQueueDestructionCommand()
     {

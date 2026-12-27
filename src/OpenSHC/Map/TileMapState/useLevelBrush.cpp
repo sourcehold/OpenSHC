@@ -25,6 +25,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00502490
     // FUNCTION: STRONGHOLDCRUSADER 0x00502110
     void TileMapState::useLevelBrush(int tile, int y, uint brush, int unused)
     {

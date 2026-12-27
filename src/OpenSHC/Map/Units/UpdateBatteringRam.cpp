@@ -35,6 +35,7 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00545DD0
     // FUNCTION: STRONGHOLDCRUSADER 0x005459B0
     void Units::UpdateBatteringRam()
     {

@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown33(
     OpenSHC::UI::Enums::MVT_WAIT_FOR_PLAYERS_AFTER_LOAD, &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing,
     &OpenSHC::UI::MenuViews::Unknown33::MenuView_WaitForPlayersAfterLoad_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A740
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A310
 // OpenSHC::`dynamic initializer for 'MenuView_Unknown33''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D1F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDC0
 // OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown33''

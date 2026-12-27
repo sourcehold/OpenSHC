@@ -106,6 +106,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_SEA_UNNAMED_0x80;
     using OpenSHC::Map::LogicHelpers::WO_DAMAGED_WALL_GFX;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00509500
     // FUNCTION: STRONGHOLDCRUSADER 0x00509180
     void TileMapState::updateGfxLayer()
     {

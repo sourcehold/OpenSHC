@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00492130
         // FUNCTION: STRONGHOLDCRUSADER 0x00491FD0
         void GameplayOptions::MenuItemActionHandler_GameplayOptions_SpeedSlider(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

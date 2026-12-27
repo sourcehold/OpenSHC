@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051BFF0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BC70
         void TroopValueState::addUnitToNewTribe(int unitID, int attackWave, AITribeType tribeType, int playerID)
         {

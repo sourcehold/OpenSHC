@@ -24,6 +24,7 @@ namespace Map {
     using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
     using OpenSHC::Map::Enums::CD_WEST;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FA380
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA000
     void TileMapState::determineBuildingPlacementRotation(int x, int y)
     {

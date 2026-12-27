@@ -17,6 +17,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049EF60
         // FUNCTION: STRONGHOLDCRUSADER 0x0049EDF0
         BOOLEnum PathFindingState::findAIZoneWithFlags(int maxDistance, uint ySpace, uint y, byte aiInfoFlags)
         {

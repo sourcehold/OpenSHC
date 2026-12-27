@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Util/Timing/Stopwatch.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x0112B4DC
 // GLOBAL: STRONGHOLDCRUSADER 0x0112B05C
 // OpenSHC::DAT_UnknownStopwatch
 

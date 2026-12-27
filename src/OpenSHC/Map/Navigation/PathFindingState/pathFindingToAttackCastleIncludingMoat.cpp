@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A42B0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4140
         bool PathFindingState::pathFindingToAttackCastleIncludingMoat(
             int playerID, int wallOwnerPlayerID, uint x, uint y, byte* out_reachedWall, int* out_x, int* out_y)

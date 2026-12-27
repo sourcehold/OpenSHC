@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534940
         // FUNCTION: STRONGHOLDCRUSADER 0x00534520
         void UnitsState::writeSixToTileMap1104InAllDirections(int unitID, undefined4 six)
         {

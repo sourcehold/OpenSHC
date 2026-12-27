@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424430
     // FUNCTION: STRONGHOLDCRUSADER 0x00424420
     void TextManager::renderTextFromTextGroupWithShadow(eTextSections textOffsetIndex, int textNumInGroup, int xParam,
         int yParam, TextAlignment alignment, uint color1, uint color2, int fontSize, BOOLEnum keepOffsetX,

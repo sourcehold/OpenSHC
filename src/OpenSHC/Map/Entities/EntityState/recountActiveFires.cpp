@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401620
         // FUNCTION: STRONGHOLDCRUSADER 0x00401620
         void EntityState::recountActiveFires()
         {

@@ -8,6 +8,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F95A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9220
     void TileMapState::swapWallOwnership(int playerID, int otherPlayerID)
     {

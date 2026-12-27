@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F29D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2640
     void Trees::UpdatePalmShrub()
     {

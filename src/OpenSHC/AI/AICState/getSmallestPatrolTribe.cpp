@@ -9,6 +9,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CCD40
     // FUNCTION: STRONGHOLDCRUSADER 0x004CCAF0
     int AICState::getSmallestPatrolTribe(int playerID, int tribeCount)
     {

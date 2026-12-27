@@ -6,6 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F2470
     // FUNCTION: STRONGHOLDCRUSADER 0x004F20E0
     void LandscapeState::resetTreeAnimationTimes()
     {

@@ -7,6 +7,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040CB20
         // FUNCTION: STRONGHOLDCRUSADER 0x0040CB10
         int BuildingsState::getFarmThatHasTile(int tile)
         {

@@ -19,6 +19,7 @@ namespace UI {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // The argument temporaries mirror the original's evaluation order, as in RenderBuildingMenu_DogCage.
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043D760
     // FUNCTION: STRONGHOLDCRUSADER 0x0043D520
     void BuildingMenus::RenderBuildingMenu_Stables()
     {

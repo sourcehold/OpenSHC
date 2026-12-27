@@ -17,6 +17,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00479710
         // FUNCTION: STRONGHOLDCRUSADER 0x00479540
         void WindowAndDirectDraw::takeScreenshot(int screenshotNumber)
         {

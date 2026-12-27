@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuModals {
         namespace OptionsMenu {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00491970
             // FUNCTION: STRONGHOLDCRUSADER 0x00491810
             void MenuModalRenderFunction_OptionsMenu(int x, int y, int width, int height)
             {

@@ -42,6 +42,7 @@ namespace Map {
     using OpenSHC::Map::Units::States::UnitState;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00544B70
     // FUNCTION: STRONGHOLDCRUSADER 0x00544750
     void Units::UpdateSiegeTower()
     {

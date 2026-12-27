@@ -16,6 +16,7 @@ namespace UI {
         using OpenSHC::Text::TextAlignment;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AFC70
         // FUNCTION: STRONGHOLDCRUSADER 0x004AFB00
         void RenderNoTreeGrowthTextDisplayElement(int posX, int posY, DWORD elementState)
         {

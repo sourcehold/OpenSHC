@@ -21,6 +21,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00540860
     // FUNCTION: STRONGHOLDCRUSADER 0x00540440
     void Units::UpdateHealer()
     {

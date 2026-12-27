@@ -5,5 +5,6 @@
 // definition.
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_PauseMenu(OpenSHC::DAT_RenderingDefinedData.MenuItems_PauseMenu);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B1B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD80
 // OpenSHC::`dynamic initializer for 'Menu_PauseMenu''

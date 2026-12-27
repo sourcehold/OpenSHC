@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3130
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2DA0
     void LandscapeState::ageFourFifthsOfGrowingTrees()
     {

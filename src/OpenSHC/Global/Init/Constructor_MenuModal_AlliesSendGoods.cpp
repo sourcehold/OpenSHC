@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_AlliesSendGoods(
     OpenSHC::UI::Enums::MMT_ALLIES_SEND_GOODS, -1, -1, 600, 408, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::AlliesSendGoods::MenuModalRenderFunction_AlliesSendGoods, &OpenSHC::Menu_AlliesSendGoods);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C6B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C280
 // OpenSHC::`dynamic initializer for 'MenuModal_AlliesSendGoods''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D8B0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D480
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_AlliesSendGoods''

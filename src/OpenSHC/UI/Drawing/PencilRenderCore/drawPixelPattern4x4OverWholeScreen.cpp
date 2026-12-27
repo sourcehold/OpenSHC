@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471500
         // FUNCTION: STRONGHOLDCRUSADER 0x004712E0
         void PencilRenderCore::drawPixelPattern4x4OverWholeScreen()
         {

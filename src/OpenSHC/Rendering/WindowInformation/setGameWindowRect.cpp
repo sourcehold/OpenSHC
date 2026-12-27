@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468180
     // FUNCTION: STRONGHOLDCRUSADER 0x00467F60
     void WindowInformation::setGameWindowRect(LONG left, LONG right, LONG top, LONG bottom)
     {

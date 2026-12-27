@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace AI {
 
     // breadth first search from the campground for the grid cell with the best tree score
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EE4D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004EE140
     void AIVState::findAppropriateWoodCutterGridLocation(int playerID)
     {

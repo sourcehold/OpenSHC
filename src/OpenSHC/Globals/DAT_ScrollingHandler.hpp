@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/ScrollingHandler.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x0112B4F0
 // GLOBAL: STRONGHOLDCRUSADER 0x0112B070
 // OpenSHC::DAT_ScrollingHandler
 

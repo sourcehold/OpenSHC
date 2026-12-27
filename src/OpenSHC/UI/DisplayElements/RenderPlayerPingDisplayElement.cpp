@@ -18,6 +18,7 @@ namespace OpenSHC {
 namespace UI {
     namespace DisplayElements {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B1EA0
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1D30
         void RenderPlayerPingDisplayElement(int posX, int posY, DWORD elementState)
         {

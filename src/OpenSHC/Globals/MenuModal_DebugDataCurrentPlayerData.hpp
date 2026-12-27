@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4480
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF43E8
 // OpenSHC::MenuModal_DebugDataCurrentPlayerData
 

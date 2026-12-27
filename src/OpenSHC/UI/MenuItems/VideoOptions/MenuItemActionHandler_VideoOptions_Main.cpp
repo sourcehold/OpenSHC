@@ -25,6 +25,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493F80
         // FUNCTION: STRONGHOLDCRUSADER 0x00493E20
         void VideoOptions::MenuItemActionHandler_VideoOptions_Main(int button)
         {

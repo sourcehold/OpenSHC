@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530920
         // FUNCTION: STRONGHOLDCRUSADER 0x00530500
         void UnitsState::makeCourtMemberUnitsDisappearAndSwapAllOtherUnitsOwnership(
             int firstPlayerID, int secondPlayerID)

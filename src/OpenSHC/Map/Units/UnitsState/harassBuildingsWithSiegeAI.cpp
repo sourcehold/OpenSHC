@@ -28,6 +28,7 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053D450
         // FUNCTION: STRONGHOLDCRUSADER 0x0053D030
         BOOLEnum UnitsState::harassBuildingsWithSiegeAI(int unitID)
         {

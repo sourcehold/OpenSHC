@@ -24,6 +24,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_BORDER;
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049C800
         // FUNCTION: STRONGHOLDCRUSADER 0x0049C690
         void PathFindingState::computeTotalUnitsWithinDistance(
             int playerID, int sameTeamUnits, int someLogicalTileProperty, int tile, int distance)

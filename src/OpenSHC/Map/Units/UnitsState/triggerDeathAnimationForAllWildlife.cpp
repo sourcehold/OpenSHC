@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530730
         // FUNCTION: STRONGHOLDCRUSADER 0x00530310
         void UnitsState::triggerDeathAnimationForAllWildlife()
         {

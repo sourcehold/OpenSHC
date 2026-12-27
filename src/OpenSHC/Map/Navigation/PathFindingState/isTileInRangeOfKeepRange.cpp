@@ -16,6 +16,7 @@ namespace Map {
 
         using OpenSHC::Game::Player::Enums::BEIE_KEEP;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A1DB0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A1C40
         BOOLEnum PathFindingState::isTileInRangeOfKeepRange(int playerID, uint x, uint y, int range)
         {

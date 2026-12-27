@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044CA10
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C7E0
         TextureRenderCore::~TextureRenderCore()
         {

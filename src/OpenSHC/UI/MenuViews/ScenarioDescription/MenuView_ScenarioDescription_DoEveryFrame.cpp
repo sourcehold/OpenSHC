@@ -46,6 +46,7 @@ namespace UI {
         using Text::TextAlignment;
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DD6E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD350
         void ScenarioDescription::MenuView_ScenarioDescription_DoEveryFrame()
         {

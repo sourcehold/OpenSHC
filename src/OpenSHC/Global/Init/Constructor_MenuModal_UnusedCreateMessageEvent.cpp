@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedCreateMess
     &OpenSHC::UI::MenuModals::UnusedCreateMessageEvent::MenuModalRenderFunction_UnusedCreateMessageEvent,
     &OpenSHC::Menu_UnusedCreateMessageEvent);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BF90
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BB60
 // OpenSHC::`dynamic initializer for 'MenuModal_UnusedCreateMessageEvent''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D6F0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D2C0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_UnusedCreateMessageEvent''

@@ -29,6 +29,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C23F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004C2280
     void MapPropertiesState::updateMilitaryCampaignMissionState()
     {

@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_OverlaySlider(Op
     0, 204, 17, 0, 0, &OpenSHC::UI::MenuModals::OverlaySlider::MenuModalRenderFunction_OverlaySlider,
     &OpenSHC::Menu_OverlaySlider);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059B550
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B120
 // OpenSHC::`dynamic initializer for 'MenuModal_OverlaySlider''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D460
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D030
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_OverlaySlider''

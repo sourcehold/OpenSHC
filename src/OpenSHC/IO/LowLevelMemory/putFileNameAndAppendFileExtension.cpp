@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046B0A0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046AE80
     void LowLevelMemory::putFileNameAndAppendFileExtension(char* sourceName, char* dest, char* extension)
     {

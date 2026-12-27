@@ -13,6 +13,7 @@ namespace UI {
 
         using WindowsHelper::Enums::BOOLEnum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465250
         // FUNCTION: STRONGHOLDCRUSADER 0x00465040
         BOOLEnum BuildingAndStatusMenu::HasEnoughGold(int unitType)
         {

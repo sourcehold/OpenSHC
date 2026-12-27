@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C700
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C4E0
     int ResourceManager::getSimpleFirst1024ByteSumOfFile(char* filename)
     {

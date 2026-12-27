@@ -15,6 +15,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049EB50
         // FUNCTION: STRONGHOLDCRUSADER 0x0049E9E0
         void PathFindingState::markWideAttackSpotSurroundings(int max, uint ySpace, uint y)
         {

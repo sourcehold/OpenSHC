@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005005D0
     // FUNCTION: STRONGHOLDCRUSADER 0x00500250
     int TileMapState::returnOwnedMoatAtTile(int targetedTile)
     {

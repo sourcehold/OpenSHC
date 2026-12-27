@@ -5,6 +5,7 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045F780
     // FUNCTION: STRONGHOLDCRUSADER 0x0045F580
     BOOLEnum TextEditorState::loadAndParseHelpFile(char const* searchedPart)
     {

@@ -9,6 +9,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005246C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005242B0
         UnitType TribesState::getMajorityArcherTypeEuropeanOrArabian(int tribeID)
         {

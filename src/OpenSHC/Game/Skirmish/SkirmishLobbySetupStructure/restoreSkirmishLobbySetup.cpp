@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Game {
     namespace Skirmish {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00490170
         // FUNCTION: STRONGHOLDCRUSADER 0x00490060
         void SkirmishLobbySetupStructure::restoreSkirmishLobbySetup()
         {

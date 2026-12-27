@@ -10,8 +10,10 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_Credits(OpenSHC::U
     &OpenSHC::UI::MenuViews::Credits::MenuView_Credits_DoInitial,
     &OpenSHC::UI::MenuViews::Credits::MenuView_Credits_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AC20
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A7F0
 // OpenSHC::`dynamic initializer for 'MenuView_Credits''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D390
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF60
 // OpenSHC::`dynamic atexit destructor for 'MenuView_Credits''

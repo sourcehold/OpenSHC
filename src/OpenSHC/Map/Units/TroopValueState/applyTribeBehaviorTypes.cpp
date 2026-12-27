@@ -12,6 +12,7 @@ namespace Map {
 
         using Map::Units::SomeTribeBehaviorType;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00518BF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00518870
         void TroopValueState::applyTribeBehaviorTypes(
             SomeTribeBehaviorType tribeBehaviorType, SomeTribeBehaviorType tribeBehaviorType2, int off1, int off2)

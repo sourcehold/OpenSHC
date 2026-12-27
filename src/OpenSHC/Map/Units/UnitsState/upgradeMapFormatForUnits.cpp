@@ -9,6 +9,7 @@ namespace Map {
 
         using OpenSHC::IO::PackagedFileMagicNum;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053E7B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E390
         void UnitsState::upgradeMapFormatForUnits(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)

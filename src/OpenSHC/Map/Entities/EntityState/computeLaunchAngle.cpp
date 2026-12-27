@@ -12,6 +12,7 @@ namespace Map {
           distance and height difference: the two solutions of the ballistic equation
           tan(angle) = (v^2 +- sqrt(v^4 - g * (g * d^2 + 2 * h * v^2))) / (g * d), of which the flatter one is used.
          */
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402C60
         // FUNCTION: STRONGHOLDCRUSADER 0x00402C50
         int EntityState::computeLaunchAngle(int entityType, double speed, int distance, int heightDifference)
         {

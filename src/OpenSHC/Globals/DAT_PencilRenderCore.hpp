@@ -10,6 +10,7 @@
 
 #include "OpenSHC/UI/Drawing/PencilRenderCore.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x02354790
 // GLOBAL: STRONGHOLDCRUSADER 0x0191D720
 // OpenSHC::DAT_PencilRenderCore
 

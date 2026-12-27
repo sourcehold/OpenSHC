@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402BE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00402BD0
         int EntityState::angleToRotationFrameIndex(int angle)
         {

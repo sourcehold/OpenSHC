@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051B210
         // FUNCTION: STRONGHOLDCRUSADER 0x0051AE90
         void TroopValueState::growAIInfoRing4()
         {

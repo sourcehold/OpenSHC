@@ -14,6 +14,7 @@ namespace UI {
 
         // The pixel loops are handwritten assembly in the original, transcribed here from the binary.
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044F250
         // FUNCTION: STRONGHOLDCRUSADER 0x0044F020
         void TextureRenderCore::renderBlendedBlackBox(
             int drawX, int drawY, int drawXEnd, int drawYEnd, int blendStrengthUnk)

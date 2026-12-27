@@ -40,6 +40,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MLT_SIZE_MASK;
     using OpenSHC::Map::LogicHelpers::MLT_VARIANT_MASK;
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FCD60
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC9E0
     void TileMapState::updateGFXLayers()
     {

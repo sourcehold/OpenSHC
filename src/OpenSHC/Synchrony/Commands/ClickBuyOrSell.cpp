@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004827F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00482620
     void Commands::ClickBuyOrSell()
     {

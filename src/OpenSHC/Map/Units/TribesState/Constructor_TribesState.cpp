@@ -8,6 +8,7 @@ namespace Map {
 
         using OpenSHC::Map::Units::TribesState;
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521500
         // FUNCTION: STRONGHOLDCRUSADER 0x00521180
         TribesState::TribesState()
         {

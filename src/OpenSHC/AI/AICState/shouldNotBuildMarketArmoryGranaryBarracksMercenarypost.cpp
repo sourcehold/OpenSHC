@@ -7,6 +7,7 @@
 namespace OpenSHC {
 namespace AI {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CBC40
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB9F0
     BOOLEnum AICState::shouldNotBuildMarketArmoryGranaryBarracksMercenarypost(int playerID, Map::MappersEnum mapper)
     {

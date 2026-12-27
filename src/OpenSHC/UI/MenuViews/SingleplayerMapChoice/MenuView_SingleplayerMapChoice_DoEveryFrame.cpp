@@ -34,6 +34,7 @@ namespace UI {
     namespace MenuViews {
         namespace SingleplayerMapChoice {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004490C0
             // FUNCTION: STRONGHOLDCRUSADER 0x00448E90
             void MenuView_SingleplayerMapChoice_DoEveryFrame()
             {

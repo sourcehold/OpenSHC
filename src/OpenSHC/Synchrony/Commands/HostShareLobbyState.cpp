@@ -11,6 +11,7 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // also applies to multiplayer
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048FBB0
     // FUNCTION: STRONGHOLDCRUSADER 0x0048FAA0
     void Commands::HostShareLobbyState()
     {

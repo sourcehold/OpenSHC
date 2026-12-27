@@ -12,6 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00430100
         // FUNCTION: STRONGHOLDCRUSADER 0x00430050
         void UnusedChooseAvailableKeeps::MenuItemActionHandler_UnusedChooseAvailableKeeps_Main(int button)
         {

@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Rendering/WindowInformation.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x024BAE80
 // GLOBAL: STRONGHOLDCRUSADER 0x01A27980
 // OpenSHC::DAT_WindowInformation
 

@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BE700
     // FUNCTION: STRONGHOLDCRUSADER 0x004BE590
     void MapPropertiesState::setStartingYearAndStartingResources()
     {

@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A030
         // FUNCTION: STRONGHOLDCRUSADER 0x00479E60
         void SoundSystem::setMasterVolume(int streamIndex, int volume)
         {

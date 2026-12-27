@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuItems {
         namespace SoundOptions {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004929F0
             // FUNCTION: STRONGHOLDCRUSADER 0x00492890
             void MenuItemActionHandler_SoundOptions_VolumeSlider(
                 int slider, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

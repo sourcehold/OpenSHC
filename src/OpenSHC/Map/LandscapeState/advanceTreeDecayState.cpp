@@ -3,6 +3,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3410
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3080
     void LandscapeState::advanceTreeDecayState(int treeID, int treeUID)
     {

@@ -7,6 +7,7 @@ namespace UI {
     namespace MenuViews {
         namespace UnusedChooseAvailableKeeps {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042FB50
             // FUNCTION: STRONGHOLDCRUSADER 0x0042FAA0
             void MenuView_UnusedChooseAvailableKeeps_Prepare()
             {

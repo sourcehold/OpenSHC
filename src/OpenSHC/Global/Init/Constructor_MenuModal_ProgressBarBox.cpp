@@ -11,8 +11,10 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_ProgressBarBox(O
     -1, 50, 400, 100, 512, OpenSHC::COL_WHITE.shortValue,
     &OpenSHC::UI::MenuModals::ProgressBarBox::MenuModalRenderFunction_ProgressBarBox, &OpenSHC::Menu_ProgressBarBox);
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BB10
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B6E0
 // OpenSHC::`dynamic initializer for 'MenuModal_ProgressBarBox''
 
+// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D5D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1A0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_ProgressBarBox''
