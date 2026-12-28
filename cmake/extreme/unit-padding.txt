@@ -27,11 +27,11 @@ src/OpenSHC/UI/MenuItems/UnusedChooseAvailableKeeps/MenuItemActionHandler_Unused
 src/OpenSHC/UI/Actions/LaunchSinglePlayerMapGame.cpp 53
 src/OpenSHC/Synchrony/Commands/CommandChangeMapSelection.cpp 7
 src/OpenSHC/AI/AICState/getCurrentDesiredAttackRaidUnitCount.cpp 31
-src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 81
+src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 152
 src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 16
 src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
 src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 42
-src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 10
+src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 60
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 61
 src/OpenSHC/Map/Units/TroopValueState/updateInProgressAttackWave.cpp 16

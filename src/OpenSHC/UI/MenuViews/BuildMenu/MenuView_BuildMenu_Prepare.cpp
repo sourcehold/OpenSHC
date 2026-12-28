@@ -26,6 +26,9 @@
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_MenuModalComposition3.hpp"
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #endif
 
 namespace OpenSHC {
@@ -82,18 +85,22 @@ namespace UI {
                 || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                     DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
-                    return;
+                    goto powerBarDone;
                 }
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
                     if (DAT_GameCore.isSkirmishTrail != FALSE
                         && (DAT_GameCore.isSkirmishTrail != TRUE
                             || DAT_GameCore.currentTrailType != OpenSHC::Game::TT_EXTREME)) {
                         DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
-                        return;
+                        goto powerBarDone;
                     }
                 } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
                 hidePowerBar:
                     DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
+                powerBarDone:
+                    // Crusader Extreme leaves the hidden bar and the resolutions without a bar through one return
+                    // (0x00431C68), apart from the returns of the bars; the barrier keeps it a block of its own
+                    _ReadWriteBarrier();
                     return;
                 }
             } else if (DAT_GameState.mapAndTime.skirmishExtremeMode == 0) {
@@ -102,7 +109,7 @@ namespace UI {
             }
             if (!showPowerBar) {
                 DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
-                return;
+                goto powerBarDone;
             }
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                 DAT_MenuModalComposition3.setExtraActiveModalDialog(UI::Enums::MMT_TACTICAL_POWER_BAR, 745, 50);
@@ -157,6 +164,7 @@ namespace UI {
                 DAT_MenuModalComposition3.setExtraActiveModalDialog(UI::Enums::MMT_TACTICAL_POWER_BAR, 1545, 56);
                 return;
             }
+            goto powerBarDone;
 #endif
         }
 

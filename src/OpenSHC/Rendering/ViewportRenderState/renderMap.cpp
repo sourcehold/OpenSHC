@@ -115,6 +115,11 @@ namespace Rendering {
     {
 
         // screenPointToTileNumber has 8 empty entries, then one table per map orientation
+#ifdef OPENSHC_EXTREME
+        // Crusader Extreme numbers the viewport height before the zoom offset, so it reloads the two in the other order
+        // at the head of the row loop (0x004E93F0)
+        int _viewportHeight = 0;
+#endif
         int rowStartTile = 8;
         int _displayLayerLogicalValue = 0;
         int renderPass = 0;
@@ -161,7 +166,11 @@ namespace Rendering {
         if (this->viewportState.isZoomedOut != 0) {
             _zoomOffset = 4;
         }
+#ifdef OPENSHC_EXTREME
+        _viewportHeight = this->viewportState.viewportHeight;
+#else
         int _viewportHeight = this->viewportState.viewportHeight;
+#endif
         this->viewportState.rowStartDrawX = _zoomOffset * 32 + 70;
         int rowCount = this->viewportState.viewportWidth + 42;
         int rowWidth = _viewportHeight + 1;

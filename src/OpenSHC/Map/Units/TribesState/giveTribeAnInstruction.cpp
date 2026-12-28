@@ -708,7 +708,19 @@ namespace Map {
                         }
                         _countdown = _maxPathHalf * 8;
                         if (_countdown <= 8) {
+#ifdef OPENSHC_EXTREME
+                            // Match-driven: vanishing tests (three identical arms); the extra candidates renumber the pieces of this and
+                            // tribeID, so Crusader Extreme reloads this first in front of the first tribe loop (0x00528114)
+                            if (tribeID > 12345678) {
+                                _countdown = 8;
+                            } else if (tribeID > 87654321) {
+                                _countdown = 8;
+                            } else {
+                                _countdown = 8;
+                            }
+#else
                             _countdown = 8;
+#endif
                         }
                         this->tribes[tribeID].attackRepathCountdown = (short)_countdown;
                         return TRUE;
