@@ -78,7 +78,23 @@
       "description": "VS2005 NMake (RelWithDebInfo of Stronghold Crusader Extreme, for reccmp's STRONGHOLDCRUSADEREXTREME) x86",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
-        "OPENSHC_EXTREME": "ON"
+        "OPENSHC_EXTREME": "ON",
+        "OPENSHC_MAX_UNITS": "10000",
+        "OPENSHC_MAX_TRIBES": "1250",
+        "OPENSHC_MAX_NOTICED_ENEMIES": "2500"
+      }
+    },
+    {
+      "name": "ExtremeOriginal",
+      "inherits": "configure-base",
+      "description": "VS2005 NMake (Release of Stronghold Crusader Extreme without the compatibility changes, laid out like Stronghold_Crusader_Extreme.exe) x86",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "OPENSHC_COMPATIBILITY": "OFF",
+        "OPENSHC_EXTREME": "ON",
+        "OPENSHC_MAX_UNITS": "10000",
+        "OPENSHC_MAX_TRIBES": "1250",
+        "OPENSHC_MAX_NOTICED_ENEMIES": "2500"
       }
     }
   ],
@@ -123,6 +139,11 @@
       "name": "Extreme",
       "inherits": "build-base",
       "configurePreset": "Extreme"
+    },
+    {
+      "name": "ExtremeOriginal",
+      "inherits": "build-base",
+      "configurePreset": "ExtremeOriginal"
     }
   ]
 }

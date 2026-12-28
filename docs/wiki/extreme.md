@@ -54,3 +54,17 @@ Then:
 The `Extreme` preset is a RelWithDebInfo build with `OPENSHC_EXTREME` defined, in `build-Extreme`; reccmp's
 `STRONGHOLDCRUSADEREXTREME` target compares it with `_original/Stronghold_Crusader_Extreme.exe`. Code that differs
 between the two exes goes in `#ifdef OPENSHC_EXTREME`.
+
+The `ExtremeOriginal` preset is Extreme's `Original` preset: a Release build without the compatibility changes, in
+`build-ExtremeOriginal`, laid out like `Stronghold_Crusader_Extreme.exe`. Its target `OpenSHC.exe.identical` writes
+`OpenSHC.identical.exe`, which is byte for byte Extreme (`cmake/make-identical-exe.py --extreme`: the header gets
+Extreme's build date; the Rich header is the original's). The files that lay it out are in `cmake/extreme`:
+
+| file | what it is |
+| --- | --- |
+| `openshc-sources.txt` | the sources in Extreme's address order (`cmake/generate-openshc-sources.py --extreme`) |
+| `data-order.txt` | the globals in Extreme's address order (`tools/extreme/make_data_order.py`) |
+| `icf-order.txt` | the copies of folded functions Extreme keeps, other ones than the original's in five places |
+| `icf-padding.txt` | the padding that makes the linker keep them (`cmake/check-icf-order.py --extreme --search`) |
+
+The other files of `cmake` hold for both.

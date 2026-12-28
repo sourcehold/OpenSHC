@@ -1,0 +1,4 @@
+# The number of unreferenced functions linked into OpenSHC.exe so that the linker keeps the copies
+# cmake/extreme/icf-order.txt asks for in the ExtremeOriginal preset (see CMakeLists.txt).
+# cmake/check-icf-order.py --extreme --search finds it and writes it here.
+4716

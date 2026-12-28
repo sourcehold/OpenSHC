@@ -292,6 +292,7 @@ def main(argv):
     data_manifest = argv[4] if len(argv) > 4 else None
     order_manifest = argv[5] if len(argv) > 5 else None
     padding_manifest = argv[6] if len(argv) > 6 else None
+    layout_manifest = argv[7] if len(argv) > 7 else None  # groups of one layout only (cmake/extreme)
     root = os.path.abspath(root)
     sources = [l.strip() for l in io.open(sources_list, encoding='utf-8') if l.strip()]
 
@@ -309,6 +310,10 @@ def main(argv):
                         where.setdefault(n, in_build[os.path.normcase(os.path.abspath(p))])
 
     entries, headers = parse_manifest(manifest)
+    if layout_manifest:
+        more, more_headers = parse_manifest(layout_manifest)
+        entries += more
+        headers |= more_headers
 
     # Header functions must be defined `inline`, and are never grouped.
     not_inline = sorted(h for h in headers if h in where and not is_inline_definition(read(os.path.join(root, where[h])), h))

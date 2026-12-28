@@ -1,0 +1,8 @@
+# Groups of cmake/function-visibility.txt's syntax that only the Crusader Extreme layout has: its translation units hold
+# functions that the original's do not. cmake/function-visibility-units.py reads this file after the shared one.
+
+# Extreme has the two General views between NewMapMaptype's and NewMapMapsize's functions (0x0042F170, 0x0042F450),
+# in the unit of LaunchSkirmishGame; the original has them elsewhere (0x004271E0, 0x004276F0)
+OpenSHC::UI::Actions::LaunchSkirmishGame
+    OpenSHC::UI::MenuViews::General::MenuView_General_DoEveryFrame_FirstGfxCentered
+    OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure
