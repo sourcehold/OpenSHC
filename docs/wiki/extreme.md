@@ -64,7 +64,27 @@ Extreme's build date; the Rich header is the original's). The files that lay it 
 | --- | --- |
 | `openshc-sources.txt` | the sources in Extreme's address order (`cmake/generate-openshc-sources.py --extreme`) |
 | `data-order.txt` | the globals in Extreme's address order (`tools/extreme/make_data_order.py`) |
-| `icf-order.txt` | the copies of folded functions Extreme keeps, other ones than the original's in five places |
-| `icf-padding.txt` | the padding that makes the linker keep them (`cmake/check-icf-order.py --extreme --search`) |
+| `unit-groups.txt` | translation units that only Extreme has |
+| `unit-order.txt` | Extreme's copy of `cmake/unit-order.txt`: two members of a unit lie in another order |
+| `unit-padding.txt` | the padding in front of members whose register choices differ in Extreme |
+| `link-symbol-order.txt` | Extreme's copy of `cmake/link-symbol-order.txt`: the runtime's stack probe comes earlier |
+| `icf-order.txt` | the copies of folded functions Extreme keeps, other ones than the original's in six places |
+| `icf-padding.txt` | the padding that makes the linker keep them, and where its object goes in the link |
 
-The other files of `cmake` hold for both.
+Where `cmake/extreme` has a file, the preset takes it instead of the one in `cmake`; the other files of `cmake` hold
+for both.
+
+## Which copy the linker keeps
+
+When the linker folds identical functions, it sorts every function of the link with an unstable sort and keeps the
+first copy of each (see `cmake/check-icf-order.py`). A number of unreferenced padding functions changes that order.
+For the original a number alone is enough, but no number gives every copy Extreme keeps while the padding object is
+linked last. Its object contributes no code, so it can go anywhere in the link, and its place changes the sort too:
+a `before SOURCE` line in `icf-padding.txt` puts it in front of that source. The place and the number were found by
+replaying the linker's sort for many places and numbers, and a link with them keeps every copy Extreme keeps.
+
+Both games were built from one code base, and it shows in the folds: an empty function that Extreme keeps at
+0x00402AE0 is the update function of entity type 16 (`Entities::UpdateEntityType16`), which the original has as well
+and folds into `Global::DoNothing`. Not everything fits that, though: declaring Extreme's trail loader
+(`AICState::loadExtremeTrailCsv`) in the original's `AICState` changes the code of two of the original's functions,
+so the original's code did not declare it, and it stays in `#ifdef OPENSHC_EXTREME`.
