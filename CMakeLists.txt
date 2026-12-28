@@ -193,7 +193,12 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt")
-    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/unit-order.txt")
+    # a layout whose units read their members in another order than the original's has a unit-order.txt of its own
+    set(VISIBILITY_UNIT_ORDER "${CMAKE_SOURCE_DIR}/cmake/unit-order.txt")
+    if(EXISTS "${OPENSHC_LAYOUT_DIR}/unit-order.txt")
+        set(VISIBILITY_UNIT_ORDER "${OPENSHC_LAYOUT_DIR}/unit-order.txt")
+    endif()
+    file_add_depends("${VISIBILITY_UNIT_ORDER}")
     file_add_depends("${OPENSHC_LAYOUT_DIR}/unit-padding.txt")
     # groups that only one layout has (Crusader Extreme's translation units hold functions the original's do not)
     set(VISIBILITY_LAYOUT_GROUPS "")
@@ -205,7 +210,7 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py"
             "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt"
             "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}" "${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt"
-            "${CMAKE_SOURCE_DIR}/cmake/unit-order.txt" "${OPENSHC_LAYOUT_DIR}/unit-padding.txt"
+            "${VISIBILITY_UNIT_ORDER}" "${OPENSHC_LAYOUT_DIR}/unit-padding.txt"
             ${VISIBILITY_LAYOUT_GROUPS}
         RESULT_VARIABLE VISIBILITY_RESULT
     )
@@ -272,8 +277,28 @@ endif()
 
 
 
+# The unreferenced functions of cmake/icf-padding.txt (see below at icf-order.txt). They contribute no code, so their
+# object can go anywhere in the link: a `before SOURCE` line puts it in front of that source, which moves the
+# functions of the link in the linker's unstable sort as well. Without one it is linked last (below).
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+file_add_depends("${OPENSHC_LAYOUT_DIR}/icf-padding.txt")
+file(STRINGS "${OPENSHC_LAYOUT_DIR}/icf-padding.txt" ICF_PADDING REGEX "^[0-9]+$" LIMIT_COUNT 1)
+file(STRINGS "${OPENSHC_LAYOUT_DIR}/icf-padding.txt" ICF_PADDING_BEFORE REGEX "^before " LIMIT_COUNT 1)
+set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py" --write-source
+    "${ICF_PADDING_SOURCE}" "${ICF_PADDING}")
+set(OPENSHC_EXE_SOURCES ${OPENSHC_SOURCES})
+if(ICF_PADDING_BEFORE)
+    string(REGEX REPLACE "^before +" "" ICF_PADDING_BEFORE "${ICF_PADDING_BEFORE}")
+    list(FIND OPENSHC_EXE_SOURCES "${ICF_PADDING_BEFORE}" ICF_PADDING_INDEX)
+    if(ICF_PADDING_INDEX EQUAL -1)
+        message(FATAL_ERROR "icf-padding.txt: ${ICF_PADDING_BEFORE} is not a source of OpenSHC.exe of its own")
+    endif()
+    list(INSERT OPENSHC_EXE_SOURCES ${ICF_PADDING_INDEX} "${ICF_PADDING_SOURCE}")
+endif()
+
 # Create the OpenSHC.exe target, should not require the game
-add_executable(OpenSHC.exe WIN32 src/entry.cpp ${OPENSHC_SOURCES})
+add_executable(OpenSHC.exe WIN32 src/entry.cpp ${OPENSHC_EXE_SOURCES})
 set_target_properties(OpenSHC.exe PROPERTIES OUTPUT_NAME ${OPEN_SHC_NAME})
 set_target_properties(OpenSHC.exe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/EXE")
 target_compile_definitions(OpenSHC.exe PRIVATE OPEN_SHC_EXE)
@@ -333,8 +358,13 @@ if(CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
 
     # The runtime's security cookie lies where the original has it when the linker meets the runtime's symbols in the
     # original's order: cmake/link-symbol-order.txt names them, and /include asks for them first.
-    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/link-symbol-order.txt")
-    file(STRINGS "${CMAKE_SOURCE_DIR}/cmake/link-symbol-order.txt" LINK_SYMBOL_ORDER REGEX "^[^#]")
+    # (a layout that met them in another order has a link-symbol-order.txt of its own)
+    set(LINK_SYMBOL_ORDER_FILE "${CMAKE_SOURCE_DIR}/cmake/link-symbol-order.txt")
+    if(EXISTS "${OPENSHC_LAYOUT_DIR}/link-symbol-order.txt")
+        set(LINK_SYMBOL_ORDER_FILE "${OPENSHC_LAYOUT_DIR}/link-symbol-order.txt")
+    endif()
+    file_add_depends("${LINK_SYMBOL_ORDER_FILE}")
+    file(STRINGS "${LINK_SYMBOL_ORDER_FILE}" LINK_SYMBOL_ORDER REGEX "^[^#]")
     list(TRANSFORM LINK_SYMBOL_ORDER PREPEND "/include:")
     list(JOIN LINK_SYMBOL_ORDER "\n" LINK_SYMBOL_ORDER)
     file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/link-symbol-order.rsp" CONTENT "@LINK_SYMBOL_ORDER@\n" @ONLY)
@@ -348,12 +378,10 @@ endif()
 # the copies cmake/icf-order.txt asks for. cmake/check-icf-order.py checks those after the link and lists the wrong
 # ones; its --search looks for a number that makes them all right. The number is the one for the Original preset, whose
 # link is the original's; other options make other choices.
-file_add_depends("${OPENSHC_LAYOUT_DIR}/icf-padding.txt")
-file(STRINGS "${OPENSHC_LAYOUT_DIR}/icf-padding.txt" ICF_PADDING REGEX "^[0-9]+$" LIMIT_COUNT 1)
-set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
-execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py" --write-source
-    "${ICF_PADDING_SOURCE}" "${ICF_PADDING}")
-target_sources(OpenSHC.exe PRIVATE "${ICF_PADDING_SOURCE}")
+# The padding is written before OpenSHC.exe is created (see there), and linked last unless icf-padding.txt says where.
+if(NOT ICF_PADDING_BEFORE)
+    target_sources(OpenSHC.exe PRIVATE "${ICF_PADDING_SOURCE}")
+endif()
 set_source_files_properties("${ICF_PADDING_SOURCE}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS
     "${OPENSHC_LAYOUT_DIR}/icf-order.txt" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py")

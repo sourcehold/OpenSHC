@@ -6,7 +6,3 @@
 OpenSHC::UI::Actions::LaunchSkirmishGame
     OpenSHC::UI::MenuViews::General::MenuView_General_DoEveryFrame_FirstGfxCentered
     OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure
-
-# Extreme reads its trail's csv file between setInitialAIC and aiRegisterTribeAndAssignTarget (0x004D1BA0)
-OpenSHC::AI::AICState::setInitialAIC
-    OpenSHC::AI::AICState::loadExtremeTrailCsv
