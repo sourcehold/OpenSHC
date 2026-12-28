@@ -28,7 +28,7 @@ namespace Map {
 
 #pragma pack(push, 1)
 
-        // SIZE: 0x000AC5E8
+        // SIZE: 0x000AC5E8 with the original's limits (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are theirs
         class EntityState {
         public:
             int totalEntityCount; // 0x00000000 length: 4
@@ -36,7 +36,7 @@ namespace Map {
             int everyTenTicks; // 0x00000008 length: 4
             int lineOfSightClearanceSteps; // 0x0000000C length: 4
             int fireCount; // 0x00000010 length: 4
-            Entity entityArray[3000]; // 0x00000014 length: 696000
+            Entity entityArray[OPENSHC_MAX_ENTITIES]; // 0x00000014 length: 696000
             ExtraEntityInfo seagullArray[100]; // 0x000A9ED4 length: 10000
             DWORD classConstructionTime; // 0x000AC5E4 length: 4
 
@@ -150,7 +150,7 @@ namespace Map {
             void updateEntities();
         };
 
-        static_assert_cpp98_obj(sizeof(EntityState) == 706024, EntityState);
+        static_assert_cpp98_obj(!OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(EntityState) == 706024, EntityState);
 
 #pragma pack(pop)
 

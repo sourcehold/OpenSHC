@@ -51,7 +51,12 @@ namespace Game {
     // living players minus ASZL_DEDUCTION_PER_PLAYER
     typedef enum ArmySizeLimit {
         ASZL_UNLIMITED = 10000,
+#ifdef OPENSHC_EXTREME
+        // Crusader Extreme's armies share 9900 units
+        ASZL_TOTAL_FOR_ALL_PLAYERS = 9900,
+#else
         ASZL_TOTAL_FOR_ALL_PLAYERS = 2400,
+#endif
         ASZL_DEDUCTION_PER_PLAYER = 40
     } ArmySizeLimit;
 

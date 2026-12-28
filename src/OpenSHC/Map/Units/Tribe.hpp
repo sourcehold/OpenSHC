@@ -57,6 +57,11 @@ namespace Map {
             undefined1 padding_0x1ea[6]; // 0x000001EA length: 6
             short freeUnitSpeeds; // 0x000001F0 length: 2
             short supportTribeID; // 0x000001F2 length: 2
+#if OPENSHC_UNIT_BITMASK_WORDS % 2
+            // an odd number of bitmask words, such as Crusader Extreme's 625, leaves the int below two bytes short of
+            // a multiple of four, where the compiler puts it
+            undefined1 padding_supportTribeUID[2];
+#endif
             int supportTribeUID; // 0x000001F4 length: 4
             short tribeID; // 0x000001F8 length: 2
             ushort minimumMovementSpeed; // 0x000001FA length: 2
@@ -133,7 +138,7 @@ namespace Map {
         } Tribe;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(!OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(Tribe) == 820, Tribe);
+        static_assert_cpp98_obj(sizeof(Tribe) == OPENSHC_TRIBE_BYTES, Tribe);
     } // namespace Units
 } // namespace Map
 } // namespace OpenSHC

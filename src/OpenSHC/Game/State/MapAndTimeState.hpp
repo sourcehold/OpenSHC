@@ -166,7 +166,7 @@ namespace Game {
             int playerBuildingInfoIndex[9]; // 0x00006CC0 length: 36
             int playerEnemyBuildingIDs[9][2000]; // 0x00006CE4 length: 72000
             int playerEnemyBuildingUID[9][2000]; // 0x00018624 length: 72000
-            int playerEnemenyUnitUIDShortList[9][OPENSHC_MAX_NOTICED_ENEMIES]; // 0x00029F64 length: 90000
+            int playerEnemenyUnitUIDShortList[9][OPENSHC_NOTICED_ENEMY_UID_SLOTS]; // 0x00029F64 length: 90000
             int dayTicks; // 0x0003FEF4 length: 4
             int weekTicks; // 0x0003FEF8 length: 4
             int monthTicks; // 0x0003FEFC length: 4

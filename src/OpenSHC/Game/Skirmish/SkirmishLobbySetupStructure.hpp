@@ -14,12 +14,17 @@ namespace Game {
 
 #pragma pack(push, 1)
 
-        // SIZE: 0x00000108
+        // SIZE: 0x00000108, the offsets below are the original's; Crusader Extreme has the long map name of
+        // SkirmishLobbySetupStructureLongName, so its structure is that one, 0x000004A0
         class SkirmishLobbySetupStructure {
         public:
             dword mapu4int2; // 0x00000000 length: 4
             dword mbr_0x4; // 0x00000004 length: 4
+#ifdef OPENSHC_EXTREME
+            char mapName[1000]; // 0x00000008 length: 1000
+#else
             char mapName[80]; // 0x00000008 length: 80
+#endif
             byte roundTableOrderArray[9]; // 0x00000058 length: 9
             byte playerGroupArray[9]; // 0x00000061 length: 9
             byte slot1Position; // 0x0000006A length: 1
@@ -57,7 +62,11 @@ namespace Game {
             void restoreSkirmishLobbySetup();
         };
 
+#ifdef OPENSHC_EXTREME
+        static_assert_cpp98_obj(sizeof(SkirmishLobbySetupStructure) == 1184, SkirmishLobbySetupStructure);
+#else
         static_assert_cpp98_obj(sizeof(SkirmishLobbySetupStructure) == 264, SkirmishLobbySetupStructure);
+#endif
 
 #pragma pack(pop)
 

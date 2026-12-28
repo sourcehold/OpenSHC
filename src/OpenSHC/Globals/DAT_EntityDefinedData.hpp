@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Map/Entities/EntityDefinedData.hpp"
 
+// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x005B6004
 // GLOBAL: STRONGHOLDCRUSADER 0x005B6004
 // OpenSHC::DAT_EntityDefinedData
 

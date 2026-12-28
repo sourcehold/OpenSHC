@@ -28,7 +28,8 @@ namespace Game {
     using OpenSHC::UI::UC;
 
 #pragma pack(push, 1)
-    // SIZE: 0x00052780
+    // SIZE: 0x00052780 in the original; the offsets below are its. Crusader Extreme has other numbers of items in five
+    // menus, five more in all: 0x00052910.
     typedef struct RenderingDefinedData {
 
         char MalePeasantSFXNames[128][32]; // 0x00000000 length: 4096
@@ -38,10 +39,18 @@ namespace Game {
         MenuItem MenuItems_IntroLogos[2]; // 0x00025610 length: 160
         MenuItem MenuItems_IntroVideo[1]; // 0x000256B0 length: 80
         MenuItem MenuItems_StartEnterName[1]; // 0x00025700 length: 80
+#ifdef OPENSHC_EXTREME
+        MenuItem MenuItems_MainMenu[10];
+#else
         MenuItem MenuItems_MainMenu[13]; // 0x00025750 length: 1040
+#endif
         MenuItem MenuItems_HistoricCampaignSelect[9]; // 0x00025B60 length: 720
         MenuItem MenuItems_UnusedEconomicGametypeSelect[8]; // 0x00025E30 length: 640
+#ifdef OPENSHC_EXTREME
+        MenuItem MenuItems_CustomScenarios[7];
+#else
         MenuItem MenuItems_CustomScenarios[8]; // 0x000260B0 length: 640
+#endif
         MenuItem MenuItems_UnusedSomeMissionStartUnk[4]; // 0x00026330 length: 320
         MenuItem MenuItems_HistoricMissionSelect[10]; // 0x00026470 length: 800
         MenuItem MenuItems_UnusedEconomicMissionSelect[11]; // 0x00026790 length: 880
@@ -49,12 +58,20 @@ namespace Game {
         MenuItem MenuItems_UnusedOldTitleMenu[4]; // 0x00026C90 length: 320
         MenuItem MenuItems_LobbyMenu[93]; // 0x00026DD0 length: 7440
         MenuItem MenuItems_SkirmishConnectionOptions[5]; // 0x00028AE0 length: 400
+#ifdef OPENSHC_EXTREME
+        MenuItem MenuItems_SkirmishPlayOptions[11];
+#else
         MenuItem MenuItems_SkirmishPlayOptions[9]; // 0x00028C70 length: 720
+#endif
         MenuItem MenuItems_SendMapTo[4]; // 0x00028F40 length: 320
         MenuItem MenuItems_ReceiveMapFrom[3]; // 0x00029080 length: 240
         MenuItem MenuItems_UnusedSelectRandomNumberOfEnemies[9]; // 0x00029170 length: 720
         MenuItem MenuItems_ChooseRandomNumberOfEnemies[11]; // 0x00029440 length: 880
+#ifdef OPENSHC_EXTREME
+        MenuItem MenuItems_SelectCrusade[5];
+#else
         MenuItem MenuItems_SelectCrusade[6]; // 0x000297B0 length: 480
+#endif
         MenuItem MenuItems_BasicAiLordSelect[11]; // 0x00029990 length: 880
         MenuItem MenuItems_ExtendedAiLordSelect[19]; // 0x00029D00 length: 1520
         MenuItem MenuItems_Roundtable[25]; // 0x0002A2F0 length: 2000
@@ -98,7 +115,11 @@ namespace Game {
         MenuItem MenuItem_YesNoDialog[4]; // 0x00040190 length: 320
         MenuItem MenuItems_QuitDialog[4]; // 0x000402D0 length: 320
         MenuItem MenuItems_DeleteGameRecord[4]; // 0x00040410 length: 320
+#ifdef OPENSHC_EXTREME
+        MenuItem MenuItems_TacticalPowerBar[10];
+#else
         MenuItem MenuItems_TacticalPowerBar[2]; // 0x00040550 length: 160
+#endif
         MenuItem MenuItems_ProgressBarBox[2]; // 0x000405F0 length: 160
         MenuItem MenuItems_Chat[45]; // 0x00040690 length: 3600
         MenuItem MenuItems_Allies[17]; // 0x000414A0 length: 1360
@@ -156,6 +177,10 @@ namespace Game {
     } RenderingDefinedData;
 #pragma pack(pop)
 
+#ifdef OPENSHC_EXTREME
+    static_assert_cpp98_obj(sizeof(RenderingDefinedData) == 337792 + 5 * sizeof(MenuItem), RenderingDefinedData);
+#else
     static_assert_cpp98_obj(sizeof(RenderingDefinedData) == 337792, RenderingDefinedData);
+#endif
 } // namespace Game
 } // namespace OpenSHC

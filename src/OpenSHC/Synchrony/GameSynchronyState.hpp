@@ -217,7 +217,7 @@ namespace Synchrony {
         int HASH_Tribes[9][OPENSHC_MAX_TRIBES]; // 0x000B5A6C length: 45000
         int HASH_PlayerDatas[9][9]; // 0x000C0A34 length: 324
         int HASH_Section1023[9][OPENSHC_MAP_AND_TIME_SYNC_PARTS + 2]; // 0x000C0B78 length: 720
-        int HASH_Entities[9][3000]; // 0x000C0E48 length: 108000
+        int HASH_Entities[9][OPENSHC_MAX_ENTITIES]; // 0x000C0E48 length: 108000
         HashDataContainer HASH_LogicalTileMap[9]; // 0x000DB428 length: 138240
         int HASH_Moats[9][160]; // 0x000FD028 length: 5760
         int HASH_ClimbData[9][200]; // 0x000FE6A8 length: 7200

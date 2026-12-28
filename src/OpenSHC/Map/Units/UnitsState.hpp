@@ -54,7 +54,10 @@ namespace Map {
             int unitCountOfSelection[9]; // 0x00000024 length: 36
             byte unusedBytes01[44]; // 0x00000048 length: 44
             short selectedUnitsBitFlags[OPENSHC_UNIT_BITMASK_WORDS]; // 0x00000074 length: 400
-            byte unusedBytes02[852]; // 0x00000204 length: 852
+            // a larger bitmask takes these bytes; Crusader Extreme's 625 words leave two of them
+#if OPENSHC_UNIT_BITMASK_WORDS < 626
+            byte unusedBytes02[852 - 2 * (OPENSHC_UNIT_BITMASK_WORDS - OPENSHC_UNIT_BITMASK_WORDS_ORIGINAL)]; // 0x204
+#endif
             BOOLEnum hasEngineerSelected; // 0x00000558 length: 4
             int selectedForeignUnitOwner; // 0x0000055C length: 4
             int unitIDSelectedCatapultOrTrebuchet; // 0x00000560 length: 4
