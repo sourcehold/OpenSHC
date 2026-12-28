@@ -255,13 +255,13 @@ function	0x00418640	0x004186f0	addresses	FUNCTION	_HoldStrong::Map::Buildings::U
 function	0x00418740	0x004187f0	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateGoodBuildingMaypole
 function	0x00418880	0x00418930	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateGoodBuildingGarden
 function	0x004188c0	0x00418970	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdatePlacedSiegeTower
-function	0x00418900	-	missing	FUNCTION	_HoldStrong::Map::Buildings::UpdateWellOrWaterpot
+function	0x00418900	0x00415e90	similar	FUNCTION	_HoldStrong::Map::Buildings::UpdateWellOrWaterpot
 function	0x004189a0	0x004189b0	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateKeepDoorLeft
 function	0x00418a60	0x00418a70	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateKeepDoorRight
 function	0x00418b20	0x00418b30	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateKeepDoor
 function	0x00418c80	0x00418c90	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateTower1
 function	0x00418ec0	0x00418ed0	identical	FUNCTION	_HoldStrong::Map::Buildings::BuildingsState::getRequiredEngineersCount
-function	0x00418f70	0x00419641	uncertain	FUNCTION	_HoldStrong::Map::Buildings::UpdateCessPitBeehivePondOrBearCave
+function	0x00418f70	0x00419770	referenced	FUNCTION	_HoldStrong::Map::Buildings::UpdateCessPitBeehivePondOrBearCave
 function	0x00418f90	0x00418f80	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateBadBuildingBurningStake
 function	0x004190d0	0x004190c0	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateBadBuildingGibbet
 function	0x00419190	0x00419180	addresses	FUNCTION	_HoldStrong::Map::Buildings::UpdateBadBuildingDungeon
@@ -391,7 +391,7 @@ function	0x00424be0	0x00424bf0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::Ge
 function	0x00424c40	0x00424c50	addresses	FUNCTION	_HoldStrong::UI::MenuViews::MainMenu::MenuView_MainMenu_Prepare
 function	0x00424cd0	0x00424ce0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::MainMenu::MenuView_MainMenu_DoInitial
 function	0x00424da0	0x00424db0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::MainMenu::MenuView_MainMenu_DoEveryFrame
-function	0x00424f50	-	missing	FUNCTION	_HoldStrong::UI::MenuItems::MainMenu::MenuItemRenderFunction_MainMenu_Main
+function	0x00424f50	0x00424f60	referenced	FUNCTION	_HoldStrong::UI::MenuItems::MainMenu::MenuItemRenderFunction_MainMenu_Main
 function	0x004251a0	0x00425250	addresses	FUNCTION	_HoldStrong::UI::MenuItems::MainMenu::MenuItemActionHandler_MainMenu_Main
 function	0x00425500	0x004255b0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::HistoricCampaignSelect::MenuView_HistoricCampaignSelect_Prepare
 function	0x00425580	0x00425630	addresses	FUNCTION	_HoldStrong::UI::MenuViews::HistoricCampaignSelect::MenuView_HistoricCampaignSelect_DoEveryFrame
@@ -427,13 +427,13 @@ function	0x00426fb0	0x00427060	addresses	FUNCTION	_HoldStrong::UI::MenuItems::Un
 function	0x00427080	0x00427130	addresses	FUNCTION	_HoldStrong::UI::MenuItems::UnusedSomeMissionStartUnk::MenuItemActionHandler_UnusedStartMission_Buttons
 function	0x00427110	0x004271c0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::MpConnection::MenuView_MpConnection_Prepare
 function	0x00427180	0x00427230	addresses	FUNCTION	_HoldStrong::UI::MenuViews::General::MainMenu_Unknown21_Prepare
-function	0x004271e0	-	missing	FUNCTION	_HoldStrong::UI::MenuViews::General::MenuView_General_DoEveryFrame_FirstGfxCentered
+function	0x004271e0	0x0042f170	referenced	FUNCTION	_HoldStrong::UI::MenuViews::General::MenuView_General_DoEveryFrame_FirstGfxCentered
 function	0x00427210	0x00427290	addresses	FUNCTION	_HoldStrong::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting
 function	0x00427240	0x004272c0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::Unknown61ReturnToSkrimishMenuUnk::MenuView_ReturnToSkirmishSetup_DoInitial
 function	0x004272c0	0x00427340	addresses	FUNCTION	_HoldStrong::UI::MenuViews::Unknown61ReturnToSkrimishMenuUnk::MenuView_ReturnToSkirmishSetup_DoEveryFrame
 function	0x00427320	0x004273a0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::LobbyMenu::MenuView_LobbyMenu_Prepare
 function	0x004274f0	0x00427570	constants	FUNCTION	_HoldStrong::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData
-function	0x004276f0	-	missing	FUNCTION	_HoldStrong::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure
+function	0x004276f0	0x0042f450	moved	FUNCTION	_HoldStrong::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure
 function	0x00427740	0x00427770	addresses	FUNCTION	_HoldStrong::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectHeader
 function	0x00427810	0x00427840	addresses	FUNCTION	_HoldStrong::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons
 function	0x00428050	0x00428080	addresses	FUNCTION	_HoldStrong::UI::MenuItems::LobbyMenu::ResetAiVariationArrayValue
@@ -498,7 +498,7 @@ function	0x0042f7f0	0x0042f8a0	addresses	FUNCTION	_HoldStrong::UI::MenuItems::Ne
 function	0x0042f940	0x0042f9f0	addresses	FUNCTION	_HoldStrong::UI::MenuItems::NewMapMapsize::MenuItemActionHandler_NewMapMapsize_Buttons
 function	0x0042faa0	0x0042fb50	addresses	FUNCTION	_HoldStrong::UI::MenuViews::UnusedChooseAvailableKeeps::MenuView_UnusedChooseAvailableKeeps_Prepare
 function	0x0042fac0	0x0042fb70	addresses	FUNCTION	_HoldStrong::UI::MenuViews::UnusedChooseAvailableKeeps::MenuView_UnusedChooseAvailableKeeps_DoEveryFrame
-function	0x0042fec0	-	missing	FUNCTION	_HoldStrong::UI::MenuItems::UnusedChooseAvailableKeeps::MenuItemRenderFunction_UnusedChooseAvailableKeeps_Main
+function	0x0042fec0	0x0042ff70	similar	FUNCTION	_HoldStrong::UI::MenuItems::UnusedChooseAvailableKeeps::MenuItemRenderFunction_UnusedChooseAvailableKeeps_Main
 function	0x00430050	0x00430100	constants	FUNCTION	_HoldStrong::UI::MenuItems::UnusedChooseAvailableKeeps::MenuItemActionHandler_UnusedChooseAvailableKeeps_Main
 function	0x00430100	0x004301b0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::General::MenuView_General_DoInitial_ScreenToBlack
 function	0x00430150	0x00430200	addresses	FUNCTION	_HoldStrong::UI::MenuViews::UnusedChooseGameType::MenuView_UnusedChooseGameType_DoEveryFrame
@@ -513,7 +513,7 @@ function	0x004313c0	0x00431470	addresses	FUNCTION	_HoldStrong::UI::MenuViews::Ma
 function	0x00431460	0x00431510	addresses	FUNCTION	_HoldStrong::UI::MenuItems::MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_CategoryButtons
 function	0x004314e0	0x00431590	addresses	FUNCTION	_HoldStrong::UI::MenuItems::MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_GeneralButtons
 function	0x00431990	0x00431a40	addresses	FUNCTION	_HoldStrong::UI::MenuItems::General::ResetInGameInterfaceState
-function	0x00431a90	-	missing	FUNCTION	_HoldStrong::UI::MenuViews::BuildMenu::MenuView_BuildMenu_Prepare
+function	0x00431a90	0x00431b40	referenced	FUNCTION	_HoldStrong::UI::MenuViews::BuildMenu::MenuView_BuildMenu_Prepare
 function	0x00431b60	0x00431da0	addresses	FUNCTION	_HoldStrong::UI::MenuViews::BuildMenu::MenuView_BuildMenu_DoInitial
 function	0x00433030	0x00433270	addresses	FUNCTION	_HoldStrong::UI::MenuViews::BuildMenu::MenuView_BuildMenu_DoEveryFrame
 function	0x00433200	0x00433440	addresses	FUNCTION	_HoldStrong::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced
@@ -670,9 +670,9 @@ function	0x00441270	0x00441430	called	FUNCTION	_HoldStrong::UI::Actions::LaunchS
 function	0x00442640	0x00442800	constants	FUNCTION	_HoldStrong::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick
 function	0x00442c30	0x00442df0	addresses	FUNCTION	_HoldStrong::UI::MenuItems::SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_MapTable
 function	0x00442f40	0x00443100	addresses	FUNCTION	_HoldStrong::UI::MenuItems::SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_Scrollbar
-function	0x00443070	-	missing	FUNCTION	_HoldStrong::UI::MenuItems::MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MainButtons
+function	0x00443070	0x00443230	similar	FUNCTION	_HoldStrong::UI::MenuItems::MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MainButtons
 function	0x004437e0	0x00443a10	addresses	FUNCTION	_HoldStrong::UI::MenuItems::UnusedCreateSiege::MenuItemActionHandler_UnusedCreateSiege_SiegeThat
-function	0x00443a30	-	missing	FUNCTION	_HoldStrong::UI::MenuItems::MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback
+function	0x00443a30	0x00443c60	similar	FUNCTION	_HoldStrong::UI::MenuItems::MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback
 function	0x00444410	0x00444640	addresses	FUNCTION	_HoldStrong::UI::MenuItems::General::MenuItemActionHandler_General_ToolbarButtonPressed
 function	0x00444b80	0x00444db0	addresses	FUNCTION	_HoldStrong::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons
 function	0x004451c0	0x004453f0	addresses	FUNCTION	_HoldStrong::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand
@@ -1250,7 +1250,7 @@ function	0x00472700	0x00472920	identical	LIBRARY	HoldStrong_lib::stdLib::ios::ba
 function	0x00472710	0x00472940	identical	LIBRARY	HoldStrong_lib::stdLib::ios::basic_streambuf<char,_struct_std::char_traits<char>_>::virt_meth_0x472710
 function	0x00472720	0x00472950	identical	LIBRARY	HoldStrong_lib::stdLib::ios::basic_streambuf<char,_struct_std::char_traits<char>_>::virt_meth_0x472720
 function	0x00472740	0x00472970	identical	LIBRARY	HoldStrong_lib::stdLib::ios::basic_streambuf<char,_struct_std::char_traits<char>_>::virt_meth_0x472740
-function	0x00472750	0x0047299e	uncertain	LIBRARY	HoldStrong_lib::stdLib::ios::basic_streambuf<char,_struct_std::char_traits<char>_>::virt_meth_0x472750
+function	0x00472750	0x00472930	referenced	LIBRARY	HoldStrong_lib::stdLib::ios::basic_streambuf<char,_struct_std::char_traits<char>_>::virt_meth_0x472750
 function	0x00472760	0x00472990	identical	LIBRARY	HoldStrong_lib::stdLib::ios::basic_streambuf<char,_struct_std::char_traits<char>_>::meth_0x472760
 function	0x00472780	0x004729b0	identical	LIBRARY	HoldStrong_lib::stdLib::ios::basic_streambuf<char,_struct_std::char_traits<char>_>::virt_meth_0x472780
 function	0x004727b0	0x004729e0	addresses	LIBRARY	HoldStrong_lib::stdLib::ios::basic_streambuf<char,_struct_std::char_traits<char>_>::virt_meth_0x4727b0
@@ -1357,7 +1357,7 @@ function	0x00477dd0	0x00477fb0	addresses	LIBRARY	HoldStrong_lib::std::codecvt<ch
 function	0x00477e60	0x00478040	identical	LIBRARY	HoldStrong_lib::std::codecvt<char,_char,_int>::virt_meth_0x477e60
 function	0x00477e80	0x00478060	identical	LIBRARY	HoldStrong_lib::std::codecvt<char,_char,_int>::virt_meth_0x477e80
 function	0x00477ea0	0x00478080	identical	LIBRARY	HoldStrong_lib::std::codecvt<char,_char,_int>::virt_meth_0x477ea0
-function	0x00477ec0	-	missing	LIBRARY	HoldStrong_lib::std::locale::facet::~facet
+function	0x00477ec0	0x00467990	moved	LIBRARY	HoldStrong_lib::std::locale::facet::~facet
 function	0x00477ee0	0x004780a0	addresses	FUNCTION	_HoldStrong::IO::ResourceManager::discoverMapFiles
 function	0x00478360	0x00478520	called	FUNCTION	_HoldStrong::IO::ResourceManager::resolveResourceFileName
 function	0x004788a0	0x00478a70	addresses	FUNCTION	_HoldStrong::IO::BitMapState::loadFacesBMP
@@ -1514,7 +1514,7 @@ function	0x00481c80	0x00481e50	addresses	FUNCTION	_HoldStrong::Synchrony::Comman
 function	0x00481d90	0x00481f60	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ClickPlaceBuilding
 function	0x00481f40	0x00482110	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ClickDestroyBuilding
 function	0x004821e0	0x004823c0	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ClickRecruitUnit
-function	0x00482280	0x004823b0	uncertain	FUNCTION	_HoldStrong::Synchrony::Commands::_REMOVED_COMMAND1_
+function	0x00482280	0x004823b0	referenced	FUNCTION	_HoldStrong::Synchrony::Commands::_REMOVED_COMMAND1_
 function	0x00482290	0x00482460	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ClickSetBuildingProductionType
 function	0x00482360	0x00482530	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ClickChangeTaxes
 function	0x004823c0	0x00482590	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ClickChangeRations
@@ -1527,10 +1527,10 @@ function	0x00482a40	0x00482c10	addresses	FUNCTION	_HoldStrong::Synchrony::Comman
 function	0x00482aa0	0x00482c70	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ClickCreateAnimal
 function	0x00482bb0	0x00482d80	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ClickOpenOrCloseGate
 function	0x00482c80	0x00482e50	constants	FUNCTION	_HoldStrong::Synchrony::Commands::ShareDesyncedHashes
-function	0x00483290	-	missing	FUNCTION	_HoldStrong::Synchrony::Commands::CommandChangeMapSelection
+function	0x00483290	0x00483460	similar	FUNCTION	_HoldStrong::Synchrony::Commands::CommandChangeMapSelection
 function	0x004833f0	0x004835c0	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::AcknowledgeMapExistence
 function	0x004834b0	0x00483680	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ShareMSVMapIndex
-function	0x00483570	-	missing	FUNCTION	_HoldStrong::Synchrony::Commands::ClickInitOrChangeGameIntensityAndBalance
+function	0x00483570	0x00483740	similar	FUNCTION	_HoldStrong::Synchrony::Commands::ClickInitOrChangeGameIntensityAndBalance
 function	0x00483850	0x00483a80	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::SharePlayerName
 function	0x00483a00	0x00483c30	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::SendResyncCharLayer
 function	0x004840c0	0x004842f0	addresses	FUNCTION	_HoldStrong::Synchrony::Commands::ResyncShortLayer
@@ -1574,7 +1574,7 @@ function	0x00486530	0x00486760	addresses	FUNCTION	_HoldStrong::Synchrony::Comman
 function	0x00486600	0x00486830	addresses	FUNCTION	_HoldStrong::Synchrony::GameSynchronyState::checkSkirmishGameDefeat
 function	0x00486a70	0x00486ca0	addresses	FUNCTION	_HoldStrong::Synchrony::GameSynchronyState::getLordTypeForPlayer
 function	0x00486ad0	-	missing	FUNCTION	_HoldStrong::Synchrony::VersionUpgradeOldSection1124
-function	0x00486c40	-	missing	FUNCTION	_HoldStrong::Game::Skirmish::SkirmishLobbySetupStructure::commitSkirmishSettings
+function	0x00486c40	0x00486d00	referenced	FUNCTION	_HoldStrong::Game::Skirmish::SkirmishLobbySetupStructure::commitSkirmishSettings
 function	0x00486f20	0x00487030	constants	FUNCTION	_HoldStrong::Synchrony::GameSynchronyState::initializeFinalResultsForActivePlayers
 function	0x00487080	0x00487190	identical	FUNCTION	_HoldStrong::IO::Base64EncodeInit
 function	0x00487090	0x004871a0	addresses	FUNCTION	_HoldStrong::IO::Base64Encode_CharacterLookup
@@ -2026,7 +2026,7 @@ function	0x004ba980	0x004bab40	addresses	FUNCTION	_HoldStrong::UI::MenuItems::Un
 function	0x004bac20	0x004bade0	addresses	FUNCTION	_HoldStrong::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_StartDateMonth
 function	0x004bac90	0x004bae50	addresses	FUNCTION	_HoldStrong::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_StartDate
 function	0x004bad70	0x004baf30	addresses	FUNCTION	_HoldStrong::UI::MenuItems::EditScenario::MenuItemActionHandler_General_MessageScrollbar
-function	0x004bae30	-	missing	FUNCTION	_HoldStrong::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_Scrollbar
+function	0x004bae30	0x004b8c80	moved	FUNCTION	_HoldStrong::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_Scrollbar
 function	0x004bae80	0x004baff0	addresses	FUNCTION	_HoldStrong::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_MessageScrollbarUpDown
 function	0x004baec0	0x004bb030	addresses	FUNCTION	_HoldStrong::Map::MapPropertiesState::commitBuildingAvailability
 function	0x004bb010	0x004bb180	addresses	FUNCTION	_HoldStrong::Map::MapPropertiesState::isMapperAvailable
@@ -3361,7 +3361,7 @@ function	0x0057e680	0x0057eaa0	identical	LIBRARY	HoldStrong_lib::stdLib::ios::io
 function	0x0057e6a2	0x0057eac2	addresses	LIBRARY	HoldStrong_lib::stdLib::ios::ios_base::_Tidy
 function	0x0057e6e8	0x0057eb08	addresses	LIBRARY	HoldStrong_lib::stdLib::ios::ios_base::_Ios_base_dtor
 function	0x0057e726	0x0057eb46	addresses	LIBRARY	HoldStrong_lib::_Lockit::_Lockit
-code	0x0057e73e	-	missing	LIBRARY	
+code	0x0057e73e	0x0057eb5e	between	LIBRARY	
 function	0x0057e753	0x0057eb73	identical	-	HoldStrong_lib::LockClass1::acquireLock
 function	0x0057e75c	0x0057eb7c	identical	-	HoldStrong_lib::LockClass1::releaseLock
 function	0x0057e765	0x0057eb85	addresses	LIBRARY	HoldStrong_lib::std::logic_error::logic_error
@@ -3395,7 +3395,7 @@ function	0x0057ecd3	0x0057f0f3	addresses	LIBRARY	HoldStrong_lib::__fpmath
 function	0x0057ecf1	0x0057f111	identical	LIBRARY	HoldStrong_lib::__isnan
 function	0x0057ed20	0x0057f140	addresses	LIBRARY	HoldStrong_lib::__ftol2
 code	0x0057ed29	0x0057f149	inside	LIBRARY	
-code	0x0057ed3c	-	missing	LIBRARY	
+code	0x0057ed3c	0x0057f15c	between	LIBRARY	
 code	0x0057ed56	0x0057f176	inside	LIBRARY	
 function	0x0057ee10	0x0057f230	addresses	LIBRARY	HoldStrong_lib::_math_atan_FUN_0057ee10
 code	0x0057ee4b	0x0057f26b	inside	LIBRARY	
@@ -3411,7 +3411,7 @@ code	0x0057f15b	0x0057f57b	inside	LIBRARY
 function	0x0057f16f	0x0057f58f	addresses	-	HoldStrong_lib::FUN_0057f16f
 function	0x0057f178	0x0057f598	addresses	-	HoldStrong_lib::FUN_0057f178
 function	0x0057f250	0x0057f670	called	LIBRARY	HoldStrong_lib::_math_sin
-code	0x0057f28b	-	missing	LIBRARY	
+code	0x0057f28b	0x0057f6ab	between	LIBRARY	
 function	0x0057f2a8	0x0057f6c8	addresses	-	HoldStrong_lib::FUN_0057f2a8
 function	0x0057f339	0x0057f759	addresses	LIBRARY	HoldStrong_lib::FUN_0057f339
 function	0x0057f5fe	0x0057fa1e	addresses	LIBRARY	_HoldStrong::OS::_localtime
@@ -3571,7 +3571,7 @@ function	0x00583d86	0x005841b6	identical	LIBRARY	HoldStrong_lib::FUN_00583d86
 function	0x00583d95	0x005841c5	addresses	LIBRARY	HoldStrong_lib::__init_pointers
 function	0x00583de1	0x00584211	addresses	LIBRARY	HoldStrong_lib::_fast_error_exit
 function	0x00583e05	0x00584235	identical	LIBRARY	HoldStrong_lib::_check_managed_app
-code	0x00583e46	-	missing	LIBRARY	
+code	0x00583e46	0x00584276	between	LIBRARY	
 function	0x00584026	0x00584456	addresses	LIBRARY	entry
 function	0x00584030	0x00584460	addresses	LIBRARY	HoldStrong_lib::__crtLCMapStringA_stat
 function	0x005843d2	0x00584802	addresses	LIBRARY	HoldStrong_lib::___crtLCMapStringA
@@ -3676,24 +3676,24 @@ function	0x00588053	0x00588483	addresses	LIBRARY	HoldStrong_lib::___set_fpsr_sse
 function	0x005880c5	0x005884f5	addresses	LIBRARY	HoldStrong_lib::FUN_005880c5
 function	0x005880e0	0x00588510	identical	LIBRARY	HoldStrong_lib::FUN_005880e0
 function	0x005880fe	0x0058852e	addresses	-	HoldStrong_lib::start
-code	0x005883d0	-	missing	LIBRARY	
-code	0x00588437	-	missing	LIBRARY	
-code	0x005885a0	-	missing	LIBRARY	
+code	0x005883d0	0x00588800	between	LIBRARY	
+code	0x00588437	0x00588867	between	LIBRARY	
+code	0x005885a0	0x005889d0	between	LIBRARY	
 function	0x005885b5	0x005889e5	identical	LIBRARY	HoldStrong_lib::FUN_005885b5
 function	0x005885cc	0x005889fc	addresses	LIBRARY	HoldStrong_lib::FUN_005885cc
 function	0x005885e5	0x00588a15	identical	LIBRARY	HoldStrong_lib::__fload_withFB
 function	0x00588628	0x00588a58	identical	LIBRARY	HoldStrong_lib::_math_FUN_00588628
-code	0x0058863e	-	missing	LIBRARY	
+code	0x0058863e	0x00588a6e	between	LIBRARY	
 function	0x0058864b	0x00588a7b	identical	LIBRARY	HoldStrong_lib::_math_FUN_0058864b
-code	0x00588675	-	missing	LIBRARY	
-code	0x00588689	-	missing	LIBRARY	
-code	0x00588730	-	missing	LIBRARY	
+code	0x00588675	0x00588aa5	between	LIBRARY	
+code	0x00588689	0x00588ab9	between	LIBRARY	
+code	0x00588730	0x00588b60	between	LIBRARY	
 function	0x00588747	0x00588b77	identical	LIBRARY	HoldStrong_lib::__startOneArgErrorHandling
 function	0x00588790	0x00588bc0	identical	LIBRARY	HoldStrong_lib::FUN_00588790
 function	0x005887ae	0x00588bde	addresses	-	HoldStrong_lib::_math_FUN_005887ae
 function	0x005889f0	0x00588e20	identical	LIBRARY	HoldStrong_lib::FUN_005889f0
 function	0x00588a0e	0x00588e3e	addresses	-	HoldStrong_lib::FUN_00588a0e
-code	0x00588ba0	-	missing	LIBRARY	
+code	0x00588ba0	0x00588fd0	between	LIBRARY	
 function	0x00588bbe	0x00588fee	position	-	HoldStrong_lib::FUN_00588bbe
 function	0x00588d68	0x00589198	addresses	LIBRARY	HoldStrong_lib::FUN_00588d68
 function	0x00589017	0x00589447	identical	-	HoldStrong_lib::FUN_00589017
@@ -3725,7 +3725,7 @@ function	0x00589c2e	0x0058a05e	identical	LIBRARY	HoldStrong_lib::_write_char
 function	0x00589c61	0x0058a091	identical	LIBRARY	HoldStrong_lib::_write_multi_char
 function	0x00589c85	0x0058a0b5	identical	LIBRARY	HoldStrong_lib::_write_string
 function	0x00589ccf	0x0058a0ff	addresses	LIBRARY	HoldStrong_lib::FUN_00589ccf
-code	0x0058a663	-	missing	LIBRARY	
+code	0x0058a663	0x0058aa93	between	LIBRARY	
 function	0x0058a767	0x0058ab97	identical	LIBRARY	HoldStrong_lib::FID_conflict:_CPtoLCID
 function	0x0058a796	0x0058abc6	addresses	LIBRARY	HoldStrong_lib::setSBCS
 function	0x0058a7eb	0x0058ac1b	addresses	LIBRARY	HoldStrong_lib::setSBUpLow
@@ -3759,7 +3759,7 @@ function	0x0058b4e0	0x0058b910	addresses	LIBRARY	HoldStrong_lib::FUN_0058b4e0
 function	0x0058b676	0x0058baa6	addresses	LIBRARY	HoldStrong_lib::___heap_select
 function	0x0058b6d1	0x0058bb01	addresses	LIBRARY	HoldStrong_lib::__heap_init
 function	0x0058b72b	0x0058bb5b	addresses	LIBRARY	HoldStrong_lib::__mtinitlocks
-code	0x0058b774	-	missing	LIBRARY	
+code	0x0058b774	0x0058bba4	between	LIBRARY	
 function	0x0058b7c9	0x0058bbf9	addresses	LIBRARY	HoldStrong_lib::Unlock
 function	0x0058b7de	0x0058bc0e	addresses	LIBRARY	HoldStrong_lib::__mtinitlocknum
 function	0x0058b898	0x0058bcc8	identical	-	HoldStrong_lib::FUN_0058b898
@@ -3794,9 +3794,9 @@ function	0x0058cede	0x0058d30e	addresses	LIBRARY	HoldStrong_lib::FUN_0058cede
 function	0x0058d00b	0x0058d43b	identical	-	HoldStrong_lib::FUN_0058d00b
 function	0x0058d014	0x0058d444	addresses	LIBRARY	HoldStrong_lib::__local_unwind4
 function	0x0058d0a4	0x0058d4d4	addresses	LIBRARY	HoldStrong_lib::FUN_0058d0a4
-code	0x0058d0ea	-	missing	LIBRARY	
+code	0x0058d0ea	0x0058d51a	between	LIBRARY	
 function	0x0058d106	0x0058d536	identical	LIBRARY	HoldStrong_lib::@_EH4_CallFilterFunc@8
-code	0x0058d11d	-	missing	LIBRARY	
+code	0x0058d11d	0x0058d54d	between	LIBRARY	
 function	0x0058d136	0x0058d566	addresses	LIBRARY	HoldStrong_lib::FUN_0058d136
 function	0x0058d150	0x0058d580	identical	LIBRARY	HoldStrong_lib::@_EH4_LocalUnwind@16
 function	0x0058d167	0x0058d597	identical	LIBRARY	HoldStrong_lib::_write_char
@@ -3930,7 +3930,7 @@ function	0x00594936	0x00594d66	identical	LIBRARY	HoldStrong_lib::___dtold
 function	0x005949f1	0x00594e21	addresses	LIBRARY	HoldStrong_lib::__fltout2
 function	0x00594a80	0x00594eb0	identical	LIBRARY	HoldStrong_lib::__alldvrm
 function	0x00594b60	0x00594f90	identical	LIBRARY	HoldStrong_lib::__aullshr
-code	0x00594b7f	-	missing	LIBRARY	
+code	0x00594b7f	0x00594faf	between	LIBRARY	
 function	0x00594b88	0x00594fb8	addresses	LIBRARY	HoldStrong_lib::__controlfp_s
 function	0x00594bf2	0x00595022	addresses	LIBRARY	HoldStrong_lib::_has_osfxsr_set
 function	0x00594c42	0x00595072	identical	LIBRARY	HoldStrong_lib::__get_sse2_info
@@ -3951,10 +3951,10 @@ function	0x00595629	0x00595a59	addresses	LIBRARY	HoldStrong_lib::__mbsicmp_l
 function	0x00595843	0x00595c73	identical	LIBRARY	HoldStrong_lib::__mbsicmp
 function	0x00595856	0x00595c86	addresses	LIBRARY	HoldStrong_lib::__mbsnbcmp_l
 function	0x005959bf	0x00595def	identical	LIBRARY	HoldStrong_lib::__mbsnbcmp
-code	0x005959d8	-	missing	LIBRARY	
-code	0x005959f8	-	missing	LIBRARY	
+code	0x005959d8	0x00595e08	between	LIBRARY	
+code	0x005959f8	0x00595e28	between	LIBRARY	
 function	0x00595a3d	0x00595e6d	addresses	LIBRARY	HoldStrong_lib::__local_unwind2
-code	0x00595ac1	-	missing	LIBRARY	
+code	0x00595ac1	0x00595ef1	between	LIBRARY	
 function	0x00595ae4	0x00595f14	addresses	LIBRARY	HoldStrong_lib::__CallSettingFrame_FUN_00595ae4
 function	0x00595aed	0x00595f1d	addresses	LIBRARY	HoldStrong_lib::__local_unwind_FUN_00595aed
 function	0x00595b0c	0x00595f3c	identical	LIBRARY	HoldStrong_lib::__local_unwind_FUN_00595b0c
@@ -4648,7 +4648,7 @@ data	0x0059eb58	0x0059eb58	string-search	STRING
 data	0x0059eb68	0x0059eb68	string-search	STRING	
 data	0x0059eb7c	0x0059eb7c	string-search	STRING	
 data	0x0059eb90	0x0059eb90	string-search	STRING	
-data	0x0059ebac	-	missing	STRING	
+data	0x0059ebac	0x0059ebac	referenced	STRING	
 data	0x0059ebbc	0x0059ebbc	string-search	STRING	
 data	0x0059ebd0	0x0059ebd0	string-search	STRING	
 data	0x0059ebf0	0x0059ebf0	string-search	STRING	
@@ -5023,7 +5023,7 @@ data	0x005a0c34	0x005a0c34	string-search	STRING
 data	0x005a0c4c	0x005a0c4c	string-search	STRING	
 data	0x005a0c64	0x005a0c64	string-search	STRING	
 data	0x005a0c7c	0x005a0c7c	string-search	STRING	
-data	0x005a0c90	-	missing	STRING	
+data	0x005a0c90	0x005a0c90	referenced	STRING	
 data	0x005a0ca4	0x005a0ca4	string-search	STRING	
 data	0x005a0cb8	0x005a0cb8	string-search	STRING	
 data	0x005a0cc8	0x005a0cc8	string-search	STRING	
@@ -7931,8 +7931,8 @@ data	0x005b2814	0x005b2864	referenced,string	STRING
 data	0x005b3844	0x005b3894	referenced	GLOBAL	
 data	0x005b38f4	0x005b3944	referenced	GLOBAL	
 data	0x005b41d4	-	missing	-	IMAGE_DIRECTORY_ENTRY_IMPORT
-data	0x005b6000	-	missing	GLOBAL	
-data	0x005b6004	-	missing	GLOBAL	DAT_EntityDefinedData
+data	0x005b6000	0x005b6000	referenced	GLOBAL	
+data	0x005b6004	0x005b6004	referenced	GLOBAL	DAT_EntityDefinedData
 data	0x005b6028	-	missing	-	PTR_FUN_EntityCallbacks
 data	0x005b60d8	-	missing	-	DAT_EntityPropertyArray_1
 data	0x005b61b0	-	missing	-	DAT_EntityPropertyArray_2
@@ -7941,9 +7941,9 @@ data	0x005b6428	-	missing	-	DAT_EntityArrayCurveTypeForProjectileType
 data	0x005b64f8	-	missing	-	DAT_EntityArrayProjectileVelocityForProjectileType
 data	0x005b6680	-	missing	-	DAT_EntityPropertyArray_3
 data	0x005b6e70	-	missing	-	DAT_XYOffsetsInAllDirections
-data	0x005b7968	-	missing	GLOBAL	
-data	0x005b7970	-	missing	GLOBAL	
-data	0x005b7974	-	missing	GLOBAL	DAT_BuildingDefinedData
+data	0x005b7968	0x005b7968	referenced	GLOBAL	
+data	0x005b7970	0x005b7970	referenced	GLOBAL	
+data	0x005b7974	0x005b7974	referenced	GLOBAL	DAT_BuildingDefinedData
 data	0x005b79a8	-	missing	-	PTR_BuildingUpdateFunctions
 data	0x005b7b60	-	missing	-	DAT_BuildingPrioritiesWhenNoFire
 data	0x005b7ba0	-	missing	-	DAT_BuildingPrioritiesWhenFire
@@ -7984,9 +7984,9 @@ data	0x005c1680	-	missing	-	DAT_PlayerDataUnknownStructureRelatedArray_2
 data	0x005c16c8	-	missing	-	DAT_SearchRelatedXYOffsets_1
 data	0x005c18b0	-	missing	-	DAT_BuildingPositionRelatedArray_1
 data	0x005c21d0	-	missing	-	DAT_BUILDING_COST
-data	0x005c2a68	-	missing	GLOBAL	
-data	0x005c2a6c	-	missing	GLOBAL	DAT_RenderingDefinedData
-data	0x005c2a78	-	missing	GLOBAL	ARRAY_MalePeasantSFXNames
+data	0x005c2a68	0x005c2a68	referenced	GLOBAL	
+data	0x005c2a6c	0x005c2a6c	referenced	GLOBAL	DAT_RenderingDefinedData
+data	0x005c2a78	0x005c2a78	referenced	GLOBAL	ARRAY_MalePeasantSFXNames
 data	0x005c3a78	-	missing	-	ARRAY_FemalePeasantSFXNames
 data	0x005c4a78	-	missing	-	ARRAY_UCArray
 data	0x005c7866	-	missing	-	virt_meth_0x5c7866

@@ -14,6 +14,12 @@ displacements, immediates and branch targets may differ. A function is
   called      when it differs in more than that, but a matched function calls it at that address in Extreme,
   position    when it differs in more than that, but it is the one function of Extreme between the functions
               around it (needs --extreme-symbols),
+  moved       when it has the same instructions at one other place of Extreme, away from the functions around it,
+  similar     when it was not found otherwise, but its opcodes are mostly those of one unmatched entry point of
+              Extreme nearby (a call target or a pointer to code): the function changed,
+  between     (an entry point of the runtime library) when the functions on both sides have the same shift,
+  referenced  when it was found by hand, through its references: the call at the same place of a matched caller, or
+              the same entry of a table of functions (REFERENCED), or a global's place (REFERENCED_DATA),
   missing     when it was not found.
 
 A small function can have the same bytes as one elsewhere, so each match is checked against the calls from the
@@ -32,6 +38,7 @@ usage: address_map.py --symbols original.tsv [--extreme-symbols extreme.tsv] --o
 import argparse
 import bisect
 import collections
+import difflib
 import pathlib
 import re
 import struct
@@ -45,6 +52,30 @@ BASE = 0x400000
 MARKER = re.compile(r"^\s*// (FUNCTION|LIBRARY|SYNTHETIC|STUB|TEMPLATE|GLOBAL|STRING|VTABLE|LINE): STRONGHOLDCRUSADER "
                     r"(0x[0-9A-Fa-f]+)", re.M)
 CODE_KINDS = {"FUNCTION", "LIBRARY", "SYNTHETIC", "STUB", "TEMPLATE"}
+# Changed functions the search does not find, found through their references instead: original -> Extreme
+REFERENCED = {
+    0x00418F70: 0x00419770,  # UpdateCessPitBeehivePondOrBearCave: the building update table
+    0x00424F50: 0x00424F60,  # MenuItemRenderFunction_MainMenu_Main: the main menu's items
+    0x004271E0: 0x0042F170,  # MenuView_General_DoEveryFrame_FirstGfxCentered: the menu view constructors
+    0x00431A90: 0x00431B40,  # MenuView_BuildMenu_Prepare: Constructor_MenuView_BuildMenu
+    0x00472750: 0x00472930,  # basic_streambuf<char>::virt_meth_0x472750: the vtables
+    0x00482280: 0x004823B0,  # _REMOVED_COMMAND1_: the command table
+    0x00486C40: 0x00486D00,  # commitSkirmishSettings: LaunchSkirmishGame
+}
+# Globals whose contents changed, so that their bytes do not show where they are: original -> Extreme. The data
+# before DAT_SpeechDefinedData stays where it was; DAT_RenderingDefinedData has five more menu items at its end.
+REFERENCED_DATA = {
+    0x005B6000: 0x005B6000,  # PTR_005b6000
+    0x005B6004: 0x005B6004,  # DAT_EntityDefinedData
+    0x005B7968: 0x005B7968,  # PTR_005b7968
+    0x005B7970: 0x005B7970,  # PTR_005b7970
+    0x005B7974: 0x005B7974,  # DAT_BuildingDefinedData
+    0x005C2A68: 0x005C2A68,  # PTR_005c2a68
+    0x005C2A6C: 0x005C2A6C,  # DAT_StartGold
+    0x005C2A78: 0x005C2A78,  # DAT_RenderingDefinedData
+    0x0059EBAC: 0x0059EBAC,  # pole_sketch.tgx, which no code reads
+    0x005A0C90: 0x005A0C90,  # chimp00_null.tgx, which no code reads
+}
 
 
 class Image:
@@ -274,8 +305,79 @@ def map_functions(bodies, ext_bodies, comparer, report):
         far = entry in scanned and m[0] - entry not in around and m[1] != "called"
         if not confirmed and ((far and size < 32) or targets[m[0]] > 1):
             result[entry] = (m[0], "uncertain", m[2])
+    find_moved_and_similar(bodies, result, comparer)
     report.append(f"function shifts: {', '.join(f'{d:+#x} x{n}' for d, n in common.most_common(10))}")
     return result, data_pairs, calls
+
+
+def entries_of(image):
+    """The entry points in the code of an image: the targets of its calls, and the 16-aligned code addresses in its
+    words (virtual tables, callbacks)"""
+    name, va, vsize, rsize, raw = next(s for s in image.sections if s[0] == ".text")
+    text = image.read(va, vsize)
+    entries = set()
+    for i in range(len(text) - 5):
+        if text[i] == 0xE8:
+            target = va + i + 5 + struct.unpack_from("<i", text, i + 1)[0]
+            if va <= target < va + vsize:
+                entries.add(target)
+    for name, start, size, rsize, raw in image.sections:
+        blob = image.read(start, min(size, rsize)) or b""
+        for i in range(0, len(blob) - 3, 4):
+            value = struct.unpack_from("<I", blob, i)[0]
+            if va <= value < va + vsize and value % 16 == 0:
+                entries.add(value)
+    return va, va + vsize, entries
+
+
+def opcodes(md, image, start, size):
+    code = image.read(start, size) or b""
+    return [insn.mnemonic + (" " + insn.op_str.split(",")[0] if insn.op_str[:1] in "er" else "")
+            for insn in md.disasm(code, start)]
+
+
+def find_moved_and_similar(bodies, result, comparer):
+    """Places the functions not found near their neighbours' shift: one with the same instructions at one other
+    place in Extreme has moved, and one whose opcodes are mostly those of one unmatched entry point of Extreme nearby
+    has changed there"""
+    extreme = comparer.extreme
+    start, end, entries = entries_of(extreme)
+    used = {m[0] for m in result.values() if m[1] != "uncertain"}
+    missing = [e for e in sorted(bodies)
+               if 0x401000 <= e < 0x59E000 and (e not in result or result[e][1] == "uncertain")]
+    for entry in missing:
+        ranges = bodies[entry][0]
+        first = comparer.original.read(entry, 3)
+        hits = []
+        for target in range(start, end, 16):
+            if target not in used and extreme.read(target, 3) == first:
+                r = comparer.compare(ranges, target - entry)
+                if r:
+                    hits.append((target, r))
+        if len(hits) == 1:
+            target, r = hits[0]
+            result[entry] = (target, "moved", r[3])
+            used.add(target)
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    candidates = sorted(entries - used)
+    for entry in missing:
+        if entry in result and result[entry][1] != "uncertain":
+            continue
+        size = sum(e - s + 1 for s, e in bodies[entry][0])
+        if size < 32:
+            continue
+        ops = opcodes(md, comparer.original, entry, size)
+        scores = []
+        for target in candidates[bisect.bisect_left(candidates, entry - 0x40000):
+                                 bisect.bisect_right(candidates, entry + 0x40000)]:
+            if target in used:
+                continue
+            other = opcodes(md, extreme, target, size + 0x40)[:len(ops) + 8]
+            scores.append((difflib.SequenceMatcher(None, ops, other, autojunk=False).ratio(), target))
+        scores.sort(reverse=True)
+        if scores and scores[0][0] >= 0.8 and (len(scores) == 1 or scores[0][0] - scores[1][0] >= 0.1):
+            result[entry] = (scores[0][1], "similar", [])
+            used.add(scores[0][1])
 
 
 def map_data(addresses, data_pairs, original, extreme, known_starts):
@@ -344,6 +446,9 @@ def main():
     ext_bodies = read_symbols(args.extreme_symbols)[0] if args.extreme_symbols else {}
     report = []
     functions, data_pairs, _ = map_functions(bodies, ext_bodies, Comparer(original, extreme), report)
+    for entry, address in REFERENCED.items():
+        if entry not in functions or functions[entry][1] == "uncertain":
+            functions[entry] = (address, "referenced", [])
 
     markers = collections.defaultdict(set)
     for path in args.source.rglob("*"):
@@ -352,6 +457,9 @@ def main():
                 markers[int(address, 16)].add(kind)
     data_addresses = {a for a, kinds in markers.items() if not kinds & CODE_KINDS} | set(data_names)
     data = map_data(data_addresses, data_pairs, original, extreme, set(markers) | set(bodies) | set(data_names))
+    for a, address in REFERENCED_DATA.items():
+        if a in data_addresses and not data.get(a):
+            data[a] = (address, "referenced")
 
     # strings: the same bytes at the mapped address, else the one place in Extreme that has them
     for a in sorted(a for a, kinds in markers.items() if "STRING" in kinds):
@@ -377,6 +485,16 @@ def main():
                     s <= a <= e for s, e in bodies[entry][0]):
                 functions[a] = (a + functions[entry][0] - entry, "inside", [])
                 break
+    # an entry point of the runtime library that no symbol names: the shift of the functions on both sides, when
+    # they agree and the bytes there are the same apart from up to two addresses
+    starts = sorted(a for a, m in functions.items() if m[1] in ("identical", "addresses"))
+    for a in sorted(a for a, k in markers.items() if "LIBRARY" in k and a not in functions):
+        i = bisect.bisect_right(starts, a)
+        if 0 < i < len(starts):
+            before, after = (functions[s][0] - s for s in (starts[i - 1], starts[i]))
+            o, e = original.read(a, 24), extreme.read(a + before, 24)
+            if before == after and o and e and sum(x != y for x, y in zip(o, e)) <= 8:
+                functions[a] = (a + before, "between", [])
     for entry in sorted(set(bodies) | {a for a, k in markers.items() if k & CODE_KINDS}):
         m = functions.get(entry)
         kinds = ",".join(sorted(markers.get(entry, ()))) or "-"
