@@ -109,6 +109,8 @@ import re
 import sys
 
 MARK = re.compile(r'// FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)[^\n]*\n')
+# a function that only Crusader Extreme has carries only its marker
+MARK_EXTREME = re.compile(r'// FUNCTION: STRONGHOLDCRUSADEREXTREME (0x[0-9A-Fa-f]+)[^\n]*\n')
 NAMESPACE = re.compile(r'namespace\s+(\w+)\s*\{|(\{)|\}')
 DEFINITION = re.compile(r'([\w:]+)\s*\(')
 INLINE = 'inline '
@@ -122,7 +124,7 @@ def marked_functions(text):
     """[(address, fully qualified name, text between the marker and the name)] for the functions marked in TEXT,
     the names as the definitions spell them."""
     out = []
-    for m in MARK.finditer(text):
+    for m in list(MARK.finditer(text)) or list(MARK_EXTREME.finditer(text)):
         stack = []  # namespace name, or None for any other brace
         for t in NAMESPACE.finditer(text, 0, m.start()):
             if t.group(1) or t.group(2):
