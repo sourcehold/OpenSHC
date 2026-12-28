@@ -94,7 +94,6 @@ namespace UI {
                 } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
                 hidePowerBar:
                     DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
-                powerBarDone:
                     return;
                 }
             } else if (DAT_GameState.mapAndTime.skirmishExtremeMode == 0) {
@@ -158,8 +157,6 @@ namespace UI {
                 DAT_MenuModalComposition3.setExtraActiveModalDialog(UI::Enums::MMT_TACTICAL_POWER_BAR, 1545, 56);
                 return;
             }
-            // other resolutions leave through the return of the editor's arm (0x431d7b)
-            goto powerBarDone;
 #endif
         }
 

@@ -21,6 +21,8 @@ namespace Map {
         // the empty destructors, and Extreme's linker keeps this copy for all of them (0x00402AE0).
         void __cdecl UnusedEmptyFunction() { }
     }
+// nothing calls it, so /OPT:REF would drop it before the linker folds the copies
+#pragma comment(linker, "/INCLUDE:?UnusedEmptyFunction@Entities@Map@OpenSHC@@YAXXZ")
 #endif
 
 }
