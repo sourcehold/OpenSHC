@@ -15,15 +15,9 @@ namespace Map {
             + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base;
     }
 
-#ifdef OPENSHC_EXTREME
-    namespace Entities {
-        // Crusader Extreme has an empty function here that nothing calls. It is the same code as Global::DoNothing and
-        // the empty destructors, and Extreme's linker keeps this copy for all of them (0x00402AE0).
-        void __cdecl UnusedEmptyFunction() { }
-    }
-// nothing calls it, so /OPT:REF would drop it before the linker folds the copies
-#pragma comment(linker, "/INCLUDE:?UnusedEmptyFunction@Entities@Map@OpenSHC@@YAXXZ")
-#endif
+    // The update function of entity type 16, which does nothing. The linker folds it with Global::DoNothing and the
+    // empty destructors: the original keeps DoNothing's copy, Crusader Extreme this one (0x00402AE0).
+    void Entities::UpdateEntityType16() { }
 
 }
 }
