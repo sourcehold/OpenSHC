@@ -26,7 +26,7 @@ namespace Map {
                         tribe->unitSelectionBitMasked[wordIndex] = 0;
                     }
                 }
-#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
                 memset(&this->tribes[OPENSHC_MAX_TRIBES_ORIGINAL], 0,
                     sizeof(this->tribes) - OPENSHC_MAX_TRIBES_ORIGINAL * sizeof(this->tribes[0]));
 #endif

@@ -29,11 +29,14 @@ namespace Game {
     void GameStateStructures::migrateGameStateForMapVersion(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
     {
+#ifndef OPENSHC_EXTREME
+        // the original has no Extreme trail and plays a save of one as a plain skirmish
         if (DAT_GameCore.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER && DAT_GameCore.isSkirmishTrail == TRUE
             && DAT_GameCore.currentTrailType == TT_EXTREME) {
             DAT_GameCore.isSkirmishTrail = FALSE;
             DAT_GameCore.currentTrailType = TT_FIRST_EDITION;
         }
+#endif
         OpenSHC::Game::VersionUpgradeValidateLadyAndJesterUnitRefs();
         this->recountStablesAndHorses();
         if (receivedMapVersion >= 154) {

@@ -30,6 +30,8 @@ namespace UI {
                 DAT_MenuTextInputState.activateLoadOrSaveMapUI(UI::Enums::MMT_LOAD_MAP);
                 return;
             case 2:
+                // Crusader Extreme makes both new maps the way of the multiplayer map
+#ifndef OPENSHC_EXTREME
                 OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap();
                 DAT_GameCore.U2_mapType_singleOrMulti = 0;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPTYPE, 0);
@@ -38,6 +40,7 @@ namespace UI {
                         = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[i];
                 }
                 return;
+#endif
             case 3:
                 OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap();
                 DAT_GameCore.U2_mapType_singleOrMulti = 1;

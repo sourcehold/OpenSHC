@@ -23,7 +23,7 @@
 #include "OpenSHC/Globals/DAT_SoundEffectsHelperData1.hpp"
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"
 #include "OpenSHC/Globals/TIME_ReceivedMessage_2.hpp"
-#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #endif
@@ -31,7 +31,7 @@
 namespace OpenSHC {
 namespace IO {
 
-#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
     // With another unit limit the sections that hold the units, the tribes and the enemy lists are larger (see
     // docs/wiki/unit-limit.md). A map or saved game of the original's limit holds them in the original's layout, and
     // they are converted as they are read. A file of a higher limit is not read.
@@ -330,7 +330,7 @@ namespace IO {
             OS::_ucrt_read(_fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
         }
 
-#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
         // a file of a higher unit limit is not read, as one that cannot be opened
         if (!fitsUnitLimit(this->directory)) {
             OS::_ucrt_close(_fileDescriptor);
@@ -384,7 +384,7 @@ namespace IO {
                 ++mapSectionAddrArray;
             }
 
-#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
             if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped
                 && !readOriginalUnitLimitSection(mapSectionAddrArray->sectionId, this->currentlyReadFileSectionMemory,
                     (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
@@ -396,6 +396,12 @@ namespace IO {
 #endif
                 if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex] || this->isCompressionDisabled) {
 
+#ifdef OPENSHC_EXTREME
+                    // Crusader Extreme no longer upgrades the lobby settings of the old, shorter map names
+                    DAT_LowLevelMemory.copyData(this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
+                        (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
+                        this->currentlyReadFileSectionMemory);
+#else
                     if (mapSectionAddrArray->sectionId == 1124
                         && this->directory.uncompressedSize[this->currentlyReadFileSectionIndex]
                             == sizeof(SkirmishLobbySetupStructureLongName)) {
@@ -409,6 +415,7 @@ namespace IO {
                             (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                             this->currentlyReadFileSectionMemory);
                     }
+#endif
 
                 } else {
                     DAT_DecoderState.decodeData(

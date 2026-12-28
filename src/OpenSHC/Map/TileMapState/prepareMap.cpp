@@ -84,7 +84,7 @@ namespace Map {
         DAT_BuildingsState.maxBuildingsCount = 2000;
         DAT_UnitsState.maxUnitCount = OPENSHC_MAX_UNITS;
         DAT_PathFindingState.maxClimbDataCount = 200;
-        DAT_EntityState.maxEntityCount = 3000;
+        DAT_EntityState.maxEntityCount = OPENSHC_MAX_ENTITIES;
         this->currentMoatCount = 16000;
         DAT_LandscapeState.maxTreeCount = 2000;
         this->maxPitchDitchCount = 4000;

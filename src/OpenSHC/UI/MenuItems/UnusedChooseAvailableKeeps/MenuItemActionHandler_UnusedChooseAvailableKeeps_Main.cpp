@@ -30,7 +30,12 @@ namespace UI {
                 DAT_GameCore.mapU2MiddleBytes[-button - 1] ^= 1;
                 return;
             case 7:
+#ifdef OPENSHC_EXTREME
+                // Crusader Extreme goes back to the menu of the map type, not to that of the map size
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_NEW_MAP_MAPTYPE, 0);
+#else
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
+#endif
                 return;
             case 11:
                 // on to the map properties once at least one keep is available; a loop loses the match

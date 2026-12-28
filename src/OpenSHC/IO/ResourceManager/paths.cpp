@@ -68,7 +68,11 @@ namespace IO {
     std::string ResourceManager::paths_getSavesPath(bool param_2)
     {
         std::string suffix(this->paths_getDocumentsFolderString(false));
+#ifdef OPENSHC_EXTREME
+        suffix += S_SAVESEXTREME__005A6464;
+#else
         suffix += S_SAVES__005A644C;
+#endif
         std::string userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (param_2) {
@@ -83,7 +87,12 @@ namespace IO {
     std::string ResourceManager::paths_getDocumentsMapsFolderString(bool prependUserPath)
     {
         std::string suffix(this->paths_getDocumentsFolderString(false));
+#ifdef OPENSHC_EXTREME
+        // Crusader Extreme keeps its maps apart from the original's
+        suffix += S_MAPSEXTREME__005A6474;
+#else
         suffix += S_MAPS__005A6454;
+#endif
         std::string userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (prependUserPath) {

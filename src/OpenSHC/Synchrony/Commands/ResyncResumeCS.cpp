@@ -91,7 +91,7 @@ namespace Synchrony {
             DAT_WildlifeState.updateWildlifeGrid(row);
         }
         DAT_MinimapViewState.triggerMinimapRedraw(1);
-        DAT_EntityState.maxEntityCount = 3000;
+        DAT_EntityState.maxEntityCount = OPENSHC_MAX_ENTITIES;
         DAT_BuildingsState.maxBuildingsCount = 2000;
         DAT_LandscapeState.maxTreeCount = 2000;
         DAT_UnitsState.maxUnitCount = OPENSHC_MAX_UNITS;

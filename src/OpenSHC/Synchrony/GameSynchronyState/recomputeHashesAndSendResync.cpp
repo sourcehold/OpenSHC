@@ -239,7 +239,7 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[6] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         subTotal = 0;
-        for (int entity = 25; entity < 3000; entity = entity + 1) {
+        for (int entity = 25; entity < OPENSHC_MAX_ENTITIES; entity = entity + 1) {
             // the display state is left out of the hash; save and restore order and widths are the original's
             int const screenDirection = DAT_EntityState.entityArray[entity].screenDirection;
             int const x1 = DAT_EntityState.entityArray[entity].x1;

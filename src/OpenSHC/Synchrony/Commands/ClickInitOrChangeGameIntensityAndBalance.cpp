@@ -12,10 +12,16 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // also called in game start sequence!
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00483740
     // FUNCTION: STRONGHOLDCRUSADER 0x00483570
     void Commands::ClickInitOrChangeGameIntensityAndBalance()
     {
+#ifdef OPENSHC_EXTREME
+        // Crusader Extreme sends the two settings of its extreme mode as well
+        DAT_GameSynchronyState.DAT_CommandSize = 88;
+#else
         DAT_GameSynchronyState.DAT_CommandSize = 80;
+#endif
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
@@ -59,6 +65,14 @@ namespace Synchrony {
             // section1023
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameState.mapAndTime.skirmishFogOfWar, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#ifdef OPENSHC_EXTREME
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.skirmishExtremeMode,
+                4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.skirmishExtremeMode2,
+                4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#endif
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.playerPositionsArray,
                 sizeof(DAT_GameSynchronyState.playerPositionsArray),
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
@@ -101,6 +115,12 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameState.mapAndTime.skirmishFogOfWar, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#ifdef OPENSHC_EXTREME
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.skirmishExtremeMode, 4,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.skirmishExtremeMode2, 4,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#endif
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.playerPositionsArray,
             sizeof(DAT_GameSynchronyState.playerPositionsArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
             OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);

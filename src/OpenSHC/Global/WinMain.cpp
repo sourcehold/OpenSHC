@@ -47,6 +47,7 @@
 #include "OpenSHC/UI/Menu.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -120,6 +121,10 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
             break;
         }
     }
+#ifdef OPENSHC_EXTREME
+    // Crusader Extreme runs in the directory of the executable, which the original only works out
+    SetCurrentDirectoryA(executablePath);
+#endif
     DAT_ResourceManager.loadConfigPathTxt();
     if (DAT_TextureRenderCoreObject.allocationFailure_0x0) {
         return -1;
@@ -164,13 +169,18 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
 
     DAT_MenuHandlerState.setupMenuForRendering(OpenSHC::UI::Enums::MVT_INTRO_LOGOS);
     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
+#ifdef OPENSHC_EXTREME
+    DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_LOADING_EX_TGX_005ABF60);
+#else
     DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_loading_tgx_005abf10);
-    /*
-      processExtremeTrailCsv
-     */
-
-    // The original passes the AICState as this to the empty function
+#endif
+#ifdef OPENSHC_EXTREME
+    DAT_AICState.loadExtremeTrailCsv();
+#else
+    // The Extreme trail's loader, which is empty in the original: the original passes the AICState as this to the
+    // empty function
     ((void(__fastcall*)(OpenSHC::AI::AICState*))OpenSHC::Global::DoNothing)(&DAT_AICState);
+#endif
     int mainMenuBorderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
     int mainMenuBorderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
     Menu* loadingMenu = DAT_MenuHandlerState.currentMenu;

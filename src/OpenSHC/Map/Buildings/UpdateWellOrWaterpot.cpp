@@ -13,6 +13,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00415E90
     // FUNCTION: STRONGHOLDCRUSADER 0x00418900
     void Buildings::UpdateWellOrWaterpot()
     {

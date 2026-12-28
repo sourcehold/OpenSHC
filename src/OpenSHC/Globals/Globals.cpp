@@ -173,6 +173,7 @@
 #include "OpenSHC/Globals/DAT_DisableTutorialRestrictions.hpp"
 #include "OpenSHC/Globals/DAT_EnemyArrayIndex.hpp"
 #include "OpenSHC/Globals/DAT_EnoughGoldForRequestedUnit.hpp"
+#include "OpenSHC/Globals/DAT_ExtremeTrailCsvField.hpp"
 #include "OpenSHC/Globals/DAT_FileDoesntExist.hpp"
 #include "OpenSHC/Globals/DAT_FinalResultsOrderByColumn.hpp"
 #include "OpenSHC/Globals/DAT_FoodTypes.hpp"
@@ -824,6 +825,9 @@ __declspec(selectany) int INT_ARRAY_00eb0b28[48][4];
 __declspec(selectany) int INT_00eb0b24;
 __declspec(selectany) undefined4 DAT_00eb0b20;
 __declspec(selectany) byte UNK_Unused_00eb0b1c[4];
+#ifdef OPENSHC_EXTREME
+__declspec(selectany) char DAT_ExtremeTrailCsvField[1000];
+#endif
 __declspec(selectany) DWORD TIME_LastThanksBikPlaybackTime;
 __declspec(selectany) byte UNK_Unused_00eb0b14[4];
 __declspec(selectany) int INT_ARRAY_00eb0af0[9];

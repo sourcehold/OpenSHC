@@ -52,7 +52,11 @@ namespace UI {
             INT_00b95950 = -1;
             INT_00b960b0 = -1;
             DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
+#ifdef OPENSHC_EXTREME
+            DAT_GameSynchronyState.lobbyMapSortOrder = 4;
+#else
             DAT_GameSynchronyState.lobbyMapSortOrder = 6;
+#endif
             INT_00b95ab8 = 0;
             for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishIntensityRelatedArray); ++i) {
                 DAT_GameSynchronyState.skirmishIntensityRelatedArray[i]

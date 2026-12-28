@@ -10,6 +10,7 @@ namespace UI {
     namespace MenuViews {
         namespace General {
 
+            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042F170
             // FUNCTION: STRONGHOLDCRUSADER 0x004271E0
             void MenuView_General_DoEveryFrame_FirstGfxCentered()
             {

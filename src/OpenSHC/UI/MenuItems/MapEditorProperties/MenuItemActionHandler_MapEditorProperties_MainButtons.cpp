@@ -13,6 +13,9 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuModals/ProgressBarBox.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#ifdef OPENSHC_EXTREME
+#include "OpenSHC/UI/MenuItems/NewMapMaptype.func.hpp"
+#endif
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
@@ -49,6 +52,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00443230
         // FUNCTION: STRONGHOLDCRUSADER 0x00443070
         void MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MainButtons(int button)
         {
@@ -80,7 +84,18 @@ namespace UI {
             case 4:
                 // new map
                 INT_00b960e4 = FALSE;
+#ifdef OPENSHC_EXTREME
+                // Crusader Extreme makes the new map the way of the multiplayer map, as in the custom scenarios
+                OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap();
+                DAT_GameCore.U2_mapType_singleOrMulti = 1;
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
+                for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {
+                    DAT_BlendingDefinedData.PlayerSlotUnitColor[i]
+                        = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[i];
+                }
+#else
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPTYPE, 0);
+#endif
                 return;
             case 5:
                 // "Main Menu": through the quit dialog once editing has started

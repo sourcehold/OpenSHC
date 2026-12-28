@@ -123,7 +123,7 @@ namespace Synchrony {
             }
         }
         if (this->sharedDesyncFlags[7]) {
-            for (int index = 0; index < 3000; ++index) {
+            for (int index = 0; index < OPENSHC_MAX_ENTITIES; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
                         && this->HASH_Entities[DAT_GameSynchronyState.currentPlayerSlotID][index]

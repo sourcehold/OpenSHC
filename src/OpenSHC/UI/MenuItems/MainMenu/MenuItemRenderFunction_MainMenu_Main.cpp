@@ -32,6 +32,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424F60
         // FUNCTION: STRONGHOLDCRUSADER 0x00424F50
         void MainMenu::MenuItemRenderFunction_MainMenu_Main(int button)
         {
@@ -77,6 +78,67 @@ namespace UI {
                     INT_00b95abc = button;
                 }
             }
+#ifdef OPENSHC_EXTREME
+            // Crusader Extreme has texts of its own for the second and the fourth button
+            if (button < 5) {
+                if (button == 4 && DAT_GameCore.directDrawStatus < OpenSHC::Rendering::Enums::DD7_LOADED) {
+                    // "Multiplayer", greyed out
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS,
+                        29, DAT_ButtonX + 30, DAT_ButtonY + 15, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_7F7F7F, 0, 16, FALSE);
+                } else if (button == 2) {
+                    // one call per hover state, the two the same, for the match
+                    if (!DAT_ButtonCurrentlyInteracting) {
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                            OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 31, DAT_ButtonX + 30, DAT_ButtonY + 15,
+                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 16, FALSE);
+                    } else {
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                            OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 31, DAT_ButtonX + 30, DAT_ButtonY + 15,
+                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 16, FALSE);
+                    }
+                } else if (button == 4) {
+                    if (!DAT_ButtonCurrentlyInteracting) {
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                            OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 32, DAT_ButtonX + 30, DAT_ButtonY + 15,
+                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 16, FALSE);
+                    } else {
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                            OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 32, DAT_ButtonX + 30, DAT_ButtonY + 15,
+                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 16, FALSE);
+                    }
+                } else if (!DAT_ButtonCurrentlyInteracting) {
+                    // one call per hover state, the two the same, for the match
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS,
+                        button + 25, DAT_ButtonX + 30, DAT_ButtonY + 15, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 16, FALSE);
+                } else {
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS,
+                        button + 25, DAT_ButtonX + 30, DAT_ButtonY + 15, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 16, FALSE);
+                }
+            }
+            if (button == 9) {
+                // two calls that are the same, one per hover state: the split is only for the match
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    int const textY = DAT_ButtonY + 15;
+                    int const textX = DAT_ButtonX + 30;
+                    // "Custom Scenarios"
+                    DAT_TextManagerObject.renderInGameTextWithShadow(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 30),
+                        textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 16, FALSE, 0);
+                } else {
+                    int const textY = DAT_ButtonY + 15;
+                    int const textX = DAT_ButtonX + 30;
+                    // "Custom Scenarios"
+                    DAT_TextManagerObject.renderInGameTextWithShadow(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 30),
+                        textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 16, FALSE, 0);
+                }
+            } else if (button >= 5) {
+                return;
+            }
+#else
             if (button < 5) {
                 if (button == 4 && DAT_GameCore.directDrawStatus < OpenSHC::Rendering::Enums::DD7_LOADED) {
                     // "Multiplayer", greyed out
@@ -120,6 +182,7 @@ namespace UI {
             } else if (button >= 5) {
                 return;
             }
+#endif
             if (DAT_ButtonCurrentlyInteracting) {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_ICONS_FRONT_END, 1,

@@ -6,6 +6,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -27,7 +28,11 @@ namespace UI {
         {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_main.tgx"
+#ifdef OPENSHC_EXTREME
+            DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_MAIN_EXTREME_TGX_005A1FB4);
+#else
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_main_tgx_005a1fb0);
+#endif
             // "frontend_main2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_main2_tgx_005a1f9c);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();

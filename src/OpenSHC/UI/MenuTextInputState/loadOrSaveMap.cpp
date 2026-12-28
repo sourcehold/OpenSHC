@@ -7,6 +7,7 @@
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
 #include "OpenSHC/Globals/DAT_MouseState.hpp"
@@ -29,7 +30,11 @@ namespace UI {
         INT_00b95b64 = 1;
         DAT_ResourceManager.discoverMapFiles(
             // "maps\\*.tmp"
+#ifdef OPENSHC_EXTREME
+            S_MAPSEXTREME_TMP_005A75E0);
+#else
             s_maps_tmp_005a75b0);
+#endif
         DAT_ResourceManager.mapNames_filterMapsIfMapLock();
         this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;
         int i = 0;

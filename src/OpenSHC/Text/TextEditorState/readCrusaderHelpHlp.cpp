@@ -4,6 +4,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
 #include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 #include "OpenSHC/wstring-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -20,7 +21,11 @@ namespace Text {
 
         WCHAR searchedPartWide[200];
         DAT_WideCharMultiByteState.multiByteToWideCharacter(searchedPartWide, searchedPart);
+#ifdef OPENSHC_EXTREME
+        DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, S_CRUSADER_EXTREME_HELP_HLP_005A5630);
+#else
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, s_crusader_help_hlp_005a5620);
+#endif
 
         char const* const _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         FILE* _File = OS::_fopen(_Filename, s_rb_005a4e18);
