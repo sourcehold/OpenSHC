@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004624D0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004624D0
     void TextEditorState::setCustomHelpText(WCHAR* helpText, int bufferSize)
     {

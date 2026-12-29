@@ -22,6 +22,7 @@ namespace Text {
 #ifdef UNICODE
     // The language versions keep the text of cr.tex wide, as the file has it, and compare the name of its language
     // converted to multibyte. The Chinese and Japanese ones write it with code page 932.
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00473C60
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00473C60
     void TextManager::loadCRTex()
     {

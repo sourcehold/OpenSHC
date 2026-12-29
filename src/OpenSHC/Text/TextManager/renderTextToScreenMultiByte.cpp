@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00473EB0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00473EB0
     void TextManager::renderTextToScreen(char const* text, int xPos, int yPos, int alignmentOrCenterWidth, BGR24 color,
         int fontSize, BOOLEnum keepXOffset, int blendStrength)

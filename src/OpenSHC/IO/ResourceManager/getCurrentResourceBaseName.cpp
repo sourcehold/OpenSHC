@@ -30,7 +30,12 @@ namespace IO {
             }
             int basenameLength = 0;
             for (int i = basenameStart + 1; i < basenameEnd; ++i) {
+#ifdef UNICODE
+                // the language versions read the name from its start, by the length so far
+                DAT_CurrentResourceCoreName[basenameLength] = _resourceName[basenameStart + 1 + basenameLength];
+#else
                 DAT_CurrentResourceCoreName[basenameLength] = _resourceName[i];
+#endif
                 ++basenameLength;
             }
             DAT_CurrentResourceCoreName[basenameLength] = '\0';

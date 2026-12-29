@@ -19,6 +19,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00469F30
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00469F30
     int FontSizeClass::renderText(TCHAR const* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
     {

@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace Global {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004733F0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004733F0
     TCHAR* __cdecl GetStringBasedOnHardcodedMaps(char* mapName, int* hardcodedMapDescriptionGroupNum)
     {

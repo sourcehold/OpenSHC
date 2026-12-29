@@ -10,12 +10,14 @@ namespace OpenSHC {
 namespace IO {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046C5A0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046C5A0
     TCHAR* ResourceManager::getWideFileNameOfCurrentActiveResource()
     {
         return this->resourceFileNameArray[this->currentActiveResourceType];
     }
 
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046C5C0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046C5C0
     char* ResourceManager::getFileNameOfCurrentActiveResource()
     {

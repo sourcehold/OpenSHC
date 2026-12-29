@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00474910
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00474910
     void TextManager::renderInGameTextWithShadow(char const* textAddress, int xParam, int yParam,
         TextAlignment alignment, uint foregroundColor, uint backgroundColor, int fontSize, BOOLEnum keepOffsetX,

@@ -9,6 +9,7 @@ namespace Text {
 
 #ifdef UNICODE
     // Keeps the device context for getCharWidthInSurfaceDC, which measures one character after the other
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046A0F0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046A0F0
     void FontSizeClass::selectSurfaceDC()
     {

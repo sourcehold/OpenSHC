@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00472660
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00472660
     void TextManager::renderMultilineTextWithShadow(
         char* text, int xPos, int yPos, int maxWidth, uint color1, uint color2, int fontSize, int blendStrength)

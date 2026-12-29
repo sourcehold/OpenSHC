@@ -10,6 +10,7 @@ namespace OpenSHC {
 namespace IO {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00479730
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00479730
     void ResourceManager::resolveResourceFileName(FileResourceType resourceType, char const* shortFileName)
     {

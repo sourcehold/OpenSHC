@@ -36,11 +36,7 @@ namespace UI {
             DAT_MapPropertiesState.editedEventType = DAT_MapPropertiesState.scenarioEvents[eventID].header.tl_type;
             // text slot 11 is the year box: it gets the event's year
             DAT_UserTextHandlerState.resetToTextIndex(11);
-#ifdef UNICODE
-            TCHAR yearText[10];
-#else
-            TCHAR yearText[12];
-#endif
+            TCHAR yearText[OPENSHC_YEAR_TEXT_LENGTH];
             // the game reads the year through currentEventID, not eventID
             // "%d"
 #ifdef UNICODE

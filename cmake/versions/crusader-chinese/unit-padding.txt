@@ -21,7 +21,9 @@ src/OpenSHC/AI/AICState/getCurrentDesiredAttackRaidUnitCount.cpp 31
 src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 40
 src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 38
 src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
-src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 16
+src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 75
 src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 10
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 57
+src/OpenSHC/UI/MenuItems/NetworkSessions/MenuItemRenderFunction_NetworkSessions_Buttons.cpp 16
+src/OpenSHC/UI/MenuItems/Campaign/TrimStoredMenuString.cpp 40

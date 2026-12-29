@@ -7,10 +7,10 @@ namespace OpenSHC {
 byte Global::TestOSVersion()
 {
     byte isSupported = 0;
-    OSVERSIONINFOEXA versionInfo;
+    OSVERSIONINFOEX versionInfo;
     memset(&versionInfo, 0, sizeof(versionInfo));
     versionInfo.dwOSVersionInfoSize = sizeof(versionInfo);
-    GetVersionExA((OSVERSIONINFOA*)&versionInfo);
+    GetVersionEx((OSVERSIONINFO*)&versionInfo);
     if (versionInfo.dwPlatformId == VER_PLATFORM_WIN32_NT && versionInfo.dwMajorVersion > 4) {
         if (versionInfo.dwMajorVersion == 6) {
             if (versionInfo.dwMinorVersion >= 2) {

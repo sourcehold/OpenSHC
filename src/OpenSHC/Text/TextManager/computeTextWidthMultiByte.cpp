@@ -6,6 +6,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00473F50
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00473F50
     int TextManager::computeTextWidth(char const* text, int fontSize)
     {

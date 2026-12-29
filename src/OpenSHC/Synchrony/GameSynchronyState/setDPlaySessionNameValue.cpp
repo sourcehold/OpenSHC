@@ -23,9 +23,9 @@ namespace Synchrony {
             return;
         }
 #ifdef UNICODE
-        // "Stronghold-%s", the player's name already wide
+        // "Crusader-%s", the player's name already wide
         Global::PrintToDestination(
-            this->DPLAYX_SessionName, TEXT(S_STRONGHOLD_S_005A6F30), DAT_UserTextHandlerState.getTextArrayPointer(0));
+            this->DPLAYX_SessionName, TEXT(S_CRUSADER_S_005A8680), DAT_UserTextHandlerState.getTextArrayPointer(0));
 #else
         char sessionName[250];
         // "Stronghold-%s"

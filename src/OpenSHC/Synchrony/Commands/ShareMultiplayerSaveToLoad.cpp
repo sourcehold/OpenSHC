@@ -53,10 +53,16 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        // the language versions keep the name wide, and as it came
+        // the language versions keep the name wide, and as it came: host and client read it the same way, in
+        // arms of their own
 #ifdef UNICODE
-        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.shortMapName, 66,
-            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        if (DAT_GameSynchronyState.isHost) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.shortMapName, 66,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        } else {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.shortMapName, 66,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        }
 #else
         if (DAT_GameSynchronyState.isHost) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,

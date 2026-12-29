@@ -9,6 +9,7 @@ namespace Text {
 
 #ifdef UNICODE
     // The language versions break lines between any two characters, measured with the surface's device context
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00471D60
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00471D60
     int FontSizeClass::renderOrMeasureMultilineText(
         TCHAR* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)

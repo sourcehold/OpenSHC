@@ -9,6 +9,7 @@ namespace Rendering {
 
 #ifdef UNICODE
         // the wide text of the language versions
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004BEF10
         // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004BEF10
         void AIMessageQueue::playEventVideoBik(WCHAR* eventText, char* eventVideoBik, char* eventWavFile)
         {

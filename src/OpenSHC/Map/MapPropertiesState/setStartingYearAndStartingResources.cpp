@@ -39,7 +39,7 @@ namespace Map {
         }
         DAT_MapPropertiesState.SEC_StartingPopularity = 100;
         DAT_UserTextHandlerState.resetToTextIndex(10);
-        TCHAR yearText[12];
+        TCHAR yearText[OPENSHC_YEAR_TEXT_LENGTH];
         // "%d"
 #ifdef UNICODE
         Global::PrintToDestination(yearText, TEXT(S__D_005AA7F0), DAT_MapPropertiesState.SEC_StartingYear);

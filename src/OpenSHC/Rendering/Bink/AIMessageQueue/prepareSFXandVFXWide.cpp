@@ -9,6 +9,7 @@ namespace Rendering {
 
 #ifdef UNICODE
         // the wide text of the language versions
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004BF090
         // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004BF090
         void AIMessageQueue::prepareSFXandVFX(
             WCHAR* messageText, char* messageVfxFile, char* messageSfxFile, int unknownValue2)

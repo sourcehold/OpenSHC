@@ -159,6 +159,11 @@ if(OPENSHC_LANGUAGE)
     string(SUBSTRING "${OPENSHC_VERSION_LANGUAGE}" 1 -1 OPENSHC_VERSION_REST)
     set(OPENSHC_VERSION_DIR "cmake/versions/${OPENSHC_VERSION_GAME}-${OPENSHC_VERSION_LANGUAGE}")
     list(PREPEND OPENSHC_LAYOUT_DIRS "${CMAKE_SOURCE_DIR}/${OPENSHC_VERSION_DIR}")
+    # The Japanese version of Stronghold Crusader is laid out like the Chinese one: the files its folder does not have
+    # are the Chinese folder's
+    if(OPENSHC_VERSION_DIR STREQUAL "cmake/versions/crusader-japanese")
+        list(INSERT OPENSHC_LAYOUT_DIRS 1 "${CMAKE_SOURCE_DIR}/cmake/versions/crusader-chinese")
+    endif()
     list(APPEND OPENSHC_LAYOUT_OPTION --layout "${OPENSHC_VERSION_DIR}")
     string(REPLACE ".exe" " - ${OPENSHC_VERSION_INITIAL}${OPENSHC_VERSION_REST}.exe" ORIGINAL_EXE_NAME
         "${ORIGINAL_EXE_NAME}")

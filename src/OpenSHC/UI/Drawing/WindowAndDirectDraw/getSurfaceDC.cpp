@@ -5,6 +5,7 @@ namespace UI {
     namespace Drawing {
 
 #ifdef OPENSHC_LOCALIZED
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00468290
         // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00468290
         HDC WindowAndDirectDraw::getSurfaceDC(int mapGame)
         {

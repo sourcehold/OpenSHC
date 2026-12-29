@@ -13,6 +13,7 @@ namespace Text {
 
 #ifdef UNICODE
     // The language versions break lines between any two characters, measured with the surface's device context
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00472020
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00472020
     void FontSizeClass::wrapTextIntoLines(TCHAR* text, int allowedWidth)
     {

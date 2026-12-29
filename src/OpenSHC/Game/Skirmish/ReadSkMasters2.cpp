@@ -18,7 +18,7 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5010
     void Skirmish::ReadSkMasters2()
     {
-        DAT_SkMasters2Data.version = 3.0;
+        DAT_SkMasters2Data.version = OPENSHC_SKMASTERS2_VERSION;
         DAT_SkMasters2Data.count = 0;
 
         TCHAR path[1000];
@@ -43,7 +43,7 @@ namespace Game {
 
         float _version;
         OpenSHC::OS::_fread(&_version, sizeof(_version), 1, file);
-        if (_version != 3.0) {
+        if (_version != OPENSHC_SKMASTERS2_VERSION) {
             OpenSHC::OS::_fclose(file);
             return;
         }

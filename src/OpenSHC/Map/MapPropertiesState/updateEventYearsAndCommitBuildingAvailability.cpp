@@ -23,7 +23,7 @@ namespace Map {
             DAT_MapPropertiesState.SEC_StartingYear = 1181;
         }
         DAT_UserTextHandlerState.resetToTextIndex(10);
-        TCHAR yearText[12];
+        TCHAR yearText[OPENSHC_YEAR_TEXT_LENGTH];
         // "%d"
 #ifdef UNICODE
         OpenSHC::Global::PrintToDestination(yearText, TEXT(S__D_005AA7F0), this->SEC_StartingYear);

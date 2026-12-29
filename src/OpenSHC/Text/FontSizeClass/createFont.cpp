@@ -4,6 +4,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00469EF0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00469EF0
     void FontSizeClass::createFont(LPCSTR faceName, int height, int weight, int yOffset)
     {

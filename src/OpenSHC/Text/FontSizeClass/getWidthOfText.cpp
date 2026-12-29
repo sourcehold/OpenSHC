@@ -14,6 +14,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046A030
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046A030
     int FontSizeClass::getWidthOfText(TCHAR const* text, int length)
     {

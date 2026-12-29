@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046A110
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046A110
     void FontSizeClass::releaseSurfaceDC()
     {

@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00472810
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00472810
     char* TextManager::getMultiByteTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup)
     {

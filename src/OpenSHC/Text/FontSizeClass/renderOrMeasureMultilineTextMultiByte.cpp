@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Text {
 
 #ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00471F80
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00471F80
     int FontSizeClass::renderOrMeasureMultilineText(
         char* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
