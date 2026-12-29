@@ -13,6 +13,7 @@ to know anything about game engines.
 | [Memory, compiler and loading](memory-and-compiler.md) | Ideas that help everywhere at once |
 | [Multithreading](multithreading.md) | What could run on more CPU cores, and what gets in the way |
 | [Measured results](results.md) | Real timings of the original exe, and two experiments |
+| [Faster pathfinding](pathfinding.md) | A tested way to remove most of the stutter |
 | [Measuring](measuring.md) | How to find out whether an idea really helps |
 
 ## Words used here
@@ -37,7 +38,8 @@ to know anything about game engines.
    default speed) many frames show units in the same place. **Interpolation** fixes that.
 3. In our [measurements](results.md) the average tick was cheap, about 0.7 ms with eight AIs. The
    stutter comes from single slow ticks, and those are mostly **pathfinding**: a whole group gets an
-   order and every unit searches its own path. Redrawing the whole view every frame is the other big target.
+   order and every unit searches its own path. Our [experiment](pathfinding.md) cut the worst tick of a
+   large battle from 234 to 35 ms. Redrawing the whole view every frame is the other big target.
 4. The best first use of a second thread is separating drawing from the simulation. Running the
    units themselves in parallel is much harder.
 
@@ -75,5 +77,6 @@ simulation-speedups
 memory-and-compiler
 multithreading
 results
+pathfinding
 measuring
 ```

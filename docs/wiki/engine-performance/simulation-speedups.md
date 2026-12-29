@@ -57,11 +57,12 @@ the entire area. If the path crosses walls the unit cannot use, a third and four
 **every unit in a group does all of this alone**.
 
 **11. A\* instead of BFS** (M, Changes). A\* prefers tiles that lead towards the goal, so it usually
-visits far fewer tiles. Paths are equally long, but among equal paths it may choose another one.
+visits far fewer tiles. Paths are never longer, but it may choose another one. We [tried it](pathfinding.md).
 
 **12. One search per group** (M, Changes). If 100 units walk to one place, search **once, starting at
 the goal**, and let every unit follow the stored distances downhill. This is called a **flow field**.
-It attacks the largest spikes we [measured](results.md), so it is probably the best idea in this list.
+It attacks large spikes, but do not use it alone: units that are walled in make it very slow. See
+[what we tried](pathfinding.md).
 
 **13. Search from both ends** (M, Changes). Two small waves that meet in the middle cover less area
 than one large wave.
@@ -80,7 +81,7 @@ avoids occupied tiles, so this needs care.
 path and reuse it until the map on that route changes.
 
 **18. Remember failures** (S, Order). If a goal cannot be reached, do not search again next tick unless
-the map changed.
+the map changed. [Tried](pathfinding.md): same result, and on one map pathfinding became five times faster.
 
 **19. A path queue** (M, Changes). Allow a fixed amount of searching per tick; the rest waits a few
 ticks. This removes the spike after a big order. The limit must count *tiles*, never milliseconds:
@@ -105,6 +106,9 @@ goal is occupied or surrounded by other units. It still spreads until its limit.
 walk backwards from it over a few free tiles. If that small area is closed, skip the first search. We
 [tried it](results.md): ticks in large battles took 24 to 30% less time, and all unit data was
 identical at every checkpoint.
+
+**56. Colour the free areas** (S, Changes). Once per tick, mark which free tiles are connected without passing through a
+unit. Then a hopeless detour is found with one lookup. This removed the [largest spikes](pathfinding.md) in our battles.
 
 One thing is already good: searches mark visited tiles with a **search number**. A new search just
 increases the number, so 80,400 marks do not need to be cleared. Copy this trick elsewhere!
@@ -222,7 +226,7 @@ while it packs the data. A modern compressor or packing in the background shorte
 
 ## Suggested order
 
-Our [measurements](results.md) suggest starting with the spikes: **55** (small and tested), then **12** or
-**19**, which stop a single order from causing dozens of searches in one tick. **45** keeps the AI jobs
+Our [measurements](results.md) suggest starting with the spikes: **55** and **18** (small, tested, same
+result), then **11**, **56** and **12** together ([tested](pathfinding.md), but paths change). **19** can spread what remains. **45** keeps the AI jobs
 from piling up. After that comes the enemy search, **3** and **2** before the larger **1**, and then the many
 small ideas with the label "Same".

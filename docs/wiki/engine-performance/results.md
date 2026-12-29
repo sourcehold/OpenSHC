@@ -108,6 +108,8 @@ We replaced the handwritten assembly of `findLinkageBasedPathOrWalkRadius` with 
 visits the same tiles in the same order. In a normal match that function took roughly 10% less time (one run each), and in
 a battle we saw no gain for the whole tick. **Visiting fewer tiles matters more than visiting them with better code.**
 
+Later we went much further. See [Faster pathfinding](pathfinding.md).
+
 ## Drawing the map
 
 We did not have the game's complete graphics. Firefly's free HD updates and modding tools contain a few files in
@@ -142,8 +144,9 @@ far from the worst spikes.
 
 | Idea | Verdict |
 | --- | --- |
-| [One search per group (12), path queue (19)](simulation-speedups.md) | First choice. They attack the cause of the spikes |
-| Look from the goal first (55) | Small, tested, same result. Helps in crowds |
+| [Look from the goal first (55), remember failures (18)](pathfinding.md) | First choice. Same result, about 45% less pathfinding time in battles |
+| [A\*, coloured areas, shared search (11, 56, 12)](pathfinding.md) | Best against spikes: worst battle tick 35 instead of 234 ms. Paths change a little |
+| Path queue (19) | For the spikes that remain |
 | [Skip unseen frames, cache the ground, use the GPU](rendering.md) | Best way to lower the *average* load, most of all when zoomed out |
 | Enemy search (1 to 3) | Worth it, but 10% of an average tick, not half |
 | Spread AI jobs (45) | Helps to separate the spikes, but one order can still take 27 ms |
