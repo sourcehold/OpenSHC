@@ -10,6 +10,8 @@ Words such as *tick* and *spike* are explained on the [overview page](index.md).
 - **The spikes are the problem.** The worst ticks of that match took 20 to 36 ms, long enough to make a frame late.
 - **Spikes are almost always pathfinding.** In ticks above 10 ms, pathfinding was 84% of the time, usually because
   an AI sent whole groups of units somewhere.
+- **Drawing costs more than the average tick**, roughly 2 to 3 ms for one 1080p frame and up to 12 ms zoomed out
+  in a large battle. This is an estimate with stand-in graphics.
 - **One small check removes much of the waste in crowds.** It cut the time per tick in large battles by 24 to 30%, with
   the same result. In a normal match it changed nothing measurable.
 
@@ -22,7 +24,7 @@ Words such as *tick* and *spike* are explained on the [overview page](index.md).
 - The random start value was fixed. A hash of all unit data was equal in every repeated run, with and
   without timers, so runs can be compared directly.
 
-**What these numbers cannot tell you.** There were no graphics files, no sound, no human player and no network.
+**What these numbers cannot tell you.** There were only stand-in graphics, no sound, no human player and no network.
 Your PC has another speed, so look at the proportions rather than the milliseconds. Only two eight-player maps
 and one four-player map were tested.
 
@@ -106,19 +108,30 @@ We replaced the handwritten assembly of `findLinkageBasedPathOrWalkRadius` with 
 visits the same tiles in the same order. In a normal match that function took roughly 10% less time (one run each), and in
 a battle we saw no gain for the whole tick. **Visiting fewer tiles matters more than visiting them with better code.**
 
-## Drawing the ground
+## Drawing the map
 
-We could not measure real drawing without the graphics files. We did run `renderMap` with invented ground
-pictures, and skipped sprites and text. So these are **lower limits** for one frame:
+We did not have the game's complete graphics. Firefly's free HD updates and modding tools contain a few files in
+the same format, so we used those as stand-ins. `renderMap` ran unchanged, but:
 
-| View | Whole function | Without copying ground pixels | Sprites skipped |
+- Ground and buildings used invented pixels. Copying them takes the same work whatever the colours are.
+- Every unit became either a small flying missile (the low number) or a siege shield (the high number). Most
+  soldiers should lie in between.
+- Trees and other objects became a castle decoration. Text and a few masked effects were skipped.
+
+Fastest of 30 frames each, in milliseconds:
+
+| View | Ground only | Castle in an 8-AI match | Large battle |
 | --- | --- | --- | --- |
-| 1024 × 768 | 0.4 ms | 0.1 ms | about 400 |
-| 1920 × 1080 | 0.9 ms | 0.3 ms | about 670 |
-| 1920 × 1080, zoomed out | 2.0 ms | 0.9 ms | about 1,770 |
+| 1024 × 768 | 0.4 | 1.2 to 1.8 | 0.6 to 1.5 |
+| 1024 × 768, zoomed out | 0.7 | 1.7 to 3.5 | 1.7 to 5.5 |
+| 1920 × 1080 | 0.9 | 1.8 to 3.3 | 1.4 to 3.7 |
+| 1920 × 1080, zoomed out | 2.0 | 3.8 to 8.7 | 4.9 to 12 |
 
-The ground is drawn again every frame, so at 1080p this already costs more than an average tick. Sprites, blending,
-the menus and showing the picture come on top. How much they cost still needs to be measured.
+So one frame costs clearly more than one average tick, which takes 0.7 ms. Zooming out is expensive because
+many more tiles and units are visible: up to 1,650 units in the battle. One siege shield takes 4 to 6 µs.
+
+Menus, the minimap and sending the picture to the screen are not included. These are estimates for finding
+the big costs, not the real FPS of the game.
 
 ## The multiplayer hash
 
@@ -131,6 +144,7 @@ far from the worst spikes.
 | --- | --- |
 | [One search per group (12), path queue (19)](simulation-speedups.md) | First choice. They attack the cause of the spikes |
 | Look from the goal first (55) | Small, tested, same result. Helps in crowds |
+| [Skip unseen frames, cache the ground, use the GPU](rendering.md) | Best way to lower the *average* load, most of all when zoomed out |
 | Enemy search (1 to 3) | Worth it, but 10% of an average tick, not half |
 | Spread AI jobs (45) | Helps to separate the spikes, but one order can still take 27 ms |
 | Faster loops without visiting fewer tiles | Little effect on pathfinding |

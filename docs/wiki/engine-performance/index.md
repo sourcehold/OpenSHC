@@ -55,8 +55,8 @@ to know anything about game engines.
 
 The descriptions and ideas come from **reading the reimplemented source code**. The numbers come from
 running the simulation of the original exe; see [Measured results](results.md) for the method and its
-limits. Drawing with real graphics was not measured, so there the order of importance is still an
-educated guess. [Measure](measuring.md) before you start.
+limits. Drawing was only estimated with stand-in graphics, so be more careful with those numbers.
+[Measure](measuring.md) before you start.
 
 The branch `split/3-exact-exe` contains source that builds an exe byte-for-byte equal to the
 original. We compared it with the code described here: the tick order, the main loop and the
