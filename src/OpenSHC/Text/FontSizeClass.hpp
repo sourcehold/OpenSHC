@@ -40,10 +40,7 @@ namespace Text {
         int whiteSpaceWidth_0x1c; // 0x0000001C length: 4
         HGDIOBJ hgdiobj; // 0x00000020 length: 4
 
-        // No constructor or destructor: TextManager holds an array of these, and its constructor and destructor
-        // are empty in the original (folded into Constructor_Empty and DoNothing). Declaring one, even an empty
-        // inline one, makes MSVC build and destroy the array with the runtime's vector iterators, which the
-        // original does not link.
+        // No constructor or destructor, as in the original
 
         void setupFontSizeClassObject(GmID fontGmID, int numberOfFontStartInGm, FontRenderType renderType,
             int baselineOffset, int lineHeight, int letterSpacing, int whiteSpaceWidth);

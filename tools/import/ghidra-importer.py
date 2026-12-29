@@ -93,10 +93,7 @@ objs: List[BasicResult] = unique(project.find_all_by_location(location="/_HoldSt
 logging.log(logging.INFO, "finding all by location: finished")
 
 
-NO_LIFECYCLE_IN_ARRAY = (
-  "No constructor or destructor: {} holds an array of these, and its constructor and destructor are empty in the "
-  "original (folded into Constructor_Empty and DoNothing). Declaring one, even an empty inline one, makes MSVC build "
-  "and destroy the array with the runtime's vector iterators, which the original does not link.")
+NO_LIFECYCLE = "No constructor or destructor, as in the original"
 
 bc = BinaryContext(hash="3BB0A8C1", abbreviation="SHC", reccmp_binary="STRONGHOLDCRUSADER")
 exporter = Exporter(binary_context=bc,
@@ -190,8 +187,8 @@ namespace UI {
                     resolvers=False,
                     const_globals=lambda address: address < 0x005b6000, # .rdata: the GUIDs
                     aggregate_classes={
-                      "_HoldStrong::Text::FontSizeClass": NO_LIFECYCLE_IN_ARRAY.format("TextManager"),
-                      "_HoldStrong::Game::ScenarioEvents::InGameEventUnionVersion": NO_LIFECYCLE_IN_ARRAY.format("MapPropertiesState"),
+                      "_HoldStrong::Text::FontSizeClass": NO_LIFECYCLE,
+                      "_HoldStrong::Game::ScenarioEvents::InGameEventUnionVersion": NO_LIFECYCLE,
                       # Initialized with braces, which C++98 only allows without constructors
                       "_HoldStrong::UI::MenuItem": "",
                       "_HoldStrong::UI::Drawing::ButtonGmData": "",
@@ -324,18 +321,6 @@ TOWER_RUINS_COMMENT = """\
 // fixme: ruin a collapsing tower leaves, so losing a lookout or perimeter tower costs its owner 50 gold.
 """
 
-PLAYER_COLOR_COLORS = """\
-// The table of the neutral colour (0) and those of the eight player colours. In the original the players'
-// tables, DAT_MiniMapPlayerColorColorsFrom1, are a global of their own right behind this one, which code
-// reads through this member as well; cmake/data-order.txt places them so. Builds that do not order the
-// data have to hold all nine here.
-#ifdef OPENSHC_ORIGINAL_DATA_ORDER
-ushort PlayerColorColors[1][4][2]; // 0x000001EC length: 16
-#else
-ushort PlayerColorColors[9][4][2]; // 0x000001EC length: 144
-#endif
-"""
-
 def patch_header(path: pathlib.Path, pattern: str, replacement: str):
   """Replaces the one match of pattern; {0} in the replacement is the matched text."""
   content = path.read_bytes().decode("utf-8").replace("\r\n", "\n")
@@ -351,11 +336,11 @@ def write_patches(output_dir: pathlib.Path):
   patch_header(output_dir / "OpenSHC/Map/Buildings/BuildingType.hpp",
                r"\bBT_TOWER1_DESTROYED = ", TOWER_RUINS_COMMENT + "{0}")
 
-  # In the original the tables of the eight player colours are a global of their own behind the struct, which only
-  # builds that order the data like the original can have
+  # Still the struct's last field in Ghidra, but a global of its own here (DAT_MiniMapPlayerColorColors.hpp)
   minimap = output_dir / "OpenSHC/UI/MiniMap/MiniMapDefinedData.hpp"
-  patch_header(minimap, r"^.*\bPlayerColorColors\s*\[1\].*$", PLAYER_COLOR_COLORS)
-  patch_header(minimap, r"^[ \t]*static_assert_cpp98_obj\(.*$", "#ifdef OPENSHC_ORIGINAL_DATA_ORDER\n{0}\n#endif")
+  patch_header(minimap, r"^.*\bPlayerColorColors\s*\[1\].*\n", "")
+  patch_header(minimap, r"SIZE: 0x000001FC", "SIZE: 0x000001EC")
+  patch_header(minimap, r"== 508\b", "== 492")
 
   write_injected_header(output_dir / "OpenSHC/Map/Navigation/PathFindingState/" / "LinkageNeighbourAsm.hpp", "LinkageNeighbourAsm.hpp")
 

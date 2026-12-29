@@ -206,6 +206,7 @@
 #include "OpenSHC/Globals/DAT_MenuView_TriggerPrepare.hpp"
 #include "OpenSHC/Globals/DAT_MillisecCarry.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapColorByLogicBit.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapPlayerColorColors.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapPlayerColorColorsFrom1.hpp"
 #include "OpenSHC/Globals/DAT_MissingResourceState.hpp"
 #include "OpenSHC/Globals/DAT_MissionScores.hpp"
@@ -605,7 +606,21 @@ __declspec(selectany) OpenSHC::UI::GreatestLordDefinedData DAT_GreatestLordDefin
 __declspec(selectany) __declspec(align(8)) pointer PTR_00b39340 = (pointer) "bad allocation";
 __declspec(selectany) OpenSHC::UI::ShortcutDefinedData DAT_ShortcutDefinedData = { 1, 1, "TRIBLADE2002" };
 __declspec(selectany) __declspec(align(8)) pointer PTR_00b39360 = (pointer) "bad allocation";
-// The players' tables of DAT_MiniMapDefinedData.PlayerColorColors, colours 1 to 8 (see there).
+// The rows of the players are DAT_MiniMapPlayerColorColorsFrom1, which cmake/data-order.txt puts right behind this one.
+// Builds that do not order the data need them here as well.
+__declspec(selectany) ushort DAT_MiniMapPlayerColorColors[][4][2]
+    = { { { 29526, 59030 }, { 29560, 59096 }, { 31609, 63225 } },
+#ifndef OPENSHC_ORIGINAL_DATA_ORDER
+          { { 32008, 64008 }, { 30951, 61895 }, { 29894, 59782 }, { 30951, 61895 } },
+          { { 511, 991 }, { 478, 926 }, { 445, 861 }, { 478, 926 } },
+          { { 32520, 65032 }, { 31463, 62919 }, { 30406, 60806 }, { 31463, 62919 } },
+          { { 32736, 65504 }, { 31680, 63392 }, { 30624, 61280 }, { 31680, 63392 } },
+          { { 29725, 59421 }, { 30750, 61470 }, { 29725, 59421 }, { 30750, 61470 } },
+          { { 0 }, { 1057, 2113 }, { 2114, 4226 }, { 1057, 2113 } },
+          { { 1023, 2047 }, { 990, 1982 }, { 957, 1917 }, { 990, 1982 } },
+          { { 992, 2016 }, { 960, 1952 }, { 928, 1888 }, { 960, 1952 } }
+#endif
+      };
 __declspec(selectany) ushort DAT_MiniMapPlayerColorColorsFrom1[8][4][2]
     = { { { 32008, 64008 }, { 30951, 61895 }, { 29894, 59782 }, { 30951, 61895 } },
           { { 511, 991 }, { 478, 926 }, { 445, 861 }, { 478, 926 } },

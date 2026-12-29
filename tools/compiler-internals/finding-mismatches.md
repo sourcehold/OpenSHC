@@ -470,6 +470,12 @@ it, and the `lea` keeps it. No index form fixes this from the source (a row poin
 all fold); a separate global at that address does: `DAT_MiniMapPlayerColorColorsFrom1`
 (`ushort[8][4][2]`, 0x00B39560), 98.5 -> 99.9 (sourcehold/OpenSHC#608).
 
+Since then the rest of the table (colour 0, 0x00B39550) is a global of its own as well,
+`DAT_MiniMapPlayerColorColors`, so the two lie next to each other and the struct ends before them.
+They cannot be one `[9][4][2]` global in the exact exe: `(table + 1)[colour - 1]`, the same through a
+`selectany` or `static` constant pointer, and a reference to `[8][4][2]` were tried, and none of them
+gives the original's code.
+
 How to spot it:
 
 * In `reccmp_report.py diff`, an indexed operand `[reg*k + GLOBAL+N]` on the original side

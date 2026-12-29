@@ -25,7 +25,7 @@ src/OpenSHC/UI/Actions/LaunchSinglePlayerMapGame.cpp 3
 src/OpenSHC/Synchrony/Commands/CommandChangeMapSelection.cpp 7
 src/OpenSHC/AI/AICState/getCurrentDesiredAttackRaidUnitCount.cpp 31
 src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 40
-src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 16
+src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 48
 src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
 src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 16
 src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 10

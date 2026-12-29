@@ -17,7 +17,7 @@
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
-#include "OpenSHC/Globals/DAT_MiniMapDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapPlayerColorColors.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapPlayerColorColorsFrom1.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -321,7 +321,7 @@ namespace UI {
                         }
                         short const owner = DAT_UnitsState.units[unit].owner;
                         if (owner == 0) {
-                            color = DAT_MiniMapDefinedData.PlayerColorColors[0][2][isRGB565];
+                            color = DAT_MiniMapPlayerColorColors[0][2][isRGB565];
                         } else {
                             int colorPlayer;
                             if (DAT_UnitsState.units[unit].isSelectable_OR_matchTime != 0) {
@@ -345,7 +345,7 @@ namespace UI {
                             }
                             switch (DAT_UnitsState.units[unit].unitType) {
                             case Map::Units::UT_A_ASSASSIN:
-                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
+                                color = DAT_MiniMapPlayerColorColors[DAT_BlendingDefinedData
                                         .PlayerSlotUnitColor[colorPlayer]][0][isRGB565];
                                 if (DAT_GameState.mapAndTime.playerTeams[owner]
                                         != DAT_GameState.mapAndTime
@@ -362,7 +362,7 @@ namespace UI {
                             case Map::Units::UT_COW:
                             case Map::Units::UT_HUNTERDOG:
                             case Map::Units::UT_CHICKEN:
-                                color = DAT_MiniMapDefinedData.PlayerColorColors[0][2][isRGB565];
+                                color = DAT_MiniMapPlayerColorColors[0][2][isRGB565];
                                 break;
                             case Map::Units::UT_S_CATAPULT:
                             case Map::Units::UT_S_TREBUCHET:
@@ -372,15 +372,14 @@ namespace UI {
                             case Map::Units::UT_S_SHIELD:
                             case Map::Units::UT_S_BALLISTA:
                             case Map::Units::UT_S_FBALLISTA:
-                                // the original reads the siege colours through its own global at
-                                // PlayerColorColors[1], indexed from colour 1: as a member of
-                                // DAT_MiniMapDefinedData the - 8 folds into the table address
+                                // the original reads the siege colours through the second global, indexed from colour
+                                // 1: with DAT_MiniMapPlayerColorColors the - 1 folds into the table address
                                 color = DAT_MiniMapPlayerColorColorsFrom1[DAT_BlendingDefinedData
                                                                               .PlayerSlotUnitColor[colorPlayer]
                                     - 1][this->blinkFrame][isRGB565];
                                 break;
                             default:
-                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
+                                color = DAT_MiniMapPlayerColorColors[DAT_BlendingDefinedData
                                         .PlayerSlotUnitColor[colorPlayer]][0][isRGB565];
                                 break;
                             }
@@ -439,15 +438,14 @@ namespace UI {
             }
         } else {
             // with the wildlife hidden: own team and enemies in two colours
-            ushort const ownColor = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
+            ushort const ownColor = DAT_MiniMapPlayerColorColors[DAT_BlendingDefinedData
                     .PlayerSlotUnitColor[DAT_GameSynchronyState.currentPlayerSlotID]][0][isRGB565];
             ushort enemyColor = 0;
             for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerTeams); ++player) {
                 if (DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                     != DAT_GameState.mapAndTime.playerTeams[player]) {
-                    enemyColor
-                        = DAT_MiniMapDefinedData
-                              .PlayerColorColors[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]][0][isRGB565];
+                    enemyColor = DAT_MiniMapPlayerColorColors[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]][0]
+                                                             [isRGB565];
                     break;
                 }
             }
