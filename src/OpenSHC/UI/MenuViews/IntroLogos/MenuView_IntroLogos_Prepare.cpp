@@ -1,7 +1,7 @@
 #include "../IntroLogos.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_IntroBlendStrength.hpp"
 #include "OpenSHC/Globals/DAT_IntroStep.hpp"
@@ -18,11 +18,11 @@ namespace UI {
             if (DAT_IntroStep == 0) {
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "logo1.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_logo1_tgx_005a1f74);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_LOGO1_TGX_005A1F74);
             } else if (DAT_IntroStep == 1) {
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "logo2.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_logo2_tgx_005a1f68);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_LOGO2_TGX_005A1F68);
             }
             DAT_IntroBlendStrength = 0;
             DAT_IntroTimestamp = timeGetTime();

@@ -86,7 +86,7 @@
 #include "OpenSHC/UI/MenuItems/UnusedWinCondition.hpp"
 #include "OpenSHC/UI/MenuItems/VideoOptions.hpp"
 #include "OpenSHC/UI/MenuItems/WaitingForHost.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AIAdvantageArray.hpp"
 #include "OpenSHC/Globals/DAT_HumanAdvantageArray.hpp"

@@ -1,7 +1,7 @@
 #include "../General.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 
@@ -10,8 +10,7 @@ namespace UI {
     namespace MenuViews {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00424BD0
-        void General::LoadTGX_shc_back() { DAT_TextureRenderCoreObject.loadGfxFile(s_shc_back_tgx_005a1f8c); }
-
+        void General::LoadTGX_shc_back() { DAT_TextureRenderCoreObject.loadGfxFile(S_SHC_BACK_TGX_005A1F8C); }
     }
 }
 }

@@ -3,7 +3,7 @@
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 
@@ -29,11 +29,11 @@ namespace IO {
         BOOLEnum _originalMaps = FALSE;
         BOOLEnum originalMapsScanned = FALSE;
 
-        if (!OS::__stricmp(param_1, s_maps_map_005a64b0)) {
+        if (!OS::__stricmp(param_1, S_MAPS_MAP_005A64B0)) {
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
-        if (!OS::__stricmp(param_1, s_mapsExtreme_map_005a649c)) {
+        if (!OS::__stricmp(param_1, S_MAPSEXTREME_MAP_005A649C)) {
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
@@ -82,7 +82,7 @@ namespace IO {
             // since all strings are of type ptr, I can not get the length of the string during runtime via sizeof
             // "magic numbers" here consider the length of "mission" and in relation to that
 
-            if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], s_mission_005a6494, 7)
+            if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], S_MISSION_005A6494, 7)
                 && this->loadedMapNames[this->mapFileCounter][7] >= '0'
                 && this->loadedMapNames[this->mapFileCounter][7] <= '9') {
 
@@ -128,7 +128,7 @@ namespace IO {
 
             // required, otherwise copy elision will not work
             std::string path(this->paths_getDocumentsMapsFolderString(TRUE));
-            path += s__map_005a648c;
+            path += S__MAP_005A648C;
 
             // the first handle is overwritten without a FindClose: a leak in the original
             _handle = FindFirstFileA(path.c_str(), &_win32FindData);

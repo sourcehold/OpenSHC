@@ -2,7 +2,7 @@
 
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentPlayerUnitLosses.hpp"
@@ -82,7 +82,7 @@ namespace Audio {
                 if (_relative1 == 0 && _relative2 == 0) {
                     if (DAT_GameCore.genieVoiceActive) {
                         // "A Valliant Effort"
-                        DAT_SFXState.playWAVSFX(s_Genie_29_wav_005a4ecc);
+                        DAT_SFXState.playWAVSFX(S_GENIE_29_WAV_005A4ECC);
                     }
                     DAT_GL_Counter = 0;
                 }
@@ -91,25 +91,25 @@ namespace Audio {
                     if (DAT_GameCore.genieVoiceActive) {
                         if (_relative1 == 1) {
                             // "Majestic"
-                            DAT_SFXState.playWAVSFX(s_Genie_30_wav_005a4ebc);
+                            DAT_SFXState.playWAVSFX(S_GENIE_30_WAV_005A4EBC);
                         } else if (_relative1 == 2) {
                             // "Excellent"
-                            DAT_SFXState.playWAVSFX(s_Genie_31_wav_005a4eac);
+                            DAT_SFXState.playWAVSFX(S_GENIE_31_WAV_005A4EAC);
                         } else if (_relative1 == 3) {
                             // "Impressive"
-                            DAT_SFXState.playWAVSFX(s_Genie_32_wav_005a4e9c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_32_WAV_005A4E9C);
                         } else if (_relative1 == 4) {
                             // "Glorious"
-                            DAT_SFXState.playWAVSFX(s_Genie_34_wav_005a4e8c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_34_WAV_005A4E8C);
                         } else if (_relative1 == 5) {
                             // "For the crown"
-                            DAT_SFXState.playWAVSFX(s_Genie_37_wav_005a4e7c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_37_WAV_005A4E7C);
                         } else if (_relative1 == 6) {
                             // "Heroic"
-                            DAT_SFXState.playWAVSFX(s_Genie_38_wav_005a4e6c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_38_WAV_005A4E6C);
                         } else if (_relative1 >= 7) {
                             // "It's a Rout"
-                            DAT_SFXState.playWAVSFX(s_Genie_39_wav_005a4e5c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_39_WAV_005A4E5C);
                         }
                     }
                     DAT_GL_Counter = 0;
@@ -119,16 +119,16 @@ namespace Audio {
                     if (DAT_GameCore.genieVoiceActive) {
                         if (averageRelativeValue == -1) {
                             // "Vanquished"
-                            DAT_SFXState.playWAVSFX(s_Genie_42_wav_005a4e4c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_42_WAV_005A4E4C);
                         } else if (averageRelativeValue == -2) {
                             // "Crest falling"
-                            DAT_SFXState.playWAVSFX(s_Genie_43_wav_005a4e3c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_43_WAV_005A4E3C);
                         }
                     }
                     if (averageRelativeValue <= -3) {
                         if (DAT_GameCore.genieVoiceActive) {
                             // "Humiliated"
-                            DAT_SFXState.playWAVSFX(s_Genie_44_wav_005a4e2c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_44_WAV_005A4E2C);
                         }
                         int playerId = -1;
                         int maxLossesOfEnemy = 0;
@@ -165,7 +165,7 @@ namespace Audio {
                 if (destroyedSum > 5) {
                     if (DAT_GameCore.genieVoiceActive) {
                         // "Where is your Castle"
-                        DAT_SFXState.playWAVSFX(s_Genie_41_wav_005a4e1c);
+                        DAT_SFXState.playWAVSFX(S_GENIE_41_WAV_005A4E1C);
                     }
                     // all but the last entry: the shift below gives [4] the zero from [3]
                     for (int i = 0; i < 4; ++i) {

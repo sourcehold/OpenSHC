@@ -9,7 +9,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b95b68.hpp"
 #include "OpenSHC/Globals/DAT_00b9845c.hpp"
@@ -91,7 +91,7 @@ namespace UI {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel * 5,
                     x + 162, top + 25, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
                 // "%"
-                DAT_TextManagerObject.renderInGameTextWithShadow(s_percentage_005a2770, x + 164, top + 25,
+                DAT_TextManagerObject.renderInGameTextWithShadow(S_PERCENTAGE_005A2770, x + 164, top + 25,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
                 // the tail is written in both bonus arms (merged again by MSVC): with the store of 1 in each arm the
                 // constant 1 earns edi there, as in the original
@@ -108,7 +108,7 @@ namespace UI {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel * 5,
                     x + 152, top + 25, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
                 // "%"
-                DAT_TextManagerObject.renderInGameTextWithShadow(s_percentage_005a2770, x + 154, top + 25,
+                DAT_TextManagerObject.renderInGameTextWithShadow(S_PERCENTAGE_005A2770, x + 154, top + 25,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 DAT_TextManagerObject.renderPlusSignForNumbers = FALSE;

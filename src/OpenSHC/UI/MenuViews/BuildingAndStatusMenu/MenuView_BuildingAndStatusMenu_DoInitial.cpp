@@ -6,7 +6,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_MAGENTA.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -69,14 +69,14 @@ namespace UI {
                     DAT_TextureRenderCoreObject.loadedGfxArray[99].backwardsOffsetInBuffer = 0;
                     // "edge_military_1024l.tgx"
                     int const leftGfx
-                        = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1024l_tgx_005a25c0);
+                        = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1024L_TGX_005A25C0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1024l_tgx_005a25c0);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1024L_TGX_005A25C0);
                     } else {
                         // "edge_military_1024r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1024r_tgx_005a25a8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1024R_TGX_005A25A8);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -95,14 +95,14 @@ namespace UI {
                     DAT_TextureRenderCoreObject.backwardsLoadedGfxIndex_0x16C850 = 99;
                     DAT_TextureRenderCoreObject.loadedGfxArray[99].backwardsOffsetInBuffer = 0;
                     // "edge1024l.tgx"
-                    int const leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1024l_tgx_005a2388);
+                    int const leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1024L_TGX_005A2388);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1024l_tgx_005a2388);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1024L_TGX_005A2388);
                     } else {
                         // "edge1024r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1024r_tgx_005a2418);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1024R_TGX_005A2418);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -119,14 +119,14 @@ namespace UI {
                     DAT_TextureRenderCoreObject.loadedGfxArray[99].backwardsOffsetInBuffer = 0;
                     // "edge_military_1024l.tgx"
                     int const leftGfx
-                        = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1024l_tgx_005a25c0);
+                        = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1024L_TGX_005A25C0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1024l_tgx_005a25c0);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1024L_TGX_005A25C0);
                     } else {
                         // "edge_military_1024r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1024r_tgx_005a25a8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1024R_TGX_005A25A8);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -144,14 +144,14 @@ namespace UI {
                     DAT_TextureRenderCoreObject.backwardsLoadedGfxIndex_0x16C850 = 99;
                     DAT_TextureRenderCoreObject.loadedGfxArray[99].backwardsOffsetInBuffer = 0;
                     // "edge1024l.tgx"
-                    int const leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1024l_tgx_005a2388);
+                    int const leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1024L_TGX_005A2388);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1024l_tgx_005a2388);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1024L_TGX_005A2388);
                     } else {
                         // "edge1024r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1024r_tgx_005a2418);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1024R_TGX_005A2418);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -168,25 +168,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1280l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1280l_tgx_005a2590);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1280L_TGX_005A2590);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1280l_tgx_005a2590);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1280L_TGX_005A2590);
                     } else {
                         // "edge_military_1280r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1280r_tgx_005a2578);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1280R_TGX_005A2578);
                     }
                 } else {
                     // "edge1280l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1280l_tgx_005a2378);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1280L_TGX_005A2378);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1280l_tgx_005a2378);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1280L_TGX_005A2378);
                     } else {
                         // "edge1280r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1280r_tgx_005a2408);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1280R_TGX_005A2408);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -211,25 +211,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1600l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1600l_tgx_005a2560);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1600L_TGX_005A2560);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1600l_tgx_005a2560);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1600L_TGX_005A2560);
                     } else {
                         // "edge_military_1600r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1600r_tgx_005a2548);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1600R_TGX_005A2548);
                     }
                 } else {
                     // "edge1600l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1600l_tgx_005a2368);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1600L_TGX_005A2368);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1600l_tgx_005a2368);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1600L_TGX_005A2368);
                     } else {
                         // "edge1600r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1600r_tgx_005a23f8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1600R_TGX_005A23F8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -254,25 +254,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1280l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1280l_tgx_005a2590);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1280L_TGX_005A2590);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1280l_tgx_005a2590);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1280L_TGX_005A2590);
                     } else {
                         // "edge_military_1280r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1280r_tgx_005a2578);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1280R_TGX_005A2578);
                     }
                 } else {
                     // "edge1280l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1280l_tgx_005a2378);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1280L_TGX_005A2378);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1280l_tgx_005a2378);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1280L_TGX_005A2378);
                     } else {
                         // "edge1280r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1280r_tgx_005a2408);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1280R_TGX_005A2408);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -297,25 +297,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1440l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1440l_tgx_005a2530);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1440L_TGX_005A2530);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1440l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1440l_tgx_005a2530);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1440L_TGX_005A2530);
                     } else {
                         // "edge_military_1440r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1440r_tgx_005a2518);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1440R_TGX_005A2518);
                     }
                 } else {
                     // "edge1440l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1440l_tgx_005a2358);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1440L_TGX_005A2358);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1440l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1440l_tgx_005a2358);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1440L_TGX_005A2358);
                     } else {
                         // "edge1440r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1440r_tgx_005a23e8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1440R_TGX_005A23E8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -340,25 +340,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1920l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1920l_tgx_005a2500);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1920L_TGX_005A2500);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1920l_tgx_005a2500);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1920L_TGX_005A2500);
                     } else {
                         // "edge_military_1920r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1920r_tgx_005a24e8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1920R_TGX_005A24E8);
                     }
                 } else {
                     // "edge1920l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1920l_tgx_005a2348);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1920L_TGX_005A2348);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1920l_tgx_005a2348);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1920L_TGX_005A2348);
                     } else {
                         // "edge1920r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1920r_tgx_005a23d8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1920R_TGX_005A23D8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -383,25 +383,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1920l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1920l_tgx_005a2500);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1920L_TGX_005A2500);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1920l_tgx_005a2500);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1920L_TGX_005A2500);
                     } else {
                         // "edge_military_1920r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1920r_tgx_005a24e8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1920R_TGX_005A24E8);
                     }
                 } else {
                     // "edge1920l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1920l_tgx_005a2348);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1920L_TGX_005A2348);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1920l_tgx_005a2348);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1920L_TGX_005A2348);
                     } else {
                         // "edge1920r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1920r_tgx_005a23d8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1920R_TGX_005A23D8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -426,25 +426,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_2560l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_2560l_tgx_005a24d0);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_2560L_TGX_005A24D0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_2560l_tgx_005a24d0);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_2560L_TGX_005A24D0);
                     } else {
                         // "edge_military_2560r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_2560r_tgx_005a24b8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_2560R_TGX_005A24B8);
                     }
                 } else {
                     // "edge2560l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge2560l_tgx_005a2338);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE2560L_TGX_005A2338);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge2560l_tgx_005a2338);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE2560L_TGX_005A2338);
                     } else {
                         // "edge2560r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge2560r_tgx_005a23c8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE2560R_TGX_005A23C8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -469,25 +469,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_2560l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_2560l_tgx_005a24d0);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_2560L_TGX_005A24D0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_2560l_tgx_005a24d0);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_2560L_TGX_005A24D0);
                     } else {
                         // "edge_military_2560r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_2560r_tgx_005a24b8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_2560R_TGX_005A24B8);
                     }
                 } else {
                     // "edge2560l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge2560l_tgx_005a2338);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE2560L_TGX_005A2338);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge2560l_tgx_005a2338);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE2560L_TGX_005A2338);
                     } else {
                         // "edge2560r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge2560r_tgx_005a23c8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE2560R_TGX_005A23C8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -512,25 +512,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1366l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1366l_tgx_005a24a0);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1366L_TGX_005A24A0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1366l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1366l_tgx_005a24a0);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1366L_TGX_005A24A0);
                     } else {
                         // "edge_military_1366r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1366r_tgx_005a2488);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1366R_TGX_005A2488);
                     }
                 } else {
                     // "edge1366l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1366l_tgx_005a2328);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1366L_TGX_005A2328);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1366l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1366l_tgx_005a2328);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1366L_TGX_005A2328);
                     } else {
                         // "edge1366r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1366r_tgx_005a23b8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1366R_TGX_005A23B8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -555,25 +555,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1360l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1360l_tgx_005a2470);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1360L_TGX_005A2470);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1360l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1360l_tgx_005a2470);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1360L_TGX_005A2470);
                     } else {
                         // "edge_military_1360r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1360r_tgx_005a2458);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1360R_TGX_005A2458);
                     }
                 } else {
                     // "edge1360l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1360l_tgx_005a2318);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1360L_TGX_005A2318);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1360l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1360l_tgx_005a2318);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1360L_TGX_005A2318);
                     } else {
                         // "edge1360r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1360r_tgx_005a23a8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1360R_TGX_005A23A8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -598,25 +598,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1680l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1680l_tgx_005a2440);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1680L_TGX_005A2440);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1680l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1680l_tgx_005a2440);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1680L_TGX_005A2440);
                     } else {
                         // "edge_military_1680r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1680r_tgx_005a2428);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1680R_TGX_005A2428);
                     }
                 } else {
                     // "edge1680l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1680l_tgx_005a2308);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1680L_TGX_005A2308);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1680l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1680l_tgx_005a2308);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1680L_TGX_005A2308);
                     } else {
                         // "edge1680r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1680r_tgx_005a2398);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1680R_TGX_005A2398);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -641,25 +641,25 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                     || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     // "edge_military_1600l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1600l_tgx_005a2560);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1600L_TGX_005A2560);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1600l_tgx_005a2560);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1600L_TGX_005A2560);
                     } else {
                         // "edge_military_1600r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge_military_1600r_tgx_005a2548);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE_MILITARY_1600R_TGX_005A2548);
                     }
                 } else {
                     // "edge1600l.tgx"
-                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1600l_tgx_005a2368);
+                    leftGfx = DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1600L_TGX_005A2368);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1600l_tgx_005a2368);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1600L_TGX_005A2368);
                     } else {
                         // "edge1600r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)s_edge1600r_tgx_005a23f8);
+                        DAT_TextureRenderCoreObject.loadGfxAtBufferEnd((char*)S_EDGE1600R_TGX_005A23F8);
                     }
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;

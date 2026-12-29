@@ -6,7 +6,7 @@
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/Text/Enums/HelpTextToken.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 #include "OpenSHC/Globals/DAT_TextEditorState.hpp"
@@ -81,7 +81,7 @@ namespace UI {
                 DAT_ResourceManager.strFileTitle[0] = '\0';
                 DAT_ResourceManager.strFile[0] = '\0';
                 // "Select help file to load"
-                if (DAT_ResourceManager.showOpenHelpFileDialog(s_Select_help_file_to_load_005a5894)) {
+                if (DAT_ResourceManager.showOpenHelpFileDialog(S_SELECT_HELP_FILE_TO_LOAD_005A5894)) {
                     if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
                         DAT_TextEditorState.openUnusedHelpTextEditorDialog(
                             DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle));
@@ -141,7 +141,7 @@ namespace UI {
                 DAT_ResourceManager.strFileTitle[0] = '\0';
                 DAT_ResourceManager.strFile[0] = '\0';
                 // "Select help file to link to"
-                if (DAT_ResourceManager.showOpenHelpFileDialog(s_Select_help_file_to_link_to_005a5878)) {
+                if (DAT_ResourceManager.showOpenHelpFileDialog(S_SELECT_HELP_FILE_TO_LINK_TO_005A5878)) {
                     if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
                         int const sectionID
                             = DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle);
@@ -299,7 +299,7 @@ namespace UI {
                 DAT_ResourceManager.strFileTitle[0] = '\0';
                 DAT_ResourceManager.strFile[0] = '\0';
                 // "Select help file to include"
-                if (DAT_ResourceManager.showOpenHelpFileDialog(s_Select_help_file_to_include_005a585c)) {
+                if (DAT_ResourceManager.showOpenHelpFileDialog(S_SELECT_HELP_FILE_TO_INCLUDE_005A585C)) {
                     if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
                         int const sectionID
                             = DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle);
@@ -338,7 +338,7 @@ namespace UI {
                     DAT_ResourceManager.strFileTitle[0] = '\0';
                     DAT_ResourceManager.strFile[0] = '\0';
                     // "Select help file to link to"
-                    if (DAT_ResourceManager.showOpenHelpFileDialog(s_Select_help_file_to_link_to_005a5878)) {
+                    if (DAT_ResourceManager.showOpenHelpFileDialog(S_SELECT_HELP_FILE_TO_LINK_TO_005A5878)) {
                         if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
                             DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                                 = (WCHAR)DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle);
@@ -349,7 +349,7 @@ namespace UI {
                     DAT_ResourceManager.strFileTitle[0] = '\0';
                     DAT_ResourceManager.strFile[0] = '\0';
                     // "Select help file to include"
-                    if (DAT_ResourceManager.showOpenHelpFileDialog(s_Select_help_file_to_include_005a585c)) {
+                    if (DAT_ResourceManager.showOpenHelpFileDialog(S_SELECT_HELP_FILE_TO_INCLUDE_005A585C)) {
                         if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
                             DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                                 = (WCHAR)DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle);

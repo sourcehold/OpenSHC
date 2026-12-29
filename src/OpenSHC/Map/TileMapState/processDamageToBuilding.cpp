@@ -21,7 +21,7 @@
 #include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -227,7 +227,7 @@ namespace Map {
                     && DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                     SEC_RNG.nextRandomNumber1();
                     if (DAT_GameCore.genieVoiceActive != FALSE) {
-                        DAT_SFXState.playWAVSFX(s_Genie_36_wav_005ab92c);
+                        DAT_SFXState.playWAVSFX(S_GENIE_36_WAV_005AB92C);
                     }
                 }
 
@@ -417,11 +417,11 @@ namespace Map {
                         && DAT_GameCore.genieVoiceActive != FALSE) {
                         if (rubbleType == OpenSHC::Map::Buildings::BT_GRANARY
                             || rubbleType == OpenSHC::Map::Buildings::BT_ARMORY) {
-                            DAT_SFXState.playWAVSFX(s_Genie_23_wav_005ab91c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_23_WAV_005AB91C);
                         }
                         if (rubbleType == OpenSHC::Map::Buildings::BT_MERCENARYPOST
                             || rubbleType == OpenSHC::Map::Buildings::BT_BARRACKS) {
-                            DAT_SFXState.playWAVSFX(s_Genie_24_wav_005ab90c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_24_WAV_005AB90C);
                         }
                     }
                     destroyed = TRUE;

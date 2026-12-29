@@ -12,7 +12,7 @@
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00df5540.hpp"
 #include "OpenSHC/Globals/DAT_00df5558.hpp"
@@ -80,7 +80,7 @@ namespace UI {
             if (DAT_MissionAestheticsDefinedData.TutorialStepSpeechTrigger[DAT_TutorialCurrentStep] == 1) {
                 char speechPath[32];
                 // "%s%s", "fx\\speech\\"
-                OpenSHC::OS::_sprintf(speechPath, s__s_s_005aa800, s_fx_speech__005a64cc,
+                OpenSHC::OS::_sprintf(speechPath, S__S_S_005AA800, S_FX_SPEECH__005A64CC,
                     DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_00df556c++][0]);
                 DAT_SoundSystemState.playAmbientStreamWithLoop(speechPath);
                 // after the last speech, 39, it plays 36 to 39 again

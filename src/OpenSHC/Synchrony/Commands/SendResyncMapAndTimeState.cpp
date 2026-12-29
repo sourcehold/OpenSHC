@@ -6,7 +6,7 @@
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -58,7 +58,7 @@ namespace Synchrony {
         char partName[1000];
         if (DAT_GameSynchronyState.DAT_GameCommandParam0 < 18) {
             // "Glob %d"
-            OpenSHC::OS::_sprintf(partName, s_Glob__d_005a74a0,
+            OpenSHC::OS::_sprintf(partName, S_GLOB__D_005A74A0,
                 DAT_GameSynchronyState.DAT_GameCommandParam0 * 14566
                     + offsetof(OpenSHC::Game::State::MapAndTimeState, syncedStateBase));
             OpenSHC::Synchrony::Commands::MemCopyFromParameter(
@@ -66,7 +66,7 @@ namespace Synchrony {
                 14566, DAT_GameSynchronyState.DAT_GameCommandParam0);
         } else if (DAT_GameSynchronyState.DAT_GameCommandParam0 == 18) {
             // "Glob %d"
-            OpenSHC::OS::_sprintf(partName, s_Glob__d_005a74a0,
+            OpenSHC::OS::_sprintf(partName, S_GLOB__D_005A74A0,
                 DAT_GameSynchronyState.DAT_GameCommandParam0 * 14566
                     + offsetof(OpenSHC::Game::State::MapAndTimeState, syncedStateBase));
             OpenSHC::Synchrony::Commands::MemCopyFromParameter(

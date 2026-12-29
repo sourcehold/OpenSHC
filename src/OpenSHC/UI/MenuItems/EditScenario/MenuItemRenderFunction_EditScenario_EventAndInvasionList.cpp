@@ -6,7 +6,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
 #include "OpenSHC/Globals/DAT_ButtonX.hpp"
@@ -71,7 +71,7 @@ namespace UI {
                 }
                 // "(x"
                 DAT_TextManagerObject.renderTextToScreen(
-                    s__x_005aa7f4, DAT_ButtonX + 340, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
+                    S__X_005AA7F4, DAT_ButtonX + 340, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
                         .data.invasion.repeatMonths,
@@ -116,7 +116,7 @@ namespace UI {
                     return;
                 }
                 // "("
-                DAT_TextManagerObject.renderTextToScreen(s_brace_close_005a2778, DAT_ButtonX + 340, DAT_ButtonY + 4,
+                DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2778, DAT_ButtonX + 340, DAT_ButtonY + 4,
                     OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
                 // 10 shows no number
                 if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
@@ -129,7 +129,7 @@ namespace UI {
                 }
                 // "x"
                 DAT_TextManagerObject.renderTextToScreen(
-                    s_x_005aa7f8, DAT_ButtonX + 340, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
+                    S_X_005AA7F8, DAT_ButtonX + 340, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
                         .data.scenario.repeat,
@@ -152,7 +152,7 @@ namespace UI {
             }
             // ")"
             DAT_TextManagerObject.renderTextToScreen(
-                s_brace_open_005a2774, DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
+                S_BRACE_OPEN_005A2774, DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
         }
 
     }

@@ -6,7 +6,7 @@
 #include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_00ec02f4.hpp"
@@ -74,7 +74,7 @@ namespace UI {
             INT_00ed3068 = 0;
             INT_00ec0838 = 0;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
-            DAT_TextureRenderCoreObject.loadGfxFile(s_campaign_map_england_tgx_005ab494);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_CAMPAIGN_MAP_ENGLAND_TGX_005AB494);
             DAT_TextureRenderCoreObject.loadGFX8(S_CAMPAIGN_MAP_ENGLAND_01_TGX_005AB478);
             DAT_TextureRenderCoreObject.loadGFX8(S_CAMPAIGN_MAP_ENGLAND_02_TGX_005AB45C);
             DAT_TextureRenderCoreObject.loadGFX8(S_CAMPAIGN_MAP_ENGLAND_03_TGX_005AB440);
@@ -95,10 +95,10 @@ namespace UI {
             DAT_TextureRenderCoreObject.loadGFX8(S_CAMPAIGN_MAP_ENGLAND_18_TGX_005AB29C);
             DAT_TextureRenderCoreObject.loadGFX8(S_CAMPAIGN_MAP_ENGLAND_19_TGX_005AB280);
             DAT_TextureRenderCoreObject.loadGFX8(S_CAMPAIGN_MAP_ENGLAND_20_TGX_005AB264);
-            DAT_TextureRenderCoreObject.loadGfxFile(s_map_pig_tgx_005ab258);
-            DAT_TextureRenderCoreObject.loadGfxFile(s_map_rat_tgx_005ab24c);
-            DAT_TextureRenderCoreObject.loadGfxFile(s_map_snake_tgx_005ab23c);
-            DAT_TextureRenderCoreObject.loadGfxFile(s_map_wolf_tgx_005ab22c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_MAP_PIG_TGX_005AB258);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_MAP_RAT_TGX_005AB24C);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_MAP_SNAKE_TGX_005AB23C);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_MAP_WOLF_TGX_005AB22C);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             OpenSHC::Util::Timing::TicksStartCounter();
         }

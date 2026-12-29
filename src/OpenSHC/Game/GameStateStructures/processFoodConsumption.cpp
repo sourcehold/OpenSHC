@@ -14,7 +14,7 @@
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CounterFoodWarningInterval.hpp"
@@ -94,7 +94,7 @@ namespace Game {
                         if (DAT_CounterFoodWarningInterval == 0
                             && DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                             // "No food distributed this month"
-                            DAT_SFXState.playWAVSFX(s_food_warning4_wav_005a509c);
+                            DAT_SFXState.playWAVSFX(S_FOOD_WARNING4_WAV_005A509C);
                         }
                         ++DAT_CounterFoodWarningInterval;
                         if (DAT_CounterFoodWarningInterval > 2) {
@@ -105,11 +105,11 @@ namespace Game {
                         if (leftover == 1) {
                             if (DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                                 // "Granary stocks are very low sire"
-                                DAT_SFXState.playWAVSFX(s_food_warning2_wav_005a5088);
+                                DAT_SFXState.playWAVSFX(S_FOOD_WARNING2_WAV_005A5088);
                             }
                         } else if (DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                             // "We are almost out of food sire"
-                            DAT_SFXState.playWAVSFX(s_food_warning3_wav_005a5074);
+                            DAT_SFXState.playWAVSFX(S_FOOD_WARNING3_WAV_005A5074);
                         }
                     }
                 }

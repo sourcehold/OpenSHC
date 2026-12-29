@@ -8,7 +8,7 @@
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Text/Enums/HelpTextPicturePositionToken.hpp"
-#include "OpenSHC/wstring-literals.hpp"
+#include "OpenSHC/wstring-macros.hpp"
 
 #include "OpenSHC/Globals/COL_DARK_LIME.hpp"
 #include "OpenSHC/Globals/DAT_00df3348.hpp"
@@ -146,7 +146,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__PIC__d__S__005a583c,
+                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, U__PIC__D__S__005A583C,
                         this->DAT_PointerToTemporaryTextMemory[textMemIndex],
                         this->graphicFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     Enums::HelpTextPicturePositionToken positionToken
@@ -154,19 +154,19 @@ namespace Text {
                     ++textMemIndex;
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
-                        wcscat(wideTextBuffer, u_LEFT__005a5494);
+                        wcscat(wideTextBuffer, U_LEFT__005A5494);
                         textMemIndex += 2;
                         break;
                     case Enums::HTPPT_RIGHT:
-                        wcscat(wideTextBuffer, u_RIGHT__005a5484);
+                        wcscat(wideTextBuffer, U_RIGHT__005A5484);
                         textMemIndex += 2;
                         break;
                     case Enums::HTPPT_CENTRE:
-                        wcscat(wideTextBuffer, u_CENTRE__005a5474);
+                        wcscat(wideTextBuffer, U_CENTRE__005A5474);
                         textMemIndex += 2;
                         break;
                     case Enums::HTPPT_HERE:
-                        wcscat(wideTextBuffer, u_HERE__005a5468);
+                        wcscat(wideTextBuffer, U_HERE__005A5468);
                         textMemIndex += 2;
                         break;
                     default:
@@ -284,7 +284,7 @@ namespace Text {
                     charColor = 0xff;
                     local_12c = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(
-                        wideTextBuffer, u__FONT__d__005a5454, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
+                        wideTextBuffer, U__FONT__D__005A5454, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
@@ -304,7 +304,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__COLOUR__S__005a5824,
+                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, U__COLOUR__S__005A5824,
                         DAT_UserHelpDefinedData::instance
                             .field6_0x7a16c[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]
                             .name_0x0);
@@ -338,7 +338,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
+                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, U__LINKCOLOUR__S__005A5804,
                         DAT_UserHelpDefinedData::instance
                             .field6_0x7a16c[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]
                             .name_0x0);
@@ -361,7 +361,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__LINK_S__005a57ec,
+                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, U__LINK_S__005A57EC,
                         DAT_UserHelpDefinedData::instance
                             .HelpSections[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     textMemIndex += 2;
@@ -379,7 +379,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__INCLUDE_S__005a57cc,
+                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, U__INCLUDE_S__005A57CC,
                         DAT_UserHelpDefinedData::instance
                             .HelpSections[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     textMemIndex += 2;
@@ -393,7 +393,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__SOUND_S__005a57b0,
+                    MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, U__SOUND_S__005A57B0,
                         this->soundFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -413,7 +413,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    wcscpy(wideTextBuffer, u__LINK__005a53d4);
+                    wcscpy(wideTextBuffer, U__LINK__005A53D4);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -428,7 +428,7 @@ namespace Text {
                     charColor = 0xff;
                     local_12c = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(
-                        wideTextBuffer, u__STRING__d__005a5358, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
+                        wideTextBuffer, U__STRING__D__005A5358, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
@@ -440,7 +440,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    wcscpy(wideTextBuffer, u__CENTRE__005a539c);
+                    wcscpy(wideTextBuffer, U__CENTRE__005A539C);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -452,7 +452,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    wcscpy(wideTextBuffer, u__CENTRE__005a5388);
+                    wcscpy(wideTextBuffer, U__CENTRE__005A5388);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -522,7 +522,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    wcscpy(wideTextBuffer, u__NEWPARAGRAPH__005a5790);
+                    wcscpy(wideTextBuffer, U__NEWPARAGRAPH__005A5790);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -532,7 +532,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 0xff;
                     local_12c = FALSE;
-                    wcscpy(wideTextBuffer, u__tab__005a5784);
+                    wcscpy(wideTextBuffer, U__TAB__005A5784);
                     textToRender.text = wideTextBuffer;
                     break;
                 }

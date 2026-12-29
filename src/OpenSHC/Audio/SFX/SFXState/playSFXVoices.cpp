@@ -7,7 +7,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/UI/GreatestLord.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b9869c.hpp"
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -61,7 +61,7 @@ namespace Audio {
                 if (DAT_GameState.checkKeepEnclosed(DAT_GameSynchronyState.currentPlayerSlotID)) {
                     if (!DAT_IsKeepEnclosed) {
                         if (DAT_GameCore.genieVoiceActive) {
-                            DAT_SFXState.playWAVSFX(s_Genie_45_wav_005a4f94);
+                            DAT_SFXState.playWAVSFX(S_GENIE_45_WAV_005A4F94);
                         }
                         DAT_IsKeepEnclosed = 1;
                         DAT_KeepEnclosementCooldown = _currentTime;
@@ -90,14 +90,14 @@ namespace Audio {
                 detailedRanking = true;
             } else if (_ranking == DAT_CurrentPlayerRanking && _ranking == 1) {
                 if (DAT_GameCore.genieVoiceActive) {
-                    DAT_SFXState.playWAVSFX(SFX_FeelThePower);
+                    DAT_SFXState.playWAVSFX(SFX_FEELTHEPOWER);
                 }
                 detailedRanking = true;
             } else if (_ranking <= 0) {
                 detailedRanking = true;
             } else if (_ranking < DAT_CurrentPlayerRanking - 2) {
                 if (DAT_GameCore.genieVoiceActive) {
-                    DAT_SFXState.playWAVSFX(s_Genie_25_wav_005a4f74);
+                    DAT_SFXState.playWAVSFX(S_GENIE_25_WAV_005A4F74);
                 }
                 detailedRanking = true;
             }
@@ -105,21 +105,21 @@ namespace Audio {
             if (!detailedRanking) {
                 if (DAT_GameCore.genieVoiceActive) {
                     if (_ranking == 1) {
-                        DAT_SFXState.playWAVSFX(SFX_YouAreTheGreatestLord);
+                        DAT_SFXState.playWAVSFX(SFX_YOUARETHEGREATESTLORD);
                     } else if (_ranking == 2) {
-                        DAT_SFXState.playWAVSFX(s_Genie_16_wav_005a4f54);
+                        DAT_SFXState.playWAVSFX(S_GENIE_16_WAV_005A4F54);
                     } else if (_ranking == 3) {
-                        DAT_SFXState.playWAVSFX(s_Genie_17_wav_005a4f44);
+                        DAT_SFXState.playWAVSFX(S_GENIE_17_WAV_005A4F44);
                     } else if (_ranking == 4) {
-                        DAT_SFXState.playWAVSFX(s_Genie_18_wav_005a4f34);
+                        DAT_SFXState.playWAVSFX(S_GENIE_18_WAV_005A4F34);
                     } else if (_ranking == 5) {
-                        DAT_SFXState.playWAVSFX(s_Genie_19_wav_005a4f24);
+                        DAT_SFXState.playWAVSFX(S_GENIE_19_WAV_005A4F24);
                     } else if (_ranking == 6) {
-                        DAT_SFXState.playWAVSFX(s_Genie_20_wav_005a4f14);
+                        DAT_SFXState.playWAVSFX(S_GENIE_20_WAV_005A4F14);
                     } else if (_ranking == 7) {
-                        DAT_SFXState.playWAVSFX(s_Genie_21_wav_005a4f04);
+                        DAT_SFXState.playWAVSFX(S_GENIE_21_WAV_005A4F04);
                     } else if (_ranking == 8) {
-                        DAT_SFXState.playWAVSFX(s_Genie_22_wav_005a4ef4);
+                        DAT_SFXState.playWAVSFX(S_GENIE_22_WAV_005A4EF4);
                     }
                 }
                 DAT_CurrentPlayerRanking = _ranking;

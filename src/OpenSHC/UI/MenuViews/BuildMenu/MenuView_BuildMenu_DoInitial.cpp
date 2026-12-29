@@ -6,7 +6,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_MAGENTA.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -57,14 +57,14 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x768) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1024l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1024l_tgx_005a25c0);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1024L_TGX_005A25C0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1024l_tgx_005a25c0);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1024L_TGX_005A25C0);
                     } else {
                         // "edge_military_1024r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1024r_tgx_005a25a8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1024R_TGX_005A25A8);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -82,14 +82,14 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x600) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1024l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1024l_tgx_005a25c0);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1024L_TGX_005A25C0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         // "edge_military_1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1024l_tgx_005a25c0);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1024L_TGX_005A25C0);
                     } else {
                         // "edge_military_1024r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1024r_tgx_005a25a8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1024R_TGX_005A25A8);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -108,15 +108,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1280x1024) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1280l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1280l_tgx_005a2590);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1280L_TGX_005A2590);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1280l_tgx_005a2590);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1280L_TGX_005A2590);
                     } else {
                         // "edge_military_1280r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1280r_tgx_005a2578);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1280R_TGX_005A2578);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -128,15 +128,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1600x1200) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1600l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1600l_tgx_005a2560);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1600L_TGX_005A2560);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1600l_tgx_005a2560);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1600L_TGX_005A2560);
                     } else {
                         // "edge_military_1600r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1600r_tgx_005a2548);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1600R_TGX_005A2548);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -148,15 +148,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1280x720) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1280l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1280l_tgx_005a2590);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1280L_TGX_005A2590);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1280l_tgx_005a2590);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1280L_TGX_005A2590);
                     } else {
                         // "edge_military_1280r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1280r_tgx_005a2578);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1280R_TGX_005A2578);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -168,15 +168,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1440x900) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1440l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1440l_tgx_005a2530);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1440L_TGX_005A2530);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1440l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1440l_tgx_005a2530);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1440L_TGX_005A2530);
                     } else {
                         // "edge_military_1440r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1440r_tgx_005a2518);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1440R_TGX_005A2518);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -188,15 +188,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1920x1080) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1920l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1920l_tgx_005a2500);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1920L_TGX_005A2500);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1920l_tgx_005a2500);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1920L_TGX_005A2500);
                     } else {
                         // "edge_military_1920r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1920r_tgx_005a24e8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1920R_TGX_005A24E8);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -208,15 +208,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1920x1200) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1920l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1920l_tgx_005a2500);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1920L_TGX_005A2500);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1920l_tgx_005a2500);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1920L_TGX_005A2500);
                     } else {
                         // "edge_military_1920r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1920r_tgx_005a24e8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1920R_TGX_005A24E8);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -228,15 +228,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_2560x1440) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_2560l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_2560l_tgx_005a24d0);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_2560L_TGX_005A24D0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_2560l_tgx_005a24d0);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_2560L_TGX_005A24D0);
                     } else {
                         // "edge_military_2560r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_2560r_tgx_005a24b8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_2560R_TGX_005A24B8);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -248,15 +248,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_2560x1600) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_2560l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_2560l_tgx_005a24d0);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_2560L_TGX_005A24D0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_2560l_tgx_005a24d0);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_2560L_TGX_005A24D0);
                     } else {
                         // "edge_military_2560r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_2560r_tgx_005a24b8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_2560R_TGX_005A24B8);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -268,15 +268,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1366x768) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1366l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1366l_tgx_005a24a0);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1366L_TGX_005A24A0);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1366l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1366l_tgx_005a24a0);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1366L_TGX_005A24A0);
                     } else {
                         // "edge_military_1366r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1366r_tgx_005a2488);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1366R_TGX_005A2488);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -288,15 +288,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1360x768) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1360l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1360l_tgx_005a2470);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1360L_TGX_005A2470);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1360l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1360l_tgx_005a2470);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1360L_TGX_005A2470);
                     } else {
                         // "edge_military_1360r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1360r_tgx_005a2458);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1360R_TGX_005A2458);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -308,15 +308,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1680x1050) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1680l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1680l_tgx_005a2440);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1680L_TGX_005A2440);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1680l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1680l_tgx_005a2440);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1680L_TGX_005A2440);
                     } else {
                         // "edge_military_1680r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1680r_tgx_005a2428);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1680R_TGX_005A2428);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -328,15 +328,15 @@ namespace UI {
                 if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1600x900) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "edge_military_1600l.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1600l_tgx_005a2560);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1600L_TGX_005A2560);
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge_military_1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1600l_tgx_005a2560);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1600L_TGX_005A2560);
                     } else {
                         // "edge_military_1600r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge_military_1600r_tgx_005a2548);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE_MILITARY_1600R_TGX_005A2548);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderLoadedGfx(
@@ -371,9 +371,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x768) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1024l_tgx_005a2388);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1024L_TGX_005A2388);
                         // "edge1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1024l_tgx_005a2388);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1024L_TGX_005A2388);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 768 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -384,9 +384,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x600) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1024l_tgx_005a2388);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1024L_TGX_005A2388);
                         // "edge1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1024l_tgx_005a2388);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1024L_TGX_005A2388);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 600 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -397,9 +397,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1280x1024) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1280l_tgx_005a2378);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1280L_TGX_005A2378);
                         // "edge1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1280l_tgx_005a2378);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1280L_TGX_005A2378);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1024 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -410,9 +410,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1600x1200) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1600l_tgx_005a2368);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1600L_TGX_005A2368);
                         // "edge1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1600l_tgx_005a2368);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1600L_TGX_005A2368);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1200 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -423,9 +423,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1280x720) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1280l_tgx_005a2378);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1280L_TGX_005A2378);
                         // "edge1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1280l_tgx_005a2378);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1280L_TGX_005A2378);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 720 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -436,9 +436,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1440x900) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1440l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1440l_tgx_005a2358);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1440L_TGX_005A2358);
                         // "edge1440l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1440l_tgx_005a2358);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1440L_TGX_005A2358);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 900 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -449,9 +449,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1920x1080) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1920l_tgx_005a2348);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1920L_TGX_005A2348);
                         // "edge1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1920l_tgx_005a2348);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1920L_TGX_005A2348);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1080 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -462,9 +462,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1920x1200) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1920l_tgx_005a2348);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1920L_TGX_005A2348);
                         // "edge1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1920l_tgx_005a2348);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1920L_TGX_005A2348);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1200 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -475,9 +475,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_2560x1440) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge2560l_tgx_005a2338);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE2560L_TGX_005A2338);
                         // "edge2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge2560l_tgx_005a2338);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE2560L_TGX_005A2338);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1440 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -488,9 +488,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_2560x1600) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge2560l_tgx_005a2338);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE2560L_TGX_005A2338);
                         // "edge2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge2560l_tgx_005a2338);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE2560L_TGX_005A2338);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1600 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -501,9 +501,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1366x768) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1366l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1366l_tgx_005a2328);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1366L_TGX_005A2328);
                         // "edge1366l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1366l_tgx_005a2328);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1366L_TGX_005A2328);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 768 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -514,9 +514,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1360x768) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1360l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1360l_tgx_005a2318);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1360L_TGX_005A2318);
                         // "edge1360l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1360l_tgx_005a2318);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1360L_TGX_005A2318);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 768 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -527,9 +527,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1680x1050) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1680l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1680l_tgx_005a2308);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1680L_TGX_005A2308);
                         // "edge1680l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1680l_tgx_005a2308);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1680L_TGX_005A2308);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1050 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -540,9 +540,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1600x900) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1600l_tgx_005a2368);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1600L_TGX_005A2368);
                         // "edge1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1600l_tgx_005a2368);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1600L_TGX_005A2368);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 900 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -554,9 +554,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x768) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1024l_tgx_005a2388);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1024L_TGX_005A2388);
                         // "edge1024r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1024r_tgx_005a2418);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1024R_TGX_005A2418);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 768 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -567,9 +567,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x600) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1024l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1024l_tgx_005a2388);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1024L_TGX_005A2388);
                         // "edge1024r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1024r_tgx_005a2418);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1024R_TGX_005A2418);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 600 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -580,9 +580,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1280x1024) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1280l_tgx_005a2378);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1280L_TGX_005A2378);
                         // "edge1280r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1280r_tgx_005a2408);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1280R_TGX_005A2408);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1024 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -593,9 +593,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1600x1200) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1600l_tgx_005a2368);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1600L_TGX_005A2368);
                         // "edge1600r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1600r_tgx_005a23f8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1600R_TGX_005A23F8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1200 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -606,9 +606,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1280x720) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1280l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1280l_tgx_005a2378);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1280L_TGX_005A2378);
                         // "edge1280r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1280r_tgx_005a2408);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1280R_TGX_005A2408);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 720 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -619,9 +619,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1440x900) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1440l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1440l_tgx_005a2358);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1440L_TGX_005A2358);
                         // "edge1440r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1440r_tgx_005a23e8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1440R_TGX_005A23E8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 900 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -632,9 +632,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1920x1080) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1920l_tgx_005a2348);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1920L_TGX_005A2348);
                         // "edge1920r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1920r_tgx_005a23d8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1920R_TGX_005A23D8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1080 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -645,9 +645,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1920x1200) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1920l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1920l_tgx_005a2348);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1920L_TGX_005A2348);
                         // "edge1920r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1920r_tgx_005a23d8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1920R_TGX_005A23D8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1200 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -658,9 +658,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_2560x1440) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge2560l_tgx_005a2338);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE2560L_TGX_005A2338);
                         // "edge2560r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge2560r_tgx_005a23c8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE2560R_TGX_005A23C8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1440 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -671,9 +671,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_2560x1600) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge2560l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge2560l_tgx_005a2338);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE2560L_TGX_005A2338);
                         // "edge2560r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge2560r_tgx_005a23c8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE2560R_TGX_005A23C8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1600 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -684,9 +684,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1366x768) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1366l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1366l_tgx_005a2328);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1366L_TGX_005A2328);
                         // "edge1366r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1366r_tgx_005a23b8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1366R_TGX_005A23B8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 768 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -697,9 +697,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1360x768) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1360l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1360l_tgx_005a2318);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1360L_TGX_005A2318);
                         // "edge1360r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1360r_tgx_005a23a8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1360R_TGX_005A23A8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 768 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -710,9 +710,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1680x1050) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1680l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1680l_tgx_005a2308);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1680L_TGX_005A2308);
                         // "edge1680r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1680r_tgx_005a2398);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1680R_TGX_005A2398);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 1050 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);
@@ -723,9 +723,9 @@ namespace UI {
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1600x900) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "edge1600l.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1600l_tgx_005a2368);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1600L_TGX_005A2368);
                         // "edge1600r.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_edge1600r_tgx_005a23f8);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_EDGE1600R_TGX_005A23F8);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderLoadedGfx(
                             0, 0, 900 - DAT_TextureRenderCoreObject.loadedGfxArray[0].height);

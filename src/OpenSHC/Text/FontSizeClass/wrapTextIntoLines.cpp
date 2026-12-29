@@ -4,7 +4,7 @@
 #include "../FontSizeClass.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
@@ -63,7 +63,7 @@ namespace Text {
                 }
 
                 OpenSHC::OS::_sprintf(
-                    &DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine], s__s_005a5a08, _wordReceiver);
+                    &DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine], S__S_005A5A08, _wordReceiver);
 
                 ++wordsInLine;
                 currentWidthOfLine += _wordWidth + whiteSpaceWidth; // printf adds "%s "

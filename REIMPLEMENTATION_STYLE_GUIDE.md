@@ -233,10 +233,10 @@ while (ptr < 0x401000) {
 
 
 ## 12. Literal strings should be imported
-Literal strings should be replaced with the appropriate entry from:
-`src/OpenSHC/string-literals.hpp` or `src/OpenSHC/wstring-literals.hpp`
+Literal strings should be replaced with the appropriate macro from:
+`src/OpenSHC/string-macros.hpp` or `src/OpenSHC/wstring-macros.hpp`
 
-**neutral** in most cases, if not use `src/OpenSHC/string-macros.hpp` or `src/OpenSHC/wstring-macros.hpp`
+**neutral**: a macro is the literal itself.
 
 ## 13. One function per file, and the file is named after it
 

@@ -17,7 +17,7 @@
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/UnitsConstants.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -385,7 +385,7 @@ namespace Map {
                     || DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                         != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
                     // "General_Warning18.wav"
-                    DAT_SFXState.playWAVSFX(s_General_Warning18_wav_005abedc);
+                    DAT_SFXState.playWAVSFX(S_GENERAL_WARNING18_WAV_005ABEDC);
                 }
                 DWORD_00ee1064 = timeGetTime();
             }

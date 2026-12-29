@@ -1,7 +1,7 @@
 #include "../SFXState.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_SpeechDefinedData.hpp"
 
@@ -15,7 +15,7 @@ namespace Audio {
             if (this->DAT_SoundFileNameArrayMemoryPointer) {
                 OS::_free_base(this->DAT_SoundFileNameArrayMemoryPointer);
             }
-            FILE* _File = OS::_fopen(s_fx_volume_txt_005a4e08, s_rb_005a4e18);
+            FILE* _File = OS::_fopen(S_FX_VOLUME_TXT_005A4E08, S_RB_005A4E18);
             if (!_File) {
                 return;
             }
