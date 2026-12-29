@@ -3,6 +3,9 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#ifdef OPENSHC_PERFORMANCE
+#include "OpenSHC/Map/Navigation/PathFindingState/LinkageRebuild.hpp"
+#endif
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -107,9 +110,15 @@ namespace Map {
                              */
                             this->DAT_lWys++;
                             this->searchQueue.pathPlanIndex = 0;
+#ifdef OPENSHC_PERFORMANCE
+                            LinkageRebuild::relinkAllTiles();
+                            this->updateSeparateAreaTileMap(1);
+                            LinkageRebuild::relinkAllBuildings();
+#else
                             this->updatePathLinkageLayerForEachBuildingAtEachTile();
                             this->updateSeparateAreaTileMap(1);
                             DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
+#endif
                             this->mirrorPathLinkageToNeighbours(tileUnk, curY);
                             return;
                         }
