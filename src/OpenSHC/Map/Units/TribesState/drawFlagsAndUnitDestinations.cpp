@@ -48,7 +48,7 @@ namespace Map {
               (`test ax, ax`, `jge`, `mov esi, 1`).
              */
             if (isRallying
-                && this->tribes[tribeID].owner == *(int volatile*)&DAT_GameSynchronyState.currentPlayerSlotID) {
+                && this->tribes[tribeID].owner == IN_MEMORY(int, DAT_GameSynchronyState.currentPlayerSlotID)) {
                 int rallyIndex = 0;
                 if (isRallying < 0) {
                     rallyIndex = 1;
@@ -161,13 +161,9 @@ namespace Map {
                             // that store it, so that the 1 and not the unit index keeps edi through the loop body
                             // and the index and `this` live in their stack slots as in the original. Two arms are
                             // merged before allocation and change nothing.
-                            if (DAT_TileMapState.cursorOverlayAnimationFrame == 3) {
-                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1;
-                            } else if (DAT_TileMapState.flagAnimationFrame == 11) {
-                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1;
-                            } else {
-                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1;
-                            }
+                            IDENTICAL_ARMS_3(DAT_TileMapState.cursorOverlayAnimationFrame == 3,
+                                DAT_TileMapState.flagAnimationFrame == 11,
+                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1);
                         }
                     } else if (targetingType == Map::Units::UIT_ATTACK_BUILDING) {
                         short const buildingID = DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID;

@@ -411,6 +411,10 @@ Without it, the next person "fixes" your code and loses the match again.
 MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(enums::SND_STR_SPEECH_1);
 ```
 
+When only extra uses of a variable help, do not write the `if` with the same statement in every arm out. Use the macros
+of `src/precomp/CompileMacros.h`: `KEEP_ALIVE(value, statement)`, or `IDENTICAL_ARMS_N(tests, statement)` when the tests
+matter. For one access that has to go to memory, there is `IN_MEMORY(type, variable)`.
+
 Use `fixme:` when the code is wrong but matching, and say what is wrong:
 
 ```cpp

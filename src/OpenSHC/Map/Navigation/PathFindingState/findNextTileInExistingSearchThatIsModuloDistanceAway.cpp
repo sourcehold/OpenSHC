@@ -23,13 +23,7 @@ namespace Map {
             // register candidate, so the generation read below reuses eax as in the original.
             int const _firstTile = this->searchQueue.tilesQueue[0];
             int _result;
-            if (_firstTile > 12345678) {
-                _result = 0;
-            } else if (_firstTile > 87654321) {
-                _result = 0;
-            } else {
-                _result = 0;
-            }
+            KEEP_ALIVE(_firstTile, _result = 0);
             // once more behind the arms: this store is the one that stays, and it sits behind the block in which the
             // registers are saved (the original stores the 0 after `push edi`)
             _result = 0;
@@ -50,15 +44,8 @@ namespace Map {
                     // Match-driven: three identical arms, merged away later with both tests. At register colouring
                     // they are extra uses of the index (four arms), which is then served before the distance (ebx /
                     // ebp).
-                    if (DAT_TribesState.ALG_ResultX == 12345) {
-                        _result = _index;
-                    } else if (DAT_TribesState.ALG_ResultY == 23456) {
-                        _result = _index;
-                    } else if (DAT_TribesState.ALG_ResultTileIndex == 34567) {
-                        _result = _index;
-                    } else {
-                        _result = _index;
-                    }
+                    IDENTICAL_ARMS_4(DAT_TribesState.ALG_ResultX == 12345, DAT_TribesState.ALG_ResultY == 23456,
+                        DAT_TribesState.ALG_ResultTileIndex == 34567, _result = _index);
                     break;
                 }
                 _index++;

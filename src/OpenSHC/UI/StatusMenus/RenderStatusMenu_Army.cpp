@@ -51,25 +51,13 @@ namespace UI {
         // and both share edi; measured worse: x > y / y > x (one mov more), y > 4 / y > 2 and y > 4 / x > 2.
         int const titleY = y + 467;
         int const titleX = x + 25;
-        if (y > 4) {
+        IDENTICAL_ARMS_3(y > 4, y > x, {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             // "Army"
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
                 titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-        } else if (y > x) {
-            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            // "Army"
-            DAT_TextManagerObject.renderTextToScreen(
-                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
-                titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-        } else {
-            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            // "Army"
-            DAT_TextManagerObject.renderTextToScreen(
-                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
-                titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-        }
+        });
         int groupSize;
         if (DAT_00b95b68 == 2) {
             groupSize = 8;

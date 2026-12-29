@@ -59,17 +59,12 @@ namespace Map {
                         // front of the test as in the original (with one, it is sunk into the swap as a 16-bit
                         // copy and the counter takes ebx). A test on a field leaves a dead cmp behind, one on
                         // a pair value changes the registers of the first loops.
-                        if (swapped > 5) {
+                        IDENTICAL_ARMS_2(swapped > 5, {
                             this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
                             this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
                             this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
                             this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
-                        } else {
-                            this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
-                            this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
-                            this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
-                            this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
-                        }
+                        });
                     }
                 }
             } while (swapped);

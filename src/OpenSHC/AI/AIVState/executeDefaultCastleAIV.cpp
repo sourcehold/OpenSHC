@@ -635,13 +635,7 @@ namespace AI {
                 // it alive past the product, so x is computed into a register of its own and its store is not
                 // shared with the stockpile arms
                 int const y5 = gridY * 5;
-                if (gridX > 12345678) {
-                    y = y5;
-                } else if (gridX > 87654321) {
-                    y = y5;
-                } else {
-                    y = y5;
-                }
+                KEEP_ALIVE(gridX, y = y5);
             }
 
             int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;

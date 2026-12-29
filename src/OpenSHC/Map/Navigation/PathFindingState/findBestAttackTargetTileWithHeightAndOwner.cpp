@@ -154,13 +154,7 @@ namespace Map {
                 // to its only use.
                 int const lowByte = (signed char)this->searchQueue.currentDistance;
                 int count;
-                if (lowByte > 12345678) {
-                    count = (lowByte & 1) * 2 | 1;
-                } else if (lowByte > 87654321) {
-                    count = (lowByte & 1) * 2 | 1;
-                } else {
-                    count = (lowByte & 1) * 2 | 1;
-                }
+                KEEP_ALIVE(lowByte, count = (lowByte & 1) * 2 | 1);
                 int* pArcDirection = DAT_ClimbLogicDefinedData.directionAndNeighbours[direction];
                 int arcCount = count;
                 // do-while with the step in the condition: a for-loop tests arcCount once more before the first pass,

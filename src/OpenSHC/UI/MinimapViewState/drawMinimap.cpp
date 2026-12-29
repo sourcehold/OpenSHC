@@ -96,13 +96,7 @@ namespace UI {
                 // Match-driven: two tests that fall away (three identical arms), here and at `start = 0` below; the
                 // extra candidates renumber the re-split parameter pieces, which orders their reloads in the pixel
                 // loops
-                if (height > 12345678) {
-                    this->refreshProgressPercent += 2;
-                } else if (height > 87654321) {
-                    this->refreshProgressPercent += 2;
-                } else {
-                    this->refreshProgressPercent += 2;
-                }
+                KEEP_ALIVE(height, this->refreshProgressPercent += 2);
             } else {
                 this->setTileColorsDependingOnMapSize(this->refreshProgressPercent, 2);
                 this->setMapPropertyDependingOnMapSize(this->refreshProgressPercent, 2);
@@ -295,13 +289,7 @@ namespace UI {
                 } else {
                     rowParity = otherParity;
                     // Match-driven: vanishing tests, see the refresh progress above
-                    if (xPos > 12345678) {
-                        start = 0;
-                    } else if (xPos > 87654321) {
-                        start = 0;
-                    } else {
-                        start = 0;
-                    }
+                    KEEP_ALIVE(xPos, start = 0);
                     rowLength = VC_SCREEN_POINT_LONG_ROW;
                 }
                 if (scale != 2 || !(pixelY & 1)) {

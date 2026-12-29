@@ -40,13 +40,9 @@ namespace Map {
                 // Match-driven: three identical arms, merged away by the late flow passes together with both
                 // tests. Before that they are three uses of frame, which lifts it above the building ID when
                 // registers are handed out: frame takes ecx and the ID edx, as in the original.
-                if (DAT_TileMapState.mapLayoutChanged == 12345) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
-                } else if (DAT_TileMapState.showNoRubbleWhenDestroyingBuilding == 23456) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
-                } else {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
-                }
+                IDENTICAL_ARMS_3(DAT_TileMapState.mapLayoutChanged == 12345,
+                    DAT_TileMapState.showNoRubbleWhenDestroyingBuilding == 23456,
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame);
                 if (frame != 0) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
                         = frame + (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) * 4;

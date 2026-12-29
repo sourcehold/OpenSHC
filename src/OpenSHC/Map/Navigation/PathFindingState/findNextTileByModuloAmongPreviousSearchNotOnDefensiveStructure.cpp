@@ -16,11 +16,7 @@ namespace Map {
             int firstTile;
             // Match-driven: two identical arms (merged after allocation) make firstTile a colouring candidate, not a
             // scratch temporary, so the next load takes eax as in the original
-            if (DAT_TribesState.ALG_ResultTileIndex > 4) {
-                firstTile = this->searchQueue.tilesQueue[0];
-            } else {
-                firstTile = this->searchQueue.tilesQueue[0];
-            }
+            IDENTICAL_ARMS_2(DAT_TribesState.ALG_ResultTileIndex > 4, firstTile = this->searchQueue.tilesQueue[0]);
             int const startGeneration = DAT_TileMapState.WalkLayer[firstTile];
             for (int _index = DAT_TribesState.ALG_ResultTileIndex;;) {
                 int const _tile = this->searchQueue.tilesQueue[_index];
