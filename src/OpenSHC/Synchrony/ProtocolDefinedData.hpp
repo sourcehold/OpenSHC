@@ -26,11 +26,18 @@ namespace Synchrony {
         char* insultWavFiles[21]; // 0x00000240 length: 84
         NoArgCallback* commandFunctions[120]; // 0x00000294 length: 480
         int searchingAnimationFrames[32]; // 0x00000474 length: 128
+        // the language versions keep map names wide and send them as they are, without Base64
+#ifndef UNICODE
         char* base64Alphabet; // 0x000004F4 length: 4
+#endif
 
     } ProtocolDefinedData;
 #pragma pack(pop)
 
+#ifdef UNICODE
+    static_assert_cpp98_obj(sizeof(ProtocolDefinedData) == 1268, ProtocolDefinedData);
+#else
     static_assert_cpp98_obj(sizeof(ProtocolDefinedData) == 1272, ProtocolDefinedData);
+#endif
 } // namespace Synchrony
 } // namespace OpenSHC

@@ -156,6 +156,21 @@
 #define OPENSHC_FILE_NAME_BUFFER_LENGTH 1008
 #endif
 
+// The characters of the buffers a year is written in for the scenario editor's events
+#ifdef UNICODE
+#define OPENSHC_YEAR_TEXT_LENGTH 10
+#else
+#define OPENSHC_YEAR_TEXT_LENGTH 12
+#endif
+
+// The version skmasters2.dat (the skirmish trail's best results) is written with and expected in; the language
+// versions made theirs incompatible
+#ifdef UNICODE
+#define OPENSHC_SKMASTERS2_VERSION 3.01f
+#else
+#define OPENSHC_SKMASTERS2_VERSION 3.0
+#endif
+
 // The in-game chat: the box above and below a line's y, and the step between lines, taller in the language
 // versions
 #ifdef OPENSHC_LOCALIZED
