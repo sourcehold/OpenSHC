@@ -35,6 +35,7 @@ The Game itself
 - :doc:`Enemy awareness <wiki/game-mechanics/enemy-awareness>`
 - :doc:`The path linkage layer <wiki/engine/path-linkage-layer>`
 - :doc:`Separate areas: the area flood fill <wiki/engine/update-separate-area-tile-map>`
+- :doc:`Engine performance: how it works and how to make it faster <wiki/engine-performance/index>`
 - Graphics and Sound Systems
 - Modding Support
 - Multiplayer Architecture
