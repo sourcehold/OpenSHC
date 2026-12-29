@@ -4,6 +4,9 @@
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState/LinkageNeighbourAsm.hpp"
+#ifdef OPENSHC_PERFORMANCE
+#include "OpenSHC/Map/Navigation/PathFindingState/LinkageSearch.hpp"
+#endif
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -79,6 +82,12 @@ namespace Map {
                 } else {
                     _target = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;
                 }
+#ifdef OPENSHC_PERFORMANCE
+                // Not in the original: the same search in C++. Only a continued one still uses the assembly.
+                if (!continuePreviousSearch) {
+                    return LinkageSearch::run<true>(*this, x, y, _target, maxIterations, 0);
+                }
+#endif
                 // clang-format off
             __asm {
             fssl_loop:
