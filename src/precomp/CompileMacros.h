@@ -171,6 +171,13 @@
 #define OPENSHC_SKMASTERS2_VERSION 3.0
 #endif
 
+// The font size of the construction menu's tooltips: the Chinese and Japanese versions write them one size larger
+#ifdef OPENSHC_CJK
+#define OPENSHC_TOOLTIP_FONT_SIZE 18
+#else
+#define OPENSHC_TOOLTIP_FONT_SIZE 17
+#endif
+
 // The in-game chat: the box above and below a line's y, and the step between lines, taller in the language
 // versions
 #ifdef OPENSHC_LOCALIZED
