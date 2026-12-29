@@ -96,6 +96,70 @@
         "OPENSHC_MAX_TRIBES": "1250",
         "OPENSHC_MAX_NOTICED_ENEMIES": "2500"
       }
+    },
+    {
+      "name": "OriginalChinese",
+      "inherits": "Original",
+      "description": "VS2005 NMake (Original: the Chinese version, laid out like Stronghold Crusader - Chinese.exe) x86",
+      "cacheVariables": {
+        "OPENSHC_LANGUAGE": "CHINESE"
+      }
+    },
+    {
+      "name": "ExtremeOriginalChinese",
+      "inherits": "ExtremeOriginal",
+      "description": "VS2005 NMake (ExtremeOriginal: the Chinese version, laid out like Stronghold_Crusader_Extreme - Chinese.exe) x86",
+      "cacheVariables": {
+        "OPENSHC_LANGUAGE": "CHINESE"
+      }
+    },
+    {
+      "name": "OriginalJapanese",
+      "inherits": "Original",
+      "description": "VS2005 NMake (Original: the Japanese version, laid out like Stronghold Crusader - Japanese.exe) x86",
+      "cacheVariables": {
+        "OPENSHC_LANGUAGE": "JAPANESE"
+      }
+    },
+    {
+      "name": "ExtremeOriginalJapanese",
+      "inherits": "ExtremeOriginal",
+      "description": "VS2005 NMake (ExtremeOriginal: the Japanese version, laid out like Stronghold_Crusader_Extreme - Japanese.exe) x86",
+      "cacheVariables": {
+        "OPENSHC_LANGUAGE": "JAPANESE"
+      }
+    },
+    {
+      "name": "OriginalRussian",
+      "inherits": "Original",
+      "description": "VS2005 NMake (Original: the Russian version, laid out like Stronghold Crusader - Russian.exe) x86",
+      "cacheVariables": {
+        "OPENSHC_LANGUAGE": "RUSSIAN"
+      }
+    },
+    {
+      "name": "ExtremeOriginalRussian",
+      "inherits": "ExtremeOriginal",
+      "description": "VS2005 NMake (ExtremeOriginal: the Russian version, laid out like Stronghold_Crusader_Extreme - Russian.exe) x86",
+      "cacheVariables": {
+        "OPENSHC_LANGUAGE": "RUSSIAN"
+      }
+    },
+    {
+      "name": "OriginalUkrainian",
+      "inherits": "Original",
+      "description": "VS2005 NMake (Original: the Ukrainian version, laid out like Stronghold Crusader - Ukrainian.exe) x86",
+      "cacheVariables": {
+        "OPENSHC_LANGUAGE": "UKRAINIAN"
+      }
+    },
+    {
+      "name": "ExtremeOriginalUkrainian",
+      "inherits": "ExtremeOriginal",
+      "description": "VS2005 NMake (ExtremeOriginal: the Ukrainian version, laid out like Stronghold_Crusader_Extreme - Ukrainian.exe) x86",
+      "cacheVariables": {
+        "OPENSHC_LANGUAGE": "UKRAINIAN"
+      }
     }
   ],
   "buildPresets": [
@@ -144,6 +208,46 @@
       "name": "ExtremeOriginal",
       "inherits": "build-base",
       "configurePreset": "ExtremeOriginal"
+    },
+    {
+      "name": "OriginalChinese",
+      "inherits": "build-base",
+      "configurePreset": "OriginalChinese"
+    },
+    {
+      "name": "ExtremeOriginalChinese",
+      "inherits": "build-base",
+      "configurePreset": "ExtremeOriginalChinese"
+    },
+    {
+      "name": "OriginalJapanese",
+      "inherits": "build-base",
+      "configurePreset": "OriginalJapanese"
+    },
+    {
+      "name": "ExtremeOriginalJapanese",
+      "inherits": "build-base",
+      "configurePreset": "ExtremeOriginalJapanese"
+    },
+    {
+      "name": "OriginalRussian",
+      "inherits": "build-base",
+      "configurePreset": "OriginalRussian"
+    },
+    {
+      "name": "ExtremeOriginalRussian",
+      "inherits": "build-base",
+      "configurePreset": "ExtremeOriginalRussian"
+    },
+    {
+      "name": "OriginalUkrainian",
+      "inherits": "build-base",
+      "configurePreset": "OriginalUkrainian"
+    },
+    {
+      "name": "ExtremeOriginalUkrainian",
+      "inherits": "build-base",
+      "configurePreset": "ExtremeOriginalUkrainian"
     }
   ]
 }

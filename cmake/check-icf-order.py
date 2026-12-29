@@ -5,7 +5,8 @@
     python cmake/check-icf-order.py --write-source SOURCE COUNT
 
 With --extreme the first two forms take cmake/extreme/icf-order.txt and cmake/extreme/icf-padding.txt, those of the
-ExtremeOriginal preset.
+ExtremeOriginal preset. --layout FOLDER (a language version's, cmake/versions/<game>-<language>) is looked in first, and
+--search writes the number there.
 
 When the linker folds identical functions (ICF) it keeps one of the copies, and its code lies where that copy was
 emitted. It sorts all functions of the link, also those /OPT:REF drops, with the C runtime's qsort by whether they are
@@ -36,8 +37,17 @@ import threading
 
 SYMBOL = re.compile(r'^\s*[0-9a-fA-F]{4}:[0-9a-fA-F]{8}\s+(\S+)\s+([0-9a-fA-F]{8})\s')
 PADDING_OBJECT = 'icf-padding.cpp.obj'
-# The folder of icf-order.txt and icf-padding.txt in the repository: cmake, or cmake/extreme with --extreme
-LAYOUT = ['cmake']
+# The folders of icf-order.txt and icf-padding.txt in the repository, the first that has the file counting: cmake, or
+# cmake/extreme and cmake with --extreme, and a language version's folder in front with --layout
+LAYOUTS = ['cmake']
+
+
+def layout_path(root, name):
+    for folder in LAYOUTS:
+        path = os.path.join(root, folder, name)
+        if os.path.exists(path):
+            return path
+    return os.path.join(root, LAYOUTS[-1], name)
 
 
 def padding_source(count):
@@ -55,21 +65,21 @@ def write_source(path, count):
 
 
 def read_padding(root):
-    for line in io.open(os.path.join(root, *LAYOUT + ['icf-padding.txt']), encoding='utf-8'):
+    for line in io.open(layout_path(root, 'icf-padding.txt'), encoding='utf-8'):
         if re.match(r'^\d+$', line.strip()):
             return int(line)
     return 0
 
 
 def write_padding(root, count):
-    path = os.path.join(root, *LAYOUT + ['icf-padding.txt'])
-    text = io.open(path, encoding='utf-8').read()
+    text = io.open(layout_path(root, 'icf-padding.txt'), encoding='utf-8').read()
+    path = os.path.join(root, LAYOUTS[0], 'icf-padding.txt')
     io.open(path, 'w', encoding='utf-8', newline='\n').write(re.sub(r'(?m)^\d+$', str(count), text, count=1))
 
 
 def read_order(root):
     rules = []
-    for number, line in enumerate(io.open(os.path.join(root, *LAYOUT + ['icf-order.txt']), encoding='utf-8'), 1):
+    for number, line in enumerate(io.open(layout_path(root, 'icf-order.txt'), encoding='utf-8'), 1):
         words = line.split()
         if not words or words[0].startswith('#'):
             continue
@@ -179,7 +189,11 @@ def search(root, build, first, last, jobs):
 def main():
     if '--extreme' in sys.argv:
         sys.argv.remove('--extreme')
-        LAYOUT[:] = ['cmake', 'extreme']
+        LAYOUTS[:] = ['cmake/extreme', 'cmake']
+    if '--layout' in sys.argv:
+        i = sys.argv.index('--layout')
+        LAYOUTS.insert(0, sys.argv[i + 1])
+        del sys.argv[i:i + 2]
     if sys.argv[1] == '--write-source':
         write_source(sys.argv[2], int(sys.argv[3] or 0))
         return 0

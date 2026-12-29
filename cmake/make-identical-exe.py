@@ -1,6 +1,6 @@
 """Write a copy of the Original preset's exe that is byte for byte the original executable.
 
-    python cmake/make-identical-exe.py [--extreme] EXE ORIGINAL_EXE OUT_EXE
+    python cmake/make-identical-exe.py [--extreme] [--layout cmake/versions/GAME-LANGUAGE] EXE ORIGINAL_EXE OUT_EXE
 
 The target OpenSHC.exe.identical of the Original preset calls it, and with --extreme that of the ExtremeOriginal preset,
 whose ORIGINAL_EXE is Stronghold_Crusader_Extreme.exe. The linker gives EXE the original's sections, but the
@@ -14,6 +14,10 @@ file's header tells when and from which objects an exe was made. This script rep
 So the header of OUT_EXE describes the original's build, not ours. The date and the tools are below; the rest is
 computed, and nothing is copied from ORIGINAL_EXE. That is only compared with the result: when they differ, the script
 names the parts that do, writes no file and fails.
+
+The language versions (--layout, docs/wiki/versions.md) were linked on other days, and their Rich headers list other
+numbers of objects, which the script does not know. For them the header may differ: the file is written when every
+section is the original's.
 """
 import os
 import struct
@@ -21,6 +25,17 @@ import sys
 
 BUILD_DATE = 0x5AAF93BD  # March 2018
 BUILD_DATE_EXTREME = 0x5AAFAD64  # Crusader Extreme, linked a few hours later; its Rich header is the same
+# The language versions, by the folder of their layout files
+BUILD_DATES = {
+    'crusader-chinese': 0x5AAFAE54,
+    'crusader-japanese': 0x5AAFAE81,
+    'crusader-russian': 0x5F4E348B,  # September 2020
+    'crusader-ukrainian': 0x5AAFAEF7,
+    'extreme-chinese': 0x5AAFAA29,
+    'extreme-japanese': 0x5AAFAC96,
+    'extreme-russian': 0x5F4E326F,  # September 2020
+    'extreme-ukrainian': 0x5AAFAD2C,
+}
 
 # The Rich header's entries in the original's order: product id, build, number of objects
 # (tools/compiler-internals/rich_header.py names the products)
@@ -111,24 +126,35 @@ def main():
     extreme = '--extreme' in args
     if extreme:
         args.remove('--extreme')
+    version = None
+    if '--layout' in args:
+        i = args.index('--layout')
+        version = os.path.basename(os.path.normpath(args[i + 1]))
+        del args[i:i + 2]
     if len(args) != 3:
         sys.exit(__doc__)
     exe_path, original_path, out_path = args
     if os.path.exists(out_path):
         os.remove(out_path)
     with open(exe_path, 'rb') as f:
-        result = make_identical(f.read(), BUILD_DATE_EXTREME if extreme else BUILD_DATE)
+        build_date = BUILD_DATE_EXTREME if extreme else BUILD_DATE
+        result = make_identical(f.read(), BUILD_DATES[version] if version else build_date)
     with open(original_path, 'rb') as f:
         original = f.read()
     if result != original:
-        print('make-identical-exe: the result is not identical to %s:' % original_path)
+        differ = []
         if len(result) != len(original):
-            print('  %d bytes instead of %d' % (len(result), len(original)))
+            differ.append(('size', '%d bytes instead of %d' % (len(result), len(original))))
         for name, start, end in parts(original):
             count = sum(a != b for a, b in zip(result[start:end], original[start:end]))
             if count:
-                print('  %s: %d bytes differ' % (name, count))
-        sys.exit(1)
+                differ.append((name, '%s: %d bytes differ' % (name, count)))
+        if not version or [name for name, text in differ] != ['header']:
+            print('make-identical-exe: the result is not identical to %s:' % original_path)
+            for name, text in differ:
+                print('  ' + text)
+            sys.exit(1)
+        print('make-identical-exe: every section is that of %s; the header differs' % original_path)
     with open(out_path, 'wb') as f:
         f.write(result)
     print('make-identical-exe: %s is byte for byte the original' % out_path)
