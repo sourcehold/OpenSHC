@@ -201,6 +201,14 @@ if(OPENSHC_COMPATIBILITY)
     add_compile_definitions(OPENSHC_COMPATIBILITY)
 endif()
 
+# Changes that are not in the original and make the game faster without changing what happens in it, such as skipping
+# path searches that must fail (HopelessSearches.hpp). As with OPENSHC_COMPATIBILITY, the original stays in the #else
+# branch or behind the #ifdef. Off by default in every build type.
+option(OPENSHC_PERFORMANCE "Build the changes that make the game faster but keep its results" OFF)
+if(OPENSHC_PERFORMANCE)
+    add_compile_definitions(OPENSHC_PERFORMANCE)
+endif()
+
 
 
 # Create the OpenSHC.exe target, should not require the game
