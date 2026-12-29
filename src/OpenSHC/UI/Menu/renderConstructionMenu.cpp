@@ -191,7 +191,7 @@ namespace UI {
                     if (this->tooltipState == 2 && this->lastHoveredItem_0x3c == item) {
                         TCHAR* const text = DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             (OpenSHC::DE::SHCDE::eTextSections)this->textGroupIndex, this->textIndexInGroup);
-                        int const width = DAT_TextManagerObject.computeTextWidth(text, 17);
+                        int const width = DAT_TextManagerObject.computeTextWidth(text, OPENSHC_TOOLTIP_FONT_SIZE);
                         // hoverTextX in both branches (one store before the test: quick_diff 0.9559 -> 0.9046)
                         if (DAT_GameCore.currentMenuViewType != MVT_MISSION_FINISHED_TRANSITION
                             && DAT_GameCore.currentMenuViewType != MVT_GAME_LOST) {
@@ -216,7 +216,8 @@ namespace UI {
                         DAT_PencilRenderCore.drawBorderBox(this->hoverTextX - 1, this->hoverTextY - 1,
                             this->hoverTextX + width + 19, this->hoverTextY + 27, COL_GREYISH_YELLOW.shortValue);
                         DAT_TextManagerObject.renderTextToScreen(text, this->hoverTextX + 11, this->hoverTextY + 3,
-                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
+                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, OPENSHC_TOOLTIP_FONT_SIZE,
+                            FALSE, 0);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                         return;
                     }

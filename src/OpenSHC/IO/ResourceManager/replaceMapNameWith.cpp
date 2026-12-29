@@ -14,7 +14,7 @@ namespace IO {
         if (id1 == id2) {
             return;
         }
-        DAT_LowLevelMemory.copyData(1000, this->loadedMapNames[id1], this->loadedMapNames[id2]);
+        DAT_LowLevelMemory.copyData(1000 * sizeof(TCHAR), this->loadedMapNames[id1], this->loadedMapNames[id2]);
         this->mapFileTimes[id2] = this->mapFileTimes[id1];
     }
 

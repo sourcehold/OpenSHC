@@ -85,6 +85,7 @@ __read
 _rand
 __strlwr
 __write
+# behind _write
 __tell
 __lseek
 _memcpy

@@ -65,7 +65,8 @@ namespace Synchrony {
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.skirmishGameSpeedLevel, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
 #ifdef UNICODE
-        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.mapName, 2000,
+        // the language versions read only the first half of the wide name's 2000 bytes back
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.mapName, 1000,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
 #else
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMapName, 2000,

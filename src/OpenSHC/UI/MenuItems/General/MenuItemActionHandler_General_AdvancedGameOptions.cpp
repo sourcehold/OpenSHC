@@ -311,10 +311,11 @@ namespace UI {
                 DAT_GameSynchronyState.skirmishExtremeMode2 ^= 1;
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState.skirmishExtremeMode != 0) {
+                    // the language versions have this option's name one line earlier in their text file
 #ifdef UNICODE
                     OpenSHC::Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage,
                         TEXT(S__S__S_005A228C),
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 14),
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
 #else
                     sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
@@ -325,7 +326,7 @@ namespace UI {
 #ifdef UNICODE
                     OpenSHC::Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage,
                         TEXT(S__S__S_005A228C),
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 14),
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #else
                     sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,

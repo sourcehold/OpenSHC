@@ -28,7 +28,7 @@ namespace Synchrony {
     {
         TCHAR mapName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
         // the map's name (1000 characters) and the file's size
-        DAT_GameSynchronyState.DAT_CommandSize = 1004;
+        DAT_GameSynchronyState.DAT_CommandSize = TCHAR_BYTES(1000) + 4;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
