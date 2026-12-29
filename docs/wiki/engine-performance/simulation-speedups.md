@@ -61,7 +61,7 @@ visits far fewer tiles. Paths are equally long, but among equal paths it may cho
 
 **12. One search per group** (M, Changes). If 100 units walk to one place, search **once, starting at
 the goal**, and let every unit follow the stored distances downhill. This is called a **flow field**.
-Probably the best pathfinding idea for large armies.
+It attacks the largest spikes we [measured](results.md), so it is probably the best idea in this list.
 
 **13. Search from both ends** (M, Changes). Two small waves that meet in the middle cover less area
 than one large wave.
@@ -99,6 +99,12 @@ its [areas](../engine/update-separate-area-tile-map.md). Often only one area cha
 **23. Avoid useless preparation** (S, Changes). Each path search first copies the whole 1,168-byte unit
 into the unused slot 0 and clears its 400-byte path. The copy looks like a leftover. Check that nobody
 reads it before removing it; slot 0 is also part of the multiplayer hash.
+
+**55. Look from the goal first** (S, Same). In a crowd the first search often cannot succeed, because the
+goal is occupied or surrounded by other units. It still spreads until its limit. Check the goal tile, then
+walk backwards from it over a few free tiles. If that small area is closed, skip the first search. We
+[tried it](results.md): ticks in large battles took 24 to 30% less time, and all unit data was
+identical at every checkpoint.
 
 One thing is already good: searches mark visited tiles with a **search number**. A new search just
 increases the number, so 80,400 marks do not need to be cleared. Copy this trick elsewhere!
@@ -177,7 +183,8 @@ sorted. It is short (100 at most), so this is only worth cleaning up, not a real
 ## AI players
 
 **44. Spread the weekly checks** (S, Changes). At the start of a week, the reachability of all buildings
-is checked for *all* AI players in one tick. One AI per tick removes the spike.
+is checked for *all* AI players in one tick. One AI per tick removes the spike. In our
+[measured match](results.md) this spike was small, so it is not urgent.
 
 **45. Spread days, weeks and months** (S, Changes). Each AI starts its day on its own tick, which is
 good. But its daily, weekly and monthly jobs then fall on the same tick. Give them different offsets.
@@ -215,5 +222,7 @@ while it packs the data. A modern compressor or packing in the background shorte
 
 ## Suggested order
 
-Start with **1 and 2** (enemy search), **12 or 11** (pathfinding) and **44** (AI spike). They attack
-work that grows quickly with army size. Then do the many small ones with the label "Same".
+Our [measurements](results.md) suggest starting with the spikes: **55** (small and tested), then **12** or
+**19**, which stop a single order from causing dozens of searches in one tick. **45** keeps the AI jobs
+from piling up. After that comes the enemy search, **3** and **2** before the larger **1**, and then the many
+small ideas with the label "Same".

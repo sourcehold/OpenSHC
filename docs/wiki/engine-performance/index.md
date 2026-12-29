@@ -12,6 +12,7 @@ to know anything about game engines.
 | [Speeding up the simulation](simulation-speedups.md) | Ideas for units, pathfinding, AI and buildings |
 | [Memory, compiler and loading](memory-and-compiler.md) | Ideas that help everywhere at once |
 | [Multithreading](multithreading.md) | What could run on more CPU cores, and what gets in the way |
+| [Measured results](results.md) | Real timings of the original exe, and two experiments |
 | [Measuring](measuring.md) | How to find out whether an idea really helps |
 
 ## Words used here
@@ -34,8 +35,9 @@ to know anything about game engines.
    slow picture delays the ticks.
 2. More FPS alone will not look smoother. Units only move once per tick, so above 40 FPS (at the
    default speed) many frames show units in the same place. **Interpolation** fixes that.
-3. The best targets are probably: redrawing the whole view every frame, searching for enemies by
-   checking a long list, and pathfinding that searches in all directions.
+3. In our [measurements](results.md) the average tick was cheap, about 0.7 ms with eight AIs. The
+   stutter comes from single slow ticks, and those are mostly **pathfinding**: a whole group gets an
+   order and every unit searches its own path. Redrawing the whole view every frame is the other big target.
 4. The best first use of a second thread is separating drawing from the simulation. Running the
    units themselves in parallel is much harder.
 
@@ -51,9 +53,10 @@ to know anything about game engines.
 
 ## Where this information comes from
 
-Everything here comes from **reading the reimplemented source code**, not from running a profiler.
-The descriptions of what the code does are therefore solid, but which part is slowest is an
-educated guess. There are deliberately no "x% faster" promises. [Measure](measuring.md) first.
+The descriptions and ideas come from **reading the reimplemented source code**. The numbers come from
+running the simulation of the original exe; see [Measured results](results.md) for the method and its
+limits. Drawing with real graphics was not measured, so there the order of importance is still an
+educated guess. [Measure](measuring.md) before you start.
 
 The branch `split/3-exact-exe` contains source that builds an exe byte-for-byte equal to the
 original. We compared it with the code described here: the tick order, the main loop and the
@@ -71,5 +74,6 @@ rendering
 simulation-speedups
 memory-and-compiler
 multithreading
+results
 measuring
 ```

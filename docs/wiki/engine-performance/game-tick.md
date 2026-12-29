@@ -48,7 +48,7 @@ changes the game.
 
 ## Inside `updateUnits`
 
-This is probably the most expensive entry when armies are large
+This was the most expensive entry in our [measurements](results.md), 62% of a tick with eight AIs
 (`Map/Units/UnitsState/updateUnits.cpp`, `0x579300`). It walks over the units four times:
 
 1. **Housekeeping.** Reset counters. Every tick, one sixteenth of the units is checked for being
