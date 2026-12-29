@@ -25,22 +25,26 @@ namespace Text {
     {
         yPos += this->yOffset;
         HDC const dc = DAT_WindowAndDirectDraw.getSurfaceDC(DAT_TextManagerObject.textSurfaceTarget);
-        SetBkMode(dc, DAT_TextManagerObject.isGlyphBoxHidden ? TRANSPARENT : OPAQUE);
+        if (DAT_TextManagerObject.isGlyphBoxHidden) {
+            SetBkMode(dc, TRANSPARENT);
+        } else {
+            SetBkMode(dc, OPAQUE);
+        }
         SetTextColor(dc, color);
         SelectObject(dc, this->hgdiobj);
         SIZE size;
         GetTextExtentPoint32(dc, text, textLength, &size);
         RECT clip;
         if (DAT_TextManagerObject.textSurfaceTarget != 0) {
-            clip.left = 0;
             clip.top = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start;
-            clip.right = 8112;
             clip.bottom = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end;
+            clip.left = 0;
+            clip.right = 8112;
         } else {
-            clip.left = DAT_TextManagerObject.textClipMin;
             clip.top = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.start;
-            clip.right = DAT_TextManagerObject.textClipMax;
             clip.bottom = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.end;
+            clip.left = DAT_TextManagerObject.textClipMin;
+            clip.right = DAT_TextManagerObject.textClipMax;
         }
         ExtTextOut(dc, xPos, yPos, ETO_CLIPPED, &clip, text, textLength, NULL);
         DAT_WindowAndDirectDraw.releaseSurfaceDC(dc, DAT_TextManagerObject.textSurfaceTarget);

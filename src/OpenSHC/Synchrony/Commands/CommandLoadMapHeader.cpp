@@ -21,12 +21,12 @@ namespace Synchrony {
     {
         dword mapChecksum;
 #ifdef UNICODE
-        TCHAR mapName[1004]; // the size of the original's buffer
+        TCHAR mapName[2006]; // the size of the original's buffer
 #else
         WCHAR wideMapName[1010];
 #endif
-        // the original's value
-        DAT_GameSynchronyState.DAT_CommandSize = 1008;
+        // the original's value (the language versions': the wide name, the checksum and the index)
+        DAT_GameSynchronyState.DAT_CommandSize = TCHAR_BYTES(1000) + 8;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             // the map's name (1000 wide characters), its checksum and its index in the sender's map list

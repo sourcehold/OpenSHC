@@ -148,14 +148,25 @@ namespace UI {
                             trailName, x, nameY, 155, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                     }
                 }
+#ifdef OPENSHC_CJK
+                // the Chinese and Japanese versions write the year first and the day last
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeYear, x, dateY,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
+#else
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeDay, x, dateY,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
+#endif
                 int const month = entry.localTimeMonth - 1;
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), x + 4,
                     dateY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
+#ifdef OPENSHC_CJK
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeDay, x + 8, dateY,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
+#else
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeYear, x + 8, dateY,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
+#endif
                 int const minutes = entry.gameDurationInMinutes % 60;
                 if (minutes < 10) {
                     OpenSHC::OS::_sprintf(durationText, s__d_0_d_005ab798, entry.gameDurationInMinutes / 60, minutes);

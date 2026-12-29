@@ -32,7 +32,7 @@ namespace Synchrony {
     void Commands::SubmitMSVMapIndexAndProperties()
     {
 #ifdef UNICODE
-        TCHAR saveName[1004]; // the size of the original's buffer
+        TCHAR saveName[2006]; // the size of the original's buffer
 #else
         char saveName[2008]; // the size of the original's buffer
         WCHAR wideName[2006]; // the size of the original's buffer
