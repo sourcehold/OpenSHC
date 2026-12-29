@@ -26,6 +26,12 @@ namespace Map {
                 this->toggleUpdateSeparateAreaTileMap = 1;
                 DAT_GameState.mapAndTime.counterForUpdatingSeparateAreaTileMaps = 0;
             }
+#ifdef OPENSHC_CURRENT_AREAS
+            // Not in the original, where a change can wait up to 200 ticks: count the areas again in the next tick.
+            if (this->toggleUpdateSeparateAreaTileMap != 0) {
+                DAT_GameState.mapAndTime.counterForUpdatingSeparateAreaTileMaps = 0;
+            }
+#endif
             DAT_GameState.mapAndTime.counterForUpdatingSeparateAreaTileMaps--;
             if (0 < DAT_GameState.mapAndTime.counterForUpdatingSeparateAreaTileMaps) {
                 return FALSE;
