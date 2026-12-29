@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace Campaign {
 
-            void __cdecl StoreStringInMenuStringArray(char* textToStore);
+            void __cdecl StoreStringInMenuStringArray(TCHAR* textToStore);
 
             void __cdecl LoadScoresFileToMemory(char* filename);
 

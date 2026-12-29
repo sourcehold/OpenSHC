@@ -57,14 +57,15 @@ namespace Text {
         BOOLEnum isAlternativeCodePage; // 0x00000040 length: 4
         GameLanguageInt gameLanguage; // 0x00000044 length: 4
         FontSizeClass fontSizeClassArray[20]; // 0x00000048 length: 720
-        char wrappedLines[32][128]; // 0x00000318 length: 4096
+        // the language versions (UNICODE) keep their text wide, which moves everything behind it
+        TCHAR wrappedLines[32][128]; // 0x00000318 length: 4096
         int wrappedLineCount; // 0x00001318 length: 4
         undefined1 padding_0x131c[4]; // 0x0000131C length: 4
         char integerTextBuffer[20]; // 0x00001320 length: 20
         char field_0x1334[20]; // 0x00001334 length: 20
         dword field_0x1348; // 0x00001348 length: 4
         int textOffsets[260]; // 0x0000134C length: 1040
-        char textStart[351000]; // 0x0000175C length: 351000
+        TCHAR textStart[351000]; // 0x0000175C length: 351000
 
     private:
         TextManager(TextManager const&);
@@ -74,7 +75,7 @@ namespace Text {
         TextManager();
         ~TextManager();
 
-        void renderInGameText(char const* textAddress, int xParam, int yParam, TextAlignment alignment, uint color1,
+        void renderInGameText(TCHAR const* textAddress, int xParam, int yParam, TextAlignment alignment, uint color1,
             uint color2, int fontSize, BOOLEnum keepOffsetX);
 
         void renderTextToScreenNoBlend(char const* textAddress, int xParam, int yParam, TextAlignment alignment,
@@ -125,40 +126,55 @@ namespace Text {
 
         void resetTextClipRange();
 
-        void trimText(char* text, int allowedWidth, int fontSize);
+        void trimText(TCHAR* text, int allowedWidth, int fontSize);
 
-        int getTextPrefixWidth(char const* text, int cursorIndex, int fontSize);
+        int getTextPrefixWidth(TCHAR const* text, int cursorIndex, int fontSize);
 
         void fillIntegerTextBuffer(int numberInt);
 
-        char* getTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup);
+        TCHAR* getTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup);
+#ifdef UNICODE
+        // The text converted to multibyte, in a buffer the next call overwrites
+        char* getMultiByteTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup);
+#endif
 
         void renderSlantedNumberDigit(int numberToRenderUnk, int xPosUnk, int yPosUnk, int integerPartToRenderUnk,
             int bgr24, SlantedFontSetInt digitSet, BOOL useCurrentXOffsetUnk);
 
         int calcRenderedNumberWidth(int number, SlantedFontSetInt fontSet);
 
-        int getCharWidth(char character, int fontSize);
+        int getCharWidth(TCHAR character, int fontSize);
 
+        int computeTextWidth(TCHAR const* text, int fontSize);
+#ifdef UNICODE
         int computeTextWidth(char const* text, int fontSize);
+#endif
 
         int computeNumberTextWidth(int param_1, int param_2);
 
         void loadCRTex();
 
         void renderMultilineText(
-            char* text, int xPos, int yPos, int maxWidth, uint color, int fontSize, int blendStrength);
+            TCHAR* text, int xPos, int yPos, int maxWidth, uint color, int fontSize, int blendStrength);
 
         void renderMultilineTextWithShadow(
+            TCHAR* text, int xPos, int yPos, int maxWidth, uint color1, uint color2, int fontSize, int blendStrength);
+#ifdef UNICODE
+        void renderMultilineTextWithShadow(
             char* text, int xPos, int yPos, int maxWidth, uint color1, uint color2, int fontSize, int blendStrength);
+#endif
 
         void renderMultilineWideTextWithShadow(LPWSTR _wideText, int xPos, int yPos, int maxWidth, uint color1,
             uint color2, int fontSize, int blendStrength);
 
         void renderTypewriterText(int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, uint color, int fontSize);
 
+        void renderTextToScreen(TCHAR const* textAddress, int xParam, int yParam, int alignmentOrCenterWidth,
+            BGR24 color, int fontSize, BOOLEnum keepOffsetX, int blendStrength);
+#ifdef UNICODE
         void renderTextToScreen(char const* textAddress, int xParam, int yParam, int alignmentOrCenterWidth,
             BGR24 color, int fontSize, BOOLEnum keepOffsetX, int blendStrength);
+#endif
 
         void renderWideText(LPWSTR wideText, int xPos, int yPos, TextAlignment alignment, uint color, int fontSize,
             BOOL keepXOffset, int blendStrength);
@@ -169,11 +185,19 @@ namespace Text {
         void renderNumberToScreenWithBlend(int number, int xParam, int yParam, TextAlignment alignment, uint color,
             int fontSize, BOOLEnum keepOffsetX, int blendStrength);
 
+        void renderInGameTextWithShadow(TCHAR const* textAddress, int xParam, int yParam, TextAlignment alignment,
+            uint foregroundColor, uint backgroundColor, int fontSize, BOOLEnum keepOffsetX, int blendStrength);
+#ifdef UNICODE
         void renderInGameTextWithShadow(char const* textAddress, int xParam, int yParam, TextAlignment alignment,
             uint foregroundColor, uint backgroundColor, int fontSize, BOOLEnum keepOffsetX, int blendStrength);
+#endif
     };
 
+#ifdef OPENSHC_LOCALIZED
+    static_assert_cpp98_obj(sizeof(TextManager) == 712236, TextManager);
+#else
     static_assert_cpp98_obj(sizeof(TextManager) == 356980, TextManager);
+#endif
 
 #pragma pack(pop)
 

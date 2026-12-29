@@ -54,9 +54,13 @@ namespace IO {
 
         void copyData_0x100();
 
-        void copyStringUntilFirstDot(char* param_1, char* param_2);
+        void copyStringUntilFirstDot(TCHAR* param_1, TCHAR* param_2);
 
         void putFileNameAndAppendFileExtension(char* sourceName, char* dest, char* extension);
+#ifdef UNICODE
+        // the language versions' file names are wide; the extension is not
+        void putFileNameAndAppendFileExtension(WCHAR* sourceName, WCHAR* dest, char* extension);
+#endif
 
         BOOLEnum isLordNameCallable(char* playerLordNameUnk, char* callableLordName);
 

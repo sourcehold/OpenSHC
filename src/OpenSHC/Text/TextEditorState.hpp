@@ -167,6 +167,9 @@ namespace Text {
         void openMapDescriptionEditorDialog(int sectionId);
 
         void setCustomHelpText(char* helpText, int bufferSize);
+#ifdef UNICODE
+        void setCustomHelpText(WCHAR* helpText, int bufferSize);
+#endif
 
         void popHelpDialogStack();
 

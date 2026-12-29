@@ -14,5 +14,5 @@
 
 namespace OpenSHC {
 
-extern char DAT_MapNameCache[1004];
+extern TCHAR DAT_MapNameCache[1004];
 } // namespace OpenSHC

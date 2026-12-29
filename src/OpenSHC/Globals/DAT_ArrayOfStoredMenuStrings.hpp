@@ -14,5 +14,5 @@
 
 namespace OpenSHC {
 
-extern char DAT_ArrayOfStoredMenuStrings[33][1024];
+extern TCHAR DAT_ArrayOfStoredMenuStrings[33][1024];
 } // namespace OpenSHC

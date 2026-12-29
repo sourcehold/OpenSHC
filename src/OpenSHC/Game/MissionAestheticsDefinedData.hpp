@@ -34,7 +34,7 @@ namespace Game {
         char* RandomEvent13VideoName; // 0x00000030 length: 4
         char* RandomEvent14VideoName; // 0x00000034 length: 4
         char* RandomEvent15VideoName; // 0x00000038 length: 4
-        char* missionMapNames[4][5]; // 0x0000003C length: 80
+        TCHAR* missionMapNames[4][5]; // 0x0000003C length: 80
         char* field_0x8c; // 0x0000008C length: 4
         char* field_0x90; // 0x00000090 length: 4
         char* field_0x94; // 0x00000094 length: 4

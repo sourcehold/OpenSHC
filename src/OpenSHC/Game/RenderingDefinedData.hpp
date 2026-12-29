@@ -39,6 +39,10 @@ namespace Game {
         MenuItem MenuItems_IntroLogos[2]; // 0x00025610 length: 160
         MenuItem MenuItems_IntroVideo[1]; // 0x000256B0 length: 80
         MenuItem MenuItems_StartEnterName[1]; // 0x00025700 length: 80
+#ifdef OPENSHC_CJK
+        // the notice the CJK versions show (MVT_UNKNOWN_60)
+        MenuItem MenuItems_Unknown60[4];
+#endif
 #ifdef OPENSHC_EXTREME
         MenuItem MenuItems_MainMenu[10];
 #else
@@ -96,7 +100,11 @@ namespace Game {
         MenuItem MenuItems_CrusadeEndscreen[3]; // 0x0002E440 length: 240
         MenuItem MenuItems_MissionFinishedTransition[61]; // 0x0002E530 length: 4880
         MenuItem MenuItems_GameLostUnk[61]; // 0x0002F840 length: 4880
+#ifdef OPENSHC_CJK
+        MenuItem MenuItems_ChooseNetworkServiceProvider[36];
+#else
         MenuItem MenuItems_ChooseNetworkServiceProvider[37]; // 0x00030B50 length: 2960
+#endif
         MenuItem MenuItems_FindingNetworkSessions[20]; // 0x000316E0 length: 1600
         MenuItem MenuItems_WaitingForHost[4]; // 0x00031D20 length: 320
         MenuItem MenuItems_BuildMenu[297]; // 0x00031E60 length: 23760
@@ -179,6 +187,9 @@ namespace Game {
 
 #ifdef OPENSHC_EXTREME
     static_assert_cpp98_obj(sizeof(RenderingDefinedData) == 337792 + 5 * sizeof(MenuItem), RenderingDefinedData);
+#elif defined(OPENSHC_CJK)
+    // the CJK versions: the four items of the notice's menu, one item less in the network provider menu
+    static_assert_cpp98_obj(sizeof(RenderingDefinedData) == 337792 + 3 * sizeof(MenuItem), RenderingDefinedData);
 #else
     static_assert_cpp98_obj(sizeof(RenderingDefinedData) == 337792, RenderingDefinedData);
 #endif

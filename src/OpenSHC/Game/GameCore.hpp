@@ -139,9 +139,18 @@ namespace Game {
         BOOLEnum solitaryAltUDungeon; // 0x00000964 length: 4
         BOOLEnum descriptionUseStringTable; // 0x00000968 length: 4
         dword descriptionStringTableIndex; // 0x0000096C length: 4
-        char temporaryTextBufferOfSize1000[1000]; // 0x00000970 length: 1000
+#ifdef UNICODE
+        // the language versions (UNICODE) keep these texts wide: the buffer's 1000 bytes hold 500 characters, and the
+        // file name takes 1001 characters, with its narrow form for the map files behind it
+        TCHAR temporaryTextBufferOfSize1000[500]; // 0x00000970 length: 1000
+        TCHAR standaloneFilename[1001]; // 0x00000D58 length: 2002
+        char standaloneFilenameMultiByte[1001]; // 0x0000152A length: 1001
+        byte unused_0x1913[1]; // 0x00001913 length: 1
+#else
+        TCHAR temporaryTextBufferOfSize1000[1000]; // 0x00000970 length: 1000
         char standaloneFilename[1001]; // 0x00000D58 length: 1001
         byte unused_0x1141[1003]; // 0x00001141 length: 1003
+#endif
         int mapU4Int0; // 0x0000152C length: 4
         int mapU4Int0_2; // 0x00001530 length: 4
         int U2_mapType_singleOrMulti; // 0x00001534 length: 4
@@ -150,8 +159,14 @@ namespace Game {
         int mapU4Int3_balanced; // 0x00001550 length: 4
         int mapDescUseStringTable; // 0x00001554 length: 4
         int mapDescUseStringTableIndex; // 0x00001558 length: 4
-        char mapDescription[1000]; // 0x0000155C length: 1000
+        TCHAR mapDescription[1000]; // 0x0000155C length: 1000
+#ifdef UNICODE
+        byte unused_0x2114[1002]; // 0x00002114 length: 1002
+        // the narrow file name read by readMapHeader, which converts standaloneFilenameMultiByte instead
+        char standaloneFilenameOfHeader[1002]; // 0x000024FE length: 1002
+#else
         byte unused_0x1944[1004]; // 0x00001944 length: 1004
+#endif
         int mapType; // 0x00001D30 length: 4
         int sh1MapKeeps[5]; // 0x00001D34 length: 20
         int mapPlayerCount; // 0x00001D48 length: 4
@@ -259,7 +274,11 @@ namespace Game {
         void hideOrUnhideUI();
     };
 
+#ifdef UNICODE
+    static_assert_cpp98_obj(sizeof(GameCore) == 12088, GameCore);
+#else
     static_assert_cpp98_obj(sizeof(GameCore) == 9088, GameCore);
+#endif
 
 #pragma pack(pop)
 

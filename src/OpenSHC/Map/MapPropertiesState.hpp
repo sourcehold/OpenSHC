@@ -178,11 +178,11 @@ namespace Map {
 
         void updateMilitaryCampaignMissionState();
 
-        void loadMapSiegeHeaderSections(char* param_1);
+        void loadMapSiegeHeaderSections(TCHAR* param_1);
 
         void processSingleplayerEvents();
 
-        void loadMap(char* mapName);
+        void loadMap(TCHAR* mapName);
 
         void loadMapSiegeHeaderForMissionIndex(int missionNumber);
 

@@ -49,8 +49,14 @@ namespace Rendering {
             void playAiLordMessage(int param_1, int param_2);
 
             void playEventVideoBik(char* eventText, char* eventVideoBik, char* eventWavFile);
+#ifdef UNICODE
+            void playEventVideoBik(WCHAR* eventText, char* eventVideoBik, char* eventWavFile);
+#endif
 
             void prepareSFXandVFX(char* messageText, char* messageVfxFile, char* messageSfxFile, int param_4);
+#ifdef UNICODE
+            void prepareSFXandVFX(WCHAR* messageText, char* messageVfxFile, char* messageSfxFile, int param_4);
+#endif
 
             BOOLEnum playNextStoredAIMessage();
 

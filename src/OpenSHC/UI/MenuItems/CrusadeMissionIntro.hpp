@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace CrusadeMissionIntro {
 
-            void __cdecl ReadMapHeaderFromFile(char* param_1);
+            void __cdecl ReadMapHeaderFromFile(TCHAR* param_1);
 
             void __cdecl MenuItemRenderFunction_CrusadeMissionIntro_Main(int param_1);
 

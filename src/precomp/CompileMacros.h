@@ -27,6 +27,157 @@
 #define UNUSED_CONSTANTS_SECTION ".edata$z"
 #endif
 
+// The language versions (docs/wiki/versions.md) are built with UNICODE: their text is wide, and the source wrote the
+// runtime's string functions by the generic names of <tchar.h>. These are those names, as macros here for the reason
+// below; without UNICODE they are the functions the English versions call.
+#ifndef _INC_TCHAR
+#ifdef UNICODE
+#define _tcscpy wcscpy
+#define _tcsncpy wcsncpy
+#define _tcslen wcslen
+#define _tcscat wcscat
+#define _tcscmp wcscmp
+#define _ttoi _wtoi
+#define _tcsicmp OpenSHC::OS::__wcsicmp
+#else
+#define _tcscpy strcpy
+#define _tcsncpy strncpy
+#define _tcslen strlen
+#define _tcscat strcat
+#define _tcscmp strcmp
+#define _ttoi atoi
+#define _tcsicmp OpenSHC::OS::__stricmp
+#endif
+#endif
+
+// The character set of the Windows fonts the language versions write their text with
+#if defined(OPENSHC_LANGUAGE_CHINESE)
+#define OPENSHC_FONT_CHARSET GB2312_CHARSET
+#elif defined(OPENSHC_LANGUAGE_JAPANESE)
+#define OPENSHC_FONT_CHARSET SHIFTJIS_CHARSET
+#else
+#define OPENSHC_FONT_CHARSET RUSSIAN_CHARSET
+#endif
+
+// The Windows fonts the language versions write the font sizes 15 to 19 with (TextManager::fontSizeClassArray):
+// the face, and per size the height and how far the text moves down
+#if defined(OPENSHC_LANGUAGE_CHINESE)
+#define OPENSHC_FONT_FACE S_MICROSOFT_YAHEI_005A6A34
+#define OPENSHC_FONT_HEIGHT_15 59
+#define OPENSHC_FONT_Y_OFFSET_15 -14
+#define OPENSHC_FONT_HEIGHT_16 41
+#define OPENSHC_FONT_Y_OFFSET_16 -7
+#define OPENSHC_FONT_HEIGHT_17 34
+#define OPENSHC_FONT_Y_OFFSET_17 -5
+#define OPENSHC_FONT_HEIGHT_18 24
+#define OPENSHC_FONT_Y_OFFSET_18 -6
+#define OPENSHC_FONT_HEIGHT_19 21
+#define OPENSHC_FONT_Y_OFFSET_19 -6
+#elif defined(OPENSHC_LANGUAGE_JAPANESE)
+#define OPENSHC_FONT_FACE S_MEIRYO_UI_005A6A34
+#define OPENSHC_FONT_HEIGHT_15 55
+#define OPENSHC_FONT_Y_OFFSET_15 -12
+#define OPENSHC_FONT_HEIGHT_16 37
+#define OPENSHC_FONT_Y_OFFSET_16 -7
+#define OPENSHC_FONT_HEIGHT_17 30
+#define OPENSHC_FONT_Y_OFFSET_17 -5
+#define OPENSHC_FONT_HEIGHT_18 20
+#define OPENSHC_FONT_Y_OFFSET_18 -3
+#define OPENSHC_FONT_HEIGHT_19 17
+#define OPENSHC_FONT_Y_OFFSET_19 -5
+#elif defined(OPENSHC_LANGUAGE_RUSSIAN)
+#define OPENSHC_FONT_FACE S_TREBUCHET_MS_005A6A24
+#define OPENSHC_FONT_HEIGHT_15 55
+#define OPENSHC_FONT_Y_OFFSET_15 -12
+#define OPENSHC_FONT_HEIGHT_16 34
+#define OPENSHC_FONT_Y_OFFSET_16 -6
+#define OPENSHC_FONT_HEIGHT_17 26
+#define OPENSHC_FONT_Y_OFFSET_17 -4
+#define OPENSHC_FONT_HEIGHT_18 22
+#define OPENSHC_FONT_Y_OFFSET_18 -5
+#define OPENSHC_FONT_HEIGHT_19 19
+#define OPENSHC_FONT_Y_OFFSET_19 -4
+#elif defined(OPENSHC_LANGUAGE_UKRAINIAN)
+#define OPENSHC_FONT_FACE S_ARIAL_UNICODE_MS_005A6A24
+#define OPENSHC_FONT_HEIGHT_15 40
+#define OPENSHC_FONT_Y_OFFSET_15 -12
+#define OPENSHC_FONT_HEIGHT_16 34
+#define OPENSHC_FONT_Y_OFFSET_16 -6
+#define OPENSHC_FONT_HEIGHT_17 24
+#define OPENSHC_FONT_Y_OFFSET_17 -4
+#define OPENSHC_FONT_HEIGHT_18 20
+#define OPENSHC_FONT_Y_OFFSET_18 -2
+#define OPENSHC_FONT_HEIGHT_19 17
+#define OPENSHC_FONT_Y_OFFSET_19 -5
+#endif
+
+// The bytes of a number of characters, and the characters in a number of bytes, of the build's text. Without
+// UNICODE they are the number itself: every constant a source writes is a symbol of the compiler, and a new one
+// renumbers the symbols behind it, which decides the operand order of later code (an English build would differ).
+#ifdef UNICODE
+#define TCHAR_BYTES(count) ((count) * sizeof(TCHAR))
+#define TCHAR_COUNT(bytes) ((bytes) / sizeof(TCHAR))
+#else
+#define TCHAR_BYTES(count) (count)
+#define TCHAR_COUNT(bytes) (bytes)
+#endif
+
+// The std::string of the build's text; std::basic_string<TCHAR> is the same type but not the same symbols (above)
+#ifdef UNICODE
+#define TSTRING std::wstring
+#else
+#define TSTRING std::string
+#endif
+
+// Empties a string of the build's text: the language versions copy an empty string into it, the English ones store
+// the terminator
+#ifdef UNICODE
+#define TCHAR_CLEAR(text) _tcscpy(text, TEXT(""))
+#else
+#define TCHAR_CLEAR(text) ((text)[0] = '\0')
+#endif
+
+// The language versions save the skirmish statistics with narrow names, and load the wide ones from them when a
+// saved game leaves this marker in the first player's gold
+#define OPENSHC_NO_WIDE_RESULTS_MARKER (-12345678)
+
+// The font size 18 of some texts (the Greatest Lord screen, the market prices), a size larger in the language
+// versions
+#ifdef OPENSHC_LOCALIZED
+#define OPENSHC_LARGER_TEXT_FONT_SIZE 19
+#else
+#define OPENSHC_LARGER_TEXT_FONT_SIZE 18
+#endif
+
+// The characters of the buffers most file names are built in
+#ifdef UNICODE
+#define OPENSHC_FILE_NAME_BUFFER_LENGTH 1006
+#else
+#define OPENSHC_FILE_NAME_BUFFER_LENGTH 1008
+#endif
+
+// The in-game chat: the box above and below a line's y, and the step between lines, taller in the language
+// versions
+#ifdef OPENSHC_LOCALIZED
+#define OPENSHC_CHAT_BOX_ABOVE 2
+#define OPENSHC_CHAT_BOX_BELOW 11
+#define OPENSHC_CHAT_LINE_STEP 16
+#else
+#define OPENSHC_CHAT_BOX_ABOVE 4
+#define OPENSHC_CHAT_BOX_BELOW 9
+#define OPENSHC_CHAT_LINE_STEP 14
+#endif
+
+// The text of the network session buttons: its font size and its distance below the button's top, larger in the
+// CJK versions
+#ifdef OPENSHC_CJK
+#define OPENSHC_BUTTON_FONT_SIZE 18
+#define OPENSHC_BUTTON_TEXT_Y 8
+#else
+#define OPENSHC_BUTTON_FONT_SIZE 17
+#define OPENSHC_BUTTON_TEXT_Y 6
+#endif
+
 // The unit limit, and everything derived from it: see docs/wiki/unit-limit.md.
 //
 // These are macros, not enumerators, and they are here rather than in a header of their own, on purpose. Every

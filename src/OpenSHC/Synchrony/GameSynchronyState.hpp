@@ -228,20 +228,24 @@ namespace Synchrony {
         int resyncStagePerPlayer[9]; // 0x00101A8C length: 36
         int partialHashesReceived[9]; // 0x00101AB0 length: 36
         int relativeTickTime; // 0x00101AD4 length: 4
-        char receivedChatMessage[250]; // 0x00101AD8 length: 250
-        char DAT_ChatMessageArray[20][250]; // 0x00101BD2 length: 5000
-        char DAT_ChatMessageSubjectPlayerNameArray[20][250]; // 0x00102F5A length: 5000
-        char DAT_ChatMessageObjectPlayerNameArray[20][250]; // 0x001042E2 length: 5000
+        // the language versions (UNICODE) keep the chat, the names and the map names wide, which moves everything
+        // behind them
+        TCHAR receivedChatMessage[250]; // 0x00101AD8 length: 250
+        TCHAR DAT_ChatMessageArray[20][250]; // 0x00101BD2 length: 5000
+        TCHAR DAT_ChatMessageSubjectPlayerNameArray[20][250]; // 0x00102F5A length: 5000
+        TCHAR DAT_ChatMessageObjectPlayerNameArray[20][250]; // 0x001042E2 length: 5000
+#ifndef UNICODE
         undefined1 padding_0x10566a[2]; // 0x0010566A length: 2
+#endif
         int DAT_ChatMessageArrayIndex; // 0x0010566C length: 4
         int chatMessageRenderIndex; // 0x00105670 length: 4
         int DAT_InsultTextIndex; // 0x00105674 length: 4
         ChatEvent DAT_ChatEventArray[20]; // 0x00105678 length: 320
-        char shortMapName[120]; // 0x001057B8 length: 120
+        TCHAR shortMapName[120]; // 0x001057B8 length: 120
         int skirmishRelated1; // 0x00105830 length: 4
-        char mapName[1000]; // 0x00105834 length: 1000
-        char DAT_PlayerNames[9][250]; // 0x00105C1C length: 2250
-        char playerNames2[9][250]; // 0x001064E6 length: 2250
+        TCHAR mapName[1000]; // 0x00105834 length: 1000
+        TCHAR DAT_PlayerNames[9][250]; // 0x00105C1C length: 2250
+        TCHAR playerNames2[9][250]; // 0x001064E6 length: 2250
         int isPlayerReady[9]; // 0x00106DB0 length: 36
         int isSnapshotSlotClaimed[9]; // 0x00106DD4 length: 36
         int isLeavingGame[9]; // 0x00106DF8 length: 36
@@ -260,7 +264,11 @@ namespace Synchrony {
         undefined1 padding_0x106eec[4]; // 0x00106EEC length: 4
         undefined4 skirmishWinCondition; // 0x00106EF0 length: 4
         undefined4 skirmishTroopsCostGold; // 0x00106EF4 length: 4
+#ifdef UNICODE
+        TCHAR mapNameToReceive[1002]; // 0x00106EF8 length: 1004
+#else
         char mapNameToReceive[1004]; // 0x00106EF8 length: 1004
+#endif
         undefined4 skirmishCurrentAdvantageBalance; // 0x001072E4 length: 4
         int field_0x1072e8; // 0x001072E8 length: 4
         int field_0x1072ec; // 0x001072EC length: 4
@@ -301,8 +309,16 @@ namespace Synchrony {
         undefined4 skirmishExtremeMode2; // 0x001092CC length: 4
         int allianceRequestTime[9]; // 0x001092D0 length: 36
         int DAT_ReceivedAIVFileAvailabilityPerAIArray[9][20]; // 0x001092F4 length: 720
+#ifdef UNICODE
+        OpenSHC::Game::Skirmish::SkirmishStatisticsWide finalResults; // 0x001095C4 length: 1912
+#else
         SkirmishStatistics finalResults; // 0x001095C4 length: 1912
-        char recentIPAddresses[4][20]; // 0x00109D3C length: 80
+#endif
+#ifdef UNICODE
+        // the statistics with narrow names, for the saved games (SkMasterDataEntry)
+        SkirmishStatistics finalResultsMultiByte;
+#endif
+        TCHAR recentIPAddresses[4][20]; // 0x00109D3C length: 80
         int ipArrayIndex; // 0x00109D8C length: 4
         undefined4 DAT_TwoIfNotHost; // 0x00109D90 length: 4
         undefined4 DAT_MapFileReceivingState; // 0x00109D94 length: 4
@@ -512,8 +528,13 @@ namespace Synchrony {
         void handleCommandLineArguments(char* arguments);
     };
 
+#ifdef UNICODE
+    static_assert_cpp98_obj(
+        !OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(GameSynchronyState) == 1114744, GameSynchronyState);
+#else
     static_assert_cpp98_obj(
         !OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(GameSynchronyState) == 1090072, GameSynchronyState);
+#endif
 
 #pragma pack(pop)
 

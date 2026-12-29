@@ -21,7 +21,10 @@ namespace Global {
 
     void __cdecl DoNothing();
 
-    char* __cdecl GetStringBasedOnHardcodedMaps(char* mapName, int* hardcodedMapDescriptionGroupNum);
+    TCHAR* __cdecl GetStringBasedOnHardcodedMaps(TCHAR* mapName, int* hardcodedMapDescriptionGroupNum);
+#ifdef UNICODE
+    TCHAR* __cdecl GetStringBasedOnHardcodedMaps(char* mapName, int* hardcodedMapDescriptionGroupNum);
+#endif
 
     DirectDrawStatus __cdecl DetectDXVersionByLoadingDDRAW();
 

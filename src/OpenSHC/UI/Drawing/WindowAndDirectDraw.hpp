@@ -103,6 +103,14 @@ namespace UI {
 
             BOOLEnum restoreDXSurfaces();
 
+#ifdef OPENSHC_LOCALIZED
+            // The device context of the surface the language versions write text on with Windows fonts: the one of
+            // the map when mapGame is set, else the one of the menus
+            HDC getSurfaceDC(int mapGame);
+
+            void releaseSurfaceDC(HDC dc, int mapGame);
+#endif
+
             ~WindowAndDirectDraw();
 
             void setWindowStyleRectAndPosition();

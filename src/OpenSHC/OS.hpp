@@ -83,6 +83,12 @@ namespace OS {
 
     int __cdecl _ucrt_open(char const* _Filename, int _OpenFlag, int _PMode);
 
+#ifdef UNICODE
+    int __cdecl _ucrt_wopen(wchar_t const* _Filename, int _OpenFlag, int _PMode);
+
+    FILE* __cdecl _wfopen(wchar_t const* _Filename, wchar_t const* _Mode);
+#endif
+
     void __cdecl _srand(ulong param_1);
 
     int __cdecl _rand();
