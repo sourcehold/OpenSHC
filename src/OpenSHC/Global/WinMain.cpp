@@ -232,11 +232,11 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
               game loop start
              */
             tagMSG windowMessage;
-            if (PeekMessageA(&windowMessage, NULL, 0, 0, 0)) {
-                if (!GetMessageA(&windowMessage, NULL, 0, 0))
+            if (PeekMessage(&windowMessage, NULL, 0, 0, 0)) {
+                if (!GetMessage(&windowMessage, NULL, 0, 0))
                     break; // Break the game loop
                 TranslateMessage(&windowMessage);
-                DispatchMessageA(&windowMessage);
+                DispatchMessage(&windowMessage);
             } else {
                 if ((!DAT_WindowAndDirectDraw.isNotProcessingInputEvents && DAT_WindowAndDirectDraw.gameFocused)
                     || (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
@@ -403,7 +403,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                 }
             }
             if (DAT_WindowAndDirectDraw.postWindowCloseMessage == 1) {
-                PostMessageA(DAT_WindowAndDirectDraw.windowHandle, WM_CLOSE, 0, 0);
+                PostMessage(DAT_WindowAndDirectDraw.windowHandle, WM_CLOSE, 0, 0);
                 DAT_WindowAndDirectDraw.postWindowCloseMessage = 0;
             }
         }

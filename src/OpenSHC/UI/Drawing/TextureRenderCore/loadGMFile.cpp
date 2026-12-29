@@ -24,9 +24,9 @@ namespace UI {
         {
             // keep the window responsive while the files load
             MSG message;
-            if (PeekMessageA(&message, NULL, 0, 0, 0) && GetMessageA(&message, NULL, 0, 0)) {
+            if (PeekMessage(&message, NULL, 0, 0, 0) && GetMessage(&message, NULL, 0, 0)) {
                 TranslateMessage(&message);
-                DispatchMessageA(&message);
+                DispatchMessage(&message);
             }
             BOOLEnum const flag = this->unknownSfxAndGmRelatedFlag;
             int totalSize = 0;

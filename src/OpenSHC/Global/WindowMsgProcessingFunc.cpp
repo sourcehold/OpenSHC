@@ -1721,9 +1721,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     case WM_MOUSEWHEEL:
         DAT_MouseState.updateMouseWheelStatus((int)(short)(wParam >> 0x10));
     }
-// unhandled keys and messages share the DefWindowProcA call, as in the original
+// unhandled keys and messages share the DefWindowProc call, as in the original
 defaultProc:
-    result = DefWindowProcA(windowHandle, message, wParam, lParam);
+    result = DefWindowProc(windowHandle, message, wParam, lParam);
     ;
     return result;
 }
