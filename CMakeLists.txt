@@ -187,6 +187,14 @@ if(COMPILER_FLAG_GL_FILES)
     set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
 endif()
 
+# Not in the original, and it changes what happens in the game: after a wall, building or tree has changed, the areas
+# units can walk in are counted again in the next tick instead of after up to 200 ticks. Off by default. All players of a
+# multiplayer match need the same setting.
+option(OPENSHC_CURRENT_AREAS "Let units notice opened and closed ways at once" OFF)
+if(OPENSHC_CURRENT_AREAS)
+    add_compile_definitions(OPENSHC_CURRENT_AREAS)
+endif()
+
 # Changes that are not in the original but let the game run on current Windows, such as the 32-bit display on
 # Windows 8 and later in initializeDirectDraw. The code keeps the original in the #else branch of each
 # #ifdef OPENSHC_COMPATIBILITY, so builds compared with the original leave the option off. It is off by default only in
