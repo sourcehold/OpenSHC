@@ -5,12 +5,29 @@
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
+#include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Text {
 
+#ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046A030
+    int FontSizeClass::getWidthOfText(TCHAR const* text, int length)
+    {
+        HDC const dc = DAT_WindowAndDirectDraw.getSurfaceDC(DAT_TextManagerObject.textSurfaceTarget);
+        SelectObject(dc, this->hgdiobj);
+        SIZE size;
+        GetTextExtentPoint32(dc, text, length, &size);
+        DAT_WindowAndDirectDraw.releaseSurfaceDC(dc, DAT_TextManagerObject.textSurfaceTarget);
+        return size.cx;
+    }
+#else
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469CA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469A70
-    int FontSizeClass::getWidthOfText(char const* text, int length)
+    int FontSizeClass::getWidthOfText(TCHAR const* text, int length)
     {
         int _currentLineWidthUnk = 0;
         int _maxSingleLineWidth = -1;
@@ -65,6 +82,7 @@ namespace Text {
 
         return _currentLineWidthUnk;
     }
+#endif
 
 }
 }

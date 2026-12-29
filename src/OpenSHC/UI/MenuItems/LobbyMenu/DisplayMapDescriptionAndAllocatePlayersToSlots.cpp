@@ -44,11 +44,11 @@ namespace UI {
             int const relativeSelected = DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
             if (relativeSelected + scrollOffset >= 0
 #endif
-                || (!DAT_GameSynchronyState.isHost && strlen(DAT_GameSynchronyState.mapName) != 0)) {
-                char mapFileName[1008];
-                strcpy(mapFileName, DAT_GameSynchronyState.mapName);
+                || (!DAT_GameSynchronyState.isHost && _tcslen(DAT_GameSynchronyState.mapName) != 0)) {
+                TCHAR mapFileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
+                _tcscpy(mapFileName, DAT_GameSynchronyState.mapName);
                 // ".map"
-                strcat(mapFileName, S__MAP_005A2294);
+                _tcscat(mapFileName, TEXT(S__MAP_005A2294));
                 DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapFileName);
                 FilePackagerObj.readMapHeader(TRUE);
                 INT_00b95958 = 1;

@@ -21,82 +21,82 @@ namespace UI {
                 }
                 switch (DAT_GameSynchronyState.currentAIArray[player]) {
                 case AI::AITA_RAT:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 111));
                     break;
                 case AI::AITA_SNAKE:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 119));
                     break;
                 case AI::AITA_PIG:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 127));
                     break;
                 case AI::AITA_WOLF:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 135));
                     break;
                 case AI::AITA_SALADIN:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 143));
                     break;
                 case AI::AITA_CALIPH:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 151));
                     break;
                 case AI::AITA_SULTAN:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 159));
                     break;
                 case AI::AITA_RICHARD:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 167));
                     break;
                 case AI::AITA_FREDERICK:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 175));
                     break;
                 case AI::AITA_PHILIPP:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 183));
                     break;
                 case AI::AITA_WAZIR:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 191));
                     break;
                 case AI::AITA_EMIR:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 199));
                     break;
                 case AI::AITA_NIZAR:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 207));
                     break;
                 case AI::AITA_SHERIFF:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 215));
                     break;
                 case AI::AITA_MARSHAL:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 223));
                     break;
                 case AI::AITA_ABBOT:
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[player],
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_GameSynchronyState.aiVariationArray[player] + 231));
                     break;

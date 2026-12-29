@@ -26,19 +26,19 @@ namespace Synchrony {
     void Commands::ShareMapHashForMapName()
     {
         int mapHash;
-        char mapName[1008]; // the size of the original's buffer
+        TCHAR mapName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
         // the map's name (1000 characters) and the hash of the map file
         DAT_GameSynchronyState.DAT_CommandSize = 1004;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0),
-                1000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                TCHAR_BYTES(1000), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            strcpy(mapName,
+            _tcscpy(mapName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0));
             // ".map"
-            strcat(mapName, S__MAP_005A2294);
+            _tcscat(mapName, TEXT(S__MAP_005A2294));
             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
             mapHash = DAT_ResourceManager.fileHashFunctionByteByByte();
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapHash, 4,
@@ -58,16 +58,16 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(mapName, 1000,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(mapName, TCHAR_BYTES(1000),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapHash, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         if (DAT_GameSynchronyState.isHost) {
             return;
         }
-        strcpy(DAT_GameSynchronyState.mapNameToReceive, mapName);
+        _tcscpy(DAT_GameSynchronyState.mapNameToReceive, mapName);
         // ".map"
-        strcat(mapName, S__MAP_005A2294);
+        _tcscat(mapName, TEXT(S__MAP_005A2294));
         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
         // a client whose own copy of the map hashes differently is asked to quit; one with the same map answers
         if (DAT_ResourceManager.fileHashFunctionByteByByte() != mapHash) {

@@ -33,9 +33,14 @@ namespace UI {
             DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_NINE__FILTER_B);
             DAT_TextEditorState.customTextMaxLength = 1000;
             DAT_TextEditorState.openMapDescriptionEditorDialog(0);
+            // the buffer's size and the length the editor gets are those of 1000 bytes in every version
+#ifdef UNICODE
+            DAT_TextEditorState.setCustomHelpText(DAT_GameCore.temporaryTextBufferOfSize1000, 499);
+#else
             DAT_TextEditorState.setCustomHelpText(DAT_GameCore.temporaryTextBufferOfSize1000, 999);
-            OS::_memset(
-                DAT_GameCore.temporaryTextBufferOfSize1000, 0, sizeof(DAT_GameCore.temporaryTextBufferOfSize1000));
+#endif
+            OS::_memset(DAT_GameCore.temporaryTextBufferOfSize1000, 0,
+                TCHAR_COUNT(sizeof(DAT_GameCore.temporaryTextBufferOfSize1000)));
             DAT_GameCore.descriptionUseStringTable = FALSE;
         }
 

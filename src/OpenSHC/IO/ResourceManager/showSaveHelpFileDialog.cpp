@@ -12,11 +12,16 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00472100
     BOOLEnum ResourceManager::showSaveHelpFileDialog()
     {
+#ifdef UNICODE
+        // the language versions have no file dialogs
+        return FALSE;
+#else
         this->resetOpenFileNameStruct();
         this->setHelpFileFilter();
         this->openFileNameA.lpstrTitle = s_Select_help_file_to_save_005a6284;
         DAT_MouseState.resetMouseButtonStates();
         return GetSaveFileNameA((LPOPENFILENAMEA) & this->openFileNameA) != NULL;
+#endif
     }
 
 } // namespace IO

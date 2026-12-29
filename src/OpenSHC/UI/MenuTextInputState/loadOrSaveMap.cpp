@@ -31,7 +31,9 @@ namespace UI {
         DAT_ResourceManager.discoverMapFiles(
             // "maps\\*.tmp"
 #ifdef OPENSHC_EXTREME
-            S_MAPSEXTREME_TMP_005A75E0);
+            TEXT(S_MAPSEXTREME_TMP_005A75E0));
+#elif defined(UNICODE)
+            TEXT(S_MAPS_TMP_005A75B0));
 #else
             s_maps_tmp_005a75b0);
 #endif

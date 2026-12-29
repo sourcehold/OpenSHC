@@ -27,10 +27,10 @@ namespace UI {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] == -1) {
                     continue;
                 }
-                char name[100];
-                strncpy(name, DAT_GameSynchronyState.DAT_PlayerNames[player], 99);
+                TCHAR name[100];
+                _tcsncpy(name, DAT_GameSynchronyState.DAT_PlayerNames[player], 99);
                 name[99] = '\0';
-                int const nameLength = strlen(name);
+                int const nameLength = _tcslen(name);
                 int nameWidth = 0;
                 for (int i = 0; i < nameLength; ++i) {
                     if (name[i] == '\n') {

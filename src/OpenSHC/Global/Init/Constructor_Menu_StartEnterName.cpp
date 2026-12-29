@@ -6,6 +6,8 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_StartEnterName(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_StartEnterName);
 
+// SYNTHETIC: STRONGHOLDCRUSADER_JAPANESE 0x0059B2D0
+// SYNTHETIC: STRONGHOLDCRUSADER_CHINESE 0x0059B2D0
 // SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AEC0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA90
 // OpenSHC::`dynamic initializer for 'Menu_StartEnterName''

@@ -7,10 +7,87 @@
 namespace OpenSHC {
 namespace Text {
 
+#ifdef UNICODE
+    // The language versions break lines between any two characters, measured with the surface's device context
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00471D60
+    int FontSizeClass::renderOrMeasureMultilineText(
+        TCHAR* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
+    {
+        int const _textLength = _tcslen(text);
+        int textWidth = this->getWidthOfText(text, _textLength);
+        int yLineOffset = (this->lineHeight_0x14 * 38) >> 5;
+        int lineStart = 0;
+        int _runYPos = yPos;
+        int finalTextWidth = 0;
+        BOOLEnum stopRenderingUnk = FALSE;
+        int singleLineHeight = yLineOffset;
+        if (DAT_TextManagerObject.lineHeightOverride) {
+            singleLineHeight = DAT_TextManagerObject.lineHeightOverride;
+        }
+        DAT_TextManagerObject.lastMultilineTextHeight = 0;
+        if (_textLength <= 0) {
+            return 0;
+        }
+
+        if (textWidth <= maxWidth) {
+            DAT_TextManagerObject.lastMultilineTextHeight = singleLineHeight;
+            if (modeUnk == 0) {
+                this->renderText(text, _textLength, xPos, yPos, color, blendStrength);
+                return textWidth;
+            } else if (modeUnk == 1) {
+                return yLineOffset;
+            } else if (modeUnk == 2) {
+                return textWidth;
+            }
+        }
+
+        do {
+            TCHAR line[128];
+            int lineWidth = 0;
+            int length = 0;
+            this->selectSurfaceDC();
+            TCHAR* character = text + lineStart;
+            do {
+                if (length + lineStart >= _textLength) {
+                    break;
+                }
+                line[length] = *character;
+                textWidth = lineWidth;
+                lineWidth += this->getCharWidthInSurfaceDC(*character);
+                if (lineWidth > maxWidth) {
+                    break;
+                }
+                ++character;
+            } while (++length < 127);
+            this->releaseSurfaceDC();
+            if (length < 1) {
+                break;
+            }
+            line[length] = '\0';
+            if (modeUnk == 0) {
+                this->renderText(line, length, xPos, _runYPos, color, blendStrength);
+            }
+            if (textWidth > finalTextWidth) {
+                finalTextWidth = textWidth;
+            }
+            _runYPos += singleLineHeight;
+            yLineOffset += singleLineHeight;
+            DAT_TextManagerObject.lastMultilineTextHeight += singleLineHeight;
+            lineStart += length;
+            if (DAT_TextManagerObject.isSingleLineMode) {
+                stopRenderingUnk = TRUE;
+            }
+        } while (lineStart < _textLength && !stopRenderingUnk);
+        if (modeUnk == 1) {
+            return yLineOffset;
+        }
+        return finalTextWidth;
+    }
+#else
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473120
     // FUNCTION: STRONGHOLDCRUSADER 0x00472EF0
     int FontSizeClass::renderOrMeasureMultilineText(
-        char* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
+        TCHAR* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
     {
         int _textLength = strlen(text);
         int textWidth = this->getWidthOfText(text, _textLength);
@@ -179,6 +256,7 @@ namespace Text {
         }
         return finalTextWidth;
     }
+#endif
 
 }
 }

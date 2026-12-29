@@ -18,14 +18,14 @@ namespace UI {
             if (DAT_GameState.playerDataArray[requesterID].allyRequestType == 2) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[receiverID] != -1
                     && receiverID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 6));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(requesterID, 0);
                 }
             } else if (DAT_GameState.playerDataArray[requesterID].allyRequestType == 1) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[receiverID] != -1
                     && receiverID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 5));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(
                         requesterID, DAT_GameState.playerDataArray[requesterID].allyRequestTargetPlayerID);

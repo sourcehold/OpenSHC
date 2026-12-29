@@ -18,13 +18,22 @@ namespace IO {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004778F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00477710
-    static bool string_prependUserPathToString(std::string& out, char const* path, int csidl)
+    static bool string_prependUserPathToString(TSTRING& out, TCHAR const* path, int csidl)
     {
         if (DAT_ResourceManager.isConfigPathLoaded) {
-            std::string localStr(DAT_ResourceManager.configPath);
+            TSTRING localStr(DAT_ResourceManager.configPath);
             out = localStr;
             out += path;
         } else {
+#ifdef UNICODE
+            // the language versions take the folder as it is
+            WCHAR pszPath[MAX_PATH];
+            if (SHGetFolderPathW(NULL, csidl | CSIDL_FLAG_CREATE, NULL, NULL, pszPath) < S_OK) {
+                return false;
+            }
+            out = pszPath;
+            out += path;
+#else
             // apparently, SHGetFolderPathW only returns a maximum of MAX_PATH, which is 260, so they overdid it
             WCHAR pszPath[2000];
             if (SHGetFolderPathW(NULL, csidl | CSIDL_FLAG_CREATE, NULL, NULL, pszPath) < S_OK) {
@@ -40,8 +49,9 @@ namespace IO {
 
             out = _multiByteStr;
             out += path;
+#endif
         }
-        if (GetFileAttributesA(out.c_str()) == INVALID_FILE_ATTRIBUTES && !CreateDirectoryA(out.c_str(), NULL)) {
+        if (GetFileAttributes(out.c_str()) == INVALID_FILE_ATTRIBUTES && !CreateDirectory(out.c_str(), NULL)) {
             return false;
         }
         return true;
@@ -49,10 +59,10 @@ namespace IO {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00477AC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004778E0
-    std::string ResourceManager::paths_getDocumentsFolderString(bool param_2)
+    TSTRING ResourceManager::paths_getDocumentsFolderString(bool param_2)
     {
-        std::string suffix(S__STRONGHOLD_CRUSADER__005A6434);
-        std::string userPath;
+        TSTRING suffix(TEXT(S__STRONGHOLD_CRUSADER__005A6434));
+        TSTRING userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (param_2) {
             return userPath;
@@ -65,15 +75,15 @@ namespace IO {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00477BD0
     // FUNCTION: STRONGHOLDCRUSADER 0x004779F0
-    std::string ResourceManager::paths_getSavesPath(bool param_2)
+    TSTRING ResourceManager::paths_getSavesPath(bool param_2)
     {
-        std::string suffix(this->paths_getDocumentsFolderString(false));
+        TSTRING suffix(this->paths_getDocumentsFolderString(false));
 #ifdef OPENSHC_EXTREME
-        suffix += S_SAVESEXTREME__005A6464;
+        suffix += TEXT(S_SAVESEXTREME__005A6464);
 #else
-        suffix += S_SAVES__005A644C;
+        suffix += TEXT(S_SAVES__005A644C);
 #endif
-        std::string userPath;
+        TSTRING userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (param_2) {
             return userPath;
@@ -84,16 +94,16 @@ namespace IO {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00477CE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00477B00
-    std::string ResourceManager::paths_getDocumentsMapsFolderString(bool prependUserPath)
+    TSTRING ResourceManager::paths_getDocumentsMapsFolderString(bool prependUserPath)
     {
-        std::string suffix(this->paths_getDocumentsFolderString(false));
+        TSTRING suffix(this->paths_getDocumentsFolderString(false));
 #ifdef OPENSHC_EXTREME
         // Crusader Extreme keeps its maps apart from the original's
-        suffix += S_MAPSEXTREME__005A6474;
+        suffix += TEXT(S_MAPSEXTREME__005A6474);
 #else
-        suffix += S_MAPS__005A6454;
+        suffix += TEXT(S_MAPS__005A6454);
 #endif
-        std::string userPath;
+        TSTRING userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (prependUserPath) {
             return userPath;

@@ -5,6 +5,8 @@
 namespace OpenSHC {
 namespace Text {
 
+    // The language versions have wide text and no copy of this (FontSizeClass.hpp)
+#ifndef UNICODE
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469DC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469B90
     int FontSizeClass::getWordStartingFromPos(
@@ -46,6 +48,7 @@ namespace Text {
         wordReceiver[wordIndexAndLength] = '\0';
         return wordIndexAndLength;
     }
+#endif
 
 }
 }

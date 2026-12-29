@@ -8,7 +8,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473CF0
     // FUNCTION: STRONGHOLDCRUSADER 0x00473AC0
     void TextManager::renderMultilineTextWithShadow(
-        char* text, int xPos, int yPos, int maxWidth, uint color1, uint color2, int fontSize, int blendStrength)
+        TCHAR* text, int xPos, int yPos, int maxWidth, uint color1, uint color2, int fontSize, int blendStrength)
     {
         if (text == NULL) {
             this->isSingleLineMode = FALSE;

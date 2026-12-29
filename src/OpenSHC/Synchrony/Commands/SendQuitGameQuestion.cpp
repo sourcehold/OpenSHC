@@ -36,7 +36,7 @@ namespace Synchrony {
             DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ONLINE_VOTE_QUIT_GAME, FALSE);
         }
         // "End this game?"
-        strcpy(DAT_GameSynchronyState.receivedChatMessage,
+        _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 59));
         DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.protocolInvokerPlayerID, 0);
     }

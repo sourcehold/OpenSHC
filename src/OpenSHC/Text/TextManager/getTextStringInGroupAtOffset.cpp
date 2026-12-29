@@ -5,7 +5,7 @@ namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A270
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A050
-    char* TextManager::getTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup)
+    TCHAR* TextManager::getTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup)
     {
         switch (offsetIndex) {
         case DE::SHCDE::TEXT_MAINOPTIONS:
@@ -77,7 +77,7 @@ namespace Text {
             }
             break;
         }
-        char* text = this->textStart + this->textOffsets[offsetIndex];
+        TCHAR* text = this->textStart + this->textOffsets[offsetIndex];
         while (numInGroup > 0) {
             --numInGroup;
             for (; *text != '\0'; ++text) {}

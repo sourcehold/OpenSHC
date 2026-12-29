@@ -24,9 +24,13 @@ namespace IO {
             return;
         }
 
+#ifdef UNICODE
+        int _fileDescriptor = OS::_ucrt_open(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
 
         int _fileDescriptor = OS::_ucrt_open(_Filename, _O_BINARY, 0);
+#endif
         if (_fileDescriptor == -1) {
             OS::_free_base(this->tempMem);
             this->tempMem = NULL;

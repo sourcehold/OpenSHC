@@ -9,8 +9,12 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471E50
     BOOLEnum ResourceManager::readCurrentResourceIntoDestination(void* destination, size_t size)
     {
+#ifdef UNICODE
+        this->fileHandle = OS::_ucrt_open(this->getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* _Filename = this->getFileNameOfCurrentActiveResource();
         this->fileHandle = OS::_ucrt_open(_Filename, _O_BINARY, 0);
+#endif
         if (this->fileHandle == -1) {
             return FALSE;
         }

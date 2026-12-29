@@ -39,6 +39,15 @@ namespace UI {
             }
         } else if (actionText == 6) {
             if (resource > 0) {
+#ifdef OPENSHC_CJK
+                // the goods, then "Returning with"
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GOODS, resource), xPos,
+                    yPos, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 100),
+                    xPos + 5, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+#else
                 // "Returning with"
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 100),
@@ -46,16 +55,26 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GOODS, resource),
                     xPos + 5, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+#endif
                 return;
             }
         } else if (actionText == 9) {
             if (resource > 0) {
+#ifdef OPENSHC_CJK
+                // the goods, then "Going to get"
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(
+                    OpenSHC::DE::SHCDE::TEXT_GOODS, resource, xPos, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 103),
+                    xPos + 5, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+#else
                 // "Going to get"
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 103),
                     xPos, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
                 DAT_TextManagerObject.renderTextFromTextGroupNoBlend(
                     OpenSHC::DE::SHCDE::TEXT_GOODS, resource, xPos + 5, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
+#endif
                 return;
             }
         }

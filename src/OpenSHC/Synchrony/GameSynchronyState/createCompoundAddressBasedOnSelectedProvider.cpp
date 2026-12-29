@@ -18,6 +18,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Synchrony {
 
@@ -48,7 +54,12 @@ namespace Synchrony {
                 elements[1].lpData = texts[0];
                 elementCount = 2;
             }
+#ifdef UNICODE
+            DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
+                texts[1], DAT_UserTextHandlerState.getTextArrayPointer(7));
+#else
             strcpy(texts[1], DAT_UserTextHandlerState.getTextArrayPointer(7));
+#endif
             elements[elementCount].guidDataType = GUID_DPAID_Phone;
             elements[elementCount].dwDataSize = strlen(texts[1]) + 1;
             elements[elementCount].lpData = texts[1];
@@ -58,18 +69,23 @@ namespace Synchrony {
             elements[0].guidDataType = GUID_DPAID_ServiceProvider;
             elements[0].dwDataSize = sizeof(GUID);
             elements[0].lpData = (LPVOID)&GUID_DPSPGUID_TCPIP;
+#ifdef UNICODE
+            DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
+                texts[2], DAT_UserTextHandlerState.getTextArrayPointer(5));
+#else
             strcpy(texts[2], DAT_UserTextHandlerState.getTextArrayPointer(5));
+#endif
             elements[1].guidDataType = GUID_DPAID_INet;
             elements[1].dwDataSize = strlen(texts[2]) + 1;
             elements[1].lpData = texts[2];
             elementCount = 2;
             // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
             if ((int)pCompoundAddress > 12345678) {
-                port = (WORD)atoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
+                port = (WORD)_ttoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
             } else if ((int)pCompoundAddress > 87654321) {
-                port = (WORD)atoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
+                port = (WORD)_ttoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
             } else {
-                port = (WORD)atoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
+                port = (WORD)_ttoi(DAT_UserTextHandlerState.getTextArrayPointer(6));
             }
             if ((WORD)port > 0) {
                 // fixme: the original never sets the port element's GUID (DPAID_INetPort).

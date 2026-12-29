@@ -49,10 +49,18 @@ namespace UI {
                 DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER;
                 DAT_GameSynchronyState.DPLAYX_ReceivedPlayerID = 1;
                 DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER;
+#ifdef UNICODE
+                // the language versions clear each name by its count of characters: its first half
+                for (int i = 0; i < 9; ++i) {
+                    OpenSHC::OS::_memset(DAT_GameSynchronyState.DAT_PlayerNames[i], 0,
+                        TCHAR_COUNT(sizeof(DAT_GameSynchronyState.DAT_PlayerNames[i])));
+                }
+#else
                 OpenSHC::OS::_memset(
                     DAT_GameSynchronyState.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState.DAT_PlayerNames));
+#endif
                 // the player's name
-                strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
+                _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
                 DAT_GameSynchronyState.currentPlayerSlotID = 0;
                 DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
                 for (int slot = 0; slot < countof(DAT_GameSynchronyState.isPlayerReady); ++slot) {

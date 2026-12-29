@@ -48,7 +48,7 @@ namespace Synchrony {
         if ((DAT_GameSynchronyState.DAT_GameCommandParam0 == DAT_GameSynchronyState.currentPlayerSlotID)
             && (DAT_GameSynchronyState.connectionNoticeShown == 0)) {
             DAT_GameSynchronyState.connectionNoticeShown = 0;
-            strcpy(DAT_GameSynchronyState.receivedChatMessage,
+            _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(
                     OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, DAT_GameSynchronyState.DAT_GameCommandParam1));
             DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.currentPlayerSlotID, 0);
@@ -68,10 +68,10 @@ namespace Synchrony {
             DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] = -1;
             DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.DAT_GameCommandParam0] = 0;
             // "has left the game"
-            strcpy(DAT_GameSynchronyState.receivedChatMessage,
+            _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 89));
             DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.DAT_GameCommandParam0, 0);
-            DAT_GameSynchronyState.DAT_PlayerNames[DAT_GameSynchronyState.DAT_GameCommandParam0][0] = '\0';
+            TCHAR_CLEAR(DAT_GameSynchronyState.DAT_PlayerNames[DAT_GameSynchronyState.DAT_GameCommandParam0]);
             DAT_GameSynchronyState.resyncStagePerPlayer[DAT_GameSynchronyState.DAT_GameCommandParam0] = 2;
             DAT_GameSynchronyState.syncRelatedStatusArray[DAT_GameSynchronyState.DAT_GameCommandParam0] = 1;
         }

@@ -50,8 +50,8 @@ namespace UI {
     void Actions::LaunchSinglePlayerMapGame(int useStandaloneFilename)
     {
         // the map's file name: a map name (1001 bytes, as standaloneFilename) and ".map"; and a copy of the name
-        char mapFileName[1005];
-        char mapName[1001];
+        TCHAR mapFileName[1005];
+        TCHAR mapName[1001];
 
         int const playerSlot = DAT_GameSynchronyState.currentPlayerSlotID;
         DAT_GameCore.section1066 = 1;
@@ -70,18 +70,26 @@ namespace UI {
         }
         if (!useStandaloneFilename) {
             // the selection is read first (scroll offset + selection swaps the two loads)
-            strcpy(mapFileName,
+            _tcscpy(mapFileName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                         + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset]));
             // ".map"
+#ifdef UNICODE
+            _tcscat(mapFileName, TEXT(S__MAP_005A2294));
+#else
             strcat(mapFileName, s__map_005a2294);
+#endif
         } else {
-            strcpy(mapFileName, DAT_GameCore.standaloneFilename);
+            _tcscpy(mapFileName, DAT_GameCore.standaloneFilename);
             // ".map"
+#ifdef UNICODE
+            _tcscat(mapFileName, TEXT(S__MAP_005A2294));
+#else
             strcat(mapFileName, s__map_005a2294);
+#endif
             // kept for behind the load, where it is written back to standaloneFilename
-            strcpy(mapName, DAT_GameCore.standaloneFilename);
+            _tcscpy(mapName, DAT_GameCore.standaloneFilename);
         }
         DAT_MapPropertiesState.loadMap(mapFileName);
         DAT_GameCore.missionLordType = DAT_GameCore.selectedLordType;
@@ -161,12 +169,12 @@ namespace UI {
             DAT_GameState.mapAndTime.euroRecruitableCopy_index_6_c = TRUE;
         }
         if (!useStandaloneFilename) {
-            strcpy(DAT_GameCore.standaloneFilename,
+            _tcscpy(DAT_GameCore.standaloneFilename,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                         + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset]));
         } else {
-            strcpy(DAT_GameCore.standaloneFilename, mapName);
+            _tcscpy(DAT_GameCore.standaloneFilename, mapName);
         }
         DAT_GameState.mapAndTime.isJesterEnabled = 0;
         DAT_GameState.mapAndTime.isLadyEnabled = 0;

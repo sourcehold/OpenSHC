@@ -65,10 +65,10 @@ namespace UI {
                 DAT_GameSynchronyState.kickedAtTime = 0;
                 // remember a new address: in the first empty slot, or at the end after dropping the oldest
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP
-                    && strlen(DAT_UserTextHandlerState.getTextArrayPointer(5)) != 0) {
+                    && _tcslen(DAT_UserTextHandlerState.getTextArrayPointer(5)) != 0) {
                     OpenSHC::WindowsHelper::Enums::BOOLEnum known = FALSE;
                     for (int entry = 0; entry < countof(DAT_GameSynchronyState.recentIPAddresses); ++entry) {
-                        if (OpenSHC::OS::__stricmp(DAT_UserTextHandlerState.getTextArrayPointer(5),
+                        if (_tcsicmp(DAT_UserTextHandlerState.getTextArrayPointer(5),
                                 DAT_GameSynchronyState.recentIPAddresses[entry])
                             == 0) {
                             known = TRUE;
@@ -78,8 +78,8 @@ namespace UI {
                     if (!known) {
                         OpenSHC::WindowsHelper::Enums::BOOLEnum stored = FALSE;
                         for (int slot = 0; slot < countof(DAT_GameSynchronyState.recentIPAddresses); ++slot) {
-                            if (strlen(DAT_GameSynchronyState.recentIPAddresses[slot]) == 0) {
-                                strcpy(DAT_GameSynchronyState.recentIPAddresses[slot],
+                            if (_tcslen(DAT_GameSynchronyState.recentIPAddresses[slot]) == 0) {
+                                _tcscpy(DAT_GameSynchronyState.recentIPAddresses[slot],
                                     DAT_UserTextHandlerState.getTextArrayPointer(5));
                                 stored = TRUE;
                                 break;
@@ -97,7 +97,7 @@ namespace UI {
                                 0,
                                 sizeof(DAT_GameSynchronyState
                                         .recentIPAddresses[countof(DAT_GameSynchronyState.recentIPAddresses) - 1]));
-                            strcpy(DAT_GameSynchronyState
+                            _tcscpy(DAT_GameSynchronyState
                                        .recentIPAddresses[countof(DAT_GameSynchronyState.recentIPAddresses) - 1],
                                 DAT_UserTextHandlerState.getTextArrayPointer(5));
                         }
@@ -125,7 +125,7 @@ namespace UI {
                     Menu_LobbyMenu.clickHighlightDuration = 0;
                     OpenSHC::OS::_memset(
                         DAT_GameSynchronyState.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState.DAT_PlayerNames));
-                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
+                    _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
                     DAT_GameSynchronyState.waitForMultiplayerHost();
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
                 }

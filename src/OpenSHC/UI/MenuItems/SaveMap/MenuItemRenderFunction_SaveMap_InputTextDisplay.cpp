@@ -33,7 +33,7 @@ namespace UI {
             // y, x, then the text, all before the call: x first, or all of them in the call, loses the match
             int const textY = DAT_ButtonY + 7;
             int const textX = DAT_ButtonX + 8;
-            char* const text = DAT_UserTextHandlerState.getCurrentText();
+            TCHAR* const text = DAT_UserTextHandlerState.getCurrentText();
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_FFFFFF, 0, 18, FALSE, 0);
         }

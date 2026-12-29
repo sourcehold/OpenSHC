@@ -55,7 +55,7 @@ namespace UI {
                 DAT_ButtonCurrentlyInteracting = FALSE;
                 if (DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row
                         < DAT_GameSynchronyState.DAT_MapSelectionTotalNumber
-                    && OpenSHC::OS::__stricmp(
+                    && _tcsicmp(
                            DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                                    .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row]),
                            DAT_GameSynchronyState.mapName)
@@ -111,17 +111,17 @@ namespace UI {
                     DAT_ButtonX + 24 + iconsWidth, DAT_ButtonY + 5, DAT_ButtonBackgroundBlendStrength);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // The file name in a local (as an argument: quick_diff 0.9781 -> 0.9518)
-                char* const loadedName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
+                TCHAR* const loadedName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                         .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row]);
-                char* const mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(loadedName, &descriptionGroup);
+                TCHAR* const mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(loadedName, &descriptionGroup);
                 DAT_TextManagerObject.isSingleLineMode = 1;
                 DAT_TextManagerObject.renderMultilineText(mapName, DAT_ButtonX + 44 + iconsWidth, DAT_ButtonY + 3,
                     150 - iconsWidth, color, 18, (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 return;
             }
-            char* const loadedName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
+            TCHAR* const loadedName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                     .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row]);
-            char* const mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(loadedName, &descriptionGroup);
+            TCHAR* const mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(loadedName, &descriptionGroup);
             DAT_TextManagerObject.isSingleLineMode = 1;
             DAT_TextManagerObject.renderMultilineText(mapName, DAT_ButtonX + 24 + iconsWidth, DAT_ButtonY + 3,
                 170 - iconsWidth, color, 18, (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);

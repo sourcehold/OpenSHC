@@ -47,7 +47,7 @@ namespace UI {
             int hardcodedMapGroup1;
             int hardcodedMapGroup2;
             char durationText[32];
-            char trailName[64];
+            TCHAR trailName[64];
             int const mouseX = DAT_MouseState.screenSpaceX;
             int const mouseY = DAT_MouseState.screenSpaceY;
             int hoveredRow = -1;
@@ -108,10 +108,10 @@ namespace UI {
                 SkMasterDataEntry& entry = DAT_SkMasters2Data.entries[INT_ARRAY_00eb96d8[INT_00ed3120 + row]];
                 x += 38;
                 if (entry.score == 0) {
-                    char* const name
+                    TCHAR* const name
                         = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup0);
                     if (DAT_TextManagerObject.computeTextWidth(name, 18) > 160) {
-                        char* const longName
+                        TCHAR* const longName
                             = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup2);
                         // field_0x30: the next multiline text stays on one line, cut by character
                         // (renderOrMeasureMultilineText and getWordStartingFromPos read it)
@@ -121,7 +121,7 @@ namespace UI {
                         DAT_TextManagerObject.renderTextToScreen(s___005ab7a8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     } else {
-                        char* const shortName
+                        TCHAR* const shortName
                             = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup1);
                         DAT_TextManagerObject.isSingleLineMode = TRUE;
                         DAT_TextManagerObject.renderMultilineText(
@@ -129,9 +129,13 @@ namespace UI {
                     }
                 }
                 if (entry.score != 0) {
-                    char* const trail = DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    TCHAR* const trail = DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, entry.score);
+#ifdef UNICODE
+                    OpenSHC::Global::PrintToDestination(trailName, TEXT(S__S__005AB7A0), trail);
+#else
                     OpenSHC::OS::_sprintf(trailName, s__s__005ab7a0, trail);
+#endif
                     int const width = DAT_TextManagerObject.computeTextWidth(trailName, 18);
                     DAT_TextManagerObject.isSingleLineMode = TRUE;
                     if (width > 160) {
@@ -339,9 +343,15 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 176,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+#ifdef UNICODE
+                    OpenSHC::Global::PrintToDestination(trailName, TEXT(S__S__005AB7A0),
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                            OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, hovered.score));
+#else
                     OpenSHC::OS::_sprintf(trailName, s__s__005ab7a0,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, hovered.score));
+#endif
                     DAT_TextManagerObject.renderTextToScreen(trailName,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 225,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,

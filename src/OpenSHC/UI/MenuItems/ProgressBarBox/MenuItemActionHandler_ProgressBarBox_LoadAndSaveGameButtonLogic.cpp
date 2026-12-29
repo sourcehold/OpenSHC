@@ -70,7 +70,7 @@ namespace UI {
                 return;
             }
             // The original copies the name and appends the extension inline, so the macros are used here.
-            char fileName[1008]; // the size of the original's buffer
+            TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
             switch (DAT_MenuTextInputState.DAT_MenuOptionsActionParameter) {
             case OpenSHC::UI::Enums::MOA_SAVING:
             case OpenSHC::UI::Enums::MOA_AUTO_SAVING:
@@ -78,32 +78,32 @@ namespace UI {
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_TWO__FILTER_A);
                 DAT_UserTextHandlerState.allowUserTextInput = 1;
                 if (DAT_MenuTextInputState.DAT_ArrayOfMapU3EndInt2) {
-                    strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
+                    _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                     // ".tmp"
-                    strcat(fileName, S__TMP_005A75A8);
+                    _tcscat(fileName, TEXT(S__TMP_005A75A8));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                 } else if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES
                     || DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_UNUSED_CREATE_SIEGE) {
-                    strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
+                    _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                     // ".map"
-                    strcat(fileName, S__MAP_005A2294);
+                    _tcscat(fileName, TEXT(S__MAP_005A2294));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                 } else if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                     || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                    strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
+                    _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                     // ".sav"
-                    strcat(fileName, S__SAV_005A75A0);
+                    _tcscat(fileName, TEXT(S__SAV_005A75A0));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 } else if (DAT_GameSynchronyState.isHost) {
                     // host and client save under the same name
-                    strcpy(fileName, DAT_GameSynchronyState.shortMapName);
+                    _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
                     // ".msv"
-                    strcat(fileName, S__MSV_005A7498);
+                    _tcscat(fileName, TEXT(S__MSV_005A7498));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 } else {
-                    strcpy(fileName, DAT_GameSynchronyState.shortMapName);
+                    _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
                     // ".msv"
-                    strcat(fileName, S__MSV_005A7498);
+                    _tcscat(fileName, TEXT(S__MSV_005A7498));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 }
                 DAT_UserTextHandlerState.allowUserTextInput = 0;
@@ -129,48 +129,48 @@ namespace UI {
                 DAT_VideoBikQueue.storedMessages_0x924 = 0;
                 DAT_MenuModalComposition2.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_UNUSED_CREATE_SIEGE) {
-                    strcpy(fileName,
+                    _tcscpy(fileName,
                         DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                             DAT_MenuTextInputState.DAT_ArrayOfMapIndices[index]));
                     DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                     // ".tmp"
-                    strcat(fileName, S__TMP_005A75A8);
+                    _tcscat(fileName, TEXT(S__TMP_005A75A8));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                 } else if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS) {
                     // in multiplayer only while saveRelated is not set
                     if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                         if (DAT_GameSynchronyState.isHost) {
-                            strcpy(fileName, DAT_GameSynchronyState.shortMapName);
+                            _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
                             DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(
                                 OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                             // ".msv"
-                            strcat(fileName, S__MSV_005A7498);
+                            _tcscat(fileName, TEXT(S__MSV_005A7498));
                         } else {
-                            strcpy(fileName, DAT_GameSynchronyState.shortMapName);
+                            _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
                             DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(
                                 OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                             // ".msv"
-                            strcat(fileName, S__MSV_005A7498);
+                            _tcscat(fileName, TEXT(S__MSV_005A7498));
                         }
                         DAT_TileMapState.setupAllMapSections();
                     } else {
-                        strcpy(fileName,
+                        _tcscpy(fileName,
                             DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                                 DAT_MenuTextInputState.DAT_ArrayOfMapIndices[index]));
                         DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(
                             OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                         // ".sav"
-                        strcat(fileName, S__SAV_005A75A0);
+                        _tcscat(fileName, TEXT(S__SAV_005A75A0));
                     }
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 } else {
-                    strcpy(fileName,
+                    _tcscpy(fileName,
                         DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                             DAT_MenuTextInputState.DAT_ArrayOfMapIndices[index]));
                     DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                     // ".map"
-                    strcat(fileName, S__MAP_005A2294);
+                    _tcscat(fileName, TEXT(S__MAP_005A2294));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                 }
                 DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;

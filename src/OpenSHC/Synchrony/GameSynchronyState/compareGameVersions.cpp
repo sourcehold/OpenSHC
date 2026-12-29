@@ -48,7 +48,7 @@ namespace Synchrony {
             if (wasMatching
                 && (this->DAT_MultiplayerGameVersions[DAT_GameSynchronyState.currentPlayerSlotID] > lowestVersion)) {
                 // "Someone has an old version, please get him or her to upgrade"
-                strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MP_VERSION_CONTROL, 2));
                 DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.DAT_GameCommandParam0, 0);
                 int savedReceivers[9];
@@ -64,10 +64,10 @@ namespace Synchrony {
                     }
                 }
                 this->DAT_ChatTauntOrMessage = 0;
-                char currentText[100];
-                strcpy(currentText, DAT_UserTextHandlerState.getCurrentText());
+                TCHAR currentText[100];
+                _tcscpy(currentText, DAT_UserTextHandlerState.getCurrentText());
                 // "You have an old version, please upgrade to the latest version"
-                char* const oldVersionText
+                TCHAR* const oldVersionText
                     = DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MP_VERSION_CONTROL, 1);
                 DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(4, oldVersionText);
                 DAT_GameSynchronyState.queueCommand(Synchrony::GCT_TAUNT_OR_CHAT);

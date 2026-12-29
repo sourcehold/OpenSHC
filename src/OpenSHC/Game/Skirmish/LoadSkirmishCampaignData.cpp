@@ -20,6 +20,12 @@
 #include "OpenSHC/Globals/DAT_SkirmishDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Game {
 
@@ -35,8 +41,20 @@ namespace Game {
         } else if (DAT_GameCore.currentTrailType == Game::TT_WARCHEST) {
             mission = &DAT_SkirmishDefinedData.WarchestTrailMissions[missionID];
         }
+#ifdef UNICODE
+        DAT_WideCharMultiByteState.multiByteToWideCharacter(CHAR_ARRAY_00eb0ab0, mission->mapNameAddress);
+#else
         strcpy(CHAR_ARRAY_00eb0ab0, mission->mapNameAddress);
+#endif
+#ifdef UNICODE
+        // the language versions clear each name by its count of characters: its first half
+        for (int i = 0; i < 9; ++i) {
+            OS::_memset(DAT_GameSynchronyState.DAT_PlayerNames[i], 0,
+                TCHAR_COUNT(sizeof(DAT_GameSynchronyState.DAT_PlayerNames[i])));
+        }
+#else
         OS::_memset(DAT_GameSynchronyState.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState.DAT_PlayerNames));
+#endif
         // a do loop: as a for, MSVC unrolls the constant trip count (99.2% -> 66.4%)
         int player = 0;
         do {
@@ -45,7 +63,7 @@ namespace Game {
             DAT_GameSynchronyState.aiVariationArray[player] = -1;
             player++;
         } while (player < countof(DAT_GameSynchronyState.currentAIArray));
-        strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
+        _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
         DAT_GameSynchronyState.isHost = TRUE;
         DAT_GameSynchronyState.currentGameMode = Game::GM_SKIRMISH_SINGLE_PLAYER;
         DAT_GameSynchronyState.queueCommand(Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);

@@ -61,8 +61,8 @@ namespace Map {
         if (DAT_GameSynchronyState.currentGameModeCopy_SEC_Section1106 == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
             DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER;
             DAT_GameSynchronyState.isHost = TRUE;
-            char* name = DAT_UserTextHandlerState.getTextArrayPointer(0);
-            strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], name);
+            TCHAR* name = DAT_UserTextHandlerState.getTextArrayPointer(0);
+            _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[1], name);
             DAT_AIVState.syncAIPlayerNamesAndBuildIntervals();
             DAT_GameSynchronyState.currentPlayerSlotID = 1;
         } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {

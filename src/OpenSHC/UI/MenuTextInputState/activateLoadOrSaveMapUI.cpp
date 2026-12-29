@@ -29,7 +29,10 @@ namespace UI {
         DAT_ResourceManager.discoverMapFiles(
 #ifdef OPENSHC_EXTREME
             // Crusader Extreme lists the maps of its own folder
-            S_MAPSEXTREME_MAP_005A649C);
+            TEXT(S_MAPSEXTREME_MAP_005A649C));
+#elif defined(UNICODE)
+            // "maps\\*.map"
+            TEXT(S_MAPS_MAP_005A64B0));
 #else
             // "maps\\*.map"
             s_maps_map_005a64b0);

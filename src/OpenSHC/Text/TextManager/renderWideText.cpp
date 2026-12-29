@@ -16,7 +16,12 @@ namespace Text {
         if (wideText == NULL) {
             return;
         }
+        // the language versions' text is wide
+#ifdef UNICODE
+        int const textWidth = this->fontSizeClassArray[fontSize].getWidthOfText(wideText, wcslen(wideText));
+#else
         int const textWidth = this->fontSizeClassArray[fontSize].getWidthOfWideText(wideText, wcslen(wideText));
+#endif
         if (alignment > 0) {
             xPos += (alignment - textWidth) / 2;
         } else if (alignment < 0) {
@@ -25,7 +30,11 @@ namespace Text {
             xPos += this->currentXOffset;
         }
         this->currentXOffset += textWidth;
+#ifdef UNICODE
+        this->fontSizeClassArray[fontSize].renderText(wideText, wcslen(wideText), xPos, yPos, color, blendStrength);
+#else
         this->fontSizeClassArray[fontSize].renderWideText(wideText, wcslen(wideText), xPos, yPos, color, blendStrength);
+#endif
     }
 
 }

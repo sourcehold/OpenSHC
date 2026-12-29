@@ -12,7 +12,7 @@ namespace IO {
     {
         this->mapFileCounter = this->loadedMapsCount;
         for (int mapIndex = 0; mapIndex < (int)this->mapFileCounter; ++mapIndex) {
-            strcpy(this->mapNames_getLoadedMapNameForIndex(mapIndex), this->mapNames[mapIndex]);
+            _tcscpy(this->mapNames_getLoadedMapNameForIndex(mapIndex), this->mapNames[mapIndex]);
         }
     }
 

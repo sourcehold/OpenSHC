@@ -26,6 +26,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Synchrony {
 
@@ -43,7 +49,7 @@ namespace Synchrony {
         // The arguments come as pairs of words, an option and its value; either may be quoted.
         char words[2][256];
         // The texts handed to the user text handler come from a second copy of the pair.
-        char wordCopies[2][256];
+        TCHAR wordCopies[2][256];
         words[0][0] = '\0';
         words[1][0] = '\0';
         int length = 0;
@@ -92,8 +98,16 @@ namespace Synchrony {
                 ++index;
             }
             if (pairComplete) {
+#ifdef UNICODE
+                DAT_WideCharMultiByteState.multiByteToWideCharacter(wordCopies[0], words[0]);
+#else
                 strcpy(wordCopies[0], words[0]);
+#endif
+#ifdef UNICODE
+                DAT_WideCharMultiByteState.multiByteToWideCharacter(wordCopies[1], words[1]);
+#else
                 strcpy(wordCopies[1], words[1]);
+#endif
                 if (OS::__stricmp(s__connect_005a74e4, words[0]) == 0) {
                     this->useTCPIP = TRUE;
                     // The address goes into connectTarget, at most 29 characters; a port follows a colon.
@@ -132,7 +146,7 @@ namespace Synchrony {
         if (!this->useTCPIP) {
             return;
         }
-        if (strlen(DAT_UserTextHandlerState.getTextArrayPointer(0)) == 0) {
+        if (_tcslen(DAT_UserTextHandlerState.getTextArrayPointer(0)) == 0) {
             // Without a player name the default one from the game options texts is used.
             DAT_UserTextHandlerState.resetToTextIndex(0);
             DAT_UserTextHandlerState.copyIntoTextArray(

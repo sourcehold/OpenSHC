@@ -23,6 +23,11 @@
 #include "OpenSHC/Globals/DAT_SoundEffectsHelperData1.hpp"
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"
 #include "OpenSHC/Globals/TIME_ReceivedMessage_2.hpp"
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
 #if OPENSHC_CONVERTS_ORIGINAL_FILES
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -182,8 +187,14 @@ namespace IO {
             return;
         }
 
+#ifdef UNICODE
+        // the name is fetched after the other arguments are pushed
+        int const _fileDescriptor
+            = OS::_ucrt_wopen(DAT_ResourceManager.getWideFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* _mapName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         int const _fileDescriptor = OS::_ucrt_open(_mapName, _O_BINARY, 0);
+#endif
         if (_fileDescriptor == -1) {
             OS::_free_base(_previewOrDescriptionUnk);
             OS::_free_base(this->tempMem);
@@ -191,6 +202,10 @@ namespace IO {
             return;
         }
 
+#ifdef UNICODE
+        // a file that leaves the marker had only the narrow statistics: the wide ones are made from them below
+        DAT_GameSynchronyState.finalResults.finalGold[0] = OPENSHC_NO_WIDE_RESULTS_MARKER;
+#endif
         if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
             DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
             DAT_SoundSystemState.fadeOutMusic();
@@ -200,7 +215,7 @@ namespace IO {
 
         DAT_LowLevelMemory.fillMemory_IntegerValue(sizeof(DAT_GameState.mapAndTime), 0, &DAT_GameState.mapAndTime);
 
-        DAT_GameCore.temporaryTextBufferOfSize1000[0] = '\0';
+        TCHAR_CLEAR(DAT_GameCore.temporaryTextBufferOfSize1000);
         DAT_GameCore.mapU4Int0 = 0;
         DAT_GameCore.mapU4Int1 = 0;
 
@@ -280,8 +295,16 @@ namespace IO {
                                             sizeof(DAT_GameCore.U3_mapLockedState));
 
                                         if (_size > 12) {
+#ifdef UNICODE
+                                            OS::_ucrt_read(_fileDescriptor, DAT_GameCore.standaloneFilenameMultiByte,
+                                                _size - 16);
+                                            DAT_WideCharMultiByteState.multiByteToWideCharacter(
+                                                DAT_GameCore.standaloneFilename,
+                                                DAT_GameCore.standaloneFilenameMultiByte);
+#else
                                             OS::_ucrt_read(
                                                 _fileDescriptor, DAT_GameCore.standaloneFilename, _size - 16);
+#endif
 
                                             if (_size >= 93) {
                                                 OS::_ucrt_read(_fileDescriptor, &DAT_GameCore.mapU3EndInt,
@@ -435,6 +458,71 @@ namespace IO {
         OS::_free_base(_previewOrDescriptionUnk);
 
         this->tempMem = NULL;
+#ifdef UNICODE
+        if (DAT_GameSynchronyState.finalResults.finalGold[0] == OPENSHC_NO_WIDE_RESULTS_MARKER) {
+            for (int player = 0; player < 9; ++player) {
+                DAT_WideCharMultiByteState.multiByteToWideCharacter(
+                    DAT_GameSynchronyState.finalResults.names[player],
+                    DAT_GameSynchronyState.finalResultsMultiByte.names[player]);
+                DAT_GameSynchronyState.finalResults.active[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.active[player];
+                DAT_GameSynchronyState.finalResults.finalGold[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalGold[player];
+                DAT_GameSynchronyState.finalResults.finalMaxPopulation[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalMaxPopulation[player];
+                DAT_GameSynchronyState.finalResults.finalMaxGoodThings[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalMaxGoodThings[player];
+                DAT_GameSynchronyState.finalResults.finalTimeAlive[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalTimeAlive[player];
+                for (int other = 0; other < 9; ++other) {
+                    DAT_GameSynchronyState.finalResults.finalKillMatrix[player][other] =
+                        DAT_GameSynchronyState.finalResultsMultiByte.finalKillMatrix[player][other];
+                }
+                DAT_GameSynchronyState.finalResults.finalBuildingsBurned[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalBuildingsBurned[player];
+                DAT_GameSynchronyState.finalResults.finalFoodProduced[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalFoodProduced[player];
+                DAT_GameSynchronyState.finalResults.finalIronProduced[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalIronProduced[player];
+                DAT_GameSynchronyState.finalResults.finalStoneProduced[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalStoneProduced[player];
+                DAT_GameSynchronyState.finalResults.finalWoodProduced[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalWoodProduced[player];
+                DAT_GameSynchronyState.finalResults.finalPitchProduced[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalPitchProduced[player];
+                DAT_GameSynchronyState.finalResults.finalMaxBadThings[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalMaxBadThings[player];
+                DAT_GameSynchronyState.finalResults.finalKilledLords[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalKilledLords[player];
+                DAT_GameSynchronyState.finalResults.finalWeaponsProduced[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalWeaponsProduced[player];
+                DAT_GameSynchronyState.finalResults.finalBuidingsDestroyed[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalBuidingsDestroyed[player];
+                DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalTroopsKilledWeighted[player];
+                DAT_GameSynchronyState.finalResults.finalBuildingsDestroyedWeighted[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalBuildingsDestroyedWeighted[player];
+                DAT_GameSynchronyState.finalResults.finalTroopsProduced[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalTroopsProduced[player];
+                DAT_GameSynchronyState.finalResults.finalGoodsRecieved[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalGoodsRecieved[player];
+                DAT_GameSynchronyState.finalResults.finalGoodsSent[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalGoodsSent[player];
+                DAT_GameSynchronyState.finalResults.unknownShortArray1[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.unknownShortArray1[player];
+                DAT_GameSynchronyState.finalResults.unknownShortArray2[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.unknownShortArray2[player];
+                DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.finalDateOfDeathInMonths[player];
+                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x0[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x0[player];
+                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x24[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x24[player];
+                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x48[player] =
+                    DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x48[player];
+            }
+        }
+#endif
         DAT_SoundEffectsHelperData1.oudTracksRemaining = 0;
         DAT_SoundEffectsHelperData1.fluteTracksRemaining = 0;
         DAT_SoundSystemState.pendingMusicID = -1;

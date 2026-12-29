@@ -7,7 +7,7 @@ namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00474480
     // FUNCTION: STRONGHOLDCRUSADER 0x00474250
-    void TextManager::renderTextToScreen(char const* text, int xPos, int yPos, int alignmentOrCenterWidth, BGR24 color,
+    void TextManager::renderTextToScreen(TCHAR const* text, int xPos, int yPos, int alignmentOrCenterWidth, BGR24 color,
         int fontSize, BOOLEnum keepXOffset, int blendStrength)
     {
         if (keepXOffset == FALSE) {
@@ -16,7 +16,7 @@ namespace Text {
         if (text == NULL) {
             return;
         }
-        int const textWidth = this->fontSizeClassArray[fontSize].getWidthOfText(text, strlen(text));
+        int const textWidth = this->fontSizeClassArray[fontSize].getWidthOfText(text, _tcslen(text));
         if (alignmentOrCenterWidth > 0) {
             xPos += (alignmentOrCenterWidth - textWidth) / 2;
         } else if (alignmentOrCenterWidth < 0) {
@@ -25,7 +25,7 @@ namespace Text {
             xPos += this->currentXOffset;
         }
         this->currentXOffset += textWidth;
-        this->fontSizeClassArray[fontSize].renderText(text, strlen(text), xPos, yPos, color, blendStrength);
+        this->fontSizeClassArray[fontSize].renderText(text, _tcslen(text), xPos, yPos, color, blendStrength);
     }
 
 }

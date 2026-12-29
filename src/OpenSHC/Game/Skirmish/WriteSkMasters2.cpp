@@ -22,16 +22,22 @@ namespace Game {
             return;
         }
 
-        char path[1000];
+        TCHAR path[1000];
         // NOTE: Direct use to support copy elision
-        strcpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
+        _tcscpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
 #ifdef OPENSHC_EXTREME
-        strcat(path, S_SKMASTERSEX_DAT_005AADD0);
+        _tcscat(path, TEXT(S_SKMASTERSEX_DAT_005AADD0));
+#elif defined(UNICODE)
+        _tcscat(path, TEXT(S_SKMASTERS2_DAT_005AAD80));
 #else
         strcat(path, s_skmasters2_dat_005aad80);
 #endif
 
+#ifdef UNICODE
+        FILE* _File = OpenSHC::OS::_wfopen(path, TEXT(S_WB_005A5510));
+#else
         FILE* _File = OpenSHC::OS::_fopen(path, s_wb_005a5510);
+#endif
         if (!_File) {
             return;
         }

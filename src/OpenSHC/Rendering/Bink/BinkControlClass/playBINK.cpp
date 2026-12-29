@@ -33,13 +33,23 @@ namespace Rendering {
                 this->stopBinkPlayback(binkObjIndex);
             }
             if ((DAT_SoundSystemState.isWaveOutOpen == FALSE) || (DAT_SoundSystemState.isSoundEnabled == 0)) {
+#ifdef UNICODE
+                _binkObjPtr = BinkOpen(
+                    DAT_ResourceManager.getFileNameOfCurrentActiveResource(), OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
+#else
                 _videoFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                 _binkObjPtr = BinkOpen(_videoFileName, OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
+#endif
                 this->binkObjPtrArray[binkObjIndex] = _binkObjPtr;
                 BinkSetVolume(_binkObjPtr, 0, 0);
             } else {
+#ifdef UNICODE
+                _binkObjPtr = BinkOpen(
+                    DAT_ResourceManager.getFileNameOfCurrentActiveResource(), OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
+#else
                 _videoFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                 _binkObjPtr = BinkOpen(_videoFileName, OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
+#endif
                 this->binkObjPtrArray[binkObjIndex] = _binkObjPtr;
             }
             if ((DAT_SoundSystemState.isWaveOutOpen != FALSE) && (DAT_SoundSystemState.isSoundEnabled != 0)) {

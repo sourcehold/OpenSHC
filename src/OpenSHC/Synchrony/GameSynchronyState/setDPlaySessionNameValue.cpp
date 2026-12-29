@@ -22,10 +22,16 @@ namespace Synchrony {
             Global::PrintToDestination(this->DPLAYX_SessionName, u_Crusader_005a6f40);
             return;
         }
+#ifdef UNICODE
+        // "Stronghold-%s", the player's name already wide
+        Global::PrintToDestination(
+            this->DPLAYX_SessionName, TEXT(S_STRONGHOLD_S_005A6F30), DAT_UserTextHandlerState.getTextArrayPointer(0));
+#else
         char sessionName[250];
         // "Stronghold-%s"
         OS::_sprintf(sessionName, s_Stronghold_s_005a6f30, DAT_UserTextHandlerState.getTextArrayPointer(0));
         DAT_WideCharMultiByteState.multiByteToWideCharacter(this->DPLAYX_SessionName, sessionName);
+#endif
     }
 
 }

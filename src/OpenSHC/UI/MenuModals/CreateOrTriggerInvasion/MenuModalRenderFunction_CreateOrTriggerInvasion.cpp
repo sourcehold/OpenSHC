@@ -10,6 +10,8 @@ namespace UI {
     namespace MenuModals {
         namespace CreateOrTriggerInvasion {
 
+            // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004AC8B0
+            // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004AC8B0
             // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AB6B0
             // FUNCTION: STRONGHOLDCRUSADER 0x004AB540
             void MenuModalRenderFunction_CreateOrTriggerInvasion(int x, int y, int width, int height)

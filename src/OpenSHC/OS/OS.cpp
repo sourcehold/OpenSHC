@@ -207,6 +207,15 @@
 #pragma comment(linker, "/alternatename:?_ucrt_open@OS@OpenSHC@@YAHPBDHH@Z=?_open@@YAHPBDHH@Z")
 #pragma comment(linker, "/include:?_open@@YAHPBDHH@Z")
 
+#ifdef UNICODE
+// and the wide one, for the language versions' file names
+#pragma comment(linker, "/alternatename:?_ucrt_wopen@OS@OpenSHC@@YAHPB_WHH@Z=?_wopen@@YAHPB_WHH@Z")
+#pragma comment(linker, "/include:?_wopen@@YAHPB_WHH@Z")
+// _wfopen
+#pragma comment(linker, "/alternatename:?_wfopen@OS@OpenSHC@@YAPAU_iobuf@@PB_W0@Z=__wfopen")
+#pragma comment(linker, "/include:__wfopen")
+#endif
+
 // LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00581B3B
 // LIBRARY: STRONGHOLDCRUSADER 0x005816EE
 // srand

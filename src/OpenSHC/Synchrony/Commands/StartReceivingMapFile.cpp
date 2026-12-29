@@ -26,22 +26,22 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00485CC0
     void Commands::StartReceivingMapFile()
     {
-        char mapName[1008]; // the size of the original's buffer
+        TCHAR mapName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
         // the map's name (1000 characters) and the file's size
         DAT_GameSynchronyState.DAT_CommandSize = 1004;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0),
-                1000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                TCHAR_BYTES(1000), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.mapSendingFileSize, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             // the sender makes the map file the active resource, and the command goes to one player only
-            strcpy(mapName,
+            _tcscpy(mapName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0));
             // ".map"
-            strcat(mapName, S__MAP_005A2294);
+            _tcscat(mapName, TEXT(S__MAP_005A2294));
             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
             DAT_GameSynchronyState.DAT_PlayerIDReceiver
                 = DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameSynchronyState.DAT_GameCommandParam1];
@@ -50,7 +50,7 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(mapName, 1000,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(mapName, TCHAR_BYTES(1000),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.mapSendingFileSize, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
@@ -59,11 +59,17 @@ namespace Synchrony {
         }
         // the receiver opens the map file for writing and shows the progress dialog
         // ".map"
-        strcat(mapName, S__MAP_005A2294);
+        _tcscat(mapName, TEXT(S__MAP_005A2294));
         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
+#ifdef UNICODE
+        // "wb"
+        DAT_GameSynchronyState.FILEPTR_ReceivedMapFile
+            = OpenSHC::OS::_fopen(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), s_wb_005a5510);
+#else
         char* const fileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         // "wb"
         DAT_GameSynchronyState.FILEPTR_ReceivedMapFile = OpenSHC::OS::_fopen(fileName, s_wb_005a5510);
+#endif
         DAT_GameSynchronyState.DAT_MapFileReceivingState = 2;
         DAT_GameSynchronyState.mapSendingByteBufferAddress[0] = 0;
         DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_RECEIVE_MAP_FROM, FALSE);

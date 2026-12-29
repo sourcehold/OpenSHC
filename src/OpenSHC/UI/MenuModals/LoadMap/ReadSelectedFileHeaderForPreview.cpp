@@ -31,28 +31,28 @@ namespace UI {
             }
             DAT_MenuTextInputState.previewedListIndex = listIndex;
             // The original copies the name and appends the extension inline, so the macros are used here.
-            char fileName[1008]; // the size of the original's buffer
-            strcpy(fileName,
+            TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
+            _tcscpy(fileName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[listIndex]));
             if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_UNUSED_CREATE_SIEGE) {
                 // ".tmp"
-                strcat(fileName, S__TMP_005A75A8);
+                _tcscat(fileName, TEXT(S__TMP_005A75A8));
                 DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, fileName);
             } else if (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_CUSTOM_SCENARIOS) {
                 // saved games; custom scenarios (.map) come last, as in the original
                 if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
                     || DAT_GameSynchronyState.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     // ".sav"
-                    strcat(fileName, S__SAV_005A75A0);
+                    _tcscat(fileName, TEXT(S__SAV_005A75A0));
                 } else {
                     // ".msv"
-                    strcat(fileName, S__MSV_005A7498);
+                    _tcscat(fileName, TEXT(S__MSV_005A7498));
                 }
                 DAT_ResourceManager.resolveResourceFileName(IO::FRT_SAVES, fileName);
             } else {
                 // ".map"
-                strcat(fileName, S__MAP_005A2294);
+                _tcscat(fileName, TEXT(S__MAP_005A2294));
                 DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, fileName);
             }
             FilePackagerObj.readMapHeader(TRUE);

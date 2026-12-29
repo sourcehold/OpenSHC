@@ -18,6 +18,14 @@ namespace Text {
             DAT_ARRAY_00df2b78[0] = result;
 
             int length = 1;
+#ifdef OPENSHC_CJK
+            // without spaces between words: one character, with the next one if that is printable as well
+            if (this->helpTextBuffer[*param_1] >= L' ') {
+                DAT_ARRAY_00df2b78[1] = this->helpTextBuffer[*param_1];
+                length = 2;
+                *param_1 += 1;
+            }
+#else
             while (this->helpTextBuffer[*param_1] >= L' ') {
                 DAT_ARRAY_00df2b78[length] = this->helpTextBuffer[*param_1];
                 *param_1 += 1;
@@ -26,6 +34,7 @@ namespace Text {
                     break;
                 }
             }
+#endif
             DAT_ARRAY_00df2b78[length] = L'\0';
             result = (int)DAT_ARRAY_00df2b78;
         }

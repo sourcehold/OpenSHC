@@ -31,13 +31,13 @@ namespace UI {
                 }
                 DAT_GameSynchronyState.DAT_MapFileReceivingState = 1;
                 // The original copies the name and appends the extension inline, so the macro is used here.
-                char fileName[1008]; // the size of the original's buffer
-                strcpy(fileName,
+                TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
+                _tcscpy(fileName,
                     DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                         DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                             + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]));
                 // ".map"
-                strcat(fileName, S__MAP_005A2294);
+                _tcscat(fileName, TEXT(S__MAP_005A2294));
                 DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                 DAT_GameSynchronyState.mapSendingFileSize = DAT_ResourceManager.getCurrentResourceSize();
                 DAT_GameSynchronyState.FILEPTR_ReceivedMapFile = NULL;

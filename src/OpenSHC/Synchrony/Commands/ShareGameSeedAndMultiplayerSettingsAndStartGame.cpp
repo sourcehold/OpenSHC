@@ -35,6 +35,14 @@ namespace Synchrony {
                 &DAT_GameSynchronyState.skirmishGameSpeedLevel, 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             // the map index sum is relative + scroll offset here (the other order loses the match)
+#ifdef UNICODE
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
+                    DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
+                        + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset]),
+                2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#else
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideMapName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
@@ -42,6 +50,7 @@ namespace Synchrony {
                 1000);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMapName, 2000,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#endif
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
@@ -55,9 +64,14 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.skirmishGameSpeedLevel, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#ifdef UNICODE
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.mapName, 2000,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#else
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMapName, 2000,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.mapName, wideMapName, 1000);
+#endif
         DAT_GameSynchronyState.setSessionDescription();
         OpenSHC::UI::Actions::LaunchSkirmishGame(0);
     }

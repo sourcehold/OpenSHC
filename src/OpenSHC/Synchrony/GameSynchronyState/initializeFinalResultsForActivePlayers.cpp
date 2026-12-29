@@ -16,7 +16,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00486F20
     void GameSynchronyState::initializeFinalResultsForActivePlayers()
     {
-        strcpy(this->DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
+        _tcscpy(this->DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
         for (int player = 1; player < countof(this->currentAIArray); ++player) {
             // Both tests go through one pointer into currentPlayerFullIDArray: written as two plain array
             // accesses, MSVC bases the loop pointer on currentAIArray and the player ID test moves second.
@@ -26,7 +26,7 @@ namespace Synchrony {
                 this->finalResults.active[player] = 0;
             } else {
                 this->finalResults.active[player] = 1;
-                strcpy(this->finalResults.names[player], this->DAT_PlayerNames[player]);
+                _tcscpy(this->finalResults.names[player], this->DAT_PlayerNames[player]);
                 this->finalResults.finalGold[player] = 0;
                 this->finalResults.finalMaxPopulation[player] = 0;
                 this->finalResults.finalMaxGoodThings[player] = 0;

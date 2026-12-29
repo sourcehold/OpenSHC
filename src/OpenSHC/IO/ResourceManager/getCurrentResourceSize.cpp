@@ -10,8 +10,12 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471EB0
     int ResourceManager::getCurrentResourceSize()
     {
+#ifdef UNICODE
+        this->fileHandle = OS::_ucrt_open(this->getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* _filename = this->getFileNameOfCurrentActiveResource();
         this->fileHandle = OS::_ucrt_open(_filename, _O_BINARY, 0);
+#endif
         if (this->fileHandle == -1) {
             return 0;
         }

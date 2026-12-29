@@ -11,6 +11,8 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_CrusadeEndscreen(
     &OpenSHC::UI::MenuViews::CrusadeEndscreen::MenuView_CrusadeEndscreen_DoInitial,
     &OpenSHC::UI::MenuViews::CrusadeEndscreen::MenuView_CrusadeEndscreen_DoEveryFrame);
 
+// SYNTHETIC: STRONGHOLDCRUSADER_JAPANESE 0x0059B240
+// SYNTHETIC: STRONGHOLDCRUSADER_CHINESE 0x0059B240
 // SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AE60
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA30
 // OpenSHC::`dynamic initializer for 'MenuView_CrusadeEndscreen''

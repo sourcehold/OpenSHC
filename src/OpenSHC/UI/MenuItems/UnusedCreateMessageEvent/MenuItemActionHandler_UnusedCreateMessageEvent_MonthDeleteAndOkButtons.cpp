@@ -45,7 +45,7 @@ namespace UI {
                         DAT_MapPropertiesState.removeEventAtIndex(DAT_MapPropertiesState.currentEventID);
                     } else {
                         DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year
-                            = atoi(DAT_UserTextHandlerState.getTextArrayPointer(11));
+                            = _ttoi(DAT_UserTextHandlerState.getTextArrayPointer(11));
                     }
                     DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                     DAT_MapPropertiesState.sortEventsByDate();

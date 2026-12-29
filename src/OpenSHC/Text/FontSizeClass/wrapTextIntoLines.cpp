@@ -11,9 +11,60 @@
 namespace OpenSHC {
 namespace Text {
 
+#ifdef UNICODE
+    // The language versions break lines between any two characters, measured with the surface's device context
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00472020
+    void FontSizeClass::wrapTextIntoLines(TCHAR* text, int allowedWidth)
+    {
+        int const _textLength = _tcslen(text);
+        int const _textWidth = this->getWidthOfText(text, _textLength);
+        int lineStart = 0;
+        int lineIndex = 0;
+        TCHAR* wrappedLine = DAT_TextManagerObject.wrappedLines[0];
+        DAT_TextManagerObject.wrappedLineCount = 0;
+        if (_textLength <= 0) {
+            return;
+        }
+        if (_textWidth <= allowedWidth) {
+            if (_textLength <= 127) {
+                _tcscpy(DAT_TextManagerObject.wrappedLines[0], text);
+                DAT_TextManagerObject.wrappedLineCount = 1;
+            }
+            return;
+        }
+        this->selectSurfaceDC();
+        do {
+            TCHAR line[128];
+            int lineWidth = 0;
+            int length = 0;
+            TCHAR* character = text + lineStart;
+            do {
+                if (length + lineStart >= _textLength) {
+                    break;
+                }
+                line[length] = *character;
+                lineWidth += this->getCharWidthInSurfaceDC(*character);
+                if (lineWidth >= allowedWidth) {
+                    break;
+                }
+                ++character;
+            } while (++length < 127);
+            if (length < 1) {
+                break;
+            }
+            line[length] = '\0';
+            _tcscpy(wrappedLine, line);
+            ++lineIndex;
+            lineStart += length;
+            wrappedLine += 128;
+        } while (lineStart < _textLength);
+        this->releaseSurfaceDC();
+        DAT_TextManagerObject.wrappedLineCount = lineIndex + 1;
+    }
+#else
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469E70
     // FUNCTION: STRONGHOLDCRUSADER 0x00469C40
-    void FontSizeClass::wrapTextIntoLines(char* text, int allowedWidth)
+    void FontSizeClass::wrapTextIntoLines(TCHAR* text, int allowedWidth)
     {
         int const _textLength = strlen(text);
         int const _textWidth = this->getWidthOfText(text, _textLength);
@@ -74,6 +125,7 @@ namespace Text {
             DAT_TextManagerObject.wrappedLineCount = lineIndex + 1;
         }
     }
+#endif
 
 }
 }

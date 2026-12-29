@@ -39,10 +39,16 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.selectedLordType,
                 sizeof(DAT_GameCore.selectedLordType), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#ifdef UNICODE
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO), 500,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#else
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
                 wideName, DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO), 250);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 500,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#endif
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_AIVState.aivFileAvailabilityPerAIArray,
                 sizeof(DAT_AIVState.aivFileAvailabilityPerAIArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
@@ -64,21 +70,27 @@ namespace Synchrony {
         if (senderSlot == 0) {
             return;
         }
+#ifdef UNICODE
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+            DAT_GameSynchronyState.DAT_PlayerNames[senderSlot], 500,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#else
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 500,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(
             DAT_GameSynchronyState.DAT_PlayerNames[senderSlot], wideName, 250);
+#endif
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
             DAT_GameSynchronyState.DAT_ReceivedAIVFileAvailabilityPerAIArray[senderSlot],
             sizeof(DAT_GameSynchronyState.DAT_ReceivedAIVFileAvailabilityPerAIArray[senderSlot]),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        strcpy(
+        _tcscpy(
             DAT_GameSynchronyState.finalResults.names[senderSlot], DAT_GameSynchronyState.DAT_PlayerNames[senderSlot]);
         DAT_GameSynchronyState.isIncludedPlayer[senderSlot] = TRUE;
         // this machine's own name is refreshed too
-        strcpy(DAT_GameSynchronyState.DAT_PlayerNames[DAT_GameSynchronyState.currentPlayerSlotID],
+        _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[DAT_GameSynchronyState.currentPlayerSlotID],
             DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO));
-        strcpy(DAT_GameSynchronyState.finalResults.names[DAT_GameSynchronyState.currentPlayerSlotID],
+        _tcscpy(DAT_GameSynchronyState.finalResults.names[DAT_GameSynchronyState.currentPlayerSlotID],
             DAT_GameSynchronyState.DAT_PlayerNames[DAT_GameSynchronyState.currentPlayerSlotID]);
         DAT_GameCore.lordIcons[senderSlot] = lordIcon;
         DAT_GameCore.selectedLordTypes[senderSlot] = lordType;

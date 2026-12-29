@@ -70,7 +70,7 @@ namespace Synchrony {
                         this->DAT_PlayerMatchTimes[player] = 0;
                     }
                     // "You are now Host"
-                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 60));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.currentPlayerSlotID, 0);
                     if (!DAT_GameCore.getAreWeInAInGameMenu()) {

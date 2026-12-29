@@ -13,6 +13,12 @@
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace IO {
 
@@ -29,7 +35,7 @@ namespace IO {
             OS::_memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
         }
 
-        DAT_GameCore.mapDescription[0] = '\0';
+        TCHAR_CLEAR(DAT_GameCore.mapDescription);
         DAT_GameCore.mapType = 0;
         DAT_GameCore.savedMapLocked = Map::MLS_EDITABLE;
         DAT_GameCore.mapU4Int0_2 = 0;
@@ -42,8 +48,13 @@ namespace IO {
             DAT_GameCore.keepPositions[i].y = -1;
         }
 
+#ifdef UNICODE
+        // the name is fetched after the other arguments are pushed
+        int _fileHandle = OS::_ucrt_wopen(DAT_ResourceManager.getWideFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* _nameOfActiveResource = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         int _fileHandle = OS::_ucrt_open(_nameOfActiveResource, _O_BINARY, 0);
+#endif
         if (_fileHandle == -1) {
             if (_dynamicHeaderBuffer) {
                 OS::_free_base(_dynamicHeaderBuffer);
@@ -113,8 +124,18 @@ namespace IO {
                                             sizeof(DAT_GameCore.savedMapLocked));
 
                                         if (_dataLength > 12) {
+#ifdef UNICODE
+                                            // read into a buffer of its own, but the name is made from the one the
+                                            // map file read left
+                                            OS::_ucrt_read(
+                                                _fileHandle, DAT_GameCore.standaloneFilenameOfHeader, _dataLength - 16);
+                                            DAT_WideCharMultiByteState.multiByteToWideCharacter(
+                                                DAT_GameCore.standaloneFilename,
+                                                DAT_GameCore.standaloneFilenameMultiByte);
+#else
                                             OS::_ucrt_read(
                                                 _fileHandle, DAT_GameCore.standaloneFilename, _dataLength - 16);
+#endif
 
                                             // different then similar structure in readMapOrSavFile (_size >= 93)
                                             if (_dataLength > 93) {

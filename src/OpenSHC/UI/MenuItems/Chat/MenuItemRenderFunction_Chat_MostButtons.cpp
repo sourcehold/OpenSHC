@@ -40,10 +40,10 @@ namespace UI {
                 if (buttonID < 0) {
                     int const player = -buttonID;
                     if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] != -1) {
-                        char name[100];
-                        strncpy(name, DAT_GameSynchronyState.DAT_PlayerNames[player], sizeof(name) - 1);
-                        name[sizeof(name) - 1] = '\0';
-                        int const nameLength = strlen(name);
+                        TCHAR name[100];
+                        _tcsncpy(name, DAT_GameSynchronyState.DAT_PlayerNames[player], TCHAR_COUNT(sizeof(name)) - 1);
+                        name[TCHAR_COUNT(sizeof(name)) - 1] = '\0';
+                        int const nameLength = _tcslen(name);
                         int nameWidth = 0;
                         // cut the name where it gets wider than the 170 pixel button label
                         for (int i = 0; i < nameLength; ++i) {

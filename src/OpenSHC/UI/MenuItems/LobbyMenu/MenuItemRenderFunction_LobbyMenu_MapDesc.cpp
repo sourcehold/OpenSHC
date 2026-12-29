@@ -75,16 +75,16 @@ namespace UI {
                 // stays live to the end and the last call is no longer a tail jump; with a value it gets a store
                 int descriptionGroup;
                 // the file name and the title are locals: written into the calls that use them, the match is lost
-                char* const fileName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
+                TCHAR* const fileName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                         + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]);
-                char* const title = OpenSHC::Global::GetStringBasedOnHardcodedMaps(fileName, &descriptionGroup);
+                TCHAR* const title = OpenSHC::Global::GetStringBasedOnHardcodedMaps(fileName, &descriptionGroup);
                 DAT_TextManagerObject.renderTextToScreen(title, x - 100, y - DAT_00b960f4 - 8, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
             } else {
                 int descriptionGroup;
-                char* const title
+                TCHAR* const title
                     = OpenSHC::Global::GetStringBasedOnHardcodedMaps(DAT_GameSynchronyState.mapName, &descriptionGroup);
                 DAT_TextManagerObject.renderTextToScreen(title, x - 100, y - DAT_00b960f4 - 8, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE,
@@ -106,9 +106,19 @@ namespace UI {
             }
             // the description: the map's own text, or one from the string table
             if (!DAT_GameCore.mapDescUseStringTable) {
+#ifdef OPENSHC_LOCALIZED
+                // the language versions leave out a description that begins with these three characters
+                if (!(DAT_GameCore.mapDescription[0] == 0x3f00 && DAT_GameCore.mapDescription[1] == 0x3f3f
+                        && DAT_GameCore.mapDescription[2] == 0x9b3f)) {
+                    DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100,
+                        y - DAT_00b960f4 + 11, DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
+                        (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
+                }
+#else
                 DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100, y - DAT_00b960f4 + 11,
                     DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
+#endif
                 DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
                 return;
             }

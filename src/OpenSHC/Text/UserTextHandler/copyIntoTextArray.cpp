@@ -8,12 +8,12 @@ namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472E60
     // FUNCTION: STRONGHOLDCRUSADER 0x00472C30
-    void UserTextHandler::copyIntoTextArray(char const* text)
+    void UserTextHandler::copyIntoTextArray(TCHAR const* text)
     {
         this->clearTextAndCursor();
-        strcpy(this->textArray[this->textArrayIndex], text);
-        this->textContentLengthArray[this->textArrayIndex] = strlen(text);
-        this->textCursorIndexArray[this->textArrayIndex] = strlen(text);
+        _tcscpy(this->textArray[this->textArrayIndex], text);
+        this->textContentLengthArray[this->textArrayIndex] = _tcslen(text);
+        this->textCursorIndexArray[this->textArrayIndex] = _tcslen(text);
         this->isTextEntryActive = 1;
         this->returnPressed = FALSE;
     }

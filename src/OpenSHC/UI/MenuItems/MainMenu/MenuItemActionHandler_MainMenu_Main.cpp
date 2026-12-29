@@ -70,7 +70,7 @@ namespace UI {
                 DAT_GameState.resetTeams();
                 DAT_MapMissionType = 0;
                 INT_00b95b64 = 1;
-                DAT_GameCore.standaloneFilename[0] = '\0';
+                TCHAR_CLEAR(DAT_GameCore.standaloneFilename);
                 DAT_GameState.mapAndTime.difficulty = DAT_GameCore.missionDifficulty_0;
                 DAT_GameCore.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_SINGLEPLAYER_MAP_CHOICE, 0);
@@ -122,7 +122,11 @@ namespace UI {
                 DAT_GameSynchronyState.currentPlayerFullIDArray[1] = 1;
                 DAT_MapPropertiesState.loadMap(
                     // "Crusader_tutorial.map"
+#ifdef UNICODE
+                    TEXT(S_CRUSADER_TUTORIAL_MAP_005A1FF8));
+#else
                     (char*)s_Crusader_tutorial_map_005a1ff8);
+#endif
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = OpenSHC::UI::Enums::BMTT_CASTLE;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
                 DAT_MenuTextInputState.clearPreviousModalDialogs();

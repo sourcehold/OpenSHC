@@ -58,7 +58,8 @@ namespace Synchrony {
                             + 6;
                     }
                     DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
-                    DAT_PencilRenderCore.drawBlendedBlackBox(x - 5, yPos - 4, width + x, yPos + 9, 16);
+                    DAT_PencilRenderCore.drawBlendedBlackBox(
+                        x - 5, yPos - OPENSHC_CHAT_BOX_ABOVE, width + x, yPos + OPENSHC_CHAT_BOX_BELOW, 16);
                     DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextManagerObject.renderInGameTextWithShadow(
                         this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], xPos, yPos,
@@ -93,7 +94,7 @@ namespace Synchrony {
             if (this->chatMessageRenderIndex < 0) {
                 this->chatMessageRenderIndex = 19;
             }
-            yPos -= 14;
+            yPos -= OPENSHC_CHAT_LINE_STEP;
         }
     }
 

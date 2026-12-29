@@ -22,7 +22,7 @@ namespace AI {
                 || DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                 continue;
             }
-            strcpy(
+            _tcscpy(
                 DAT_GameSynchronyState.DAT_PlayerNames[playerID], DAT_GameSynchronyState.finalResults.names[playerID]);
             int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
             if (aivID != 0) {

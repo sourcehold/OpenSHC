@@ -32,7 +32,7 @@ namespace UI {
                     = (short)(requestedResource + 1);
                 DAT_GameState.playerDataArray[askedPlayerID].goodsRequestAmountByPlayer[askee] = (short)amount;
                 if (askedPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 72));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(askee, 0);
                 }
@@ -43,7 +43,7 @@ namespace UI {
                     = (short)(requestedResource + 1);
                 DAT_GameState.playerDataArray[askedPlayerID].goodsRequestAmountByPlayer[askee] = (short)amount;
                 if (askedPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 72));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(askee, 0);
                 }

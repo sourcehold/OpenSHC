@@ -149,9 +149,14 @@ namespace UI {
                     (char*)DAT_MapPropertiesState.SEC_Section1089, fileName, (char*)s_sco_005ab7b8);
                 DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SCORES, fileName);
                 // the file name first, then the call (the name inside the call: quick_diff 0.9845 -> 0.9741)
+#ifdef UNICODE
+                OpenSHC::UI::MenuItems::Campaign::WriteMissionToScoresFile(
+                    DAT_ResourceManager.getFileNameOfCurrentActiveResource(), DAT_MapPropertiesState.missionScore);
+#else
                 char* const scoresFile = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                 OpenSHC::UI::MenuItems::Campaign::WriteMissionToScoresFile(
                     scoresFile, DAT_MapPropertiesState.missionScore);
+#endif
             }
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
         }

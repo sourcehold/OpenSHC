@@ -22,26 +22,26 @@ namespace Text {
         this->textArrayFontSizes[1] = 18;
         this->textBoxMaxCharactersArray[1] = 32;
         this->textBoxMaxTextWidthDimensionArray[1] = 200;
-        strcpy(this->textArray[1], S_CAMPAIGN_NAME_STRING_005A59F0);
-        this->textContentLengthArray[1] = strlen(this->textArray[1]);
+        _tcscpy(this->textArray[1], TEXT(S_CAMPAIGN_NAME_STRING_005A59F0));
+        this->textContentLengthArray[1] = _tcslen(this->textArray[1]);
 
         this->textArrayFontSizes[2] = 18;
         this->textBoxMaxCharactersArray[2] = 32;
         this->textBoxMaxTextWidthDimensionArray[2] = 180;
-        this->textArray[2][0] = '\0';
-        this->textContentLengthArray[2] = strlen(this->textArray[2]);
+        _tcscpy(this->textArray[2], TEXT(""));
+        this->textContentLengthArray[2] = _tcslen(this->textArray[2]);
 
         this->textArrayFontSizes[3] = 18;
         this->textBoxMaxCharactersArray[3] = 32;
         this->textBoxMaxTextWidthDimensionArray[3] = 180;
-        strcpy(this->textArray[3], S_GAME_LOAD_STRING_005A59DC);
-        this->textContentLengthArray[3] = strlen(this->textArray[3]);
+        _tcscpy(this->textArray[3], TEXT(S_GAME_LOAD_STRING_005A59DC));
+        this->textContentLengthArray[3] = _tcslen(this->textArray[3]);
 
         this->textArrayFontSizes[4] = 19;
         this->textBoxMaxCharactersArray[4] = 249;
         this->textBoxMaxTextWidthDimensionArray[4] = 400;
-        strcpy(this->textArray[4], "   ");
-        this->textContentLengthArray[4] = strlen(this->textArray[4]);
+        _tcscpy(this->textArray[4], TEXT("   "));
+        this->textContentLengthArray[4] = _tcslen(this->textArray[4]);
 
         this->textArrayFontSizes[5] = 17;
         this->textBoxMaxCharactersArray[5] = 15;
@@ -62,38 +62,38 @@ namespace Text {
         this->textArrayFontSizes[10] = 18;
         this->textBoxMaxCharactersArray[10] = 4;
         this->textBoxMaxTextWidthDimensionArray[10] = 60;
-        strcpy(this->textArray[10], S_1181_005A59D4);
-        this->textContentLengthArray[10] = strlen(this->textArray[10]);
+        _tcscpy(this->textArray[10], TEXT(S_1181_005A59D4));
+        this->textContentLengthArray[10] = _tcslen(this->textArray[10]);
 
         this->textArrayFontSizes[11] = 18;
         this->textBoxMaxCharactersArray[11] = 4;
         this->textBoxMaxTextWidthDimensionArray[11] = 60;
-        strcpy(this->textArray[11], S_1181_005A59D4);
-        this->textContentLengthArray[11] = strlen(this->textArray[11]);
+        _tcscpy(this->textArray[11], TEXT(S_1181_005A59D4));
+        this->textContentLengthArray[11] = _tcslen(this->textArray[11]);
 
         this->textArrayFontSizes[12] = 18;
         this->textBoxMaxCharactersArray[12] = 4;
         this->textBoxMaxTextWidthDimensionArray[12] = 60;
-        this->textArray[12][0] = '\0';
-        this->textContentLengthArray[12] = strlen(this->textArray[12]);
+        _tcscpy(this->textArray[12], TEXT(""));
+        this->textContentLengthArray[12] = _tcslen(this->textArray[12]);
 
         this->textArrayFontSizes[13] = 18;
         this->textBoxMaxCharactersArray[13] = 4;
         this->textBoxMaxTextWidthDimensionArray[13] = 60;
-        this->textArray[13][0] = '\0';
-        this->textContentLengthArray[13] = strlen(this->textArray[13]);
+        _tcscpy(this->textArray[13], TEXT(""));
+        this->textContentLengthArray[13] = _tcslen(this->textArray[13]);
 
         this->textArrayFontSizes[14] = 18;
         this->textBoxMaxCharactersArray[14] = 99;
         this->textBoxMaxTextWidthDimensionArray[14] = 385;
-        this->textArray[14][0] = '\0';
-        this->textContentLengthArray[14] = strlen(this->textArray[14]);
+        _tcscpy(this->textArray[14], TEXT(""));
+        this->textContentLengthArray[14] = _tcslen(this->textArray[14]);
 
         this->textArrayFontSizes[15] = 18;
         this->textBoxMaxCharactersArray[15] = 32;
         this->textBoxMaxTextWidthDimensionArray[15] = 180;
-        this->textArray[15][0] = '\0';
-        this->textContentLengthArray[15] = strlen(this->textArray[15]);
+        _tcscpy(this->textArray[15], TEXT(""));
+        this->textContentLengthArray[15] = _tcslen(this->textArray[15]);
 
         this->allowUserTextInput = FALSE;
     }

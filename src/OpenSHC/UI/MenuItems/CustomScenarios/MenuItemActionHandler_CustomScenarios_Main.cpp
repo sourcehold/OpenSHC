@@ -62,7 +62,7 @@ namespace UI {
                 DAT_GameState.resetTeams();
                 DAT_MapMissionType = 3;
                 INT_00b95b64 = 1;
-                DAT_GameCore.standaloneFilename[0] = '\0';
+                TCHAR_CLEAR(DAT_GameCore.standaloneFilename);
                 DAT_GameState.mapAndTime.difficulty = DAT_GameCore.missionDifficulty_3;
                 DAT_GameCore.menuTabToSwitchTo.tabType = 1;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_SINGLEPLAYER_MAP_CHOICE, 0);

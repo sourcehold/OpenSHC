@@ -16,11 +16,20 @@ namespace Text {
         }
         int const savedField24 = this->firstCharIconEnabled;
         this->drawingTextShadow = TRUE;
+        // the language versions' text is wide
+#ifdef UNICODE
+        this->fontSizeClassArray[fontSize].renderOrMeasureMultilineText(
+            wideText, xPos, yPos, maxWidth, color2, blendStrength, 0);
+        this->firstCharIconSpacingEnabled = savedField24;
+        this->fontSizeClassArray[fontSize].renderOrMeasureMultilineText(
+            wideText, xPos - 2, yPos - 1, maxWidth, color1, blendStrength, 0);
+#else
         this->fontSizeClassArray[fontSize].renderOrMeasureMultilineWideText(
             wideText, xPos, yPos, maxWidth, color2, blendStrength, 0);
         this->firstCharIconSpacingEnabled = savedField24;
         this->fontSizeClassArray[fontSize].renderOrMeasureMultilineWideText(
             wideText, xPos - 2, yPos - 1, maxWidth, color1, blendStrength, 0);
+#endif
         this->drawingTextShadow = FALSE;
         this->isSingleLineMode = FALSE;
     }

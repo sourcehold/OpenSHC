@@ -190,21 +190,21 @@ namespace UI {
                     DAT_GameSynchronyState.reparseMaps = FALSE;
                     DAT_ResourceManager.mapNames_syncLoadedMapNames();
                     if (DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected != -1) {
-                        strcpy(DAT_MapNameCache,
+                        _tcscpy(DAT_MapNameCache,
                             DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                                     .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                         + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]));
                     } else {
-                        DAT_MapNameCache[0] = '\0';
+                        TCHAR_CLEAR(DAT_MapNameCache);
                     }
 
                     // every map a skirmish can use goes into the list, and to the other players when hosting
                     int mapCount = 0;
                     for (int mapID = 0; mapID < DAT_ResourceManager.mapFileCounter; ++mapID) {
-                        char fileName[1008];
-                        strcpy(fileName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapID));
+                        TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
+                        _tcscpy(fileName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapID));
                         // ".map"
-                        strcat(fileName, S__MAP_005A2294);
+                        _tcscat(fileName, TEXT(S__MAP_005A2294));
                         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                         DAT_ResourceManager.loadMapMetaByID(mapID);
                         INT_00b95b74 = 0;

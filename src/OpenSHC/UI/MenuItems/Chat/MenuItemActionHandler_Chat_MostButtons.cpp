@@ -65,8 +65,8 @@ namespace UI {
                     }
                     case 33: {
                         // send, unless the message is empty or only spaces
-                        char* const text = DAT_UserTextHandlerState.getCurrentText();
-                        int const length = strlen(text);
+                        TCHAR* const text = DAT_UserTextHandlerState.getCurrentText();
+                        int const length = _tcslen(text);
                         for (i = 0; i < length; ++i) {
                             if (text[i] != ' ') {
                                 // 0: the typed text (the taunt buttons store the taunt's number, 1 to 20)

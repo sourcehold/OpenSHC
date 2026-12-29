@@ -39,8 +39,8 @@ namespace UI {
             DAT_GameCore.mapU4Int0 = 0;
             DAT_TileMapState.setupAllMapSections();
             DAT_GameState.resetTeams();
-            DAT_GameSynchronyState.mapName[0] = '\0';
-            DAT_GameCore.mapDescription[0] = '\0';
+            TCHAR_CLEAR(DAT_GameSynchronyState.mapName);
+            TCHAR_CLEAR(DAT_GameCore.mapDescription);
             DAT_GameCore.mapDescUseStringTableIndex = 0;
             memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
             DAT_ButtonBackgroundBlendStrength = 32;

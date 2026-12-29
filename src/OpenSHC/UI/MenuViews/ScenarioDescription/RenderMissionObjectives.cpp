@@ -429,7 +429,7 @@ namespace UI {
             int const offset = y - DAT_WindowAndDirectDraw.mainMenuBorderHeight - 30;
             // the map name is read before the call (inline, the call comes after the pushes and loses the match)
             // the unused description group has its own variable (&eventIndex moves the timer loop's registers)
-            char* mapName;
+            TCHAR* mapName;
             {
                 int descriptionGroup;
                 mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(

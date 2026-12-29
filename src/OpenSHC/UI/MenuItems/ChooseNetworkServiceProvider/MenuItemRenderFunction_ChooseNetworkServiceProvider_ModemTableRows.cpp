@@ -18,6 +18,8 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0047DBA0
+        // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0047DBA0
         // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D2D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047D100
         void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_ModemTableRows(int row)
@@ -35,6 +37,10 @@ namespace UI {
             } else {
                 color = OpenSHC::Rendering::Colors::COL_C2F0EB;
             }
+#ifdef OPENSHC_CJK
+            // the CJK versions write the row one pixel higher, and keep the button's y so
+            DAT_ButtonY -= 1;
+#endif
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_GameSynchronyState.stringPointerArray[DAT_GameSynchronyState.modemScrollBarOffset + row],
                 DAT_ButtonX + 8, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);

@@ -111,19 +111,20 @@ inline static void renderCurrentMenu(Menu* menu)
 // FUNCTION: STRONGHOLDCRUSADER 0x0057BE10
 int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)
 {
-    CHAR executablePath[260];
+    TCHAR executablePath[260];
 
-    GetModuleFileNameA(NULL, executablePath, 260);
+    GetModuleFileName(NULL, executablePath, 260);
     // Cut the executable name off, leaving the directory
-    for (int separatorIndex = (int)(strlen(executablePath) - 1); separatorIndex >= 0; separatorIndex--) {
+    for (int separatorIndex = (int)(_tcslen(executablePath) - 1); separatorIndex >= 0; separatorIndex--) {
         if (executablePath[separatorIndex] == '\\') {
             executablePath[separatorIndex] = '\0';
             break;
         }
     }
-#ifdef OPENSHC_EXTREME
-    // Crusader Extreme runs in the directory of the executable, which the original only works out
-    SetCurrentDirectoryA(executablePath);
+#if defined(OPENSHC_EXTREME) || defined(UNICODE)
+    // Crusader Extreme and the language versions run in the directory of the executable, which the original only works
+    // out
+    SetCurrentDirectory(executablePath);
 #endif
     DAT_ResourceManager.loadConfigPathTxt();
     if (DAT_TextureRenderCoreObject.allocationFailure_0x0) {

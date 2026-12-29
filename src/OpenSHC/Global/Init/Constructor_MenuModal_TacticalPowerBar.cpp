@@ -12,6 +12,8 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModa_TacticalPowerBar(
     &OpenSHC::UI::MenuModals::TacticalPowerBar::MenuModalRenderFunction_TacticalPowerBar,
     &OpenSHC::Menu_TacticalPowerBar);
 
+// SYNTHETIC: STRONGHOLDCRUSADER_JAPANESE 0x0059CB90
+// SYNTHETIC: STRONGHOLDCRUSADER_CHINESE 0x0059CB90
 // SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C770
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C340
 // OpenSHC::`dynamic initializer for 'MenuModa_TacticalPowerBar''

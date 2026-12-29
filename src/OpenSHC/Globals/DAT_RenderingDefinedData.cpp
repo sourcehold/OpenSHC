@@ -37,6 +37,9 @@
 #include "OpenSHC/UI/MenuItems/InGameMenu.hpp"
 #include "OpenSHC/UI/MenuItems/InGameMenuIcons.hpp"
 #include "OpenSHC/UI/MenuItems/IntroLogos.hpp"
+#ifdef OPENSHC_CJK
+#include "OpenSHC/UI/MenuItems/Unknown60.hpp"
+#endif
 #include "OpenSHC/UI/MenuItems/LoadMap.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.hpp"
 #include "OpenSHC/UI/MenuItems/MainMenu.hpp"
@@ -2605,6 +2608,12 @@ __declspec(selectany) RenderingDefinedData DAT_RenderingDefinedData = {
         { 102 } }, // MenuItems_IntroLogos
     { { 102 } }, // MenuItems_IntroVideo
     { { 102 } }, // MenuItems_StartEnterName
+#ifdef OPENSHC_CJK
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::Unknown60::MenuItemActionHandler_Unknown60_Buttons },
+          { 0 }, { &OpenSHC::UI::MenuItems::Unknown60::MenuItemRenderFunction_Unknown60_Buttons } },
+        { 33554435, { { 100, 150 } }, 100, 27, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 300, 150 } }, 100, 27, { 0 }, { -1 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_Unknown60
+#endif
 #ifdef OPENSHC_EXTREME
     { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 155, 490 } }, 335, 85,
@@ -3447,7 +3456,9 @@ __declspec(selectany) RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 190, 360 } }, 120, 27, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 320, 360 } }, 120, 27, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { -140, 374 } }, 0, 0, { 0 }, { -10000 }, { 0 }, { 1073742192 }, 3 },
+#ifndef OPENSHC_CJK
         { 33554435, { { 172, 420 } }, 0, 0, { 0 }, { -10 }, { 0 }, { 430 }, 3 },
+#endif
         { 16777216, { { 0 } }, 0, 0,
             { &OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemActionHandler_ChooseNetworkServiceProvider_ProviderTableRows },

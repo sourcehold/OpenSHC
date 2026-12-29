@@ -12,16 +12,16 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DAAE0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA750
-        void Campaign::StoreStringInMenuStringArray(char* textToStore)
+        void Campaign::StoreStringInMenuStringArray(TCHAR* textToStore)
         {
             int const maxStrings = sizeof(DAT_ArrayOfStoredMenuStrings) / sizeof(DAT_ArrayOfStoredMenuStrings[0]);
             if (DAT_NumberOfStoredMenuStrings >= maxStrings) {
                 return;
             }
-            if (strlen(textToStore) > sizeof(DAT_ArrayOfStoredMenuStrings[0]) - 1) {
+            if (_tcslen(textToStore) > TCHAR_COUNT(sizeof(DAT_ArrayOfStoredMenuStrings[0])) - 1) {
                 return;
             }
-            strcpy(DAT_ArrayOfStoredMenuStrings[DAT_NumberOfStoredMenuStrings++], textToStore);
+            _tcscpy(DAT_ArrayOfStoredMenuStrings[DAT_NumberOfStoredMenuStrings++], textToStore);
         }
 
     }

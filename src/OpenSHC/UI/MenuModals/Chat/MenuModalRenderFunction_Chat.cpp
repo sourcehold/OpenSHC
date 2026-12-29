@@ -49,7 +49,7 @@ namespace UI {
             } else {
                 int const fontSize = DAT_UserTextHandlerState.getCurrentFontSize();
                 // fetched before the other arguments, as the original does
-                char* const currentText = DAT_UserTextHandlerState.getCurrentText();
+                TCHAR* const currentText = DAT_UserTextHandlerState.getCurrentText();
                 DAT_TextManagerObject.renderTextToScreen(currentText, x + 25, y + 199, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, fontSize, FALSE, 0);
             }

@@ -176,7 +176,7 @@ namespace UI {
             }
             // a stored order: find the chosen map again and scroll the table to it
             for (int found = 0; found < DAT_GameSynchronyState.DAT_MapSelectionTotalNumber; ++found) {
-                if (OpenSHC::OS::__stricmp(DAT_MapNameCache,
+                if (_tcsicmp(DAT_MapNameCache,
                         DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                             DAT_MenuTextInputState.DAT_ArrayOfMapIndices[found]))
                     != 0) {

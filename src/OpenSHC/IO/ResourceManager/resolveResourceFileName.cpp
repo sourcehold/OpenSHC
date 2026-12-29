@@ -11,94 +11,94 @@ namespace IO {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00478520
     // FUNCTION: STRONGHOLDCRUSADER 0x00478360
-    void ResourceManager::resolveResourceFileName(FileResourceType resourceType, char const* shortFileName)
+    void ResourceManager::resolveResourceFileName(FileResourceType resourceType, TCHAR const* shortFileName)
     {
         this->currentActiveResourceType = resourceType;
         switch (resourceType) {
         case FRT_GM:
-            strcpy(this->resourceFileNameArray[resourceType], S_GM);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_GM));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_SCENARIOS:
-            strcpy(this->resourceFileNameArray[resourceType], S_SCENARIOS__005A64F4);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_SCENARIOS__005A64F4));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_GFX:
-            strcpy(this->resourceFileNameArray[resourceType], S_GFX__005A5A1C);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_GFX__005A5A1C));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_GFX8:
-            strcpy(this->resourceFileNameArray[resourceType], S_GFX8__005A64EC);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_GFX8__005A64EC));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_CASTLES:
-            strcpy(this->resourceFileNameArray[resourceType], S_CASTLES__005A64E0);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_CASTLES__005A64E0));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_SAVES: {
             // NOTE: Requires direct, non-resolved call due to copy elision.
-            std::string savePath(this->paths_getSavesPath(true));
-            strcpy(this->resourceFileNameArray[resourceType], savePath.c_str());
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            TSTRING savePath(this->paths_getSavesPath(true));
+            _tcscpy(this->resourceFileNameArray[resourceType], savePath.c_str());
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
         }
 
         case FRT_HELP:
-            strcpy(this->resourceFileNameArray[resourceType], S_HELP__005A5A24);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_HELP__005A5A24));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_BINKS:
-            strcpy(this->resourceFileNameArray[resourceType], S_BINKS__005A64D8);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_BINKS__005A64D8));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_FX:
-            strcpy(this->resourceFileNameArray[resourceType], S_FX__005A5A2C);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_FX__005A5A2C));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_GFX_SPEECH: // FIXME: Wrong name? Should be FRT_FX_SPEECH, or not?
-            strcpy(this->resourceFileNameArray[resourceType], S_FX_SPEECH__005A64CC);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_FX_SPEECH__005A64CC));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_MAPS: {
 #ifdef OPENSHC_EXTREME
             // Crusader Extreme keeps its maps apart from the original's
-            strcpy(this->resourceFileNameArray[resourceType], S_MAPSEXTREME__005A64EC);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_MAPSEXTREME__005A64EC));
 #else
-            strcpy(this->resourceFileNameArray[resourceType], S_MAPS__005A64C4);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_MAPS__005A64C4));
 #endif
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
 
             if (this->doesFileExist(this->resourceFileNameArray[resourceType])) {
                 return;
             }
             // NOTE: Requires direct, non-resolved calls due to copy elision.
-            std::string documentMapsFolder(this->paths_getDocumentsMapsFolderString(true));
-            strcpy(this->resourceFileNameArray[resourceType], documentMapsFolder.c_str());
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            TSTRING documentMapsFolder(this->paths_getDocumentsMapsFolderString(true));
+            _tcscpy(this->resourceFileNameArray[resourceType], documentMapsFolder.c_str());
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
         }
 
         case FRT_SCORES:
-            strcpy(this->resourceFileNameArray[resourceType], S_SCORES__005A64BC);
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(S_SCORES__005A64BC));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         case FRT_BMP:
-            strcpy(this->resourceFileNameArray[resourceType], "");
-            strcat(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], TEXT(""));
+            _tcscat(this->resourceFileNameArray[resourceType], shortFileName);
             return;
 
         default:
-            strcpy(this->resourceFileNameArray[resourceType], shortFileName);
+            _tcscpy(this->resourceFileNameArray[resourceType], shortFileName);
             return;
         }
     }

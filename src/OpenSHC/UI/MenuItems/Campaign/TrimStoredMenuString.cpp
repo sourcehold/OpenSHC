@@ -26,7 +26,7 @@ namespace UI {
         {
             FLOAT_00eb9b1c = 100.0;
             INT_00eb9b20 = 1;
-            INT_00eb9b24 = strlen(DAT_ArrayOfStoredMenuStrings[storedMenuStringIndex]);
+            INT_00eb9b24 = _tcslen(DAT_ArrayOfStoredMenuStrings[storedMenuStringIndex]);
             // In the order of the globals' addresses, as the original stores them; other orders move the registers.
             DAT_00eb9b30 = param_2;
             DAT_00eb9b34 = param_3;

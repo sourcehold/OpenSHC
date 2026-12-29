@@ -75,7 +75,7 @@ namespace Synchrony {
                 DAT_GameSynchronyState.allianceRequestTime[DAT_GameSynchronyState.protocolInvokerPlayerID]
                     = timeGetTime();
                 // "wishes to become an ally."
-                strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 37));
                 DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.protocolInvokerPlayerID, 0);
@@ -100,7 +100,7 @@ namespace Synchrony {
                 }
             }
             // "has cancelled the alliance"
-            strcpy(DAT_GameSynchronyState.receivedChatMessage,
+            _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(
                     OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 39));
             DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.protocolInvokerPlayerID, 0);
@@ -140,7 +140,7 @@ namespace Synchrony {
         DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.DAT_GameCommandParam0]
             = DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.protocolInvokerPlayerID];
         // "has joined with"
-        strcpy(DAT_GameSynchronyState.receivedChatMessage,
+        _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 38));
         DAT_GameSynchronyState.addChatMessageToDisplayList(
             DAT_GameSynchronyState.DAT_GameCommandParam0, DAT_GameSynchronyState.protocolInvokerPlayerID);

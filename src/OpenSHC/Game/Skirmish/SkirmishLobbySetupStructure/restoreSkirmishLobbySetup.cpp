@@ -8,6 +8,12 @@
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/INT_00b960b0.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Game {
     namespace Skirmish {
@@ -18,7 +24,11 @@ namespace Game {
         {
             DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes = this->mapu4int2;
             this->mbr_0x4 = DAT_GameState.mapAndTime.skirmishFogOfWar;
+#ifdef UNICODE
+            DAT_WideCharMultiByteState.multiByteToWideCharacter(DAT_GameSynchronyState.mapName, this->mapName);
+#else
             strcpy(DAT_GameSynchronyState.mapName, this->mapName);
+#endif
             DAT_GameSynchronyState.DAT_RoundTableOrderArray[0] = this->roundTableOrderArray[0];
             DAT_GameSynchronyState.DAT_PlayerGroupArray[0] = this->playerGroupArray[0];
             DAT_GameSynchronyState.currentAIArray[0] = this->currentAIArray[0];

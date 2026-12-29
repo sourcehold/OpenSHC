@@ -66,17 +66,17 @@ namespace Synchrony {
             DAT_GameSynchronyState.DAT_PlayerGroupArray[playerID] = 0;
             DAT_GameSynchronyState.DAT_MultiplayerGameVersions[playerID] = 0;
             // "has left the game"
-            strcpy(DAT_GameSynchronyState.receivedChatMessage,
+            _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 89));
             DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.DAT_GameCommandParam0, 0);
-            DAT_GameSynchronyState.DAT_PlayerNames[DAT_GameSynchronyState.DAT_GameCommandParam0][0] = '\0';
+            TCHAR_CLEAR(DAT_GameSynchronyState.DAT_PlayerNames[DAT_GameSynchronyState.DAT_GameCommandParam0]);
             return;
         }
         if (DAT_GameSynchronyState.DAT_GameCommandParam0 == DAT_GameSynchronyState.currentPlayerSlotID
             && !DAT_GameSynchronyState.connectionNoticeShown) {
             // this machine is the one removed: it shows the connection text once
             DAT_GameSynchronyState.connectionNoticeShown = 1;
-            strcpy(DAT_GameSynchronyState.receivedChatMessage,
+            _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(
                     OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, DAT_GameSynchronyState.DAT_GameCommandParam1));
             DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.currentPlayerSlotID, 0);

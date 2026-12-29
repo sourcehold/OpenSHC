@@ -18,8 +18,12 @@ namespace Text {
     {
         DAT_ResourceManager.resolveResourceFileName(
             IO::FRT_HELP, DAT_UserHelpDefinedData.HelpSections[this->currentHelpSectionID]);
+#ifdef UNICODE
+        FILE* _File = OS::_fopen(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), s_wb_005a5510);
+#else
         char const* const _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         FILE* _File = OS::_fopen(_Filename, s_wb_005a5510);
+#endif
         if (!_File) {
             return;
         }

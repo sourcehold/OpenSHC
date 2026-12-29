@@ -35,7 +35,7 @@ namespace Synchrony {
             this->isLeavingGame[playerID] = 1;
             return;
         }
-        this->DAT_PlayerNames[playerID][0] = '\0';
+        TCHAR_CLEAR(this->DAT_PlayerNames[playerID]);
         this->currentPlayerFullIDArray[playerID] = -1;
         this->isPlayerReady[playerID] = 0;
         DAT_GameSynchronyState.reparseMaps = TRUE;

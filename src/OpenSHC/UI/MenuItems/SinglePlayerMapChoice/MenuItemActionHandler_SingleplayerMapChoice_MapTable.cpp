@@ -61,13 +61,13 @@ namespace UI {
                     + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
                 DAT_MenuTextInputState.lastListClickTime = currentTime;
             }
-            char fileName[1008];
-            strcpy(fileName,
+            TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
+            _tcscpy(fileName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                         + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset]));
             // ".map"
-            strcat(fileName, S__MAP_005A2294);
+            _tcscat(fileName, TEXT(S__MAP_005A2294));
             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
             FilePackagerObj.readMapHeader(TRUE);
             // the description's height and scroll position: mode 1 measures the text 413 pixels wide without drawing

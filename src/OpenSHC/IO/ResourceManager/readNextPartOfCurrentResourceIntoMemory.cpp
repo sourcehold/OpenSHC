@@ -21,8 +21,12 @@ namespace IO {
         FileResourceTypeInt tempActiveResource = this->currentActiveResourceType;
         this->currentActiveResourceType = NULL;
 
+#ifdef UNICODE
+        this->fileHandle = OS::_ucrt_open(this->getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* _Filename = this->getFileNameOfCurrentActiveResource();
         this->fileHandle = OS::_ucrt_open(_Filename, _O_BINARY, 0);
+#endif
 
         this->currentActiveResourceType = tempActiveResource;
 

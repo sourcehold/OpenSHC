@@ -31,27 +31,39 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00489E30
     void Commands::SubmitMSVMapIndexAndProperties()
     {
+#ifdef UNICODE
+        TCHAR saveName[1004]; // the size of the original's buffer
+#else
         char saveName[2008]; // the size of the original's buffer
         WCHAR wideName[2006]; // the size of the original's buffer
+#endif
         // the map's name (1000 wide characters), its index, and the time and the units' hash of its save
         DAT_GameSynchronyState.DAT_CommandSize = 2012;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+#ifdef UNICODE
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
+                    DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_GameCommandParam0]),
+                2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#else
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_GameCommandParam0]),
                 1000);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 2000,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#endif
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
                 sizeof(DAT_GameSynchronyState.DAT_GameCommandParam0),
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             // the save of the map: its name with ".msv"
-            strcpy(saveName,
+            _tcscpy(saveName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_GameCommandParam0]));
             // ".msv"
-            strcat(saveName, S__MSV_005A7498);
+            _tcscat(saveName, TEXT(S__MSV_005A7498));
             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, saveName);
             FilePackagerObj.readMapHeader(FALSE);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.savedMapTimeInTicks,
@@ -66,6 +78,11 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
+#ifdef UNICODE
+        // the save's name on this machine: the received name with ".msv"
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(saveName, 2000,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#else
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 2000,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         // the save's name on this machine: the received name, Base64 encoded, with ".msv"
@@ -73,6 +90,7 @@ namespace Synchrony {
         OpenSHC::IO::Base64EncodeInit(&base64State);
         DAT_LowLevelMemory.fillMemory_IntegerValue(1010, 0, saveName);
         OpenSHC::IO::Base64Encode((char*)wideName, wcslen(wideName) * sizeof(WCHAR), saveName, &base64State);
+#endif
         int mapIndex;
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapIndex, sizeof(mapIndex),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
@@ -86,7 +104,7 @@ namespace Synchrony {
             return;
         }
         // ".msv"
-        strcat(saveName, S__MSV_005A7498);
+        _tcscat(saveName, TEXT(S__MSV_005A7498));
         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, saveName);
         // a client without the save, or with a save of another time or with other units, answers with the map's
         // index; the answer is written in both places (written once, it loses the match)

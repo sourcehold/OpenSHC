@@ -37,10 +37,16 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam2,
                 1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#ifdef UNICODE
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.shortMapName, 66,
+                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#else
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideName, DAT_GameSynchronyState.shortMapName, 33);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,
                 OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#endif
             // every other player still has to answer; empty slots and this machine's own count as answered
             for (int slot = 1; slot < countof(DAT_GameSynchronyState.announcementReceivedByPlayer); ++slot) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1
@@ -65,6 +71,19 @@ namespace Synchrony {
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&isSaving, sizeof(isSaving),
             OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.DAT_GameCommandParam2 = isSaving;
+        // the language versions keep the name wide, and as it came
+#ifdef UNICODE
+        // host and client still in arms of their own, the same now (one call: the save of esi moves up)
+        if (DAT_GameSynchronyState.isHost) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.shortMapName, 66,
+                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        } else {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.shortMapName, 66,
+                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        }
+#else
         if (DAT_GameSynchronyState.isHost) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,
                 OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
@@ -82,6 +101,7 @@ namespace Synchrony {
             OpenSHC::IO::Base64Encode(
                 (char*)wideName, wcslen(wideName) * sizeof(WCHAR), DAT_GameSynchronyState.shortMapName, &base64State);
         }
+#endif
         DAT_GameSynchronyState.savedMapTimeInTicks = DAT_GameSynchronyState.DAT_GameCommandParam0;
         DAT_GameSynchronyState.savedUnitsCRC32Hash = DAT_GameSynchronyState.DAT_GameCommandParam1;
         OpenSHC::UI::MenuItems::ProgressBarBox::ShowProgressBarSaveLoadDialog(

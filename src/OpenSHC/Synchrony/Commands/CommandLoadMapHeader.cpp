@@ -20,17 +20,28 @@ namespace Synchrony {
     void Commands::CommandLoadMapHeader()
     {
         dword mapChecksum;
+#ifdef UNICODE
+        TCHAR mapName[1004]; // the size of the original's buffer
+#else
         WCHAR wideMapName[1010];
+#endif
         // the original's value
         DAT_GameSynchronyState.DAT_CommandSize = 1008;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             // the map's name (1000 wide characters), its checksum and its index in the sender's map list
+#ifdef UNICODE
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0),
+                2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#else
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideMapName,
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0),
                 1000);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMapName, 2000,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#endif
             mapChecksum = DAT_ResourceManager.getChecksumOfMapByName(
                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0));
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapChecksum, 4,
@@ -44,10 +55,15 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
+#ifdef UNICODE
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(mapName, 2000,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#else
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMapName, 2000,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         char mapName[2008];
         DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(mapName, wideMapName, 1000);
+#endif
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapChecksum, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         int mapIndex;

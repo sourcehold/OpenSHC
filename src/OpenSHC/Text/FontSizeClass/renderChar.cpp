@@ -10,12 +10,45 @@
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
+#include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Text {
 
+#ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046A170
+    int FontSizeClass::renderChar(TBYTE charId, int xPos, int yPosUnk, int bgr24, int blendStrengthUnk)
+    {
+        yPosUnk += this->yOffset;
+        HDC const dc = DAT_WindowAndDirectDraw.getSurfaceDC(DAT_TextManagerObject.textSurfaceTarget);
+        SetBkMode(dc, DAT_TextManagerObject.isGlyphBoxHidden ? TRANSPARENT : OPAQUE);
+        SetTextColor(dc, bgr24);
+        SelectObject(dc, this->hgdiobj);
+        SIZE size;
+        GetTextExtentPoint32(dc, &charId, 1, &size);
+        RECT clip;
+        if (DAT_TextManagerObject.textSurfaceTarget != 0) {
+            clip.left = 0;
+            clip.top = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start;
+            clip.right = 8112;
+            clip.bottom = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end;
+        } else {
+            clip.left = DAT_TextManagerObject.textClipMin;
+            clip.top = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.start;
+            clip.right = DAT_TextManagerObject.textClipMax;
+            clip.bottom = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.end;
+        }
+        ExtTextOut(dc, xPos, yPosUnk, ETO_CLIPPED, &clip, &charId, 1, NULL);
+        DAT_WindowAndDirectDraw.releaseSurfaceDC(dc, DAT_TextManagerObject.textSurfaceTarget);
+        return size.cx + xPos;
+    }
+#else
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473870
     // FUNCTION: STRONGHOLDCRUSADER 0x00473640
-    int FontSizeClass::renderChar(byte charId, int xPos, int yPosUnk, int bgr24, int blendStrengthUnk)
+    int FontSizeClass::renderChar(TBYTE charId, int xPos, int yPosUnk, int bgr24, int blendStrengthUnk)
     {
         int _xPos = xPos;
         int const _yPos = yPosUnk;
@@ -64,6 +97,7 @@ namespace Text {
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = renderTargetTemp;
         return _xPos;
     }
+#endif
 
 }
 }

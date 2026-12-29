@@ -58,7 +58,7 @@ namespace Synchrony {
             if (playerSlotID != sourceSlotID) {
                 DAT_GameSynchronyState.currentPlayerFullIDArray[playerSlotID]
                     = DAT_GameSynchronyState.DAT_CurrentPlayerFullIDArray2[sourceSlotID];
-                strcpy(DAT_GameSynchronyState.DAT_PlayerNames[playerSlotID],
+                _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[playerSlotID],
                     DAT_GameSynchronyState.playerNames2[sourceSlotID]);
             }
             DAT_GameSynchronyState.isSlotClaimed[playerSlotID] = 1;

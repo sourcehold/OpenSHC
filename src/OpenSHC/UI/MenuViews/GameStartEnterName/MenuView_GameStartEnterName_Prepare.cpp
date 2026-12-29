@@ -48,7 +48,9 @@ namespace UI {
             __time64_t now;
             OpenSHC::OS::__time64(&now);
             OpenSHC::OS::_localtime(&now);
-            // the lord's name, spoken when the game has a recording of it, otherwise the start-game line
+#ifndef OPENSHC_LOCALIZED
+            // the lord's name, spoken when the game has a recording of it, otherwise the start-game line (the
+            // language versions say neither)
             char lordName[250];
             strcpy(lordName, DAT_UserTextHandlerState.getTextArrayPointer(0));
             BOOLEnum named = FALSE;
@@ -62,8 +64,9 @@ namespace UI {
             if (!named) {
                 DAT_SFXState.playSpeechSFX(OpenSHC::Audio::SFX::SEID_GENERAL_STARTGAME);
             }
+#endif
             // a name already entered: straight on to the main menu
-            if (strlen(DAT_UserTextHandlerState.getTextArrayPointer(0)) != 0) {
+            if (_tcslen(DAT_UserTextHandlerState.getTextArrayPointer(0)) != 0) {
                 DAT_GameCore.isNameEntryActive = TRUE;
                 DAT_GameCore.nameEntryStartTime = timeGetTime();
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);

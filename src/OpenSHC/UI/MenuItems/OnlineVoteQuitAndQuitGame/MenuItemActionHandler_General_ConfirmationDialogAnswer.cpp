@@ -251,7 +251,7 @@ namespace UI {
                     break;
                 case 2000:
                     // ".map"
-                    strcat(DAT_GameSynchronyState.mapNameToReceive, S__MAP_005A2294);
+                    _tcscat(DAT_GameSynchronyState.mapNameToReceive, TEXT(S__MAP_005A2294));
                     DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, DAT_GameSynchronyState.mapNameToReceive);
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
                     DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_SENDING_MAP_FILE);

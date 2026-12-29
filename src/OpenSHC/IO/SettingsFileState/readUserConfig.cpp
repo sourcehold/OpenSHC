@@ -35,7 +35,16 @@ namespace IO {
         DAT_GameCore.missionDifficulty_1 = 1;
         DAT_GameCore.missionDifficulty_0 = 1;
 
+#ifdef UNICODE
+        // every character of the four addresses cleared one by one
+        for (int address = 0; address < 4; ++address) {
+            for (int i = 0; i < 20; ++i) {
+                DAT_GameSynchronyState.recentIPAddresses[address][i] = 0;
+            }
+        }
+#else
         OS::_memset(DAT_GameSynchronyState.recentIPAddresses, 0, sizeof(DAT_GameSynchronyState.recentIPAddresses));
+#endif
 
         DAT_GameCore.furthestSkirmishTrailMission = 0;
         DAT_GameCore.furthestWarchestTrailMission = 0;
@@ -70,28 +79,91 @@ namespace IO {
             DAT_GameCore.extremeTrailMonthsTakenOrChicken[i] = -1;
         }
 
-        char configPath[1000];
+        TCHAR configPath[1000];
         // NOTE: Requires direct, non-resolved call due to copy elision.
-        strcpy(configPath, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
+        _tcscpy(configPath, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
 #ifdef OPENSHC_EXTREME
         // Crusader Extreme keeps its settings apart from the original's
-        strcat(configPath, S_CRUSADEREXTREME_CFG_005A75F4);
+        _tcscat(configPath, TEXT(S_CRUSADEREXTREME_CFG_005A75F4));
+#elif defined(UNICODE)
+        _tcscat(configPath, TEXT(S_CRUSADER_CFG_005A75BC));
 #else
         strcat(configPath, s_crusader_cfg_005a75bc);
 #endif
+#ifdef UNICODE
+        FILE* _File = OS::_wfopen(configPath, TEXT(S_RB_005A4E18));
+#else
         FILE* _File = OS::_fopen(configPath, s_rb_005a4e18);
+#endif
 
         unsigned int configVersionUnk = 0xffffffff;
 
         // NOTE: Weird stack sizes. No idea if this were truly the sizes or if something is missing here, but the
         // function fits.
         WCHAR wideCharBuffer[266];
+#ifdef UNICODE
+        WCHAR charBuffer[512];
+#else
         char charBuffer[512];
+#endif
         if (_File) {
             OS::_fseek(_File, 0, FILE_END);
             long _fileLength = OS::_ftell(_File);
             OS::_fseek(_File, 0, FILE_BEGIN);
 
+#ifdef UNICODE
+            char multiByteBuffer[268];
+            if (_fileLength < 1000) {
+
+                memset(multiByteBuffer, 0, 20);
+                OS::_fread(multiByteBuffer, sizeof(char), 15, _File);
+                DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideCharBuffer, multiByteBuffer, 15);
+                DAT_UserTextHandlerState.resetToTextIndex(5);
+                DAT_UserTextHandlerState.copyIntoTextArray(wideCharBuffer);
+
+                memset(multiByteBuffer, 0, 20);
+                OS::_fread(multiByteBuffer, sizeof(char), 5, _File);
+                DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideCharBuffer, multiByteBuffer, 5);
+                DAT_UserTextHandlerState.resetToTextIndex(6);
+                DAT_UserTextHandlerState.copyIntoTextArray(wideCharBuffer);
+
+                memset(multiByteBuffer, 0, 20);
+                OS::_fread(multiByteBuffer, sizeof(char), 15, _File);
+                DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideCharBuffer, multiByteBuffer, 15);
+                DAT_UserTextHandlerState.resetToTextIndex(7);
+                DAT_UserTextHandlerState.copyIntoTextArray(wideCharBuffer);
+
+                memset(multiByteBuffer, 0, 20);
+                OS::_fread(multiByteBuffer, sizeof(char), 256, _File);
+                DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideCharBuffer, multiByteBuffer, 256);
+                DAT_UserTextHandlerState.resetToTextIndex(0);
+
+                DAT_UserTextHandlerState.copyIntoTextArray(wideCharBuffer);
+            } else {
+
+                memset(charBuffer, 0, 20 * sizeof(WCHAR));
+                OS::_fread(charBuffer, sizeof(WCHAR), 15, _File);
+                DAT_UserTextHandlerState.resetToTextIndex(5);
+                DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
+
+                memset(charBuffer, 0, 20 * sizeof(WCHAR));
+                OS::_fread(charBuffer, sizeof(WCHAR), 5, _File);
+                DAT_UserTextHandlerState.resetToTextIndex(6);
+                DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
+
+                memset(charBuffer, 0, 20 * sizeof(WCHAR));
+                OS::_fread(charBuffer, sizeof(WCHAR), 15, _File);
+                DAT_UserTextHandlerState.resetToTextIndex(7);
+                DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
+
+                memset(charBuffer, 0, 20 * sizeof(WCHAR));
+                OS::_fread(charBuffer, sizeof(WCHAR), 256, _File);
+                DAT_UserTextHandlerState.resetToTextIndex(0);
+
+                DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
+            }
+
+#else
             char multiByteBuffer[268];
             if (_fileLength < 1000) {
 
@@ -143,6 +215,7 @@ namespace IO {
                 DAT_UserTextHandlerState.copyIntoTextArray(multiByteBuffer);
             }
 
+#endif
             OS::_fread(&DAT_GameCore.gameSpeedLevel, sizeof(DAT_GameCore.gameSpeedLevel), 1, _File);
 
             OS::_fread(&DAT_GameCore.settingBubbleHelp, sizeof(DAT_GameCore.settingBubbleHelp), 1, _File);
@@ -177,6 +250,25 @@ namespace IO {
 
             OS::_fread(&DAT_MouseState.cursorType, sizeof(DAT_MouseState.cursorType), 1, _File);
 
+#ifdef UNICODE
+            if (_fileLength < 1000) {
+                char ipAddressesMultiByte[4][20];
+
+                OS::_fread(ipAddressesMultiByte, 1, sizeof(ipAddressesMultiByte), _File);
+                DAT_WideCharMultiByteState.multiByteToWideCharWithSize(DAT_GameSynchronyState.recentIPAddresses[0],
+                    ipAddressesMultiByte[0], sizeof(ipAddressesMultiByte[0]));
+                DAT_WideCharMultiByteState.multiByteToWideCharWithSize(DAT_GameSynchronyState.recentIPAddresses[1],
+                    ipAddressesMultiByte[1], sizeof(ipAddressesMultiByte[1]));
+                DAT_WideCharMultiByteState.multiByteToWideCharWithSize(DAT_GameSynchronyState.recentIPAddresses[2],
+                    ipAddressesMultiByte[2], sizeof(ipAddressesMultiByte[2]));
+                DAT_WideCharMultiByteState.multiByteToWideCharWithSize(DAT_GameSynchronyState.recentIPAddresses[3],
+                    ipAddressesMultiByte[3], sizeof(ipAddressesMultiByte[3]));
+            } else {
+                OS::_fread(DAT_GameSynchronyState.recentIPAddresses, sizeof(WCHAR),
+                    sizeof(DAT_GameSynchronyState.recentIPAddresses) / sizeof(WCHAR), _File);
+            }
+
+#else
             if (_fileLength < 1000) {
                 OS::_fread(DAT_GameSynchronyState.recentIPAddresses, 1,
                     sizeof(DAT_GameSynchronyState.recentIPAddresses), _File);
@@ -195,6 +287,7 @@ namespace IO {
                     ipRelatedArrayWideChar[3], sizeof(DAT_GameSynchronyState.recentIPAddresses[3]));
             }
 
+#endif
             OS::_fread(&DAT_GameCore.furthestSkirmishTrailMission, sizeof(DAT_GameCore.furthestSkirmishTrailMission), 1,
                 _File);
 

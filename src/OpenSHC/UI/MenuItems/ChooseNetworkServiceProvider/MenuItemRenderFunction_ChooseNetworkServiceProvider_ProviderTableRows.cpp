@@ -19,6 +19,8 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0047D600
+        // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0047D600
         // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047CD00
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CB30
         void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_ProviderTableRows(
@@ -38,12 +40,25 @@ namespace UI {
             } else {
                 color = OpenSHC::Rendering::Colors::COL_C2F0EB;
             }
+#ifdef OPENSHC_CJK
+            // the CJK versions write the row one pixel higher, and keep the button's y so
+            DAT_ButtonY -= 1;
+#endif
+#ifdef UNICODE
+            // the provider's name is wide already
+            DAT_TextManagerObject.isSingleLineMode = 1;
+            DAT_TextManagerObject.renderMultilineText(
+                (WCHAR*)DAT_GameSynchronyState.providerNames[DAT_GameSynchronyState.scrollBarItemOffset + row],
+                DAT_ButtonX + 8,
+                DAT_ButtonY + 4, 384, color, 18, 0);
+#else
             char providerName[1000];
             DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
                 providerName, DAT_GameSynchronyState.providerNames[DAT_GameSynchronyState.scrollBarItemOffset + row]);
             DAT_TextManagerObject.isSingleLineMode = 1;
             DAT_TextManagerObject.renderMultilineText(
                 providerName, DAT_ButtonX + 8, DAT_ButtonY + 4, 384, color, 18, 0);
+#endif
         }
 
     }

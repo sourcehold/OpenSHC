@@ -44,6 +44,18 @@ namespace UI {
                     OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {
                 return;
             }
+#ifdef OPENSHC_CJK
+            // the year before the month
+            DAT_TextManagerObject.renderNumberWithShadow(DAT_GameState.mapAndTime.year, DAT_MenuHandlerState.x + 292,
+                DAT_WindowAndDirectDraw.resolutionY - 20, OpenSHC::Text::TTA_LEFT,
+                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
+            int const monthY = DAT_WindowAndDirectDraw.resolutionY - 20;
+            int const monthX = DAT_MenuHandlerState.x + 298;
+            DAT_TextManagerObject.renderInGameTextWithShadow(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameState.mapAndTime.month),
+                monthX, monthY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
+#else
             int const textY = DAT_WindowAndDirectDraw.resolutionY - 20;
             int const textX = DAT_MenuHandlerState.x + 292;
             DAT_TextManagerObject.renderInGameTextWithShadow(
@@ -53,6 +65,7 @@ namespace UI {
             DAT_TextManagerObject.renderNumberWithShadow(DAT_GameState.mapAndTime.year, DAT_MenuHandlerState.x + 296,
                 DAT_WindowAndDirectDraw.resolutionY - 20, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
+#endif
         }
 
     }

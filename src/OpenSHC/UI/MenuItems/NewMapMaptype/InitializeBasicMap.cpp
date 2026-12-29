@@ -49,7 +49,7 @@ namespace UI {
             DAT_GameState.mapAndTime.editScenarioExtraOptions = 0;
             DAT_ViewportRenderState.setViewportBasedOnMapSize();
             DAT_GameCore.descriptionUseStringTable = 0;
-            DAT_GameCore.temporaryTextBufferOfSize1000[0] = '\0';
+            TCHAR_CLEAR(DAT_GameCore.temporaryTextBufferOfSize1000);
             DAT_TileMapState.unitPlacementCount = 1;
             DAT_MapPropertiesState.setStartingYearAndStartingResources();
             DAT_TribesState.clearAnimalSpawnLocations();

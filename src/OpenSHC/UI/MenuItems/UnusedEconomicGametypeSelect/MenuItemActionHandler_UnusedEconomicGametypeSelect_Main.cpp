@@ -39,10 +39,10 @@ namespace UI {
                 DAT_GameCore.spearProducible_logic = 1;
                 DAT_GameCore.maceProducible_logic = 1;
                 DAT_GameState.resetTeams();
-                DAT_GameState.mapAndTime.difficulty = DAT_GameCore.missionDifficulty_1;
                 DAT_MapMissionType = 1;
                 INT_00b95b64 = 1;
-                DAT_GameCore.standaloneFilename[0] = '\0';
+                TCHAR_CLEAR(DAT_GameCore.standaloneFilename);
+                DAT_GameState.mapAndTime.difficulty = DAT_GameCore.missionDifficulty_1;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_SINGLEPLAYER_MAP_CHOICE, 0);
                 for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {
                     DAT_BlendingDefinedData.PlayerSlotUnitColor[i]
@@ -61,7 +61,7 @@ namespace UI {
                 DAT_GameState.resetTeams();
                 DAT_MapMissionType = 0;
                 INT_00b95b64 = 1;
-                DAT_GameCore.standaloneFilename[0] = '\0';
+                TCHAR_CLEAR(DAT_GameCore.standaloneFilename);
                 DAT_GameState.mapAndTime.difficulty = DAT_GameCore.missionDifficulty_0;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_SINGLEPLAYER_MAP_CHOICE, 0);
                 for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {

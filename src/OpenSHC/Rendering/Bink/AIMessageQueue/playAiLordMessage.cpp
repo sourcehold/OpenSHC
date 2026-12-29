@@ -38,11 +38,25 @@ namespace Rendering {
                 text, 0, 0, 580, 0, 0, mode);
         }
 
+#ifdef UNICODE
+        // the language versions measure wide text with the generic function
+        inline static int measureWideText(WCHAR* text, int mode)
+        {
+            return DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
+                text, 0, 0, 580, 0, 0, mode);
+        }
+
+        inline static int measureText(WCHAR* text, int mode)
+        {
+            return measureWideText(text, mode);
+        }
+#else
         inline static int measureWideText(WCHAR* text, int mode)
         {
             return DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineWideText(
                 text, 0, 0, 580, 0, 0, mode);
         }
+#endif
 
         // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7E00
         // FUNCTION: STRONGHOLDCRUSADER 0x004B7C90
@@ -71,8 +85,13 @@ namespace Rendering {
             if (!this->isNarrowText_0x4) {
                 textHeight = measureWideText((WCHAR*)this->currentMessageText_0x8, 1);
                 textWidth = measureWideText((WCHAR*)this->currentMessageText_0x8, 2);
+#ifdef UNICODE
+                DAT_TextManagerObject.renderMultilineTextWithShadow((WCHAR*)this->currentMessageText_0x8,
+                    x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
+#else
                 DAT_TextManagerObject.renderMultilineWideTextWithShadow((WCHAR*)this->currentMessageText_0x8,
                     x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
+#endif
             } else {
                 textHeight = measureText(this->currentMessageText_0x8, 1);
                 textWidth = measureText(this->currentMessageText_0x8, 2);

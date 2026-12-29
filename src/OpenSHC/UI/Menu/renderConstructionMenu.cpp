@@ -189,7 +189,7 @@ namespace UI {
                         return;
                     }
                     if (this->tooltipState == 2 && this->lastHoveredItem_0x3c == item) {
-                        char* const text = DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                        TCHAR* const text = DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             (OpenSHC::DE::SHCDE::eTextSections)this->textGroupIndex, this->textIndexInGroup);
                         int const width = DAT_TextManagerObject.computeTextWidth(text, 17);
                         // hoverTextX in both branches (one store before the test: quick_diff 0.9559 -> 0.9046)

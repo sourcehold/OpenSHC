@@ -77,7 +77,7 @@ namespace UI {
             DAT_ViewportRenderState.setViewportBasedOnMapSize();
             DAT_GameCore.descriptionUseStringTable = FALSE;
             DAT_GameCore.U3_mapLockedState = OpenSHC::Map::MLS_EDITABLE;
-            DAT_GameCore.temporaryTextBufferOfSize1000[0] = '\0';
+            TCHAR_CLEAR(DAT_GameCore.temporaryTextBufferOfSize1000);
             // both arms the same; the original still compares (one call: quick_diff 0.9704 -> 0.7636)
             if (DAT_GameCore.U2_mapType_singleOrMulti == 1) {
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);

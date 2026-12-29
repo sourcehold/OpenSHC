@@ -48,7 +48,7 @@ namespace UI {
                 }
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 6;
-                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_FIVE__NUMERIC_DOT);
+                TCHAR* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_FIVE__NUMERIC_DOT);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 break;
@@ -60,7 +60,7 @@ namespace UI {
                 }
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 6;
-                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SIX__NUMERIC_ONLY);
+                TCHAR* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SIX__NUMERIC_ONLY);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 break;
@@ -70,7 +70,7 @@ namespace UI {
                     DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 6;
-                char* const text
+                TCHAR* const text
                     = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SEVEN__NUMERIC_ONLY);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
@@ -81,7 +81,7 @@ namespace UI {
                     DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 6;
-                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO);
+                TCHAR* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 break;
@@ -96,7 +96,7 @@ namespace UI {
                     DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 6;
-                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO);
+                TCHAR* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;

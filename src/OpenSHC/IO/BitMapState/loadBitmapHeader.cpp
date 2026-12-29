@@ -12,8 +12,12 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00472270
     void BitMapState::loadBitmapHeader()
     {
+#ifdef UNICODE
+        int fileHandle = OS::_ucrt_open(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* fileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         int fileHandle = OS::_ucrt_open(fileName, _O_BINARY, 0);
+#endif
         OS::_ucrt_read(fileHandle, &this->bitmapFileHeader, 0xe);
         OS::_ucrt_read(fileHandle, &this->bitmapInfoHeader, 0x28);
         this->mbr_0x0 = 0;
@@ -48,8 +52,12 @@ namespace IO {
             this->paletteSize = 768;
         }
         this->paletteStart = this->bitmapFileHeader.bfOffBits - this->paletteSize;
+#ifdef UNICODE
+        int fileHandleReOpen = OS::_ucrt_open(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* fileNameForReOpen = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         int fileHandleReOpen = OS::_ucrt_open(fileNameForReOpen, _O_BINARY, 0);
+#endif
         OS::_ucrt_lseek(fileHandleReOpen, this->paletteStart, FILE_BEGIN);
         OS::_ucrt_read(fileHandleReOpen, this->palette, this->paletteSize);
         OS::_ucrt_close(fileHandleReOpen);

@@ -38,7 +38,7 @@ namespace Synchrony {
                     (uint)(DAT_RenderingDefinedData.ColorTable1[DAT_BlendingDefinedData.PlayerSlotUnitColor
                             [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
                     0, 19, FALSE, value / 32 + 32);
-                char* message = this->DAT_ChatMessageArray[this->chatMessageRenderIndex];
+                TCHAR* message = this->DAT_ChatMessageArray[this->chatMessageRenderIndex];
                 value = DAT_TextManagerObject.fontSizeClassArray[19].renderOrMeasureMultilineText(
                     message, 0, 0, 494 - DAT_TextManagerObject.currentXOffset, 0, 0, 1);
                 if (value > 24) {

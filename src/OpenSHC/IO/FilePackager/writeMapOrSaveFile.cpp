@@ -6,6 +6,11 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
 
 #include "OpenSHC/Globals/DAT_DecoderState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -44,6 +49,70 @@ namespace IO {
         if (!_tempMem2) {
             return;
         }
+#ifdef UNICODE
+        // the file holds the statistics with narrow names, as the English versions write them
+        for (int player = 0; player < 9; ++player) {
+            DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
+                DAT_GameSynchronyState.finalResultsMultiByte.names[player],
+                DAT_GameSynchronyState.finalResults.names[player]);
+            DAT_GameSynchronyState.finalResultsMultiByte.active[player] =
+                DAT_GameSynchronyState.finalResults.active[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalGold[player] =
+                DAT_GameSynchronyState.finalResults.finalGold[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxPopulation[player] =
+                DAT_GameSynchronyState.finalResults.finalMaxPopulation[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxGoodThings[player] =
+                DAT_GameSynchronyState.finalResults.finalMaxGoodThings[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalTimeAlive[player] =
+                DAT_GameSynchronyState.finalResults.finalTimeAlive[player];
+            for (int other = 0; other < 9; ++other) {
+                DAT_GameSynchronyState.finalResultsMultiByte.finalKillMatrix[player][other] =
+                    DAT_GameSynchronyState.finalResults.finalKillMatrix[player][other];
+            }
+            DAT_GameSynchronyState.finalResultsMultiByte.finalBuildingsBurned[player] =
+                DAT_GameSynchronyState.finalResults.finalBuildingsBurned[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalFoodProduced[player] =
+                DAT_GameSynchronyState.finalResults.finalFoodProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalIronProduced[player] =
+                DAT_GameSynchronyState.finalResults.finalIronProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalStoneProduced[player] =
+                DAT_GameSynchronyState.finalResults.finalStoneProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalWoodProduced[player] =
+                DAT_GameSynchronyState.finalResults.finalWoodProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalPitchProduced[player] =
+                DAT_GameSynchronyState.finalResults.finalPitchProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxBadThings[player] =
+                DAT_GameSynchronyState.finalResults.finalMaxBadThings[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalKilledLords[player] =
+                DAT_GameSynchronyState.finalResults.finalKilledLords[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalWeaponsProduced[player] =
+                DAT_GameSynchronyState.finalResults.finalWeaponsProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalBuidingsDestroyed[player] =
+                DAT_GameSynchronyState.finalResults.finalBuidingsDestroyed[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalTroopsKilledWeighted[player] =
+                DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalBuildingsDestroyedWeighted[player] =
+                DAT_GameSynchronyState.finalResults.finalBuildingsDestroyedWeighted[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalTroopsProduced[player] =
+                DAT_GameSynchronyState.finalResults.finalTroopsProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalGoodsRecieved[player] =
+                DAT_GameSynchronyState.finalResults.finalGoodsRecieved[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalGoodsSent[player] =
+                DAT_GameSynchronyState.finalResults.finalGoodsSent[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.unknownShortArray1[player] =
+                DAT_GameSynchronyState.finalResults.unknownShortArray1[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.unknownShortArray2[player] =
+                DAT_GameSynchronyState.finalResults.unknownShortArray2[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalDateOfDeathInMonths[player] =
+                DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x0[player] =
+                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x0[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x24[player] =
+                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x24[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x48[player] =
+                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x48[player];
+        }
+#endif
         MapSectionAddress* tempSectionAddress = mapSectionAddressArray;
         for (; this->currentlyReadFileSectionIndex < 150 && mapSectionAddressArray->address > 0;
             ++mapSectionAddressArray) {
@@ -95,10 +164,16 @@ namespace IO {
             ++this->currentlyReadFileSectionIndex;
         }
 
+#ifdef UNICODE
+        // the name is fetched after the other arguments are pushed
+        int _fileDescriptor = OS::_ucrt_wopen(DAT_ResourceManager.getWideFileNameOfCurrentActiveResource(),
+            _O_BINARY | _O_TRUNC | _O_CREAT | _O_WRONLY, _S_IREAD | _S_IWRITE);
+#else
         char* _filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
 
         int _fileDescriptor
             = OS::_ucrt_open(_filename, _O_BINARY | _O_TRUNC | _O_CREAT | _O_WRONLY, _S_IREAD | _S_IWRITE);
+#endif
         if (_fileDescriptor == -1) {
             return;
         }
@@ -167,7 +242,11 @@ namespace IO {
         {
             int scenarioDataSize = sizeof(DAT_MapPropertiesState.scenarionMissionType)
                 + sizeof(DAT_MapPropertiesState.SEC_U3_MapType2_1) + sizeof(DAT_GameCore.U3_mapLockedState)
+#ifdef UNICODE
+                + sizeof(DAT_GameCore.standaloneFilenameMultiByte) + sizeof(DAT_GameCore.mapU3EndInt);
+#else
                 + sizeof(DAT_GameCore.standaloneFilename) + sizeof(DAT_GameCore.mapU3EndInt);
+#endif
             OpenSHC::OS::_ucrt_write(_fileDescriptor, &scenarioDataSize, sizeof(scenarioDataSize));
             OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_MapPropertiesState.scenarionMissionType,
                 sizeof(DAT_MapPropertiesState.scenarionMissionType));
@@ -175,8 +254,15 @@ namespace IO {
                 sizeof(DAT_MapPropertiesState.SEC_U3_MapType2_1));
             OpenSHC::OS::_ucrt_write(
                 _fileDescriptor, &DAT_GameCore.U3_mapLockedState, sizeof(DAT_GameCore.U3_mapLockedState));
+#ifdef UNICODE
+            DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
+                DAT_GameCore.standaloneFilenameMultiByte, DAT_GameCore.standaloneFilename);
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, DAT_GameCore.standaloneFilenameMultiByte,
+                sizeof(DAT_GameCore.standaloneFilenameMultiByte));
+#else
             OpenSHC::OS::_ucrt_write(
                 _fileDescriptor, DAT_GameCore.standaloneFilename, sizeof(DAT_GameCore.standaloneFilename));
+#endif
             OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameCore.mapU3EndInt, sizeof(DAT_GameCore.mapU3EndInt));
         }
         {

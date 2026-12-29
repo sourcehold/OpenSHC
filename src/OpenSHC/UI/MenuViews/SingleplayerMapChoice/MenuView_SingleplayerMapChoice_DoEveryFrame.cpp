@@ -70,10 +70,10 @@ namespace UI {
                     int count = 0;
                     int selected = -1;
                     for (int id = 0; id < DAT_ResourceManager.mapFileCounter; ++id) {
-                        char fileName[1008]; // the size of the original's buffer
-                        strcpy(fileName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(id));
+                        TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
+                        _tcscpy(fileName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(id));
                         // ".map"
-                        strcat(fileName, S__MAP_005A2294);
+                        _tcscat(fileName, TEXT(S__MAP_005A2294));
                         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                         DAT_ResourceManager.loadMapMetaByID(id);
                         switch (DAT_MapPropertiesState.scenarioMissionSiegeOrInvasion) {
@@ -101,7 +101,7 @@ namespace UI {
                         int* const mapIndices2 = DAT_MenuTextInputState.DAT_ArrayOfMapIndices2;
                         mapIndices2[count - 1] = id;
                         DAT_MenuTextInputState.arrayOfMapEndInt2[id] = DAT_GameCore.savedMapEndInt2;
-                        if (OpenSHC::OS::__stricmp(DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(id),
+                        if (_tcsicmp(DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(id),
                                 DAT_GameCore.standaloneFilename)
                             == 0) {
                             selected = count;
@@ -115,7 +115,7 @@ namespace UI {
                     DAT_GameSynchronyState.skirmishRelated1 = 0;
                     if (count != 0) {
                         DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = 0;
-                        if (strlen(DAT_GameCore.standaloneFilename) != 0 && selected >= 0) {
+                        if (_tcslen(DAT_GameCore.standaloneFilename) != 0 && selected >= 0) {
                             DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = selected;
                             // scrolled so that the selected map is in the table's 13 rows; the globals count, and
                             // each arm calls the table (a local counter, one shared call or a for loop measures lower)
@@ -132,7 +132,7 @@ namespace UI {
                                     DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected);
                         }
                         DAT_GameSynchronyState.skirmishRelated1 = 1;
-                        DAT_GameCore.standaloneFilename[0] = '\0';
+                        TCHAR_CLEAR(DAT_GameCore.standaloneFilename);
                     }
                     DWORD_00b95b1c = timeGetTime();
                 }

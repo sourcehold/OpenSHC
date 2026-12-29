@@ -81,7 +81,7 @@ namespace UI {
                 } else {
                     int const nameY = DAT_MenuHandlerState.y + 35;
                     int const nameX = DAT_MenuHandlerState.x + 140;
-                    char* const name = DAT_UserTextHandlerState.getTextArrayPointer(2);
+                    TCHAR* const name = DAT_UserTextHandlerState.getTextArrayPointer(2);
                     DAT_TextManagerObject.renderTextToScreen(name, nameX, nameY, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                 }

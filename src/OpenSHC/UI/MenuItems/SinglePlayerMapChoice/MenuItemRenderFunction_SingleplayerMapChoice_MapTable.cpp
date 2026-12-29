@@ -67,10 +67,10 @@ namespace UI {
                 } else {
                     textShift = -16;
                 }
-                char* const loadedName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
+                TCHAR* const loadedName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                         .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row]);
                 int descriptionGroup;
-                char* const mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(loadedName, &descriptionGroup);
+                TCHAR* const mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(loadedName, &descriptionGroup);
                 // the fades go through locals as in the original: inlining them loses the match
                 int const nameFade = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
                 DAT_TextManagerObject.isSingleLineMode = 1;

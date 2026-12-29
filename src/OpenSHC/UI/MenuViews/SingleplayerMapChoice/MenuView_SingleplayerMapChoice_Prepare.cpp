@@ -49,8 +49,8 @@ namespace UI {
                 DAT_GameCore.isInGame = FALSE;
                 DAT_GameSynchronyState.skirmishRelated1 = -1;
                 DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = -1;
-                DAT_GameSynchronyState.mapName[0] = '\0';
-                DAT_GameCore.mapDescription[0] = '\0';
+                TCHAR_CLEAR(DAT_GameSynchronyState.mapName);
+                TCHAR_CLEAR(DAT_GameCore.mapDescription);
                 OS::_memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
                 DAT_GameSynchronyState.reparseMaps = TRUE;
                 DAT_SH1_SiegeAdvancedMode = 0;

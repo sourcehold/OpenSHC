@@ -47,7 +47,7 @@ namespace UI {
                 break;
             case 2: {
                 // The original copies the name and appends the extension inline, so the macros are used here.
-                char fileName[1008]; // the size of the original's buffer
+                TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
                 // load
                 // An if around the body, so the early exit shares the case's resetMouseButtonStates call as in the
                 // original.
@@ -64,36 +64,36 @@ namespace UI {
                     }
                     int const listIndex = DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex
                         + DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;
-                    strcpy(fileName,
+                    _tcscpy(fileName,
                         DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                             DAT_MenuTextInputState.DAT_ArrayOfMapIndices[listIndex]));
                     // One resolve call per arm and != tests with the else arm last: the original lays the chain out
                     // this way.
                     if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_UNUSED_CREATE_SIEGE) {
                         // ".tmp"
-                        strcat(fileName, S__TMP_005A75A8);
+                        _tcscat(fileName, TEXT(S__TMP_005A75A8));
                         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                     } else if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS) {
                         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                             // ".msv"
-                            strcat(fileName, S__MSV_005A7498);
+                            _tcscat(fileName, TEXT(S__MSV_005A7498));
                             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         } else {
                             // ".sav"
-                            strcat(fileName, S__SAV_005A75A0);
+                            _tcscat(fileName, TEXT(S__SAV_005A75A0));
                             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         }
                     } else {
                         // ".map"
-                        strcat(fileName, S__MAP_005A2294);
+                        _tcscat(fileName, TEXT(S__MAP_005A2294));
                         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                     }
                     if (DAT_ResourceManager.doesFileOfActiveResourceExist()) {
                         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                             DAT_MenuTextInputState.clearAnyOtherModalDialogs();
-                            strcpy(DAT_GameSynchronyState.shortMapName,
+                            _tcscpy(DAT_GameSynchronyState.shortMapName,
                                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[listIndex]));
                             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_MULTIPLAYER_SAVE_TO_LOAD);
@@ -110,7 +110,7 @@ namespace UI {
             }
             case 3: {
                 // The original copies the name and appends the extension inline, so the macros are used here.
-                char fileName[1008]; // the size of the original's buffer
+                TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
                 // save
                 // An if around the body, so the early exit shares the case's resetMouseButtonStates call as in the
                 // original.
@@ -118,27 +118,27 @@ namespace UI {
                     // One resolve call per arm and != tests with the else arm last: the original lays the chain out
                     // this way.
                     if (DAT_MenuTextInputState.DAT_ArrayOfMapU3EndInt2 != 0) {
-                        strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
+                        _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                         // ".tmp"
-                        strcat(fileName, S__TMP_005A75A8);
+                        _tcscat(fileName, TEXT(S__TMP_005A75A8));
                         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                     } else if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES) {
                         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                            strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
+                            _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                             // ".msv"
-                            strcat(fileName, S__MSV_005A7498);
+                            _tcscat(fileName, TEXT(S__MSV_005A7498));
                             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         } else {
-                            strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
+                            _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                             // ".sav"
-                            strcat(fileName, S__SAV_005A75A0);
+                            _tcscat(fileName, TEXT(S__SAV_005A75A0));
                             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         }
                     } else {
-                        strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
+                        _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                         // ".map"
-                        strcat(fileName, S__MAP_005A2294);
+                        _tcscat(fileName, TEXT(S__MAP_005A2294));
                         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                     }
                     if (DAT_ResourceManager.doesFileOfActiveResourceExist()) {
@@ -146,7 +146,7 @@ namespace UI {
                         DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_YES_NO_DIALOG);
                     } else if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                        strcpy(DAT_GameSynchronyState.shortMapName, DAT_UserTextHandlerState.getCurrentText());
+                        _tcscpy(DAT_GameSynchronyState.shortMapName, DAT_UserTextHandlerState.getCurrentText());
                         DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameCore.mapTimeInTicks;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.computeUnitsHash();

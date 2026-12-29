@@ -36,7 +36,7 @@ namespace UI {
         DAT_TextureRenderCoreObject.renderLoadedGfx(0, DAT_MenuHandlerState.x + 18, DAT_MenuHandlerState.y + 455);
         int const nameY = DAT_MenuHandlerState.y + 463;
         int const nameX = DAT_MenuHandlerState.x + 141;
-        char* const name = DAT_UserTextHandlerState.getTextArrayPointer(0);
+        TCHAR* const name = DAT_UserTextHandlerState.getTextArrayPointer(0);
         DAT_TextManagerObject.renderTextToScreen(name, nameX, nameY, OpenSHC::Text::TTA_CENTER, 0, 19, FALSE, 0);
         // the description, "and" and the popularity text are centred as one line
         int width = DAT_TextManagerObject.computeTextWidth(

@@ -25,17 +25,25 @@ namespace IO {
 #ifdef OPENSHC_EXTREME
         this->discoverMapFiles(S_MAPSEXTREME_MAP_005A649C);
 #else
+#ifdef UNICODE
+        this->discoverMapFiles(TEXT(S_MAPS_MAP_005A64B0));
+#else
         this->discoverMapFiles(s_maps_map_005a64b0);
+#endif
 #endif
         this->loadedMapsCount = this->mapFileCounter;
 
         for (int mapIndex = 0; mapIndex < this->mapFileCounter; ++mapIndex) {
-            char* mapName = this->mapNames_getLoadedMapNameForIndex(mapIndex);
-            strcpy(this->mapNames[mapIndex], mapName);
+            TCHAR* mapName = this->mapNames_getLoadedMapNameForIndex(mapIndex);
+            _tcscpy(this->mapNames[mapIndex], mapName);
 
-            char resourceFileName[1008];
-            strcpy(resourceFileName, mapName);
+            TCHAR resourceFileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
+            _tcscpy(resourceFileName, mapName);
+#ifdef UNICODE
+            _tcscat(resourceFileName, TEXT(S__MAP_005A2294));
+#else
             strcat(resourceFileName, s__map_005a2294);
+#endif
             DAT_ResourceManager.resolveResourceFileName(FRT_MAPS, resourceFileName);
             FilePackagerObj.readMapHeader(FALSE);
 

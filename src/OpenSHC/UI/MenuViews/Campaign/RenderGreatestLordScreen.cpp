@@ -33,6 +33,10 @@
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 #include "OpenSHC/Globals/INT_00ec082c.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
@@ -375,9 +379,10 @@ namespace UI {
                     DAT_TextManagerObject.isSingleLineMode = TRUE;
                     DAT_TextManagerObject.renderMultilineTextWithShadow(
                         DAT_GameSynchronyState.finalResults.names[player], x, y, 260,
-                        DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
-                        0);
-                    DAT_TextManagerObject.computeTextWidth(DAT_GameSynchronyState.finalResults.names[player], 18);
+                        DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0,
+                        OPENSHC_LARGER_TEXT_FONT_SIZE, 0);
+                    DAT_TextManagerObject.computeTextWidth(
+                        DAT_GameSynchronyState.finalResults.names[player], OPENSHC_LARGER_TEXT_FONT_SIZE);
                     // set before the draw buffer is switched: the original copies x first
                     int iconX = x;
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -401,6 +406,16 @@ namespace UI {
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, iconX + 14, y - 23);
+#ifdef OPENSHC_CJK
+                        // the year before the month
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                            DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] / 12, iconX + 28,
+                            y - 18, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
+                        iconX += 32;
+                        renderGroupText(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                            DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] % 12, iconX, y - 18,
+                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
+#else
                         renderGroupText(OpenSHC::DE::SHCDE::TEXT_MONTHS,
                             DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] % 12, iconX + 28,
                             y - 18, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
@@ -408,6 +423,7 @@ namespace UI {
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] / 12, iconX, y - 18,
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
+#endif
                         // ")"
                         DAT_TextManagerObject.renderTextToScreen(s_brace_open_005a2774, iconX, y - 18,
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
@@ -415,35 +431,45 @@ namespace UI {
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     if (INT_00ec082c == 0 || INT_00ec082c == 2) {
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(kills[player], x + 279, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(losses[player], x + 337, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalGold[player], x + 395, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalFoodProduced[player], x + 453, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalWoodProduced[player], x + 511, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalStoneProduced[player], x + 569, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalIronProduced[player], x + 627, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalPitchProduced[player], x + 685, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalWeaponsProduced[player], x + 743, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                     }
                     if (INT_00ec082c == 1 || INT_00ec082c == 2) {
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalMaxPopulation[player], columnOffset + 279 + x, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
                             DAT_GameSynchronyState.finalResults.finalMaxGoodThings[player] * 6
@@ -452,32 +478,40 @@ namespace UI {
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalBuildingsBurned[player], columnOffset + 395 + x, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalBuidingsDestroyed[player], columnOffset + 453 + x,
-                            y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         if (INT_00ec082c == 1) {
                             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                                 DAT_GameSynchronyState.finalResults.finalTroopsProduced[player], columnOffset + 511 + x,
-                                y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                                y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                                OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                                 DAT_GameSynchronyState.finalResults.finalGoodsRecieved[player], columnOffset + 569 + x,
-                                y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                                y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                                OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                                 DAT_GameSynchronyState.finalResults.finalGoodsSent[player], columnOffset + 627 + x, y,
-                                OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                                OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                                OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         }
                     }
                     if (INT_00ec082c == 3) {
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalTroopsProduced[player], x + 511, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalGoodsRecieved[player], x + 569, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalGoodsSent[player], x + 627, y,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                            OPENSHC_LARGER_TEXT_FONT_SIZE, FALSE, 0);
                     }
                     y += 45;
                 }
@@ -486,15 +520,30 @@ namespace UI {
             if (CHAR_00eb0e44 == '\0') {
                 if (DAT_00eb9af8 == 0 && DAT_GameSynchronyState.finalResults.tail.tail1.yearStart != 0) {
                     // the date text; 288 to 576 bytes put it in the statistic orders' slot, as in the original
-                    char dateText[300];
+                    TCHAR dateText[300];
+#ifdef OPENSHC_CJK
+                    // "%d %s - %d %s": the first year and month, then the last
+                    Global::PrintToDestination(dateText, TEXT("%d %s - %d %s"),
+                        DAT_GameSynchronyState.finalResults.tail.tail1.yearStart,
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                            OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthStart),
+                        DAT_GameSynchronyState.finalResults.tail.tail1.yearEnd,
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                            OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthEnd));
+#else
                     // "%s %d - %s %d": the first month and year, then the last
+#ifdef UNICODE
+                    Global::PrintToDestination(dateText, TEXT(S__S__D____S__D_005AAF3C),
+#else
                     OpenSHC::OS::_sprintf(dateText, s__s__d____s__d_005aaf3c,
+#endif
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthStart),
                         DAT_GameSynchronyState.finalResults.tail.tail1.yearStart,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthEnd),
                         DAT_GameSynchronyState.finalResults.tail.tail1.yearEnd);
+#endif
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                         renderGroupText((eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
                             DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][1],
@@ -530,14 +579,23 @@ namespace UI {
             }
 
             // Extreme: show the score and the save file to submit it with
-            char scoreText[100];
+            TCHAR scoreText[100];
             // " : %d        "
+#ifdef UNICODE
+            Global::PrintToDestination(scoreText, TEXT(S____D_005AAF2C),
+#else
             OpenSHC::OS::_sprintf(scoreText, s____d_005aaf2c,
+#endif
                 OpenSHC::UI::MenuItems::RankingGames::ComputeSkMasterScore(DAT_GameSynchronyState.currentPlayerSlotID));
-            char saveText[100];
+            TCHAR saveText[100];
             // " :   -M%d-%d.sav": the trail's next mission and DAT_00ed3118
+#ifdef UNICODE
+            Global::PrintToDestination(
+                saveText, TEXT(S____M_D_D_SAV_005AAF18), DAT_GameCore.extremeTrailProgress + 1, DAT_00ed3118);
+#else
             OpenSHC::OS::_sprintf(
                 saveText, s____M_d_d_sav_005aaf18, DAT_GameCore.extremeTrailProgress + 1, DAT_00ed3118);
+#endif
             int boxRight;
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                 // "Extreme Score"

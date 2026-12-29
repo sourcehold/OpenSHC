@@ -18,7 +18,7 @@ namespace UI {
             if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset + row
                 < DAT_MenuTextInputState.fileListEntryCount) {
                 DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex = row;
-                char* const mapName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
+                TCHAR* const mapName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                         .DAT_ArrayOfMapIndices[DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset + row]);
                 DAT_UserTextHandlerState.copyIntoTextArray(mapName);
             }

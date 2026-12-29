@@ -86,7 +86,7 @@ namespace UI {
             int y;
         };
 
-        char mapFileName[1008];
+        TCHAR mapFileName[1008];
         SEC_SkirmishLobbySetupStructure.commitSkirmishSettings();
         int playerID = 1;
         Game::Skirmish::SkirmishLobbySetupStructure lobbySetup;
@@ -99,8 +99,12 @@ namespace UI {
         }
         Game::GameModeInt const gameMode = DAT_GameSynchronyState.currentGameMode;
         DAT_GameCore.missionNumber1to20 = 1;
-        strcpy(mapFileName, DAT_GameSynchronyState.mapName);
+        _tcscpy(mapFileName, DAT_GameSynchronyState.mapName);
+#ifdef UNICODE
+        _tcscat(mapFileName, TEXT(S__MAP_005A2294));
+#else
         strcat(mapFileName, s__map_005a2294);
+#endif
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, mapFileName);
         DAT_TileMapState.setupAllMapSections();
 
@@ -150,7 +154,11 @@ namespace UI {
             savedAIVariations[i] = DAT_GameSynchronyState.aiVariationArray[i];
             savedLordTypes[i] = DAT_GameCore.selectedLordTypes[i];
         }
+#ifdef UNICODE
+        Game::Skirmish::SkirmishStatisticsWide const finalResults = DAT_GameSynchronyState.finalResults;
+#else
         Game::Skirmish::SkirmishStatistics const finalResults = DAT_GameSynchronyState.finalResults;
+#endif
 
         FilePackagerObj.readMapOrSavFile(DAT_MapDefinedData.MapSectionAddressArray);
         DAT_SoundSystemState.resetBattleMusicState();
@@ -474,7 +482,7 @@ namespace UI {
                 DAT_GameSynchronyState.finalResults.active[playerID] = 0;
             } else {
                 DAT_GameSynchronyState.finalResults.active[playerID] = 1;
-                strcpy(DAT_GameSynchronyState.finalResults.names[playerID],
+                _tcscpy(DAT_GameSynchronyState.finalResults.names[playerID],
                     DAT_GameSynchronyState.DAT_PlayerNames[playerID]);
                 DAT_GameSynchronyState.finalResults.finalGold[playerID] = 0;
                 DAT_GameSynchronyState.finalResults.finalMaxPopulation[playerID] = 0;

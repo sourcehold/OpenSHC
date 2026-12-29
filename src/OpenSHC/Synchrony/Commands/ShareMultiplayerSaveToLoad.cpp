@@ -39,15 +39,25 @@ namespace Synchrony {
         DAT_GameSynchronyState.DAT_CommandSize = 66;
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+#ifdef UNICODE
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.shortMapName, 66,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#else
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideName, DAT_GameSynchronyState.shortMapName, 33);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#endif
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
+        // the language versions keep the name wide, and as it came
+#ifdef UNICODE
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.shortMapName, 66,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#else
         if (DAT_GameSynchronyState.isHost) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
@@ -62,11 +72,12 @@ namespace Synchrony {
             OpenSHC::IO::Base64Encode(
                 (char*)wideName, wcslen(wideName) * sizeof(WCHAR), DAT_GameSynchronyState.shortMapName, &base64State);
         }
+#endif
         // the players' IDs and names get a second copy
         for (int slot = 1; slot < countof(DAT_GameSynchronyState.DAT_CurrentPlayerFullIDArray2); ++slot) {
             DAT_GameSynchronyState.DAT_CurrentPlayerFullIDArray2[slot]
                 = DAT_GameSynchronyState.currentPlayerFullIDArray[slot];
-            strcpy(DAT_GameSynchronyState.playerNames2[slot], DAT_GameSynchronyState.DAT_PlayerNames[slot]);
+            _tcscpy(DAT_GameSynchronyState.playerNames2[slot], DAT_GameSynchronyState.DAT_PlayerNames[slot]);
         }
         // and so do the eight players' faces (they follow the 20 lords' faces)
         OpenSHC::OS::_memcpy(DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + 28 * BC_FACE_HEIGHT * BC_FACE_WIDTH,

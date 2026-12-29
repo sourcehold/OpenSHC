@@ -36,6 +36,8 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004429C0
+        // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004429C0
         // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00442800
         // FUNCTION: STRONGHOLDCRUSADER 0x00442640
         void LobbyMenu::MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick(int action)

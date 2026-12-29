@@ -18,7 +18,7 @@ namespace UI {
             DAT_GameState.playerDataArray[toPlayerID].goodsRequestTypeByPlayer[fromPlayerID] = 0;
             DAT_GameState.playerDataArray[toPlayerID].goodsRequestAmountByPlayer[fromPlayerID] = 0;
             if (fromPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 0));
                 DAT_GameSynchronyState.addChatMessageToDisplayList(fromPlayerID, 0);
             }

@@ -19,8 +19,12 @@ namespace IO {
 
         this->surface = (unsigned short*)surface;
         this->mbr_0x47c = 0;
+#ifdef UNICODE
+        int _fileDescriptor = OS::_ucrt_open(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         int _fileDescriptor = OS::_ucrt_open(_Filename, _O_BINARY, 0);
+#endif
         OS::_ucrt_lseek(_fileDescriptor, this->bitmapFileHeader.bfOffBits, FILE_BEGIN);
         OS::_ucrt_read(_fileDescriptor, (void*)this->address, this->size);
         OS::_ucrt_close(_fileDescriptor);

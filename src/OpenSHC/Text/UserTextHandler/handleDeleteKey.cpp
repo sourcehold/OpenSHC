@@ -16,7 +16,7 @@ namespace Text {
         }
         this->shiftTextLeftAtCursor(this->textCursorIndexArray[this->textArrayIndex],
             this->textContentLengthArray[this->textArrayIndex] - this->textCursorIndexArray[this->textArrayIndex]);
-        this->textContentLengthArray[this->textArrayIndex] = strlen(this->textArray[this->textArrayIndex]);
+        this->textContentLengthArray[this->textArrayIndex] = _tcslen(this->textArray[this->textArrayIndex]);
     }
 
 }

@@ -637,7 +637,12 @@ namespace Text {
                 continue;
             }
 
+            // the language versions' text is wide: they measure and write it directly
+#ifdef UNICODE
+            int textWidth = currentFontClass->getWidthOfText(textToRender.text, wcslen(textToRender.text));
+#else
             int textWidth = currentFontClass->getWidthOfWideText(textToRender.text, wcslen(textToRender.text));
+#endif
             if (leftPosition + textWidth > this->lineLayoutTable[lineY].rightBorder) {
                 lineHasGlyphsUnk = FALSE;
                 if (centerCurrentLine) {
@@ -670,7 +675,11 @@ namespace Text {
                     }
                     wordLength = wcslen(textToRender.text);
                     for (i = 0; i < wordLength; ++i) {
+#ifdef UNICODE
+                        int wideCharWidth = currentFontClass->getCharAdvanceWidth(textToRender.text[i]);
+#else
                         int wideCharWidth = currentFontClass->getWideCharWidth(textToRender.text[i]);
+#endif
                         while (leftPosition + wideCharWidth > this->lineLayoutTable[lineY].rightBorder) {
 
                             if (centerCurrentLine) {
@@ -730,8 +739,13 @@ namespace Text {
                             int charYPos = this->dialogContentY - this->helpContentScrollOffsetY + lineY;
 
                             wchar_t currentChar = textToRender.text[i];
+#ifdef UNICODE
+                            int const newCharXPos
+                                = currentFontClass->renderChar(currentChar, charXPos, charYPos, charColor, 0);
+#else
                             int const newCharXPos
                                 = currentFontClass->renderWideChar(currentChar, charXPos, charYPos, charColor, 0);
+#endif
                             lineHasGlyphsUnk = TRUE;
                             if (DAT_MouseState.isMouseInsideBox(charXPos - this->helpContentScrollX,
                                     charYPos - this->helpContentScrollY, newCharXPos - charXPos,
@@ -793,7 +807,11 @@ namespace Text {
                     int oldCharPos = charXPos;
                     wchar_t const currentChar = textToRender.text[i];
                     lineHasGlyphsUnk = TRUE;
+#ifdef UNICODE
+                    charXPos = currentFontClass->renderChar(currentChar, charXPos, charYPos, charColor, 0);
+#else
                     charXPos = currentFontClass->renderWideChar(currentChar, charXPos, charYPos, charColor, 0);
+#endif
                     if (DAT_MouseState.isMouseInsideBox(oldCharPos - this->helpContentScrollX,
                             charYPos - this->helpContentScrollY, charXPos - oldCharPos, currentFontLineHeight + 2)) {
                         if (isPlainTextTokenUnk) {
@@ -804,7 +822,11 @@ namespace Text {
                         }
                     }
                 } else {
+#ifdef UNICODE
+                    charXPos += currentFontClass->getCharAdvanceWidth(textToRender.text[i]);
+#else
                     charXPos += currentFontClass->getWideCharWidth(textToRender.text[i]);
+#endif
                 }
             }
             leftPosition += textWidth;

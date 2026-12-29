@@ -7,12 +7,14 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00472180
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00472180
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004735D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004733A0
     void FontSizeClass::renderWrappedLinesUpToCharCount(
         int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, BGR24 color)
     {
-        char strBuffer[128];
+        TCHAR strBuffer[128];
 
         int _runXPos = xPos;
         int _runYPos = yPos;
@@ -26,13 +28,14 @@ namespace Text {
         }
 
         if (DAT_TextManagerObject.wrappedLineCount == 1) {
-            int lengthStr = strlen(DAT_TextManagerObject.wrappedLines[0]);
+            int lengthStr = _tcslen(DAT_TextManagerObject.wrappedLines[0]);
             if (1 <= lengthStr) {
                 if (lengthUnk > lengthStr) {
                     this->renderText(DAT_TextManagerObject.wrappedLines[0], lengthStr, _runXPos, yPos, color, 0);
                 } else {
                     if (0 < lengthUnk - 1) {
-                        OpenSHC::OS::_memcpy(strBuffer, DAT_TextManagerObject.wrappedLines[0], lengthStr);
+                        OpenSHC::OS::_memcpy(
+                            strBuffer, DAT_TextManagerObject.wrappedLines[0], TCHAR_BYTES(lengthStr));
                         strBuffer[lengthUnk - 1] = '\0';
                         this->renderText(strBuffer, lengthUnk - 1, _runXPos, yPos, color, 0);
                         _runXPos = this->getWidthOfText(strBuffer, lengthUnk - 1);
@@ -45,7 +48,7 @@ namespace Text {
             }
         } else {
             for (int _index = 0; _index < (int)DAT_TextManagerObject.wrappedLineCount; ++_index) {
-                int lengthStr = strlen(DAT_TextManagerObject.wrappedLines[_index]);
+                int lengthStr = _tcslen(DAT_TextManagerObject.wrappedLines[_index]);
                 if (lengthStr < 1) {
                     break;
                 }
@@ -58,7 +61,8 @@ namespace Text {
                 }
 
                 if (0 < lengthUnk - 1) {
-                    OpenSHC::OS::_memcpy(strBuffer, DAT_TextManagerObject.wrappedLines[_index], lengthStr);
+                    OpenSHC::OS::_memcpy(
+                        strBuffer, DAT_TextManagerObject.wrappedLines[_index], TCHAR_BYTES(lengthStr));
                     strBuffer[lengthUnk - 1] = '\0';
                     this->renderText(strBuffer, lengthUnk - 1, xPos, _runYPos, color, 0);
                     _runXPos = this->getWidthOfText(strBuffer, lengthUnk - 1);

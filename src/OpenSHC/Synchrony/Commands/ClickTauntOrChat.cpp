@@ -39,10 +39,16 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
                 &DAT_GameSynchronyState.DAT_ChatTauntOrMessage, sizeof(DAT_GameSynchronyState.DAT_ChatTauntOrMessage),
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#ifdef UNICODE
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_UserTextHandlerState.getCurrentText(),
+                500, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#else
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
                 wideMessage, DAT_UserTextHandlerState.getCurrentText(), 250);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMessage, 500,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#endif
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
                 DAT_GameSynchronyState.DAT_ChatMessageReceiverArray,
                 sizeof(DAT_GameSynchronyState.DAT_ChatMessageReceiverArray),
@@ -64,10 +70,15 @@ namespace Synchrony {
         int taunt;
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&taunt, sizeof(taunt),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#ifdef UNICODE
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.receivedChatMessage, 500,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+#else
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMessage, 500,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(
             DAT_GameSynchronyState.receivedChatMessage, wideMessage, 250);
+#endif
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(receivers, sizeof(receivers),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
@@ -85,7 +96,7 @@ namespace Synchrony {
         // is played
         if (taunt < 0) {
             taunt = -1 - taunt;
-            strcpy(DAT_GameSynchronyState.receivedChatMessage,
+            _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_INSULTS, taunt));
             DAT_ResourceManager.resolveResourceFileName(
                 OpenSHC::IO::FRT_GFX_SPEECH, DAT_ProtocolDefinedData.insultWavFiles[taunt]);
@@ -97,7 +108,7 @@ namespace Synchrony {
         }
         // a positive taunt is an insult from the sender; 0 is a typed message
         if (taunt != 0) {
-            strcpy(DAT_GameSynchronyState.receivedChatMessage,
+            _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_INSULTS, taunt));
             DAT_ResourceManager.resolveResourceFileName(
                 OpenSHC::IO::FRT_GFX_SPEECH, DAT_ProtocolDefinedData.insultWavFiles[taunt]);

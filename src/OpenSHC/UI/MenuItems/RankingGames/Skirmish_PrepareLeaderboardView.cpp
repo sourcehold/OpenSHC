@@ -101,9 +101,16 @@ namespace UI {
                         OpenSHC::IO::SkMasterDataEntry& entry = DAT_SkMasters2Data.entries[i];
                         if (INT_ARRAY_00eb0e48[i] != 0) {
                             if (entry.score) {
+                                // the entries keep narrow names
+#ifdef UNICODE
+                                strcpy(entry.mapName,
+                                    DAT_TextManagerObject.getMultiByteTextStringInGroupAtOffset(
+                                        DE::SHCDE::TEXT_TRAIL_NAMES_CRU, entry.score));
+#else
                                 strcpy(entry.mapName,
                                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                         DE::SHCDE::TEXT_TRAIL_NAMES_CRU, entry.score));
+#endif
                             }
                             byte first = entry.mapName[0];
                             if (first >= 'A' && first <= 'Z') {

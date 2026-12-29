@@ -195,6 +195,30 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, trail),
                     nameX, nameY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
+#ifdef OPENSHC_CJK
+                // the year the mission starts in, behind the era
+                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                    DAT_GameCore.skirmishTrailStartDateInMonths[DAT_GameCore.skirmishTrailProgress] / 12,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
+                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                // the date reached so far: era, year, month
+                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.skirmishTrailYearReached / 12,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 606,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
+                int const monthY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16;
+                int const monthX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 612;
+                int const month = (int)DAT_GameCore.skirmishTrailYearReached % 12;
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), monthX,
+                    monthY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
+#else
                 // the year the mission starts in
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.skirmishTrailStartDateInMonths[DAT_GameCore.skirmishTrailProgress] / 12,
@@ -231,6 +255,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
+#endif
                 if (DAT_GameCore.furthestSkirmishTrailMission == 50) {
                     // "Crusader Trail Completed!"
                     int const doneY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574;
@@ -318,6 +343,30 @@ namespace UI {
                         OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore.warchestTrailProgress + 51),
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
+#ifdef OPENSHC_CJK
+                // the year the mission starts in, behind the era
+                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                    DAT_GameCore.warchestTrailStartDatesInMonths[DAT_GameCore.warchestTrailProgress] / 12,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
+                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                // the date reached so far: era, year, month
+                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.warchestTrailYearReached / 12,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 606,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
+                int const monthY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16;
+                int const monthX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 612;
+                int const month = (int)DAT_GameCore.warchestTrailYearReached % 12;
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), monthX,
+                    monthY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
+#else
                 // the year the mission starts in
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.warchestTrailStartDatesInMonths[DAT_GameCore.warchestTrailProgress] / 12,
@@ -354,6 +403,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
+#endif
                 if (DAT_GameCore.furthestWarchestTrailMission == 30) {
                     // "Crusader Trail Completed!"
                     int const doneY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574;
@@ -441,6 +491,30 @@ namespace UI {
                         OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore.extremeTrailProgress + 81),
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
+#ifdef OPENSHC_CJK
+                // the year the mission starts in, behind the era
+                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                    DAT_GameCore.extremeTrailStartDatesInMonths[DAT_GameCore.extremeTrailProgress] / 12,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
+                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                // the date reached so far: era, year, month
+                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.extremeTrailYearReached / 12,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 606,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
+                int const monthY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16;
+                int const monthX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 612;
+                int const month = (int)DAT_GameCore.extremeTrailYearReached % 12;
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), monthX,
+                    monthY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
+#else
                 // the year the mission starts in
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.extremeTrailStartDatesInMonths[DAT_GameCore.extremeTrailProgress] / 12,
@@ -477,6 +551,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
+#endif
                 if (DAT_GameCore.furthestExtremeTrailMission == 30) {
                     // "Crusader Trail Completed!"
                     int const doneY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 574;

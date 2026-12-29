@@ -8,6 +8,10 @@
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Map {
 
@@ -19,9 +23,13 @@ namespace Map {
             DAT_MapPropertiesState.SEC_StartingYear = 1181;
         }
         DAT_UserTextHandlerState.resetToTextIndex(10);
-        char yearText[12];
+        TCHAR yearText[12];
         // "%d"
+#ifdef UNICODE
+        OpenSHC::Global::PrintToDestination(yearText, TEXT(S__D_005AA7F0), this->SEC_StartingYear);
+#else
         OS::_sprintf(yearText, s__d_005aa7f0, this->SEC_StartingYear);
+#endif
         DAT_UserTextHandlerState.copyIntoTextArray(yearText);
         DAT_MapPropertiesState.eventListSelection = -1;
         DAT_MapPropertiesState.eventListScrollOffset = 0;

@@ -5,7 +5,7 @@ namespace IO {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C500
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C2E0
-    char* ResourceManager::mapNames_getLoadedMapNameForIndex(int mapIndex)
+    TCHAR* ResourceManager::mapNames_getLoadedMapNameForIndex(int mapIndex)
     {
         if (mapIndex >= 500) {
             return NULL;

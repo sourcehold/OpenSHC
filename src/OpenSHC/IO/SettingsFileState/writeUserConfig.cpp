@@ -27,20 +27,34 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00496400
     void SettingsFileState::writeUserConfig()
     {
-        char configPath[1000];
+        TCHAR configPath[1000];
         // NOTE: Requires direct, non-resolved call due to copy elision.
-        strcpy(configPath, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
+        _tcscpy(configPath, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
 #ifdef OPENSHC_EXTREME
         // Crusader Extreme keeps its settings apart from the original's
-        strcat(configPath, S_CRUSADEREXTREME_CFG_005A75F4);
+        _tcscat(configPath, TEXT(S_CRUSADEREXTREME_CFG_005A75F4));
+#elif defined(UNICODE)
+        _tcscat(configPath, TEXT(S_CRUSADER_CFG_005A75BC));
 #else
         strcat(configPath, s_crusader_cfg_005a75bc);
 #endif
 
+#ifdef UNICODE
+        FILE* _File = OS::_wfopen(configPath, TEXT(S_WB_005A5510));
+#else
         FILE* _File = OS::_fopen(configPath, s_wb_005a5510);
+#endif
         if (!_File) {
             return;
         }
+#ifdef UNICODE
+        // the texts are wide already
+        OS::_fwrite(DAT_UserTextHandlerState.getTextArrayPointer(5), sizeof(WCHAR), 15, _File);
+        OS::_fwrite(DAT_UserTextHandlerState.getTextArrayPointer(6), sizeof(WCHAR), 5, _File);
+        OS::_fwrite(DAT_UserTextHandlerState.getTextArrayPointer(7), sizeof(WCHAR), 15, _File);
+        OS::_fwrite(DAT_UserTextHandlerState.getTextArrayPointer(0), sizeof(WCHAR), 256, _File);
+
+#else
         WCHAR _wideCharBuffer[265];
 
         DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
@@ -59,6 +73,7 @@ namespace IO {
             _wideCharBuffer, DAT_UserTextHandlerState.getTextArrayPointer(0), 256);
         OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), 256, _File);
 
+#endif
         OS::_fwrite(&DAT_GameCore.gameSpeedLevel, sizeof(DAT_GameCore.gameSpeedLevel), 1, _File);
         OS::_fwrite(&DAT_GameCore.settingBubbleHelp, sizeof(DAT_GameCore.settingBubbleHelp), 1, _File);
 
@@ -90,6 +105,11 @@ namespace IO {
 
         OS::_fwrite(&DAT_MouseState.cursorType, sizeof(DAT_MouseState.cursorType), 1, _File);
 
+#ifdef UNICODE
+        OS::_fwrite(DAT_GameSynchronyState.recentIPAddresses, sizeof(WCHAR),
+            sizeof(DAT_GameSynchronyState.recentIPAddresses) / sizeof(WCHAR), _File);
+
+#else
         DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
             DAT_GameSynchronyState.recentIPAddresses[0], sizeof(DAT_GameSynchronyState.recentIPAddresses[0]));
         OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.recentIPAddresses[0]), _File);
@@ -106,6 +126,7 @@ namespace IO {
             DAT_GameSynchronyState.recentIPAddresses[3], sizeof(DAT_GameSynchronyState.recentIPAddresses[3]));
         OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.recentIPAddresses[3]), _File);
 
+#endif
         OS::_fwrite(
             &DAT_GameCore.furthestSkirmishTrailMission, sizeof(DAT_GameCore.furthestSkirmishTrailMission), 1, _File);
 

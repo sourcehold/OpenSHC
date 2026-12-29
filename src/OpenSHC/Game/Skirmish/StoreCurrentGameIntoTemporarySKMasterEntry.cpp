@@ -8,6 +8,12 @@
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_SkMasterDataEntry.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Game {
     namespace Skirmish {
@@ -17,7 +23,12 @@ namespace Game {
         BOOLEnum StoreCurrentGameIntoTemporarySKMasterEntry(int score)
         {
             DAT_SkMasterDataEntry.score = score;
+#ifdef UNICODE
+            DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
+                DAT_SkMasterDataEntry.mapName, DAT_GameSynchronyState.mapName);
+#else
             strcpy(DAT_SkMasterDataEntry.mapName, DAT_GameSynchronyState.mapName);
+#endif
             DAT_SkMasterDataEntry.skMasterScore = OpenSHC::UI::MenuItems::RankingGames::ComputeSkMasterScore(
                 DAT_GameSynchronyState.currentPlayerSlotID);
             int activePlayerCount = 0;

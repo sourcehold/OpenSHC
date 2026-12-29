@@ -21,11 +21,15 @@ namespace IO {
 
         int id2 = 0;
         for (int id1 = 0; id1 < currentFileNumber; ++id1) {
-            char* mapName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(id1);
+            TCHAR* mapName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(id1);
 
-            char mapFileName[1008];
-            strcpy(mapFileName, mapName);
+            TCHAR mapFileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
+            _tcscpy(mapFileName, mapName);
+#ifdef UNICODE
+            _tcscat(mapFileName, TEXT(S__MAP_005A2294));
+#else
             strcat(mapFileName, s__map_005a2294);
+#endif
             this->resolveResourceFileName(FRT_MAPS, mapFileName);
             FilePackagerObj.readMapHeader(FALSE);
             if (DAT_GameCore.savedMapLocked == Map::MLS_EDITABLE) {

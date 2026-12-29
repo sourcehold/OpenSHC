@@ -37,6 +37,11 @@
 #include "OpenSHC/Globals/FilePackagerObj.hpp"
 #include "OpenSHC/Globals/TIME_ReceivedMessage_2.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Map {
 
@@ -44,7 +49,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C6430
     // FUNCTION: STRONGHOLDCRUSADER 0x004C62C0
-    void MapPropertiesState::loadMap(char* mapName)
+    void MapPropertiesState::loadMap(TCHAR* mapName)
     {
         // reading the map overwrites these, so they are kept across it
         GameMode2Int const gameMode = DAT_GameCore.gameMode_2;
@@ -106,7 +111,11 @@ namespace Map {
         }
         DAT_GameCore.isTimeHalted = FALSE;
         DAT_GameCore.section1095 = 0;
+#ifdef UNICODE
+        DAT_WideCharMultiByteState.wideCharToMultiByteComplete((char*)this->SEC_Section1089, mapName);
+#else
         strcpy((char*)this->SEC_Section1089, mapName);
+#endif
         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
             DAT_GameCore.removeJesterAndLadyUnitsInCertainMissions();
         } else if (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {

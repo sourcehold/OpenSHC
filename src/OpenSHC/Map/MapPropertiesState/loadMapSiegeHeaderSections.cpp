@@ -13,7 +13,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C3280
     // FUNCTION: STRONGHOLDCRUSADER 0x004C3110
-    void MapPropertiesState::loadMapSiegeHeaderSections(char* mapName)
+    void MapPropertiesState::loadMapSiegeHeaderSections(TCHAR* mapName)
     {
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, mapName);
         FilePackagerObj.readMapHeaderSectionByID(DAT_MapDefinedData.MapSectionAddressArray, 1063);

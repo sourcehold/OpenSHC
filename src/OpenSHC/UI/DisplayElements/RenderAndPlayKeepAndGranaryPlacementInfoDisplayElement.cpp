@@ -31,7 +31,7 @@ namespace UI {
             }
             // "Place a keep to site your castle" (10) or "Site your granary" (11)
             int numInGroup = whichBuildingIsMissing + 9;
-            char* text
+            TCHAR* text
                 = DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_FEEDBACK, numInGroup);
             int const textHeight
                 = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(text, 0, 0, 580, 0, 0, 1);
