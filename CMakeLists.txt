@@ -224,7 +224,6 @@ add_custom_command(TARGET OpenSHC.exe POST_BUILD
 # Put the globals in the original's address order (cmake/data-order.txt; Debug builds keep the linker's order).
 # /OPT:REF would drop globals that no function uses, so the generated data-order.cpp asks for each with /include.
 if(CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
-    target_compile_definitions(OpenSHC.exe PRIVATE OPENSHC_ORIGINAL_DATA_ORDER)
     target_link_options(OpenSHC.exe PRIVATE "/ORDER:@${CMAKE_SOURCE_DIR}/cmake/data-order.txt")
     set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS "${CMAKE_SOURCE_DIR}/cmake/data-order.txt")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-order.txt")

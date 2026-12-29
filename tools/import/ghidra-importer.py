@@ -336,7 +336,7 @@ def write_patches(output_dir: pathlib.Path):
   patch_header(output_dir / "OpenSHC/Map/Buildings/BuildingType.hpp",
                r"\bBT_TOWER1_DESTROYED = ", TOWER_RUINS_COMMENT + "{0}")
 
-  # Still the struct's last field in Ghidra, but a global of its own here (DAT_MiniMapPlayerColorColors.hpp)
+  # Still the struct's last field in Ghidra, but a global of its own here (DAT_MiniMapNeutralColors.hpp)
   minimap = output_dir / "OpenSHC/UI/MiniMap/MiniMapDefinedData.hpp"
   patch_header(minimap, r"^.*\bPlayerColorColors\s*\[1\].*\n", "")
   patch_header(minimap, r"SIZE: 0x000001FC", "SIZE: 0x000001EC")

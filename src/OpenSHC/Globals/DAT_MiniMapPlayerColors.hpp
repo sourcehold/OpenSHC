@@ -3,15 +3,16 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Globals/DAT_MiniMapPlayerColorColorsFrom1.hpp'
+  path: 'OpenSHC/Globals/DAT_MiniMapPlayerColors.hpp'
 */
 
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B39560
-// OpenSHC::DAT_MiniMapPlayerColorColorsFrom1
+// OpenSHC::DAT_MiniMapPlayerColors
 
 namespace OpenSHC {
 
-extern ushort DAT_MiniMapPlayerColorColorsFrom1[8][4][2];
+// [colour - 1][frame][RGB565], for the players' colours 1 to 8
+extern ushort DAT_MiniMapPlayerColors[8][4][2];
 } // namespace OpenSHC
