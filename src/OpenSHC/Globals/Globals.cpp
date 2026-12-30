@@ -1101,6 +1101,14 @@ __declspec(selectany) byte UNK_Unused_00b95784[4];
 __declspec(selectany) int DAT_CurrentEntityID;
 #ifdef OPENSHC_CJK
 __declspec(selectany) int DAT_Unknown60CheckTime;
+// Space the Chinese and Japanese versions have among the colours and the resource name, which nothing uses (named by
+// their address there; GLOBAL markers STRONGHOLDCRUSADER_CHINESE and _JAPANESE)
+__declspec(selectany) __declspec(align(4)) byte UNK_Unused_00df5534[260];
+__declspec(selectany) __declspec(align(4)) byte UNK_Unused_00df563c[132];
+__declspec(selectany) byte UNK_Unused_00df56c4[4];
+__declspec(selectany) byte UNK_Unused_00df56e8[4];
+__declspec(selectany) byte UNK_Unused_00df5714[4];
+__declspec(selectany) __declspec(align(4)) byte UNK_Unused_00df5b00[16];
 #endif
 
 } // namespace OpenSHC

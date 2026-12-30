@@ -17,14 +17,19 @@ namespace IO {
         return this->resourceFileNameArray[this->currentActiveResourceType];
     }
 
+    // GLOBAL: STRONGHOLDCRUSADER_JAPANESE 0x00DF5718
+    // GLOBAL: STRONGHOLDCRUSADER_CHINESE 0x00DF5718
+    // the multibyte copy that getFileNameOfCurrentActiveResource returns (a global of its own, not a function's
+    // static, so that the layout's data-order.txt places it among the globals, where the original has it)
+    __declspec(selectany) char DAT_MultiByteFileNameOfCurrentActiveResource[1000];
+
     // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046C5C0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046C5C0
     char* ResourceManager::getFileNameOfCurrentActiveResource()
     {
-        static char multiByteFileName[1000];
-        DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
-            multiByteFileName, this->resourceFileNameArray[this->currentActiveResourceType]);
-        return multiByteFileName;
+        DAT_WideCharMultiByteState.wideCharToMultiByteComplete(DAT_MultiByteFileNameOfCurrentActiveResource,
+            this->resourceFileNameArray[this->currentActiveResourceType]);
+        return DAT_MultiByteFileNameOfCurrentActiveResource;
     }
 #else
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C520

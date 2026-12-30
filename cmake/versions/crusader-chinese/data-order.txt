@@ -3749,8 +3749,11 @@ _real@3fe0000000000000
 ?DAT_HasNoQueryPerformanceFrequency@OpenSHC@@3HA
 ?COL_BLUE@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 ?COL_MAGENTA@OpenSHC@@3TColorUnion@Helpers@IO@1@A
+?UNK_Unused_00df5534@OpenSHC@@3PAEA
 ?COL_VIVID_BLUE@OpenSHC@@3TColorUnion@Helpers@IO@1@A
+?UNK_Unused_00df563c@OpenSHC@@3PAEA
 ?COL_DARK_GRAYISH_GREEN@OpenSHC@@3TColorUnion@Helpers@IO@1@A
+?UNK_Unused_00df56c4@OpenSHC@@3PAEA
 ?DAT_00df33ac@OpenSHC@@3IA
 ?COL_DARK_CYAN_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 ?COL_VERY_SOFT_YELLOW@OpenSHC@@3TColorUnion@Helpers@IO@1@A
@@ -3759,6 +3762,7 @@ _real@3fe0000000000000
 ?COL_DARK_RED@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 ?COL_RED@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 ?TIME_QueryMargin@OpenSHC@@3IA
+?UNK_Unused_00df56e8@OpenSHC@@3PAEA
 ?COL_LIME@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 ?COL_BLACK@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 ?COL_BRIGHT_YELLOW@OpenSHC@@3TColorUnion@Helpers@IO@1@A
@@ -3767,7 +3771,11 @@ _real@3fe0000000000000
 ?COL_DARK_GREEN@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 ?DAT_PerformanceCounterFrequency@OpenSHC@@3T_LARGE_INTEGER@@A
 ?COL_LIGHT_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A
+?UNK_Unused_00df5714@OpenSHC@@3PAEA
+?DAT_MultiByteFileNameOfCurrentActiveResource@IO@OpenSHC@@3PADA
+?UNK_Unused_00df5b00@OpenSHC@@3PAEA
 ?DAT_CurrentResourceCoreName@OpenSHC@@3PA_WA
+?DAT_MultiByteTextStringInGroup@Text@OpenSHC@@3PADA
 ?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA
 ?_Psave@?$_Facetptr@V?$ctype@D@std@@@std@@2PBVfacet@locale@2@B
 ?_Psave@?$_Facetptr@V?$codecvt@DDH@std@@@std@@2PBVfacet@locale@2@B
