@@ -15,6 +15,10 @@
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-macros.hpp"
+#ifdef UNICODE
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#endif
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -78,10 +82,12 @@ namespace UI {
                             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                             // ".msv"
                             _tcscat(fileName, TEXT(S__MSV_005A7498));
+                            OPENSHC_NAME_STORE_BARRIER();
                             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         } else {
                             // ".sav"
                             _tcscat(fileName, TEXT(S__SAV_005A75A0));
+                            OPENSHC_NAME_STORE_BARRIER();
                             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         }
                     } else {
@@ -128,11 +134,13 @@ namespace UI {
                             _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                             // ".msv"
                             _tcscat(fileName, TEXT(S__MSV_005A7498));
+                            OPENSHC_NAME_STORE_BARRIER();
                             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         } else {
                             _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                             // ".sav"
                             _tcscat(fileName, TEXT(S__SAV_005A75A0));
+                            OPENSHC_NAME_STORE_BARRIER();
                             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         }
                     } else {
