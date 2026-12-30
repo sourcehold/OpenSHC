@@ -421,6 +421,7 @@ unit
     src/OpenSHC/Synchrony/Commands/ClickGiveUnitsInstruction.cpp
     src/OpenSHC/Synchrony/Commands/ClickOpenOrCloseDrawbridge.cpp
     src/OpenSHC/Synchrony/Commands/ClickBuyOrSell.cpp
+    src/OpenSHC/Synchrony/Commands/AutoSaveTriggered.cpp
     src/OpenSHC/Synchrony/Commands/ClickDestroy.cpp
     src/OpenSHC/Synchrony/Commands/ClickPlaceSiegeTent.cpp
     src/OpenSHC/Synchrony/Commands/ClickBuildingSleep.cpp
@@ -497,7 +498,6 @@ unit
     src/OpenSHC/Synchrony/Commands/AssignPlayerIDToPlayerSlot.cpp
     src/OpenSHC/Synchrony/Commands/TriggerLobbyPlayerInformationRefresh.cpp
     src/OpenSHC/Synchrony/Commands/ClickTauntOrChat.cpp
-    src/OpenSHC/Synchrony/Commands/AutoSaveTriggered.cpp
     src/OpenSHC/Synchrony/Commands/ShareMultiplayerSaveToLoad.cpp
     src/OpenSHC/Synchrony/Commands/CommandLoadMapHeader.cpp
     src/OpenSHC/Synchrony/Commands/SubmitMSVMapIndexAndProperties.cpp
