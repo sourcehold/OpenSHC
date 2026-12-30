@@ -28,7 +28,7 @@
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
 
-#define GM_FIRST_PICTURE_INDEX(I) (*(int volatile*)&GMFirstPictureIndex[I])
+#define GM_FIRST_PICTURE_INDEX(I) IN_MEMORY(int, GMFirstPictureIndex[I])
 
 namespace OpenSHC {
 namespace Map {

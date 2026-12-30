@@ -137,6 +137,8 @@ call goes to the forwarder, not the real function, so the binary is not equivale
   - #559: `updateSection1034Info`.
   - #529: `MenuView_CrusadeMap_DoEveryFrame` (two `DAT_GameCore` fields).
 
+Where only one access of a variable needs it, it is written `IN_MEMORY(type, variable)` (`src/precomp/CompileMacros.h`).
+
 **What it does.** It forces a load or store to happen exactly where it is written, as a memory access. The compiler
 may not keep the value in a register, combine two reads, move the access, or strength-reduce it across a loop.
 
@@ -328,6 +330,11 @@ hidden, but they break when MSVC's inputs change, and they are easy to "clean up
   `unlinkEntityFromTile` writes the final unlink in both arms. Tail merging folds the copies back after
   allocation, but at allocation the extra zero store lifts the zero's benefit from 2 to 3. Below 3, `CmdPostspill`
   takes a register that holds only a constant away again (msvc-backend.md, "A register that holds only a constant").
+- **Identical arms**: an `if`/`else if`/`else` whose arms all hold the same statements. MSVC removes the tests and the
+  copies, but only after it has handed out the registers, so until then they count as extra uses of a variable. They are written
+  with the macros `KEEP_ALIVE(value, statements)` and `IDENTICAL_ARMS_N(tests, statements)` from
+  `src/precomp/CompileMacros.h`, so that they can be found and removed. `processFoodConsumption` is an example: one
+  `KEEP_ALIVE` makes its loop walk the same field as the original, which took a hand-written pointer before.
 - **Casts that dodge an optimisation**: `(short)_time != 0` in `updateTribeUnitAssignments` (#279) keeps a re-test
   that value numbering would otherwise fold.
 - **Commuted operands**: c2's CSE compares operand trees as written, so `translationMatrix[half + y]` next to a

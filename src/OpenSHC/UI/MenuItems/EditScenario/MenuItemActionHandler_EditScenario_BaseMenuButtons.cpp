@@ -13,7 +13,7 @@
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonX.hpp"
 #include "OpenSHC/Globals/DAT_ButtonY.hpp"
@@ -69,7 +69,7 @@ namespace UI {
                     DAT_MapPropertiesState.indexStored = 20;
                     DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_VALUE);
                     // "%d"
-                    OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
+                    OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]);
                     DAT_UserTextHandlerState.copyIntoTextArray(text);
                     DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
@@ -81,7 +81,7 @@ namespace UI {
                 DAT_MapPropertiesState.indexStored = 0;
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_VALUE);
                 // "%d"
-                OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
+                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
                     DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
                             .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]);
                 DAT_UserTextHandlerState.copyIntoTextArray(text);
@@ -134,7 +134,7 @@ namespace UI {
                 DAT_UserTextHandlerState.copyIntoTextArray(S__005A5339);
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_EVENT_YEAR);
                 // "%d"
-                OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
+                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
                 DAT_UserTextHandlerState.copyIntoTextArray(text);
                 DAT_MapPropertiesState.field_0x1356c = 0;
@@ -185,7 +185,7 @@ namespace UI {
                 DAT_MapPropertiesState.flag = TRUE;
                 // fixme: the formatted year is not used (the original does the same, 0x004B86E5)
                 // "%d"
-                OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
+                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NEW_EVENT, FALSE);
                 return;

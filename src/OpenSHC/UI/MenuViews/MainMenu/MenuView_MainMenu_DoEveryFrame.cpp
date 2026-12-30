@@ -8,7 +8,6 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
@@ -47,13 +46,13 @@ namespace UI {
                     // the idle video
                     if (!DAT_MainMenuSwingSwordBool) {
                         // "richard_ambient.bik"
-                        DAT_BinkControlState.playBINK(0, s_richard_ambient_bik_005a1fe4, 0, 0,
+                        DAT_BinkControlState.playBINK(0, S_RICHARD_AMBIENT_BIK_005A1FE4, 0, 0,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 508,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 22, 0);
                     }
                     if (DAT_MainMenuSwingSwordBool == 1) {
                         // "richard_swordswing.bik"
-                        DAT_BinkControlState.playBINK(0, s_richard_swordswing_bik_005a1fc4, 0, 0,
+                        DAT_BinkControlState.playBINK(0, S_RICHARD_SWORDSWING_BIK_005A1FC4, 0, 0,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 508,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 22, 0);
                     }
@@ -78,7 +77,7 @@ namespace UI {
 #ifdef OPENSHC_EXTREME
             OpenSHC::OS::_sprintf(version, S_V1_D_1_E_005A1FE8, 41);
 #else
-            OpenSHC::OS::_sprintf(version, s_V1_d_005a1fdc, 41);
+            OpenSHC::OS::_sprintf(version, S_V1_D_005A1FDC, 41);
 #endif
             DAT_TextManagerObject.renderTextToScreen(version, DAT_MenuHandlerState.x + 2, DAT_MenuHandlerState.y + 588,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_7CAAAF, 19, FALSE, 0);

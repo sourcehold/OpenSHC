@@ -3,9 +3,8 @@
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
-#include "OpenSHC/wstring-literals.hpp"
+#include "OpenSHC/wstring-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 #include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
@@ -24,11 +23,11 @@ namespace Text {
 #ifdef OPENSHC_EXTREME
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, S_CRUSADER_EXTREME_HELP_HLP_005A5630);
 #else
-        DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, s_crusader_help_hlp_005a5620);
+        DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, S_CRUSADER_HELP_HLP_005A5620);
 #endif
 
         char const* const _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
-        FILE* _File = OS::_fopen(_Filename, s_rb_005a4e18);
+        FILE* _File = OS::_fopen(_Filename, S_RB_005A4E18);
         if (_File) {
             OS::_fseek(_File, 2, FILE_BEGIN); // Skip BOM?
 
@@ -42,7 +41,7 @@ namespace Text {
                     continue;
                 }
                 wchar_t* hlpPart = this->parseHLPPart(_File);
-                if (!hlpPart || OS::__wcsicmp(u_section_005a5610, hlpPart)) {
+                if (!hlpPart || OS::__wcsicmp(U_SECTION_005A5610, hlpPart)) {
                     continue;
                 }
                 wchar_t* sectionHlpPart = this->parseHLPPart(_File);

@@ -158,11 +158,11 @@ Example:
 
 ### 7. String-Literals
 
-String literals should be replaced by a string pointer from `OpenSHC/string-literals.hpp`.
+String literals should be replaced by the macro from `OpenSHC/string-macros.hpp` (`OpenSHC/wstring-macros.hpp` for wide strings).
 
 Rules:
-- Use a text or line search tool to find the proper variable in the header.
-- Do **not** read the whole `string-literals.hpp` in, since it is too big.
+- Use a text or line search tool to find the proper macro in the header.
+- Do **not** read the whole `string-macros.hpp` in, since it is too big.
 - Import the header if a string literal is present.
 
 ---

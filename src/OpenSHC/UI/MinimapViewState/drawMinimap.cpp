@@ -17,8 +17,8 @@
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
-#include "OpenSHC/Globals/DAT_MiniMapDefinedData.hpp"
-#include "OpenSHC/Globals/DAT_MiniMapPlayerColorColorsFrom1.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapNeutralColors.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapPlayerColors.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -97,13 +97,7 @@ namespace UI {
                 // Match-driven: two tests that fall away (three identical arms), here and at `start = 0` below; the
                 // extra candidates renumber the re-split parameter pieces, which orders their reloads in the pixel
                 // loops
-                if (height > 12345678) {
-                    this->refreshProgressPercent += 2;
-                } else if (height > 87654321) {
-                    this->refreshProgressPercent += 2;
-                } else {
-                    this->refreshProgressPercent += 2;
-                }
+                KEEP_ALIVE(height, this->refreshProgressPercent += 2);
             } else {
                 this->setTileColorsDependingOnMapSize(this->refreshProgressPercent, 2);
                 this->setMapPropertyDependingOnMapSize(this->refreshProgressPercent, 2);
@@ -134,13 +128,7 @@ namespace UI {
 #ifdef OPENSHC_EXTREME
         // Match-driven: a third placement of vanishing tests (see the refresh progress above); in Crusader Extreme
         // both pixel loops reload widthFactor before heightFactor
-        if (xPos > 12345678) {
-            this->x = xPos;
-        } else if (xPos > 87654321) {
-            this->x = xPos;
-        } else {
-            this->x = xPos;
-        }
+        KEEP_ALIVE(xPos, this->x = xPos);
 #else
         this->x = xPos;
 #endif
@@ -308,13 +296,7 @@ namespace UI {
                 } else {
                     rowParity = otherParity;
                     // Match-driven: vanishing tests, see the refresh progress above
-                    if (xPos > 12345678) {
-                        start = 0;
-                    } else if (xPos > 87654321) {
-                        start = 0;
-                    } else {
-                        start = 0;
-                    }
+                    KEEP_ALIVE(xPos, start = 0);
                     rowLength = VC_SCREEN_POINT_LONG_ROW;
                 }
                 if (scale != 2 || !(pixelY & 1)) {
@@ -334,7 +316,7 @@ namespace UI {
                         }
                         short const owner = DAT_UnitsState.units[unit].owner;
                         if (owner == 0) {
-                            color = DAT_MiniMapDefinedData.PlayerColorColors[0][2][isRGB565];
+                            color = DAT_MiniMapNeutralColors[2][isRGB565];
                         } else {
                             int colorPlayer;
                             if (DAT_UnitsState.units[unit].isSelectable_OR_matchTime != 0) {
@@ -358,8 +340,8 @@ namespace UI {
                             }
                             switch (DAT_UnitsState.units[unit].unitType) {
                             case Map::Units::UT_A_ASSASSIN:
-                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
-                                        .PlayerSlotUnitColor[colorPlayer]][0][isRGB565];
+                                color = DAT_MiniMapPlayerColors[DAT_BlendingDefinedData.PlayerSlotUnitColor[colorPlayer]
+                                    - 1][0][isRGB565];
                                 if (DAT_GameState.mapAndTime.playerTeams[owner]
                                         != DAT_GameState.mapAndTime
                                             .playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -375,7 +357,7 @@ namespace UI {
                             case Map::Units::UT_COW:
                             case Map::Units::UT_HUNTERDOG:
                             case Map::Units::UT_CHICKEN:
-                                color = DAT_MiniMapDefinedData.PlayerColorColors[0][2][isRGB565];
+                                color = DAT_MiniMapNeutralColors[2][isRGB565];
                                 break;
                             case Map::Units::UT_S_CATAPULT:
                             case Map::Units::UT_S_TREBUCHET:
@@ -385,16 +367,12 @@ namespace UI {
                             case Map::Units::UT_S_SHIELD:
                             case Map::Units::UT_S_BALLISTA:
                             case Map::Units::UT_S_FBALLISTA:
-                                // the original reads the siege colours through its own global at
-                                // PlayerColorColors[1], indexed from colour 1: as a member of
-                                // DAT_MiniMapDefinedData the - 8 folds into the table address
-                                color = DAT_MiniMapPlayerColorColorsFrom1[DAT_BlendingDefinedData
-                                                                              .PlayerSlotUnitColor[colorPlayer]
+                                color = DAT_MiniMapPlayerColors[DAT_BlendingDefinedData.PlayerSlotUnitColor[colorPlayer]
                                     - 1][this->blinkFrame][isRGB565];
                                 break;
                             default:
-                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
-                                        .PlayerSlotUnitColor[colorPlayer]][0][isRGB565];
+                                color = DAT_MiniMapPlayerColors[DAT_BlendingDefinedData.PlayerSlotUnitColor[colorPlayer]
+                                    - 1][0][isRGB565];
                                 break;
                             }
                         }
@@ -452,15 +430,16 @@ namespace UI {
             }
         } else {
             // with the wildlife hidden: own team and enemies in two colours
-            ushort const ownColor = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
-                    .PlayerSlotUnitColor[DAT_GameSynchronyState.currentPlayerSlotID]][0][isRGB565];
+            ushort const ownColor
+                = DAT_MiniMapPlayerColors[DAT_BlendingDefinedData
+                                              .PlayerSlotUnitColor[DAT_GameSynchronyState.currentPlayerSlotID]
+                    - 1][0][isRGB565];
             ushort enemyColor = 0;
             for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerTeams); ++player) {
                 if (DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                     != DAT_GameState.mapAndTime.playerTeams[player]) {
                     enemyColor
-                        = DAT_MiniMapDefinedData
-                              .PlayerColorColors[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]][0][isRGB565];
+                        = DAT_MiniMapPlayerColors[DAT_BlendingDefinedData.PlayerSlotUnitColor[player] - 1][0][isRGB565];
                     break;
                 }
             }

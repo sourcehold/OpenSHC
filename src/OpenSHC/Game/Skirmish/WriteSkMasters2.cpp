@@ -5,7 +5,6 @@
 
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -28,10 +27,10 @@ namespace Game {
 #ifdef OPENSHC_EXTREME
         strcat(path, S_SKMASTERSEX_DAT_005AADD0);
 #else
-        strcat(path, s_skmasters2_dat_005aad80);
+        strcat(path, S_SKMASTERS2_DAT_005AAD80);
 #endif
 
-        FILE* _File = OpenSHC::OS::_fopen(path, s_wb_005a5510);
+        FILE* _File = OpenSHC::OS::_fopen(path, S_WB_005A5510);
         if (!_File) {
             return;
         }

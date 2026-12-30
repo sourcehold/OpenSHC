@@ -3934,7 +3934,7 @@ found:
   does not use nearby (`currentPlayerSlotID > 4`; `DAT_CurrentBuildingID` and `mapTimeInTicks` swapped ebx and
   ebp, a short left its `cmp` behind). It does not work inside a loop: every extra block
   the range crosses lowers the key, and it lowered the zero's key faster than `i`'s in the siege workshops
-  (status/open/0x004205B0_UpdateShieldBuilding.md). Whole loops in two arms are not merged back.
+  (UpdateShieldBuilding, 0x004205B0). Whole loops in two arms are not merged back.
 
 - **Where the saves go (TriggerPlaceBuildingCommand, 0x004451C0).** The same mechanism places the `push`es. The
   original has `cmp [leftClickStart], ebx; push ebp; push edi; jne L; cmp [isScrolling], ebx; jne exit; L: mov edi,
@@ -4730,7 +4730,7 @@ above 96%. What made the difference, in the order it mattered:
    `ret` are a re-test behind the chain. A dead load is a getter whose result an identical-arms test consumed.
 7. **A structural gain can cost raw score** when it moves a long-lived value to another register
    (setTileSystemMemoryLookupArrays, setConstructionGFXLayerBasedOnPlacementChecks). Keep the status line, add
-   the counted note, keep the old source in `status/best-raw`, and write down which key order the original
+   the counted note, name the commit with the old source in it, and write down which key order the original
    needs; that is the next task, not a reason to revert.
 
 How the work was organised (for the next session):
