@@ -61,21 +61,14 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
                     < Units::STRC_GRANARY_FOOD) {
-                if (DAT_GameSynchronyState.currentPlayerSlotID > 4) {
+                IDENTICAL_ARMS_2(DAT_GameSynchronyState.currentPlayerSlotID > 4, {
                     DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
                     DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD]
                         += 1;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                     resourceGiven = TRUE;
-                } else {
-                    DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
-                    DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD]
-                        += 1;
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
-                    resourceGiven = TRUE;
-                }
+                });
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
@@ -83,13 +76,10 @@ namespace Map {
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
-                if (DAT_GameSynchronyState.currentPlayerSlotID > 4) {
+                IDENTICAL_ARMS_2(DAT_GameSynchronyState.currentPlayerSlotID > 4, {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                     resourceGiven = TRUE;
-                } else {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
-                    resourceGiven = TRUE;
-                }
+                });
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)

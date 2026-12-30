@@ -22,7 +22,7 @@
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960f4.hpp"
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -131,7 +131,7 @@ namespace UI {
                 DAT_MenuModalComposition1.renderMenuModal();
                 DAT_WindowAndDirectDraw.renderBltAndFlip(0);
                 // "auto_backup_map.map"
-                DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, STR_AutoBackupMap);
+                DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, STR_AUTOBACKUPMAP);
                 FilePackagerObj.loadAndSaveBarFunc = OpenSHC::UI::MenuModals::ProgressBarBox::RenderLoadAndSaveBar;
                 FilePackagerObj.writeMapOrSaveFile(DAT_MapDefinedData.MapSectionAddressArray);
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {

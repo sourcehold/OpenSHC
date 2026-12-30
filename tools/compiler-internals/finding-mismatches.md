@@ -463,12 +463,17 @@ Ours read `PlayerColorColors[colour][frame][rgb]` as a member of `DAT_MiniMapDef
 MSVC folds every constant part of the index into the displacement: the -8 that the original
 keeps becomes -16 bytes on the table address (+492 instead of +508). The original's +508 is
 0x00B39560, which is `PlayerColorColors[1]`, not the struct start - the original code read the
-table through a symbol of its own at that address, indexed with `colour - 1`. A displacement
-relative to a *different* symbol is a fixed relocation, so the compiler cannot fold the -8 into
-it, and the `lea` keeps it. No index form fixes this from the source (a row pointer to
-`&PlayerColorColors[1]`, `slot - 1 + 1`, a flat pointer with an explicit -8 were all tried and
-all fold); a separate global at that address does: `DAT_MiniMapPlayerColorColorsFrom1`
-(`ushort[8][4][2]`, 0x00B39560), 98.5 -> 99.9 (sourcehold/OpenSHC#608).
+table through a symbol of its own at that address, indexed with `colour - 1`. No index form gives
+this with one table (a row pointer to `&PlayerColorColors[1]`, `slot - 1 + 1`, a flat pointer with an
+explicit -8, a `[9][4][2]` global, a reference or constant pointer to its rows 1 to 8, a struct of
+row 0 and the other rows, and a union of that struct with the whole table were all tried, and all
+fold). The rows of the players are a global of their own, `DAT_MiniMapPlayerColors` (`ushort[8][4][2]`,
+0x00B39560), and row 0 is another, `DAT_MiniMapNeutralColors` (`ushort[4][2]`, 0x00B39550).
+
+The other reads show the start of row 0 as the table address, which looks like one table of nine rows.
+They are `DAT_MiniMapPlayerColors[colour - 1]` as well: where the frame index is a constant, the
+compiler does fold the `- 1`, and 0x00B39560 - 16 is 0x00B39550. Only the read of the siege engines,
+whose frame is a variable, keeps it.
 
 How to spot it:
 
@@ -489,11 +494,6 @@ How to spot it:
   `DAT_TextEditorState+...` for the same `conditions[button - 5106]` - identical code, different
   data layout); and this-relative offsets that happen to equal a code address, which reccmp
   names as a function (resetAreaBasedOnLogicalLayer's `[esi + edi + 0x4631a0]`).
-
-In the exe build the new global cannot alias the struct member (COFF has no "other symbol plus
-offset" across objects), so it is a separate object with a copy of the initial values. That is
-only correct for a table nothing writes: check the original's references to the whole range
-for `WRITE` first (for PlayerColorColors there are none).
 
 A one-off scan over a reccmp run for the first signature (indexed operands only, same global,
 original offset absent on our side) found only `drawMinimap` among all functions below 100% on

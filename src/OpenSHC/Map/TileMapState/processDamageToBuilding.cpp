@@ -21,7 +21,7 @@
 #include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -227,7 +227,7 @@ namespace Map {
                     && DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                     SEC_RNG.nextRandomNumber1();
                     if (DAT_GameCore.genieVoiceActive != FALSE) {
-                        DAT_SFXState.playWAVSFX(s_Genie_36_wav_005ab92c);
+                        DAT_SFXState.playWAVSFX(S_GENIE_36_WAV_005AB92C);
                     }
                 }
 
@@ -245,16 +245,11 @@ namespace Map {
                     // Match-driven: three identical arms. The tests and two of the three copies are removed by
                     // the late merges, but the copies count as references of replaced when the stack slots are
                     // laid out, which puts it below destroyed as in the original (this arm and the next).
-                    if (DAT_PathFindingState.toggleUpdateSeparateAreaTileMap == 23456) {
-                        replaced = TRUE;
-                        destroyNormally = FALSE;
-                    } else if (DAT_TileMapState.mapLayoutChanged == 12345) {
-                        replaced = TRUE;
-                        destroyNormally = FALSE;
-                    } else {
-                        replaced = TRUE;
-                        destroyNormally = FALSE;
-                    }
+                    IDENTICAL_ARMS_3(DAT_PathFindingState.toggleUpdateSeparateAreaTileMap == 23456,
+                        DAT_TileMapState.mapLayoutChanged == 12345, {
+                            replaced = TRUE;
+                            destroyNormally = FALSE;
+                        });
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER2: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_PERIMETER_TOWER);
@@ -265,16 +260,11 @@ namespace Map {
                     DAT_BuildingsState.deleteBuilding(buildingID);
                     this->placeBuilding(buildingOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER2_DESTROYED, 4, 15);
                     DAT_SFXState.playSFXAtLocation(towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    if (DAT_PathFindingState.toggleUpdateSeparateAreaTileMap == 23456) {
-                        replaced = TRUE;
-                        destroyNormally = FALSE;
-                    } else if (DAT_TileMapState.mapLayoutChanged == 12345) {
-                        replaced = TRUE;
-                        destroyNormally = FALSE;
-                    } else {
-                        replaced = TRUE;
-                        destroyNormally = FALSE;
-                    }
+                    IDENTICAL_ARMS_3(DAT_PathFindingState.toggleUpdateSeparateAreaTileMap == 23456,
+                        DAT_TileMapState.mapLayoutChanged == 12345, {
+                            replaced = TRUE;
+                            destroyNormally = FALSE;
+                        });
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER3: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_DEFENSE_TURRET);
@@ -427,11 +417,11 @@ namespace Map {
                         && DAT_GameCore.genieVoiceActive != FALSE) {
                         if (rubbleType == OpenSHC::Map::Buildings::BT_GRANARY
                             || rubbleType == OpenSHC::Map::Buildings::BT_ARMORY) {
-                            DAT_SFXState.playWAVSFX(s_Genie_23_wav_005ab91c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_23_WAV_005AB91C);
                         }
                         if (rubbleType == OpenSHC::Map::Buildings::BT_MERCENARYPOST
                             || rubbleType == OpenSHC::Map::Buildings::BT_BARRACKS) {
-                            DAT_SFXState.playWAVSFX(s_Genie_24_wav_005ab90c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_24_WAV_005AB90C);
                         }
                     }
                     destroyed = TRUE;

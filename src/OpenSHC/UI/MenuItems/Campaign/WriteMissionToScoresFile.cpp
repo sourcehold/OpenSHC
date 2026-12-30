@@ -2,7 +2,7 @@
 
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MissionScores.hpp"
 #include "OpenSHC/Globals/INT_00ec0828.hpp"
@@ -22,7 +22,7 @@ namespace UI {
                 DAT_MissionScores[rank] = 0;
             }
             // "rb"
-            FILE* file = OS::_fopen(fileName, s_rb_005a4e18);
+            FILE* file = OS::_fopen(fileName, S_RB_005A4E18);
             // The file holds a version (1) and the 10 best scores, best first.
             int version = 1;
             int scores[10];
@@ -39,7 +39,7 @@ namespace UI {
                 // The original clears the version before the open and sets it again after; both stores are kept.
                 version = 0;
                 // "wb"
-                file = OS::_fopen(fileName, s_wb_005a5510);
+                file = OS::_fopen(fileName, S_WB_005A5510);
                 if (file == NULL) {
                     return;
                 }
@@ -79,7 +79,7 @@ namespace UI {
                 // Set before and after the open, as the original does.
                 version = 1;
                 // "wb"
-                file = OS::_fopen(fileName, s_wb_005a5510);
+                file = OS::_fopen(fileName, S_WB_005A5510);
                 if (file == NULL) {
                     return;
                 }

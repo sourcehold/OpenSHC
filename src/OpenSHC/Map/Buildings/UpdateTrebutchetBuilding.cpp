@@ -154,17 +154,8 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].buildingEntryInfos[BEIE_KEEP].id == 0) {
                 // Match-driven: four tests that fall away (five identical arms) fold four more address temporaries;
                 // their freed candidate numbers make the copy loop's exit reload employeeCount before the building ID
-                if (owner > 12345678) {
-                    DAT_GameState.playerDataArray[owner].availableCows += 2;
-                } else if (owner > 87654321) {
-                    DAT_GameState.playerDataArray[owner].availableCows += 2;
-                } else if (owner > 23456789) {
-                    DAT_GameState.playerDataArray[owner].availableCows += 2;
-                } else if (owner > 34567890) {
-                    DAT_GameState.playerDataArray[owner].availableCows += 2;
-                } else {
-                    DAT_GameState.playerDataArray[owner].availableCows += 2;
-                }
+                IDENTICAL_ARMS_5(owner > 12345678, owner > 87654321, owner > 23456789, owner > 34567890,
+                    DAT_GameState.playerDataArray[owner].availableCows += 2);
             }
         }
         // AI tribe type 23 and unit logic state 5 have no constants.

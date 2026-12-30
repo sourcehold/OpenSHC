@@ -4,8 +4,8 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
-#include "OpenSHC/wstring-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
+#include "OpenSHC/wstring-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 #include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
@@ -18,12 +18,12 @@ namespace Synchrony {
     {
         if (this->useTCPIP) {
             // L"Crusader"
-            Global::PrintToDestination(this->DPLAYX_SessionName, u_Crusader_005a6f40);
+            Global::PrintToDestination(this->DPLAYX_SessionName, U_CRUSADER_005A6F40);
             return;
         }
         char sessionName[250];
         // "Stronghold-%s"
-        OS::_sprintf(sessionName, s_Stronghold_s_005a6f30, DAT_UserTextHandlerState.getTextArrayPointer(0));
+        OS::_sprintf(sessionName, S_STRONGHOLD_S_005A6F30, DAT_UserTextHandlerState.getTextArrayPointer(0));
         DAT_WideCharMultiByteState.multiByteToWideCharacter(this->DPLAYX_SessionName, sessionName);
     }
 

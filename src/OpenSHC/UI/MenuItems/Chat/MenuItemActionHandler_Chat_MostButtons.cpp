@@ -6,7 +6,7 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -86,7 +86,7 @@ namespace UI {
                         DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
                         if (DAT_GameCore.genieVoiceActive) {
                             // "Genie_11.wav": "Your allies"
-                            DAT_SFXState.playWAVSFX(SFX_YourAllies);
+                            DAT_SFXState.playWAVSFX(SFX_YOURALLIES);
                         }
                         break;
                     }

@@ -206,7 +206,8 @@
 #include "OpenSHC/Globals/DAT_MenuView_TriggerPrepare.hpp"
 #include "OpenSHC/Globals/DAT_MillisecCarry.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapColorByLogicBit.hpp"
-#include "OpenSHC/Globals/DAT_MiniMapPlayerColorColorsFrom1.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapNeutralColors.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapPlayerColors.hpp"
 #include "OpenSHC/Globals/DAT_MissingResourceState.hpp"
 #include "OpenSHC/Globals/DAT_MissionScores.hpp"
 #include "OpenSHC/Globals/DAT_ModalMenuArrayPointerToStackTop.hpp"
@@ -605,8 +606,8 @@ __declspec(selectany) OpenSHC::UI::GreatestLordDefinedData DAT_GreatestLordDefin
 __declspec(selectany) __declspec(align(8)) pointer PTR_00b39340 = (pointer) "bad allocation";
 __declspec(selectany) OpenSHC::UI::ShortcutDefinedData DAT_ShortcutDefinedData = { 1, 1, "TRIBLADE2002" };
 __declspec(selectany) __declspec(align(8)) pointer PTR_00b39360 = (pointer) "bad allocation";
-// The players' tables of DAT_MiniMapDefinedData.PlayerColorColors, colours 1 to 8 (see there).
-__declspec(selectany) ushort DAT_MiniMapPlayerColorColorsFrom1[8][4][2]
+__declspec(selectany) ushort DAT_MiniMapNeutralColors[4][2] = { { 29526, 59030 }, { 29560, 59096 }, { 31609, 63225 } };
+__declspec(selectany) ushort DAT_MiniMapPlayerColors[8][4][2]
     = { { { 32008, 64008 }, { 30951, 61895 }, { 29894, 59782 }, { 30951, 61895 } },
           { { 511, 991 }, { 478, 926 }, { 445, 861 }, { 478, 926 } },
           { { 32520, 65032 }, { 31463, 62919 }, { 30406, 60806 }, { 31463, 62919 } },

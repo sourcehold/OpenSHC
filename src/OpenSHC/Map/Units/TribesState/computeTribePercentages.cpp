@@ -40,13 +40,7 @@ namespace Map {
                 // The original keeps `this` on the stack and reloads it at the loop head, with a jump around that
                 // reload on entry. Two tests on the index that fall away (three identical arms) are extra uses of the
                 // index at register colouring: it then beats `this` for ebp, and `this` is spilled as in the original.
-                if (i > 12345678) {
-                    ++i;
-                } else if (i > 87654321) {
-                    ++i;
-                } else {
-                    ++i;
-                }
+                KEEP_ALIVE(i, ++i);
                 if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL) {
                     continue;
                 }

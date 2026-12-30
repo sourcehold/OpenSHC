@@ -34,13 +34,7 @@ namespace UI {
             // different blocks when the compiler would narrow the read. x is read behind them, as the original does.
             int const lowByte = (signed char)indexToGetStripes;
             int stripePicture;
-            if (lowByte > 12345678) {
-                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
-            } else if (lowByte > 87654321) {
-                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
-            } else {
-                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
-            }
+            KEEP_ALIVE(lowByte, stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES);
             int x = DAT_ButtonX;
             if (isSelected) {
                 if (DAT_ButtonW > TABLE_CELL_PIECE_WIDTH) {

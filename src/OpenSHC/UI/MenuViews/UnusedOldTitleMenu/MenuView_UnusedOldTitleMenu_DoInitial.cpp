@@ -5,7 +5,7 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_WHITE.hpp"
@@ -38,11 +38,11 @@ namespace UI {
             DAT_TextureRenderCoreObject.renderLoadedGfx(0, DAT_WindowAndDirectDraw.mainMenuBorderWidth + 100,
                 DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100);
             // "FireFly's"
-            DAT_TextManagerObject.renderTextToScreen(s_FireFly_s_005a22c4,
+            DAT_TextManagerObject.renderTextToScreen(S_FIREFLY_S_005A22C4,
                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 400, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 210,
                 Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0080FF, 15, FALSE, 0);
             // "Crusader"
-            DAT_TextManagerObject.renderTextToScreen(s_Crusader_005a22b8,
+            DAT_TextManagerObject.renderTextToScreen(S_CRUSADER_005A22B8,
                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 400, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 248,
                 Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_000000, 17, FALSE, 0);
         }

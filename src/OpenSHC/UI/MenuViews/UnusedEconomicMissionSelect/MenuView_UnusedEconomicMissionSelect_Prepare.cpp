@@ -2,7 +2,7 @@
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_MenuTextInputState.hpp"
@@ -18,7 +18,7 @@ namespace UI {
             DAT_GameCore.isInGame = FALSE;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_economics2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_economics2_tgx_005a203c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_ECONOMICS2_TGX_005A203C);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             DAT_GameCore.section1066 = 0;
             DAT_MenuTextInputState.lastListClickTime = 0;

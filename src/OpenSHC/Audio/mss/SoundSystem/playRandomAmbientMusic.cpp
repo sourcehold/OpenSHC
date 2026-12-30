@@ -5,7 +5,7 @@
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -37,14 +37,14 @@ namespace Audio {
                         && DAT_TroopValueState.attackInfo.delayedWaveAssignmentCount == 1) {
                         DAT_TroopValueState.attackInfo.delayedWaveAssignmentCount = 2;
                         /* "the enemy has breached the walls!" */
-                        DAT_SFXState.playWAVSFX(s_General_Warning15_wav_005a6ce4);
+                        DAT_SFXState.playWAVSFX(S_GENERAL_WARNING15_WAV_005A6CE4);
                     }
                     if (DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount != 0) {
                         DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount = 0;
                         if (90000 < timeGetTime()
                                 - DAT_SoundEffectsHelperData1.DAT_enemyInsideCastleSoundWarningCooldownTimer) {
                             /* the enemy are inside the castle! */
-                            DAT_SFXState.playWAVSFX(s_General_Warning4_wav_005a6ccc);
+                            DAT_SFXState.playWAVSFX(S_GENERAL_WARNING4_WAV_005A6CCC);
                             DAT_SoundEffectsHelperData1.DAT_enemyInsideCastleSoundWarningCooldownTimer = timeGetTime();
                         }
                     }

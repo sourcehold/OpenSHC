@@ -8,7 +8,7 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_VERY_SOFT_YELLOW.hpp"
 #include "OpenSHC/Globals/DAT_00b960f4.hpp"
@@ -90,7 +90,7 @@ namespace UI {
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
             }
             // "-"
-            DAT_TextManagerObject.renderTextToScreen(s___005a2280, x - 94, y - DAT_00b960f4 - 8,
+            DAT_TextManagerObject.renderTextToScreen(S___005A2280, x - 94, y - DAT_00b960f4 - 8,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE,
                 (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
             // "Unbalanced" (412) or "Balanced" (411)

@@ -81,16 +81,9 @@ namespace UI {
                     // Match-driven: the type is read in three identical arms (two tests that fall away). That raises
                     // the colouring key of the row offset above the event ID's, so the offset takes eax and the ID ecx
                     int newType;
-                    if (pressed > 12345678) {
+                    KEEP_ALIVE(pressed,
                         newType = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
-                                      .data.scenario.scenarioEventType;
-                    } else if (pressed > 87654321) {
-                        newType = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
-                                      .data.scenario.scenarioEventType;
-                    } else {
-                        newType = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
-                                      .data.scenario.scenarioEventType;
-                    }
+                            .data.scenario.scenarioEventType);
                     if (newType == OpenSHC::Game::ScenarioEvents::Enums::SET_MESSAGE
                         || newType == OpenSHC::Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE
                         || newType == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE) {

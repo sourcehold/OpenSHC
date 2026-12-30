@@ -115,9 +115,6 @@ typedef struct
 #define EXP_BUFFER_SIZE sizeof(TDcmpStruct) // Size of decompression structure
                                             // Defined as 12596 in pkware headers
 
-// The tables are not declared here: as in the original's objects, implode.c and explode.c each have
-// their own copies.
-
 //-----------------------------------------------------------------------------
 // Public functions
 

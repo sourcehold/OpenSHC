@@ -21,7 +21,7 @@
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/BOOLEnum_00ed279c.hpp"
 #include "OpenSHC/Globals/CHAR_00eb0e44.hpp"
@@ -93,21 +93,21 @@ namespace UI {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                     if (DAT_GameCore.missionNumber1to20 >= 7 && DAT_GameCore.missionNumber1to20 <= 11) {
                         // "arabian_win.bik"
-                        DAT_BinkControlState.playBINK(0, (char*)s_arabian_win_bik_005ab800, 0, 0,
+                        DAT_BinkControlState.playBINK(0, (char*)S_ARABIAN_WIN_BIK_005AB800, 0, 0,
                             DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                     } else {
                         // "crusader_win.bik"
-                        DAT_BinkControlState.playBINK(0, (char*)s_crusader_win_bik_005ab7ec, 0, 0,
+                        DAT_BinkControlState.playBINK(0, (char*)S_CRUSADER_WIN_BIK_005AB7EC, 0, 0,
                             DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                     }
                 } else if (DAT_GameSynchronyState.getLordTypeForPlayer(DAT_GameSynchronyState.currentPlayerSlotID)
                     == 1) {
                     // "arabian_win.bik"
-                    DAT_BinkControlState.playBINK(0, (char*)s_arabian_win_bik_005ab800, 0, 0,
+                    DAT_BinkControlState.playBINK(0, (char*)S_ARABIAN_WIN_BIK_005AB800, 0, 0,
                         DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                 } else {
                     // "crusader_win.bik"
-                    DAT_BinkControlState.playBINK(0, (char*)s_crusader_win_bik_005ab7ec, 0, 0,
+                    DAT_BinkControlState.playBINK(0, (char*)S_CRUSADER_WIN_BIK_005AB7EC, 0, 0,
                         DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                 }
             }
@@ -128,10 +128,10 @@ namespace UI {
                     || alivePlayers != 0) {
                     if (SEC_RNG.currentNumber1 % 3 != 0) {
                         // "Victory!" ("general_victory1.wav")
-                        DAT_SFXState.playWAVSFX(s_general_victory1_wav_005ab7d4);
+                        DAT_SFXState.playWAVSFX(S_GENERAL_VICTORY1_WAV_005AB7D4);
                     } else {
                         // "We are victorious sire!" ("general_victory2.wav")
-                        DAT_SFXState.playWAVSFX(s_general_victory2_wav_005ab7bc);
+                        DAT_SFXState.playWAVSFX(S_GENERAL_VICTORY2_WAV_005AB7BC);
                     }
                 }
                 DAT_SoundSystemState.playWinMusicVariation();
@@ -145,7 +145,7 @@ namespace UI {
                 char fileName[256];
                 // "sco"
                 DAT_LowLevelMemory.putFileNameAndAppendFileExtension(
-                    (char*)DAT_MapPropertiesState.SEC_Section1089, fileName, (char*)s_sco_005ab7b8);
+                    (char*)DAT_MapPropertiesState.SEC_Section1089, fileName, (char*)S_SCO_005AB7B8);
                 DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SCORES, fileName);
                 // the file name first, then the call (the name inside the call: quick_diff 0.9845 -> 0.9741)
                 char* const scoresFile = DAT_ResourceManager.getFileNameOfCurrentActiveResource();

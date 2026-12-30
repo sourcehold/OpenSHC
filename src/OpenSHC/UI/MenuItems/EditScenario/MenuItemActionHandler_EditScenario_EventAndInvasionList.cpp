@@ -4,7 +4,7 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
 #include "OpenSHC/Globals/DAT_MenuModalComposition1.hpp"
@@ -32,7 +32,7 @@ namespace UI {
             char yearText[12];
             // the game reads the year through currentEventID, not eventID
             // "%d"
-            OpenSHC::OS::_sprintf(yearText, s__d_005aa7f0,
+            OpenSHC::OS::_sprintf(yearText, S__D_005AA7F0,
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
             DAT_UserTextHandlerState.copyIntoTextArray(yearText);
             switch (DAT_MapPropertiesState.editedEventType) {

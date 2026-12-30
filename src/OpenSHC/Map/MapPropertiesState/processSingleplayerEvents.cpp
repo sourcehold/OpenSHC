@@ -45,7 +45,7 @@
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -271,7 +271,7 @@ namespace Map {
                                     // in great danger."
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 18),
-                                        (char*)s_ap_civil12_bik_005aaae8, (char*)s_general_message3_wav_005aa2c0);
+                                        (char*)S_AP_CIVIL12_BIK_005AAAE8, (char*)S_GENERAL_MESSAGE3_WAV_005AA2C0);
                                 }
                             }
                         }
@@ -647,11 +647,14 @@ namespace Map {
                                                     metConditionCount++;
                                                 }
                                             } else {
+                                                // Match-driven: without the pointer the compiler adds the slots up in
+                                                // another order
+                                                int const* const hits = DAT_GameState.mapAndTime.hitsDealtToPlayerArray;
                                                 int total = 0;
                                                 for (int slot = 0;
                                                     slot < countof(DAT_GameState.mapAndTime.hitsDealtToPlayerArray);
                                                     ++slot) {
-                                                    total += DAT_GameState.mapAndTime.hitsDealtToPlayerArray[slot];
+                                                    total += hits[slot];
                                                 }
                                                 if (total >= (int)this->scenarioEvents[_eventIndex]
                                                         .data.scenario.conditions[_subIndex]
@@ -1095,7 +1098,7 @@ namespace Map {
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 1),
                                         DAT_MissionAestheticsDefinedData.RandomEvent1VideoName,
-                                        (char*)s_Random_Events1_wav_005aa8ec);
+                                        (char*)S_RANDOM_EVENTS1_WAV_005AA8EC);
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
                                         break;
@@ -1189,7 +1192,7 @@ namespace Map {
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 2),
                                         DAT_MissionAestheticsDefinedData.RandomEvent2VideoName,
-                                        (char*)s_Random_Events2_wav_005aa888);
+                                        (char*)S_RANDOM_EVENTS2_WAV_005AA888);
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
                                         break;
@@ -1228,7 +1231,7 @@ namespace Map {
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 3),
                                             DAT_MissionAestheticsDefinedData.RandomEvent3VideoName,
-                                            (char*)s_Random_Events3_wav_005aaad4);
+                                            (char*)S_RANDOM_EVENTS3_WAV_005AAAD4);
                                     }
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
@@ -1268,7 +1271,7 @@ namespace Map {
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 4),
                                             DAT_MissionAestheticsDefinedData.RandomEvent4VideoName,
-                                            (char*)s_Random_Events4_wav_005aaac0);
+                                            (char*)S_RANDOM_EVENTS4_WAV_005AAAC0);
                                     }
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
@@ -1307,7 +1310,7 @@ namespace Map {
                                         DAT_VideoBikQueue.playEventVideoBik(
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 5),
-                                            (char*)S__005A5339, (char*)s_Random_Events5_wav_005aaaac);
+                                            (char*)S__005A5339, (char*)S_RANDOM_EVENTS5_WAV_005AAAAC);
                                         DAT_VideoBikQueue.playEventVideoBik((char*)S__005A5339,
                                             DAT_MissionAestheticsDefinedData.RandomEvent5VideoName, (char*)S__005A5339);
                                     }
@@ -1344,7 +1347,7 @@ namespace Map {
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 6),
                                         DAT_MissionAestheticsDefinedData.RandomEvent6VideoName,
-                                        (char*)s_Random_Events6_wav_005aa8c4);
+                                        (char*)S_RANDOM_EVENTS6_WAV_005AA8C4);
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
                                         break;
@@ -1389,7 +1392,7 @@ namespace Map {
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 7),
                                             DAT_MissionAestheticsDefinedData.RandomEvent7VideoName,
-                                            (char*)s_Random_Events7_wav_005aa8d8);
+                                            (char*)S_RANDOM_EVENTS7_WAV_005AA8D8);
                                     }
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
@@ -1518,7 +1521,7 @@ namespace Map {
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 9),
                                             DAT_MissionAestheticsDefinedData.RandomEvent9VideoName,
-                                            (char*)s_Random_Events9_wav_005aa860);
+                                            (char*)S_RANDOM_EVENTS9_WAV_005AA860);
                                     }
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
@@ -1559,7 +1562,7 @@ namespace Map {
                                         DAT_VideoBikQueue.playEventVideoBik(
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 10),
-                                            (char*)S__005A5339, (char*)s_Random_Events10_wav_005aaa98);
+                                            (char*)S__005A5339, (char*)S_RANDOM_EVENTS10_WAV_005AAA98);
                                         DAT_VideoBikQueue.playEventVideoBik((char*)S__005A5339,
                                             DAT_MissionAestheticsDefinedData.RandomEvent10VideoName,
                                             (char*)S__005A5339);
@@ -1659,7 +1662,7 @@ namespace Map {
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 11),
                                             DAT_MissionAestheticsDefinedData.RandomEvent11VideoName,
-                                            (char*)s_Random_Events11_wav_005aa84c);
+                                            (char*)S_RANDOM_EVENTS11_WAV_005AA84C);
                                     }
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
@@ -1702,7 +1705,7 @@ namespace Map {
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 12),
                                         DAT_MissionAestheticsDefinedData.RandomEvent12VideoName,
-                                        (char*)s_Random_Events12_wav_005aa8b0);
+                                        (char*)S_RANDOM_EVENTS12_WAV_005AA8B0);
                                     DAT_SFXState.scheduleSFX(Audio::SFX::SEID_CHAPEL_BELL);
                                     break;
                                 case SET_JESTER:
@@ -1720,7 +1723,7 @@ namespace Map {
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 13),
                                         DAT_MissionAestheticsDefinedData.RandomEvent13VideoName,
-                                        (char*)s_Random_Events13_wav_005aa89c);
+                                        (char*)S_RANDOM_EVENTS13_WAV_005AA89C);
                                     break;
                                 case SET_THEFT_FROM_GRANARY: {
                                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -1735,13 +1738,13 @@ namespace Map {
                                                 DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                     DE::SHCDE::TEXT_ACTION, 16),
                                                 DAT_MissionAestheticsDefinedData.RandomEvent14VideoName,
-                                                (char*)s_general_message3_wav_005aa2c0);
+                                                (char*)S_GENERAL_MESSAGE3_WAV_005AA2C0);
                                         } else {
                                             DAT_VideoBikQueue.playEventVideoBik(
                                                 DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                     DE::SHCDE::TEXT_ACTION, 14),
                                                 DAT_MissionAestheticsDefinedData.RandomEvent14VideoName,
-                                                (char*)s_general_message3_wav_005aa2c0);
+                                                (char*)S_GENERAL_MESSAGE3_WAV_005AA2C0);
                                         }
                                     }
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
@@ -1784,7 +1787,7 @@ namespace Map {
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 15),
                                             DAT_MissionAestheticsDefinedData.RandomEvent15VideoName,
-                                            (char*)s_general_warning16_wav_005aaa80);
+                                            (char*)S_GENERAL_WARNING16_WAV_005AAA80);
                                     } else if (DAT_BuildingsState.findFirstBuildingOfType(
                                                    DAT_GameSynchronyState.currentPlayerSlotID,
                                                    Map::Buildings::BT_WATERPOT)) {
@@ -1792,13 +1795,13 @@ namespace Map {
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 15),
                                             DAT_MissionAestheticsDefinedData.RandomEvent15VideoName,
-                                            (char*)s_general_warning16_wav_005aaa80);
+                                            (char*)S_GENERAL_WARNING16_WAV_005AAA80);
                                     } else {
                                         DAT_VideoBikQueue.playEventVideoBik(
                                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                 DE::SHCDE::TEXT_ACTION, 17),
                                             DAT_MissionAestheticsDefinedData.RandomEvent15VideoName,
-                                            (char*)s_general_warning16_wav_005aaa80);
+                                            (char*)S_GENERAL_WARNING16_WAV_005AAA80);
                                     }
                                     byte const repeatInterval = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                     if (!repeatInterval)
@@ -2122,13 +2125,13 @@ namespace Map {
                                         switch (_crusaderOrArabian) {
                                         case 0:
                                             DAT_VideoBikQueue.playEventVideoBik((char*)S__005A5339,
-                                                (char*)s_sultan_nervous_bik_005a79d4,
-                                                (char*)s_infidel_attack_wav_005aa808);
+                                                (char*)S_SULTAN_NERVOUS_BIK_005A79D4,
+                                                (char*)S_INFIDEL_ATTACK_WAV_005AA808);
                                             break;
                                         case 1:
                                             DAT_VideoBikQueue.playEventVideoBik((char*)S__005A5339,
-                                                (char*)s_good_soldier_nervous_bik_005aa81c,
-                                                (char*)s_arabian_attack_wav_005aa838);
+                                                (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C,
+                                                (char*)S_ARABIAN_ATTACK_WAV_005AA838);
                                             break;
                                         }
                                         if ((DAT_GameCore.currentMenuViewType == UI::Enums::MVT_BUILD_MENU)
@@ -2219,14 +2222,14 @@ namespace Map {
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                             DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup),
-                                        (char*)s_good_arab_nervous_bik_005aaa68,
+                                        (char*)S_GOOD_ARAB_NERVOUS_BIK_005AAA68,
                                         (&DAT_MissionAestheticsDefinedData.field_0xec)[numInGroup]);
                                     break;
                                 case 1:
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                             DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup),
-                                        (char*)s_good_soldier_nervous_bik_005aa81c,
+                                        (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C,
                                         (&DAT_MissionAestheticsDefinedData.field_0xec)[numInGroup]);
                                     break;
                                 }

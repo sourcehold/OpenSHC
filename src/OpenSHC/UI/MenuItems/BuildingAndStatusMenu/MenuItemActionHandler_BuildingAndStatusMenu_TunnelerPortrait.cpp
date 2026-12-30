@@ -7,7 +7,7 @@
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_EnoughGoldForRequestedUnit.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -47,7 +47,7 @@ namespace UI {
                     // The tunneler answers at most every eight seconds.
                     if (timeGetTime() - DWORD_00df336c > 8000) {
                         // "tunnel_s2.wav": "Yeeeess?"
-                        DAT_SFXState.playWAVSFX(s_tunnel_s2_wav_005a4ab4);
+                        DAT_SFXState.playWAVSFX(S_TUNNEL_S2_WAV_005A4AB4);
                         DWORD_00df336c = timeGetTime();
                     }
                     return;
@@ -57,11 +57,11 @@ namespace UI {
                         .currentResources[Game::Resources::RT_GOLD]
                     < 30) {
                     // "units_warning3.wav": "You do not have enough gold to train this unit"
-                    DAT_SFXState.playWAVSFX(s_units_warning3_wav_005a58d8);
+                    DAT_SFXState.playWAVSFX(S_UNITS_WARNING3_WAV_005A58D8);
                     return;
                 }
                 // "other_warning5.wav": "Recruits needed sire"
-                DAT_SFXState.playWAVSFX(s_other_warning5_wav_005a58c4);
+                DAT_SFXState.playWAVSFX(S_OTHER_WARNING5_WAV_005A58C4);
             }
 
         }

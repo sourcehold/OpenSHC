@@ -4,7 +4,7 @@
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/IO/Graphics/GmImageType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/DAT_GMImageOffsets.hpp"
@@ -38,22 +38,22 @@ namespace UI {
 
             // "gm1" names each read: the file's header
             DAT_ResourceManager.readFirstPartOfCurrentResourceIntoMemory(&this->gmFileHeaderColorpaletteArray[gmID],
-                sizeof(this->gmFileHeaderColorpaletteArray[gmID]), (char*)s_gm1_005a5068);
+                sizeof(this->gmFileHeaderColorpaletteArray[gmID]), (char*)S_GM1_005A5068);
             // "gm1": its pictures' offsets
             DAT_ResourceManager.readNextPartOfCurrentResourceIntoMemory(
                 &DAT_GMImageOffsets[this->gmNumberOfProcessedPictures],
-                this->gmFileHeaderColorpaletteArray[gmID].numberOfPicturesInFile * 4, (char*)s_gm1_005a5068);
+                this->gmFileHeaderColorpaletteArray[gmID].numberOfPicturesInFile * 4, (char*)S_GM1_005A5068);
             // "gm1": their sizes
             DAT_ResourceManager.readNextPartOfCurrentResourceIntoMemory(
                 &DAT_GMImageSizes[this->gmNumberOfProcessedPictures],
-                this->gmFileHeaderColorpaletteArray[gmID].numberOfPicturesInFile * 4, (char*)s_gm1_005a5068);
+                this->gmFileHeaderColorpaletteArray[gmID].numberOfPicturesInFile * 4, (char*)S_GM1_005A5068);
             // "gm1": their headers
             DAT_ResourceManager.readNextPartOfCurrentResourceIntoMemory(
                 &DAT_GMImageHeaders.imh[this->gmNumberOfProcessedPictures],
-                this->gmFileHeaderColorpaletteArray[gmID].numberOfPicturesInFile * 16, (char*)s_gm1_005a5068);
+                this->gmFileHeaderColorpaletteArray[gmID].numberOfPicturesInFile * 16, (char*)S_GM1_005A5068);
             // "gm1": their data
             DAT_ResourceManager.readNextPartOfCurrentResourceIntoMemory(this->gmAndGfxImageDataBuffer,
-                this->gmFileHeaderColorpaletteArray[gmID].dataSize, (char*)s_gm1_005a5068);
+                this->gmFileHeaderColorpaletteArray[gmID].dataSize, (char*)S_GM1_005A5068);
             if (this->gmFileHeaderColorpaletteArray[gmID].ImageType == OpenSHC::IO::Graphics::GIT_Animation) {
                 this->transformGmColorTableFromRGB555To565IfRequired(gmID);
             }

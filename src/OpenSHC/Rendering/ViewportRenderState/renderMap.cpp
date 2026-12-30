@@ -105,8 +105,8 @@ namespace Rendering {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // Match-driven: with a constant of this file the operands of the hit point bars' additions keep the original's
-    // order (they turn around with the literal itself, and with a pointer of string-literals.hpp). The compiler keeps
-    // the unused constant; it goes where _bad_alloc_Message does (pch.h) and moves nothing.
+    // order (they turn around with the literal itself). The compiler keeps the unused constant; it goes
+    // where _bad_alloc_Message does (pch.h) and moves nothing.
     __declspec(allocate(UNUSED_CONSTANTS_SECTION)) static char const* const braceClose = S_BRACE_CLOSE_005A2778;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8CF0
@@ -216,7 +216,7 @@ namespace Rendering {
         if (menuView == UI::Enums::MVT_BUILD_MENU || menuView == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
             menuView = DAT_GameCore.activeMenuTab.tabType;
         }
-        if (menuView == 0) {
+        IDENTICAL_ARMS_2(menuView == 0, {
             if (this->viewportState.isZoomedOut == 0) {
                 DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
                     surfaceTop, DAT_WindowAndDirectDraw.resolutionY + 24);
@@ -224,15 +224,7 @@ namespace Rendering {
                 DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
                     surfaceTop, DAT_WindowAndDirectDraw.resolutionY * 2 + 32);
             }
-        } else {
-            if (this->viewportState.isZoomedOut == 0) {
-                DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
-                    surfaceTop, DAT_WindowAndDirectDraw.resolutionY + 24);
-            } else {
-                DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
-                    surfaceTop, DAT_WindowAndDirectDraw.resolutionY * 2 + 32);
-            }
-        }
+        });
         this->viewportState.ptrColor = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
         this->viewportState.ptrColor += this->viewportState.currentCameraOffsetX + DAT_MouseState.screenSpaceX;
         this->viewportState.ptrColor += (this->viewportState.currentCameraOffsetY + DAT_MouseState.screenSpaceY) * 4056;
@@ -344,19 +336,14 @@ namespace Rendering {
                                 // Match-driven: both tests have identical arms, which MSVC merges after register
                                 // allocation (no code is left). Read here first, the tile offset gets its compiler
                                 // temporary early, so the three pictures below subtract the ground offset first.
-                                if (DAT_TileMapState.ShowHiLayer[layerTileIndex]
-                                        + (DAT_TileMapState.WallGFXLayer[layerTileIndex] >> 10)
-                                        + DAT_TileMapState.WallGFXLayer[layerTileIndex]
-                                    != 0) {
-                                    DAT_RenderMap_YOffset = 0;
-                                } else {
-                                    DAT_RenderMap_YOffset = 0;
-                                }
-                                if (DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].tileOffset + 7 == 0) {
-                                    DAT_RenderMap_RowsLeft = 8;
-                                } else {
-                                    DAT_RenderMap_RowsLeft = 8;
-                                }
+                                IDENTICAL_ARMS_2(DAT_TileMapState.ShowHiLayer[layerTileIndex]
+                                            + (DAT_TileMapState.WallGFXLayer[layerTileIndex] >> 10)
+                                            + DAT_TileMapState.WallGFXLayer[layerTileIndex]
+                                        != 0,
+                                    DAT_RenderMap_YOffset = 0);
+                                IDENTICAL_ARMS_2(
+                                    DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].tileOffset + 7 == 0,
+                                    DAT_RenderMap_RowsLeft = 8);
                                 if ((DAT_TileMapState.Logic2Layer[layerTileIndex] & Map::LogicHelpers::L2_PLATEAU_HIGH)
                                     != 0) {
                                     INT_00ed3154 = (DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
@@ -1787,15 +1774,11 @@ namespace Rendering {
                             case OpenSHC::IO::Graphics::GID_BLAST_3:
                             case OpenSHC::IO::Graphics::GID_BODY_FIRE_2:
                                 // Match-driven: the unit ID test leaves no code (both arms are the same).
-                                if (unitID == 0) {
+                                IDENTICAL_ARMS_2(unitID == 0, {
                                     if (DAT_TileMapState.isViewFullyRaised == 0 || _flatView) {
                                         entityHeight = DAT_RenderMap_YOffset;
                                     }
-                                } else {
-                                    if (DAT_TileMapState.isViewFullyRaised == 0 || _flatView) {
-                                        entityHeight = DAT_RenderMap_YOffset;
-                                    }
-                                }
+                                });
                                 break;
                             case OpenSHC::IO::Graphics::GID_BODY_BRAZIER:
                                 entityHeight = DAT_RenderMap_YOffset - DAT_TileMapState.HeightLayer[layerTileIndex]

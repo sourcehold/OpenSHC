@@ -89,16 +89,9 @@ namespace Map {
                                 // Match-driven: two tests that fall away (three identical arms)
                                 // raise dx at register colouring, so dy keeps edx and dx takes ecx
                                 int dx;
-                                if (dy > 12345678) {
+                                KEEP_ALIVE(dy,
                                     dx = DAT_UnitsState.units[targetUnitID].microXPosition
-                                        - DAT_UnitsState.units[enemyUnitID].microXPosition;
-                                } else if (dy > 87654321) {
-                                    dx = DAT_UnitsState.units[targetUnitID].microXPosition
-                                        - DAT_UnitsState.units[enemyUnitID].microXPosition;
-                                } else {
-                                    dx = DAT_UnitsState.units[targetUnitID].microXPosition
-                                        - DAT_UnitsState.units[enemyUnitID].microXPosition;
-                                }
+                                        - DAT_UnitsState.units[enemyUnitID].microXPosition);
                                 // within the aggressive stance's engage distance
                                 if (dx * dx + dy * dy
                                     < TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE * TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE) {
@@ -112,7 +105,7 @@ namespace Map {
                                         // match-driven: the unit to attack is a second variable. The
                                         // volatile read keeps the copy (the original reloads the id
                                         // here and stores it again)
-                                        attackUnitID = *(int volatile*)&enemyUnitID;
+                                        attackUnitID = IN_MEMORY(int, enemyUnitID);
                                         index = 0;
                                         // `<= 0`, not `< 1`: the original's jle
                                         if (this->tribes[tribeID].size <= 0) {

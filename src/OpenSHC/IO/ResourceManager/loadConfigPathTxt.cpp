@@ -4,7 +4,7 @@
 #include "../ResourceManager.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 namespace OpenSHC {
 namespace IO {
@@ -12,7 +12,7 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C320
     void ResourceManager::loadConfigPathTxt()
     {
-        FILE* _File = OS::_fopen(s_configpath_txt_005a5a0c, s_rb_005a4e18);
+        FILE* _File = OS::_fopen(S_CONFIGPATH_TXT_005A5A0C, S_RB_005A4E18);
         if (!_File) {
             return;
         }
