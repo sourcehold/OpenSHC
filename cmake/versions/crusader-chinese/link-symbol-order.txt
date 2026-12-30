@@ -1,29 +1,30 @@
 # Symbols the linker looks up first, in this order (/include, CMakeLists.txt), as cmake/link-symbol-order.txt has them
-# for the English version. The Chinese version met the runtime's objects in another order (the unicows thunks, for
-# one, in the library's order): one public of each object, in the order of the Chinese exe's code, takes them in that
-# order. Each is a name the library's dictionary gives to that object. No import is listed.
+# for the English version. The Chinese version met the runtime's objects in another order: one public of each object,
+# in the order of the Chinese exe's code, takes them in that order (the unicows thunks too: their variables in .bss go
+# the other way round), and the objects with data alone come behind the one in front of them in .bss. Each is a name
+# the library's dictionary gives to that object. No import is listed.
 _user32_DispatchMessageW_Ptr
 _user32_GetMessageW_Ptr
 _user32_PeekMessageW_Ptr
 _gdi32_ExtTextOutW_Ptr
 _gdi32_GetTextExtentPoint32W_Ptr
-_kernel32_CreateDirectoryW_Ptr
-_kernel32_FindFirstFileW_Ptr
-_kernel32_FindNextFileW_Ptr
-_kernel32_GetFileAttributesW_Ptr
-_kernel32_GetModuleFileNameW_Ptr
+_kernel32_WideCharToMultiByte_Ptr
+_kernel32_MultiByteToWideChar_Ptr
 _kernel32_GetProcAddress_Ptr
 _kernel32_GetVersionExW_Ptr
-_kernel32_MultiByteToWideChar_Ptr
-_kernel32_SetCurrentDirectoryW_Ptr
-_kernel32_WideCharToMultiByte_Ptr
 _user32_CreateWindowExW_Ptr
-_user32_DefWindowProcW_Ptr
-_user32_LoadCursorW_Ptr
-_user32_LoadIconW_Ptr
-_user32_PostMessageW_Ptr
 _user32_RegisterClassW_Ptr
+_user32_LoadIconW_Ptr
 _user32_SetWindowLongW_Ptr
+_user32_LoadCursorW_Ptr
+_kernel32_CreateDirectoryW_Ptr
+_kernel32_GetFileAttributesW_Ptr
+_kernel32_FindNextFileW_Ptr
+_kernel32_FindFirstFileW_Ptr
+_user32_DefWindowProcW_Ptr
+_user32_PostMessageW_Ptr
+_kernel32_SetCurrentDirectoryW_Ptr
+_kernel32_GetModuleFileNameW_Ptr
 _strcmpiC@8
 _GodotFailLoadIconW@8
 __Tolower
@@ -162,6 +163,7 @@ __iob
 __filbuf
 __NMSG_WRITE
 __callnewh
+__newmode
 __ioinit
 __openfile
 __getstream
@@ -217,6 +219,7 @@ __wincmdln
 __setenvp
 __setargv
 ___crtGetEnvironmentStringsA
+__outputformat
 ___security_init_cookie
 ___ansicp
 __calloc_impl
@@ -246,12 +249,13 @@ __fcloseall
 __atan_table
 ___lookuptable_s
 ___crtMessageBoxA
-?gName@UnDecorator@@0PBDB
+__commode
 __set_error_mode
 __mbsicmp
 __mbsnbcmp
 __NLG_Call
 ___crtLCMapStringW
+?gName@UnDecorator@@0PBDB
 __wchartodigit
 __chsize_nolock
 __get_fmode
@@ -270,6 +274,7 @@ __flswbuf
 __mbsnbicoll
 ___wtomb_environ
 ___crtGetStringTypeW
+__fmode
 ___ascii_strnicmp
 ___mtold12
 ___crtCompareStringA
