@@ -7,7 +7,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -73,7 +73,7 @@ namespace UI {
                     strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 1));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
-                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__d__s___005a7674, amount,
+                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S___005A7674, amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, receiverPlayerID);
                 }
@@ -81,7 +81,7 @@ namespace UI {
                     strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 2));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
-                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__d__s_005a766c, amount,
+                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S_005A766C, amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
                 }

@@ -5,8 +5,8 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
 #include "OpenSHC/Text/Enums/HelpTextPicturePositionToken.hpp"
-#include "OpenSHC/string-literals.hpp"
-#include "OpenSHC/wstring-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
+#include "OpenSHC/wstring-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TextEditorState.hpp"
@@ -50,23 +50,23 @@ namespace Text {
                 case '<': {
                     wchar_t* hlpTag = this->parseHLPPart(filePointer[_filePointerIndex]);
                     if (hlpTag) {
-                        if (!OS::__wcsicmp(u_header_005a5774, hlpTag)) {
+                        if (!OS::__wcsicmp(U_HEADER_005A5774, hlpTag)) {
                             headerActive = TRUE;
                             continue;
 
-                        } else if (!OS::__wcsicmp(u__header_005a5764, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U__HEADER_005A5764, hlpTag)) {
                             headerActive = FALSE;
                             continue;
 
-                        } else if (!OS::__wcsicmp(u_body_005a5758, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_BODY_005A5758, hlpTag)) {
                             bodyActive = TRUE;
                             continue;
 
-                        } else if (!OS::__wcsicmp(u__body_005a574c, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U__BODY_005A574C, hlpTag)) {
                             bodyActive = FALSE;
                             continue;
 
-                        } else if (!OS::__wcsicmp(u_loadpic_005a573c, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_LOADPIC_005A573C, hlpTag)) {
                             if (headerActive) {
                                 wchar_t* resourceName = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (resourceName) {
@@ -77,7 +77,7 @@ namespace Text {
                                     bool validPic = true;
                                     if (!DAT_TextureRenderCoreObject.checkGfxResourceExists(resourceNameChars)) {
                                         validPic = false;
-                                    } else if (!OS::__stricmp(resourceNameChars, s_st99_dog_cage_tgx_005a5728)) {
+                                    } else if (!OS::__stricmp(resourceNameChars, S_ST99_DOG_CAGE_TGX_005A5728)) {
                                         validPic = false;
                                     }
                                     if (!validPic) {
@@ -90,7 +90,7 @@ namespace Text {
                                 }
                             }
 
-                        } else if (!OS::__wcsicmp(u_pic_005a5720, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_PIC_005A5720, hlpTag)) {
                             if (bodyActive) {
                                 wchar_t* picId = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (picId) {
@@ -103,13 +103,13 @@ namespace Text {
                                             if (!picPosition) {
                                                 closeFile = TRUE;
                                             } else {
-                                                if (!OS::__wcsicmp(u_left_005a5714, picPosition)) {
+                                                if (!OS::__wcsicmp(U_LEFT_005A5714, picPosition)) {
                                                     this->helpTextBuffer[textMemIndex++] = Enums::HTPPT_LEFT;
-                                                } else if (!OS::__wcsicmp(u_right_005a5708, picPosition)) {
+                                                } else if (!OS::__wcsicmp(U_RIGHT_005A5708, picPosition)) {
                                                     this->helpTextBuffer[textMemIndex++] = Enums::HTPPT_RIGHT;
-                                                } else if (!OS::__wcsicmp(u_centre_005a56f8, picPosition)) {
+                                                } else if (!OS::__wcsicmp(U_CENTRE_005A56F8, picPosition)) {
                                                     this->helpTextBuffer[textMemIndex++] = Enums::HTPPT_CENTRE;
-                                                } else if (!OS::__wcsicmp(u_here_005a56ec, picPosition)) {
+                                                } else if (!OS::__wcsicmp(U_HERE_005A56EC, picPosition)) {
                                                     this->helpTextBuffer[textMemIndex++] = Enums::HTPPT_HERE;
                                                 }
                                             }
@@ -124,7 +124,7 @@ namespace Text {
                                 }
                             }
 
-                        } else if (!OS::__wcsicmp(u_font_005a56e0, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_FONT_005A56E0, hlpTag)) {
                             if (bodyActive) {
                                 wchar_t* fontId = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (fontId) {
@@ -135,7 +135,7 @@ namespace Text {
                                 }
                             }
 
-                        } else if (!OS::__wcsicmp(u_colour_005a56d0, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_COLOUR_005A56D0, hlpTag)) {
                             if (bodyActive) {
                                 wchar_t* colorId = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (colorId) {
@@ -146,7 +146,7 @@ namespace Text {
                                 }
                             }
 
-                        } else if (!OS::__wcsicmp(u_linkcolour_005a56b8, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_LINKCOLOUR_005A56B8, hlpTag)) {
                             if (bodyActive) {
                                 wchar_t* linkColorId = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (linkColorId) {
@@ -157,7 +157,7 @@ namespace Text {
                                 }
                             }
 
-                        } else if (!OS::__wcsicmp(u_link_005a56ac, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_LINK_005A56AC, hlpTag)) {
                             if (bodyActive) {
                                 wchar_t* linkName = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (linkName) {
@@ -171,31 +171,31 @@ namespace Text {
                                 }
                             }
 
-                        } else if (!OS::__wcsicmp(u__link_005a56a0, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U__LINK_005A56A0, hlpTag)) {
                             if (bodyActive) {
                                 this->helpTextBuffer[textMemIndex++] = Enums::HTT_ENDLINK;
                                 continue;
                             }
 
-                        } else if (!OS::__wcsicmp(u_newparagraph_005a5684, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_NEWPARAGRAPH_005A5684, hlpTag)) {
                             if (bodyActive) {
                                 this->helpTextBuffer[textMemIndex++] = Enums::HTT_NEWPARAGRAPH;
                                 continue;
                             }
 
-                        } else if (!OS::__wcsicmp(u_centre_005a56f8, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_CENTRE_005A56F8, hlpTag)) {
                             if (bodyActive) {
                                 this->helpTextBuffer[textMemIndex++] = Enums::HTT_CENTRE;
                                 continue;
                             }
 
-                        } else if (!OS::__wcsicmp(u__centre_005a5674, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U__CENTRE_005A5674, hlpTag)) {
                             if (bodyActive) {
                                 this->helpTextBuffer[textMemIndex++] = Enums::HTT_ENDCENTRE;
                                 continue;
                             }
 
-                        } else if (!OS::__wcsicmp(u_sound_005a5668, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_SOUND_005A5668, hlpTag)) {
                             if (bodyActive) {
                                 wchar_t* soundName = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (soundName) {
@@ -209,7 +209,7 @@ namespace Text {
                                 }
                             }
 
-                        } else if (!OS::__wcsicmp(u_include_005a5658, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_INCLUDE_005A5658, hlpTag)) {
                             if (bodyActive) {
                                 if (DAT_TextEditorState.useAlternateHelpTab) {
                                     wchar_t* includeName = this->parseHLPPart(filePointer[_filePointerIndex]);
@@ -241,7 +241,7 @@ namespace Text {
                                 }
                             }
 
-                        } else if (!OS::__wcsicmp(u_string_005a5648, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U_STRING_005A5648, hlpTag)) {
                             if (bodyActive) {
                                 wchar_t* stringId = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (stringId) {
@@ -269,7 +269,7 @@ namespace Text {
                                     continue;
                                 }
                             }
-                        } else if (!OS::__wcsicmp(u__section_005a5634, hlpTag)) {
+                        } else if (!OS::__wcsicmp(U__SECTION_005A5634, hlpTag)) {
                             closeFile = TRUE;
                             continue;
                         } else {

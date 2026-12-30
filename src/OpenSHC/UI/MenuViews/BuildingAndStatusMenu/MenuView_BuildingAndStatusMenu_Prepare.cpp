@@ -18,7 +18,7 @@
 #include "OpenSHC/Map/Units/UnitTypeShort.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b95b68.hpp"
 #include "OpenSHC/Globals/DAT_00b95b6c.hpp"
@@ -29,7 +29,7 @@
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
 #include "OpenSHC/Globals/DAT_TextEditorState.hpp"
@@ -75,24 +75,24 @@ namespace UI {
                     || DAT_GameCore.activeMenuTab.tabType > OpenSHC::UI::Enums::BASMTT_STATUS_RELIGION)) {
                 int const buildingID = DAT_BuildingsState.menuSelectedBuildingID;
                 BuildingTypeShort const* const type = &DAT_BuildingsState.buildings[buildingID].buildingType;
-                if (DAT_RenderingDefinedData.BuildingHelpArray[DAT_BuildingsState.buildings[buildingID].buildingType]
+                if (DAT_RenderingDefinedData2.BuildingHelpArray[DAT_BuildingsState.buildings[buildingID].buildingType]
                         != 0
-                    && DAT_TextEditorState.loadAndParseHelpFile(DAT_RenderingDefinedData
+                    && DAT_TextEditorState.loadAndParseHelpFile(DAT_RenderingDefinedData2
                             .BuildingHelpArray[DAT_BuildingsState.buildings[buildingID].buildingType])) {
                     DAT_BuildingsState.menuBuildingHelpName
-                        = (undefined4)DAT_RenderingDefinedData.BuildingHelpArray[*type];
+                        = (undefined4)DAT_RenderingDefinedData2.BuildingHelpArray[*type];
                 }
-                if (DAT_RenderingDefinedData.BuildingTgxSketchArray[*type] != 0) {
+                if (DAT_RenderingDefinedData2.BuildingTgxSketchArray[*type] != 0) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
-                    DAT_TextureRenderCoreObject.loadGfxFile(DAT_RenderingDefinedData.BuildingTgxSketchArray[*type]);
+                    DAT_TextureRenderCoreObject.loadGfxFile(DAT_RenderingDefinedData2.BuildingTgxSketchArray[*type]);
                     DAT_00b96108 = 1;
                 }
-                if (DAT_RenderingDefinedData.BuildingBikArray[*type] != 0) {
+                if (DAT_RenderingDefinedData2.BuildingBikArray[*type] != 0) {
                     DAT_ResourceManager.resolveResourceFileName(
-                        OpenSHC::IO::FRT_BINKS, DAT_RenderingDefinedData.BuildingBikArray[*type]);
+                        OpenSHC::IO::FRT_BINKS, DAT_RenderingDefinedData2.BuildingBikArray[*type]);
                     if (DAT_ResourceManager.doesFileOfActiveResourceExist() && !DAT_GameCore.isBinkVideoPlaying) {
                         DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik
-                            = DAT_RenderingDefinedData.BuildingBikArray[*type];
+                            = DAT_RenderingDefinedData2.BuildingBikArray[*type];
                         DAT_BinkControlState.playBINK(0, DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik, 1, 0,
                             DAT_MenuHandlerState.x + 571, DAT_MenuHandlerState.y + 465, 1);
                         DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying = TRUE;
@@ -131,7 +131,7 @@ namespace UI {
                 if (DAT_GameState.playerDataArray[playerID].rationsSetting != 0) {
                     if (DAT_GameState.playerDataArray[playerID].totalFood <= 0) {
                         // "The granary is empty sire"
-                        DAT_SFXState.playWAVSFX(s_food_warning5_wav_005a2acc);
+                        DAT_SFXState.playWAVSFX(S_FOOD_WARNING5_WAV_005A2ACC);
                     } else {
                         int const before = DAT_GameState.playerDataArray[playerID].foodStorageLevelLastLastMonth;
                         int const level = DAT_GameState.playerDataArray[playerID].foodStorageLevel;
@@ -174,7 +174,7 @@ namespace UI {
                     break;
                 }
                 // "wedding_sketch.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_wedding_sketch_tgx_005a2ab8);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_WEDDING_SKETCH_TGX_005A2AB8);
                 break;
             case OpenSHC::UI::Enums::BASMTT_INN_OR_MPMMENU_UNK:
                 DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_INN);
@@ -217,33 +217,33 @@ namespace UI {
                 if (DAT_GameState.mapAndTime.drunkenManStatus >= 32) {
                     DAT_GameState.mapAndTime.drunkenManStatus = 0;
                 }
-                if (DAT_RenderingDefinedData.ChimpTgxArray[unitType] != 0) {
+                if (DAT_RenderingDefinedData2.ChimpTgxArray[unitType] != 0) {
                     DAT_ResourceManager.resolveResourceFileName(
-                        OpenSHC::IO::FRT_GFX, DAT_RenderingDefinedData.ChimpTgxArray[unitType]);
+                        OpenSHC::IO::FRT_GFX, DAT_RenderingDefinedData2.ChimpTgxArray[unitType]);
                     if (DAT_ResourceManager.doesFileOfActiveResourceExist()) {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         DAT_TextureRenderCoreObject.loadGfxFile(
-                            DAT_RenderingDefinedData.ChimpTgxArray[DAT_UnitsState.units[unitID].unitType]);
+                            DAT_RenderingDefinedData2.ChimpTgxArray[DAT_UnitsState.units[unitID].unitType]);
                     } else {
                         DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                         // "chimp00_null.tgx"
-                        DAT_TextureRenderCoreObject.loadGfxFile(s_chimp00_null_tgx_005a0c90);
+                        DAT_TextureRenderCoreObject.loadGfxFile(S_CHIMP00_NULL_TGX_005A0C90);
                     }
                 }
                 DAT_TextureRenderCoreObject.loadGfxFile(
-                    DAT_RenderingDefinedData.ChimpTgxSketchArray[DAT_UnitsState.units[unitID].unitType]);
-                if (DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType] != 0
+                    DAT_RenderingDefinedData2.ChimpTgxSketchArray[DAT_UnitsState.units[unitID].unitType]);
+                if (DAT_RenderingDefinedData2.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType] != 0
                     && DAT_TextEditorState.loadAndParseHelpFile(
-                        DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType])) {
+                        DAT_RenderingDefinedData2.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType])) {
                     DAT_BuildingsState.menuBuildingHelpName
-                        = (undefined4)(DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType]);
+                        = (undefined4)(DAT_RenderingDefinedData2.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType]);
                 }
-                if (DAT_RenderingDefinedData.ChimpBikArray[DAT_UnitsState.units[unitID].unitType] != 0) {
+                if (DAT_RenderingDefinedData2.ChimpBikArray[DAT_UnitsState.units[unitID].unitType] != 0) {
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_BINKS,
-                        DAT_RenderingDefinedData.ChimpBikArray[DAT_UnitsState.units[unitID].unitType]);
+                        DAT_RenderingDefinedData2.ChimpBikArray[DAT_UnitsState.units[unitID].unitType]);
                     if (DAT_ResourceManager.doesFileOfActiveResourceExist() && !DAT_GameCore.isBinkVideoPlaying) {
                         DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik
-                            = DAT_RenderingDefinedData.ChimpBikArray[DAT_UnitsState.units[unitID].unitType];
+                            = DAT_RenderingDefinedData2.ChimpBikArray[DAT_UnitsState.units[unitID].unitType];
                         DAT_BinkControlState.playBINK(0, DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik, 1, 0,
                             DAT_MenuHandlerState.x + 571, DAT_MenuHandlerState.y + 465, 1);
                         DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying = TRUE;
@@ -256,16 +256,16 @@ namespace UI {
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 if (DAT_GameCore.selectedLordType == 0) {
                     // "shield1.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_shield1_tgx_005a2aac);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_SHIELD1_TGX_005A2AAC);
                 } else {
                     // "shield2.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_shield2_tgx_005a2aa0);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_SHIELD2_TGX_005A2AA0);
                 }
                 break;
             case OpenSHC::UI::Enums::BASMTT_STATUS_POPULARITY: {
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "popularity_sketch.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_popularity_sketch_tgx_005a2a88);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_POPULARITY_SKETCH_TGX_005A2A88);
                 int const popularity
                     = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].popularity / 100;
                 DAT_00b96108 = 1;
@@ -291,42 +291,42 @@ namespace UI {
             case OpenSHC::UI::Enums::BASMTT_STATUS_FEARFACTOR: {
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "fearfpos.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_fearfpos_tgx_005a2a78);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_FEARFPOS_TGX_005A2A78);
                 // "fearfneg.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_fearfneg_tgx_005a2a68);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_FEARFNEG_TGX_005A2A68);
                 int const fear
                     = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel;
                 if (fear != 0) {
                     if (fear <= -5) {
                         // "You are truly the cruelest tyrant in the kingdom your lordship"
-                        DAT_SFXState.playWAVSFX(SFX_CruellestTyrantInTheKingdom);
+                        DAT_SFXState.playWAVSFX(SFX_CRUELLESTTYRANTINTHEKINGDOM);
                     } else if (fear == -4) {
                         // "The people tremble at the very mention of your name sire"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleTrembleAtYourName);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLETREMBLEATYOURNAME);
                     } else if (fear == -3) {
                         // "The people are very scared of you my liege"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleAreVeryScared);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLEAREVERYSCARED);
                     } else if (fear == -2) {
                         // "The people are frightened of you my lord"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleAreFrightened);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLEAREFRIGHTENED);
                     } else if (fear == -1) {
                         // "The people are a little afraid of you my lord"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleAreALittleAfraid);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLEAREALITTLEAFRAID);
                     } else if (fear == 1) {
                         // "The people trust you my lord"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleTrustYouMyLord);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLETRUSTYOUMYLORD);
                     } else if (fear == 2) {
                         // "The people are not afraid of you at all my lord"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleAreNotAfraidOfYouAtAll);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLEARENOTAFRAIDOFYOUATALL);
                     } else if (fear == 3) {
                         // "The people think you are fantastic liege"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleThinkYouAreFantastic);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLETHINKYOUAREFANTASTIC);
                     } else if (fear == 4) {
                         // "The people think you are really really nice sire"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleThinkYouAreReallyNice);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLETHINKYOUAREREALLYNICE);
                     } else if (fear >= 5) {
                         // "You are worshipped as the kindest man in all the kingdom my liege"
-                        DAT_SFXState.playWAVSFX(SFX_PeopleWorshipYouAsKindestMan);
+                        DAT_SFXState.playWAVSFX(SFX_PEOPLEWORSHIPYOUASKINDESTMAN);
                     }
                 }
                 break;
@@ -334,86 +334,86 @@ namespace UI {
             case OpenSHC::UI::Enums::BASMTT_STATUS_POPULATION:
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "popgraph.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_popgraph_tgx_005a2990);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_POPGRAPH_TGX_005A2990);
                 // "population_sketch.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_population_sketch_tgx_005a2978);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_POPULATION_SKETCH_TGX_005A2978);
                 break;
             case OpenSHC::UI::Enums::BASMTT_STATUS_FOOD:
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "food_sketch.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_food_sketch_tgx_005a2968);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_FOOD_SKETCH_TGX_005A2968);
                 DAT_00b96108 = 1;
                 break;
             case OpenSHC::UI::Enums::BASMTT_STATUS_ARMY:
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "armysbar.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armysbar_tgx_005a2958);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYSBAR_TGX_005A2958);
                 // "armybar.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armybar_tgx_005a294c);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYBAR_TGX_005A294C);
                 // "armylbd.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armylbd_tgx_005a2940);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYLBD_TGX_005A2940);
                 // "armyrbd.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armyrbd_tgx_005a2934);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYRBD_TGX_005A2934);
                 // "armys1.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys1_tgx_005a2928);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS1_TGX_005A2928);
                 // "armys2.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys2_tgx_005a291c);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS2_TGX_005A291C);
                 // "armys3.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys3_tgx_005a2910);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS3_TGX_005A2910);
                 // "armys4.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys4_tgx_005a2904);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS4_TGX_005A2904);
                 // "armys5.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys5_tgx_005a28f8);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS5_TGX_005A28F8);
                 // "armys6.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys6_tgx_005a28ec);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS6_TGX_005A28EC);
                 // "armys7.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys7_tgx_005a28e0);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS7_TGX_005A28E0);
                 // "armys8.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys8_tgx_005a28d4);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS8_TGX_005A28D4);
                 // "armys9.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys9_tgx_005a28c8);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS9_TGX_005A28C8);
                 // "armys10.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys10_tgx_005a28bc);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS10_TGX_005A28BC);
                 // "armys11.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys11_tgx_005a28b0);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS11_TGX_005A28B0);
                 // "armys12.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys12_tgx_005a28a4);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS12_TGX_005A28A4);
                 // "armys13.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys13_tgx_005a2898);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS13_TGX_005A2898);
                 // "armys14.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys14_tgx_005a288c);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS14_TGX_005A288C);
                 // "armys15.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys15_tgx_005a2880);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS15_TGX_005A2880);
                 // "armys16.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys16_tgx_005a2874);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS16_TGX_005A2874);
                 // "armys17.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys17_tgx_005a2868);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS17_TGX_005A2868);
                 // "armys18.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys18_tgx_005a285c);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS18_TGX_005A285C);
                 // "armys19.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys19_tgx_005a2850);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS19_TGX_005A2850);
                 // "armys20.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys20_tgx_005a2844);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS20_TGX_005A2844);
                 // "armys21.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys21_tgx_005a2838);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS21_TGX_005A2838);
                 // "armys22.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys22_tgx_005a282c);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS22_TGX_005A282C);
                 // "armys23.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys23_tgx_005a2820);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS23_TGX_005A2820);
                 // "armys24.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys24_tgx_005a2814);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS24_TGX_005A2814);
                 // "armys25.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys25_tgx_005a2808);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS25_TGX_005A2808);
                 // "armys26.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_armys26_tgx_005a27fc);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_ARMYS26_TGX_005A27FC);
                 OpenSHC::UI::MenuItems::BuildingAndStatusPanel::CountPlayerUnitsByType();
                 break;
             case OpenSHC::UI::Enums::BASMTT_STATUS_RELIGION:
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "churchs.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_churchs_tgx_005a27f0);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_CHURCHS_TGX_005A27F0);
                 // "religion_sketch.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_religion_sketch_tgx_005a27dc);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_RELIGION_SKETCH_TGX_005A27DC);
                 break;
             }
             if (DAT_BuildingsState.menuBuildingHelpName != 0) {

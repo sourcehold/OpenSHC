@@ -72,7 +72,7 @@ namespace Map {
                 }
                 readIndex++;
                 if (readIndex >= countof(queue.tiles)) {
-                    readIndex = 0;
+                    KEEP_ALIVE(tile, readIndex = 0);
                 }
             }
         }

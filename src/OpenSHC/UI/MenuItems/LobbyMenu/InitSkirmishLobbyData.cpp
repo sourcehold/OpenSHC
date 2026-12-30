@@ -13,7 +13,8 @@
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
+#include "OpenSHC/Globals/DAT_StartGold.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DWORD_00b95b1c.hpp"
 #include "OpenSHC/Globals/INT_00b95950.hpp"
@@ -54,16 +55,15 @@ namespace UI {
             INT_00b95ab8 = 0;
             for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishIntensityRelatedArray); ++i) {
                 DAT_GameSynchronyState.skirmishIntensityRelatedArray[i]
-                    = DAT_RenderingDefinedData
+                    = DAT_RenderingDefinedData2
                           .SkirmishIntensityRelatedArray[0][DAT_GameSynchronyState.skirmishTechLevel][i];
             }
             for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishBalanceRelatedArrayUnk1); ++i) {
                 DAT_GameSynchronyState.skirmishBalanceRelatedArrayUnk1[i]
-                    = DAT_RenderingDefinedData
+                    = DAT_RenderingDefinedData2
                           .SkirmishIntensityRelatedArray2[DAT_GameSynchronyState.skirmishTechLevel][i];
             }
-            DAT_GameSynchronyState.skirmishStartGold
-                = DAT_RenderingDefinedData.StartGold[DAT_GameSynchronyState.skirmishTechLevel / 2];
+            DAT_GameSynchronyState.skirmishStartGold = DAT_StartGold[DAT_GameSynchronyState.skirmishTechLevel / 2];
             for (int i = 0; i < countof(DAT_GameSynchronyState.DAT_ChatMessageReceiverArray); ++i) {
                 DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[i] = 1;
             }

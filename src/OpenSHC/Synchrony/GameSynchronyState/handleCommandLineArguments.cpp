@@ -14,7 +14,7 @@
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -93,7 +93,7 @@ namespace Synchrony {
             if (pairComplete) {
                 strcpy(wordCopies[0], words[0]);
                 strcpy(wordCopies[1], words[1]);
-                if (OS::__stricmp(s__connect_005a74e4, words[0]) == 0) {
+                if (OS::__stricmp(S__CONNECT_005A74E4, words[0]) == 0) {
                     this->useTCPIP = TRUE;
                     // The address goes into connectTarget, at most 29 characters; a port follows a colon.
                     int const targetLength = min(strlen(words[1]), 29);
@@ -103,7 +103,7 @@ namespace Synchrony {
                         char const targetCharacter = words[1][colon];
                         this->connectTarget[colon] = targetCharacter;
                         if (targetCharacter == ':') {
-                            this->connectPort = atol(words[1] + colon + 1);
+                            this->connectPort = atoi(words[1] + colon + 1);
                             break;
                         }
                     }
@@ -113,15 +113,15 @@ namespace Synchrony {
                         DAT_UserTextHandlerState.resetToTextIndex(6);
                         DAT_UserTextHandlerState.copyIntoTextArray(wordCopies[1] + colon + 1);
                     }
-                } else if (OS::__stricmp(s__host_005a74dc, words[0]) == 0) {
+                } else if (OS::__stricmp(S__HOST_005A74DC, words[0]) == 0) {
                     this->useTCPIP = TRUE;
                     this->willHost = 1;
-                    this->connectPort = atol(words[1]);
+                    this->connectPort = atoi(words[1]);
                     if (this->connectPort != 0) {
                         DAT_UserTextHandlerState.resetToTextIndex(6);
                         DAT_UserTextHandlerState.copyIntoTextArray(wordCopies[1]);
                     }
-                } else if (OS::__stricmp(s__name_005a74d4, words[0]) == 0) {
+                } else if (OS::__stricmp(S__NAME_005A74D4, words[0]) == 0) {
                     strcpy((char*)this->connectName, words[1]);
                 }
                 words[0][0] = '\0';

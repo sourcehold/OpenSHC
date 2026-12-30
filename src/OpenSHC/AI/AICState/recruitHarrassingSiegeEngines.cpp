@@ -93,18 +93,20 @@ namespace AI {
                 return;
             }
 
-            if (tribeID == 0
-                || DAT_TribesState.tribes[tribeID].uid
-                    != DAT_GameState.playerDataArray[playerID]
-                        .aiTribeUIDs[OpenSHC::AI::Tribes::AITI_HARASS_SIEGE_ENGINES]) {
+            // two tests with a call each: one || test loses the match
+            if (tribeID == 0) {
+                tribeID = DAT_TribesState.createTribeForPlayer(playerID);
+            } else if (DAT_TribesState.tribes[tribeID].uid
+                != DAT_GameState.playerDataArray[playerID]
+                    .aiTribeUIDs[OpenSHC::AI::Tribes::AITI_HARASS_SIEGE_ENGINES]) {
                 tribeID = DAT_TribesState.createTribeForPlayer(playerID);
             }
 
             DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_HARASS_SIEGE_ENGINES]
                 = tribeID;
-            DAT_TribesState.addUnitToTribe(unitID, tribeID);
             DAT_GameState.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_HARASS_SIEGE_ENGINES]
                 = DAT_TribesState.tribes[tribeID].uid;
+            DAT_TribesState.addUnitToTribe(unitID, tribeID);
             DAT_UnitsState.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_HARASS_SIEGE;
         } else {
             // Enough engineers: pick the next siege engine from the AIC list and place its tent

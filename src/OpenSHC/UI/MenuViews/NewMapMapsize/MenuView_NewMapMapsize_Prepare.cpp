@@ -2,7 +2,7 @@
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 
@@ -15,7 +15,7 @@ namespace UI {
             void MenuView_NewMapMapsize_Prepare()
             {
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
-                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder2_tgx_005a206c);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_BUILDER2_TGX_005A206C);
                 OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             }
 

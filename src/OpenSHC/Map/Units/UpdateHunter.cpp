@@ -653,7 +653,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hunter
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.hunter;
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                 DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
                 DAT_BuildingsState.setBuildingToAppleFarm(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1);

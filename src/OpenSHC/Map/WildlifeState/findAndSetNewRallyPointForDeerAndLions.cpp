@@ -127,10 +127,11 @@ namespace Map {
             cellX += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
             cellY += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
             this->grid[cellX][cellY].isOnRallyPath = 1;
-            uint const tileX = cellX * 10 + 5;
+            // y first, and the call computes both again: with tileX and tileY passed on, tileY moves behind the test
             uint const tileY = cellY * 10 + 5;
+            uint const tileX = cellX * 10 + 5;
             if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
-                DAT_PathFindingState.findNearbyTileInArea(areaID, tileX, tileY);
+                DAT_PathFindingState.findNearbyTileInArea(areaID, cellX * 10 + 5, cellY * 10 + 5);
                 DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][0]
                     = (short)DAT_PathFindingState.climbX;
                 DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][1]

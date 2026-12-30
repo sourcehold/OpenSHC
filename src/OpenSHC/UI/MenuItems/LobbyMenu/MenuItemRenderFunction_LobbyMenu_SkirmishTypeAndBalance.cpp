@@ -23,7 +23,7 @@
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MenuModalComposition1.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_UIButtonDefinedData.hpp"
@@ -108,14 +108,14 @@ namespace UI {
                 }
                 // the human side's starting gold, then the computer side's
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
-                    DAT_RenderingDefinedData.StartGoldPerFairnessLevel[DAT_GameSynchronyState.skirmishGameIntensityType
+                    DAT_RenderingDefinedData2.StartGoldPerFairnessLevel[DAT_GameSynchronyState.skirmishGameIntensityType
                         - 1][DAT_GameSynchronyState.skirmishCurrentAdvantageBalance - 1][0]
                         * goldMultiplier,
                     DAT_ButtonX + 110, DAT_ButtonY + 48, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
-                    DAT_RenderingDefinedData.StartGoldPerFairnessLevel[DAT_GameSynchronyState.skirmishGameIntensityType
+                    DAT_RenderingDefinedData2.StartGoldPerFairnessLevel[DAT_GameSynchronyState.skirmishGameIntensityType
                         - 1][DAT_GameSynchronyState.skirmishCurrentAdvantageBalance - 1][1]
                         * goldMultiplier,
                     DAT_ButtonX + 250, DAT_ButtonY + 48, OpenSHC::Text::TTA_CENTER,

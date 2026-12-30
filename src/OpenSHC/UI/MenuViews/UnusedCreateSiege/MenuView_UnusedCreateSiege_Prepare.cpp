@@ -4,7 +4,7 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
@@ -22,7 +22,7 @@ namespace UI {
             DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_builder2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder2_tgx_005a206c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_BUILDER2_TGX_005A206C);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             INT_00b960e4 = FALSE;
         }

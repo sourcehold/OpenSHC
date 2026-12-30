@@ -112,16 +112,20 @@ namespace Map {
             this->tribes[tribeID].herdMinSize = herdSize / AHSL_MIN_SIZE_DIVISOR;
             if (animalType == Map::M_MAPPER_LION) {
                 this->tribes[tribeID].herdMaxSize = herdSize;
-                this->storeLionXAndYInMapInfo(x, y);
             } else {
                 this->tribes[tribeID].herdMaxSize = herdSize * AHSL_MAX_SIZE_MULTIPLIER;
-                if (animalType == Map::M_MAPPER_DEER) {
-                    this->storeDeerXAndYinMapInfo(x, y);
-                } else if (animalType == Map::M_MAPPER_RABBIT) {
-                    this->setRabbitSpawnXY(x, y);
-                } else if (animalType == Map::M_MAPPER_CAMEL) {
-                    this->setCamelSpawnXY(x, y);
-                }
+            }
+            // The spawn point chain is separate from the herd size test and in the order of the chain above
+            // (deer, lion, rabbit, camel): the lion test is threaded away, the x / y argument registers follow
+            // this block order.
+            if (animalType == Map::M_MAPPER_DEER) {
+                this->storeDeerXAndYinMapInfo(x, y);
+            } else if (animalType == Map::M_MAPPER_LION) {
+                this->storeLionXAndYInMapInfo(x, y);
+            } else if (animalType == Map::M_MAPPER_RABBIT) {
+                this->setRabbitSpawnXY(x, y);
+            } else if (animalType == Map::M_MAPPER_CAMEL) {
+                this->setCamelSpawnXY(x, y);
             }
             return tribeID;
         }

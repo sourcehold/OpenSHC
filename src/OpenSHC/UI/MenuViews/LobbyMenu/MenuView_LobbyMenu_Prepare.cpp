@@ -8,7 +8,7 @@
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -35,47 +35,47 @@ namespace UI {
             DAT_GameSynchronyState.field_0x106ee4 = 0;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_COMBAT3_TGX_005A2134);
             // "firefly-small.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_firefly_small_tgx_005a226c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_FIREFLY_SMALL_TGX_005A226C);
             // "table.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_table_tgx_005a2260);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TABLE_TGX_005A2260);
             // "tslice1.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice1_tgx_005a2254);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE1_TGX_005A2254);
             // "tslice2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice2_tgx_005a2248);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE2_TGX_005A2248);
             // "tslice3.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice3_tgx_005a223c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE3_TGX_005A223C);
             // "tslice4.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice4_tgx_005a2230);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE4_TGX_005A2230);
             // "tslice5.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice5_tgx_005a2224);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE5_TGX_005A2224);
             // "tslice6.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice6_tgx_005a2218);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE6_TGX_005A2218);
             // "tslice7.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice7_tgx_005a220c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE7_TGX_005A220C);
             // "tslice8.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice8_tgx_005a2200);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE8_TGX_005A2200);
             // "tslice1b.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice1b_tgx_005a21f0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE1B_TGX_005A21F0);
             // "tslice2b.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice2b_tgx_005a21e0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE2B_TGX_005A21E0);
             // "tslice3b.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice3b_tgx_005a21d0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE3B_TGX_005A21D0);
             // "tslice4b.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice4b_tgx_005a21c0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE4B_TGX_005A21C0);
             // "tslice5b.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice5b_tgx_005a21b0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE5B_TGX_005A21B0);
             // "tslice6b.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice6b_tgx_005a21a0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE6B_TGX_005A21A0);
             // "tslice7b.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice7b_tgx_005a2190);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE7B_TGX_005A2190);
             // "tslice8b.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_tslice8b_tgx_005a2180);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_TSLICE8B_TGX_005A2180);
             // "pick_opponent_normal.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_pick_opponent_normal_tgx_005a2164);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_PICK_OPPONENT_NORMAL_TGX_005A2164);
             // "pick_opponent_large.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_pick_opponent_large_tgx_005a214c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_PICK_OPPONENT_LARGE_TGX_005A214C);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
             int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;

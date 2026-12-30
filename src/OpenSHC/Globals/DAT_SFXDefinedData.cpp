@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Audio::SFX::SFXDefinedData DAT_SFXDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Audio::SFX::SFXDefinedData DAT_SFXDefinedData = {
     4294967295, // SomeTimerIdentifier
     { { "" }, { "fx\\music\\demopiece 22k.raw", 1 }, { "fx\\music\\sand wedgie.raw", 1 },
         { "fx\\music\\astrongspice.raw", 1 }, { "fx\\music\\null.raw" }, { "fx\\music\\null.raw" },

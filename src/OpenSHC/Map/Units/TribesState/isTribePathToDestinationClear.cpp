@@ -37,10 +37,7 @@ namespace Map {
             int const closestTileMode
                 = (DAT_TileMapState.LogicLayer[destTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0 ? 1 : 2;
             DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(destX, destY, -1, -1, 500, FALSE);
-            for (;;) {
-                if (unitSelectionIndex >= this->tribes[tribeID].size) {
-                    return 1;
-                }
+            while (unitSelectionIndex < this->tribes[tribeID].size) {
                 int const unitID = this->getUnitIDForIndexInTribe(tribeID, unitSelectionIndex);
                 ++unitSelectionIndex;
                 if (DAT_UnitsState.units[unitID].logicalState != ULS_NORMAL) {
@@ -69,6 +66,7 @@ namespace Map {
                 }
                 return 0;
             }
+            return 1;
         }
     }
 }

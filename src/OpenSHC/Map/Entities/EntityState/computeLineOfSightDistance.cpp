@@ -24,11 +24,12 @@ namespace Map {
             int clearance = 0;
             BOOL clear = TRUE;
             BOOL blocked = FALSE;
+            int error = 0;
             if (height > targetHeight + 54) {
                 clearance = 100;
             }
-            int curY = y;
             int curX = x;
+            int curY = y;
             int const startTile = DAT_ViewportRenderState.translationMatrix[y / 8].addXgetTile + x / 8;
             if (DAT_TileMapState.LogicLayer[startTile] & LogicHelpers::L_KEEP_NON_MANOR_HOUSE) {
                 height += 10;
@@ -51,75 +52,38 @@ namespace Map {
             int const stepX = x <= targetX ? 1 : -1;
             int const stepY = y <= targetY ? 1 : -1;
             int twoD;
-            int error;
             int diagStep;
             int mode;
+            // the arms only pick the walk; each walk does its own clearance setup
             if (dX == 0) {
                 if (dY != 0) {
-                    if (clearance >= 28) {
-                        clearance = 28;
-                    }
-                    this->lineOfSightClearanceSteps = clearance;
-                    clearance /= 2;
                     mode = 0;
                 } else {
                     mode = 4;
                 }
             } else if (dY != 0) {
                 if (dY > dX) {
-                    twoD = dX * 2;
+                    // shifts keep the doubled distances inside their arm; with * 2 the compiler shares them
+                    twoD = dX << 1;
+                    diagStep = twoD - (dY << 1);
                     error = twoD - dY;
-                    diagStep = twoD - dY * 2;
-                    if (height > targetHeight && clearance != 0) {
-                        int n = abs(targetY - y) / 8 - 1;
-                        if (n > 4) {
-                            n = 4;
-                        }
-                        for (int i = 1; i < n; i++) {
-                            lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(
-                                DAT_ViewportRenderState.translationMatrix[targetY / 8 - stepY * i].addXgetTile
-                                    + targetX / 8,
-                                1);
-                            if (lastHeight > targetHeight) {
-                                clearance = 28;
-                            }
-                        }
-                    }
-                    this->lineOfSightClearanceSteps = clearance;
-                    clearance /= 2;
                     mode = 1;
                 } else {
-                    twoD = dY * 2;
-                    diagStep = twoD - dX * 2;
+                    twoD = dY << 1;
+                    diagStep = twoD - (dX << 1);
                     error = twoD - dX;
-                    if (height > targetHeight && clearance != 0) {
-                        int n = abs(targetX - x) / 8 - 1;
-                        if (n > 4) {
-                            n = 4;
-                        }
-                        for (int i = 1; i < n; i++) {
-                            int const tile = targetX / 8 - stepX * i
-                                + DAT_ViewportRenderState.translationMatrix[targetY / 8].addXgetTile;
-                            lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
-                            if (lastHeight > targetHeight) {
-                                clearance = 28;
-                            }
-                        }
-                    }
-                    this->lineOfSightClearanceSteps = clearance;
-                    clearance /= 2;
                     mode = 2;
                 }
             } else {
+                mode = 3;
+            }
+
+            if (mode == 3) {
                 if (clearance >= 28) {
                     clearance = 28;
                 }
                 this->lineOfSightClearanceSteps = clearance;
                 clearance /= 2;
-                mode = 3;
-            }
-
-            if (mode == 3) {
                 for (steps = 0; steps < 1000; steps++) {
                     curX += stepX;
                     if ((steps & 1) && param_7 == 0) {
@@ -155,6 +119,11 @@ namespace Map {
                     }
                 }
             } else if (mode == 0) {
+                if (clearance >= 28) {
+                    clearance = 28;
+                }
+                this->lineOfSightClearanceSteps = clearance;
+                clearance /= 2;
                 for (steps = 0; steps < 1000; steps++) {
                     curY += stepY;
                     if ((steps & 1) && param_7 == 0) {
@@ -190,12 +159,32 @@ namespace Map {
                     }
                 }
             } else if (mode == 2) {
+                if (height > targetHeight && clearance != 0) {
+                    int const distance = abs(targetX - x) / 8;
+                    int n;
+                    if (distance - 1 > 4) {
+                        n = 4;
+                    } else {
+                        n = distance - 1;
+                    }
+                    for (int i = 1; i < n; ++i) {
+                        int const tile = targetX / 8 - stepX * i
+                            + DAT_ViewportRenderState.translationMatrix[targetY / 8].addXgetTile;
+                        lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
+                        if (lastHeight > targetHeight) {
+                            clearance = 28;
+                        }
+                    }
+                }
+                this->lineOfSightClearanceSteps = clearance;
+                clearance /= 2;
                 for (steps = 0; steps < 1000; steps++) {
-                    curX += stepX;
                     if (error > 0) {
+                        curX += stepX;
                         curY += stepY;
                         error += diagStep;
                     } else {
+                        curX += stepX;
                         error += twoD;
                     }
                     if ((steps & 1) && param_7 == 0) {
@@ -231,12 +220,32 @@ namespace Map {
                     }
                 }
             } else if (mode == 1) {
+                if (height > targetHeight && clearance != 0) {
+                    int const distance = abs(targetY - y) / 8;
+                    int n;
+                    if (distance - 1 > 4) {
+                        n = 4;
+                    } else {
+                        n = distance - 1;
+                    }
+                    for (int i = 1; i < n; ++i) {
+                        int const tile = DAT_ViewportRenderState.translationMatrix[targetY / 8 - stepY * i].addXgetTile
+                            + targetX / 8;
+                        lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
+                        if (lastHeight > targetHeight) {
+                            clearance = 28;
+                        }
+                    }
+                }
+                this->lineOfSightClearanceSteps = clearance;
+                clearance /= 2;
                 for (steps = 0; steps < 1000; steps++) {
-                    curY += stepY;
                     if (error > 0) {
+                        curY += stepY;
                         curX += stepX;
                         error += diagStep;
                     } else {
+                        curY += stepY;
                         error += twoD;
                     }
                     if ((steps & 1) && param_7 == 0) {

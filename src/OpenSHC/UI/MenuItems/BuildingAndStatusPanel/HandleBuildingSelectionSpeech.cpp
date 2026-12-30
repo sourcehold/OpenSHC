@@ -5,7 +5,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EnoughGoldForRequestedUnit.hpp"
@@ -30,20 +30,20 @@ namespace UI {
             if (buildingType == Map::Buildings::BT_ENGINEERSGUILD) {
                 OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForLadderman();
                 if (!DAT_EnoughGoldForRequestedUnit) {
-                    DAT_SFXState.playWAVSFX(SFX_NotEnoughGoldForApprentices);
+                    DAT_SFXState.playWAVSFX(SFX_NOTENOUGHGOLDFORAPPRENTICES);
                     return;
                 }
             } else if (buildingType == Map::Buildings::BT_TUNNELERSGUILD) {
                 OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForTunneler();
                 if (!DAT_EnoughGoldForRequestedUnit) {
-                    DAT_SFXState.playWAVSFX(SFX_NotEnoughGoldForTunneler);
+                    DAT_SFXState.playWAVSFX(SFX_NOTENOUGHGOLDFORTUNNELER);
                     return;
                 }
             } else if (buildingType >= Map::Buildings::BT_MANORHOUSE) {
                 return;
             }
             if (DAT_BuildingsState.buildings[buildingID].sleeping) {
-                DAT_SFXState.playWAVSFX(SFX_WorkHaltedMyLord);
+                DAT_SFXState.playWAVSFX(SFX_WORKHALTEDMYLORD);
                 return;
             }
             short const employees = DAT_BuildingsState.buildings[buildingID].currentEmployeeCount;
@@ -53,16 +53,16 @@ namespace UI {
             short const needed = DAT_BuildingsState.buildings[buildingID].currentlyNeededEmployeeCount;
             if (needed > 0) {
                 if (employees == 0) {
-                    DAT_SFXState.playWAVSFX(SFX_ThisBuildingHasNoLaborSire);
+                    DAT_SFXState.playWAVSFX(SFX_THISBUILDINGHASNOLABORSIRE);
                     return;
                 }
                 if (needed == 1) {
-                    DAT_SFXState.playWAVSFX(SFX_NeedsOneMorePerson);
+                    DAT_SFXState.playWAVSFX(SFX_NEEDSONEMOREPERSON);
                     return;
                 }
                 // Always true here, but the original tests it again.
                 if (needed > 1) {
-                    DAT_SFXState.playWAVSFX(SFX_NeedsTwoMorePeople);
+                    DAT_SFXState.playWAVSFX(SFX_NEEDSTWOMOREPEOPLE);
                     return;
                 }
             }
@@ -77,7 +77,7 @@ namespace UI {
                 return;
             }
             if (buildingType != Map::Buildings::BT_OILSMELTER) {
-                DAT_SFXState.playWAVSFX(SFX_APeasantIsOnHisWay);
+                DAT_SFXState.playWAVSFX(SFX_APEASANTISONHISWAY);
             }
         }
 

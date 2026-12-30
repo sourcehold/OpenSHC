@@ -12,7 +12,6 @@
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -62,7 +61,7 @@ namespace Synchrony {
         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
         char* const fileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         // "wb"
-        DAT_GameSynchronyState.FILEPTR_ReceivedMapFile = OpenSHC::OS::_fopen(fileName, s_wb_005a5510);
+        DAT_GameSynchronyState.FILEPTR_ReceivedMapFile = OpenSHC::OS::_fopen(fileName, S_WB_005A5510);
         DAT_GameSynchronyState.DAT_MapFileReceivingState = 2;
         DAT_GameSynchronyState.mapSendingByteBufferAddress[0] = 0;
         DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_RECEIVE_MAP_FROM, FALSE);

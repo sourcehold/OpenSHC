@@ -54,11 +54,13 @@ namespace UI {
                 * (OpenSHC::Rendering::Enums::VC_SCREEN_POINT_SHORT_ROW
                     + OpenSHC::Rendering::Enums::VC_SCREEN_POINT_LONG_ROW)
             + orientationOffset + 1;
-        for (int row = firstRow; row < lastRow - firstRow; ++row) {
+        // the row's length is declared out here for the step: advancing rowBase there, after ++row, stores the
+        // row counter first at the loop's end, as the original does
+        int rowLength;
+        for (int row = firstRow; row < lastRow - firstRow; ++row, rowBase += rowLength) {
             // the screen tile rows are staggered: every other row starts half a tile in and has one entry less in
             // the screen tile table
             int rowX;
-            int rowLength;
             if (rowParity == otherParity) {
                 rowParity = viewportHeight;
                 rowX = widthFactor / 2;
@@ -76,10 +78,11 @@ namespace UI {
                     int const lastColumn = columns / divisor - firstColumn;
                     // the start recomputed from firstRow, not firstColumn: the original subtracts the two copies
                     for (int column = firstRow / 2; column < lastColumn; ++column) {
-                        int const x = (column - firstColumn) * widthFactor + rowX;
                         int const buildingID
                             = DAT_TileMapState
                                   .BuildingLayer[DAT_ViewportRenderState.screenPointToTileNumber[column + rowBase]];
+                        // after the building lookup: computed first, the column start is reloaded for all three uses
+                        int const x = (column - firstColumn) * widthFactor + rowX;
                         if (buildingID != 0) {
                             int const type = DAT_BuildingsState.buildings[buildingID].buildingType;
                             if (OpenSHC::Map::Buildings::BT_MANORHOUSE <= type
@@ -104,7 +107,6 @@ namespace UI {
                     }
                 }
             }
-            rowBase += rowLength;
         }
     }
 

@@ -571,7 +571,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.tunneler;
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType <= 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType <= 0) {
                 return;
             }
             DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);

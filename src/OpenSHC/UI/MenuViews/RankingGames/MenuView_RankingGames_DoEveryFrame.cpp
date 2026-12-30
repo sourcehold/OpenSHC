@@ -18,7 +18,7 @@
 #include "OpenSHC/Text/GameLanguage.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed27a0.hpp"
 #include "OpenSHC/Globals/DAT_00ed3124.hpp"
@@ -117,7 +117,7 @@ namespace UI {
                         DAT_TextManagerObject.isSingleLineMode = TRUE;
                         DAT_TextManagerObject.renderMultilineText(
                             longName, x, nameY, 145, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
-                        DAT_TextManagerObject.renderTextToScreen(s___005ab7a8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
+                        DAT_TextManagerObject.renderTextToScreen(S___005AB7A8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     } else {
                         char* const shortName
@@ -130,13 +130,13 @@ namespace UI {
                 if (entry.score != 0) {
                     char* const trail = DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, entry.score);
-                    OpenSHC::OS::_sprintf(trailName, s__s__005ab7a0, trail);
+                    OpenSHC::OS::_sprintf(trailName, S__S__005AB7A0, trail);
                     int const width = DAT_TextManagerObject.computeTextWidth(trailName, 18);
                     DAT_TextManagerObject.isSingleLineMode = TRUE;
                     if (width > 160) {
                         DAT_TextManagerObject.renderMultilineText(
                             trailName, x, nameY, 145, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
-                        DAT_TextManagerObject.renderTextToScreen(s___005ab7a8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
+                        DAT_TextManagerObject.renderTextToScreen(S___005AB7A8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     } else {
                         DAT_TextManagerObject.renderMultilineText(
@@ -153,9 +153,9 @@ namespace UI {
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
                 int const minutes = entry.gameDurationInMinutes % 60;
                 if (minutes < 10) {
-                    OpenSHC::OS::_sprintf(durationText, s__d_0_d_005ab798, entry.gameDurationInMinutes / 60, minutes);
+                    OpenSHC::OS::_sprintf(durationText, S__D_0_D_005AB798, entry.gameDurationInMinutes / 60, minutes);
                 } else {
-                    OpenSHC::OS::_sprintf(durationText, s__d_d_005ab790, entry.gameDurationInMinutes / 60, minutes);
+                    OpenSHC::OS::_sprintf(durationText, S__D_D_005AB790, entry.gameDurationInMinutes / 60, minutes);
                 }
                 DAT_TextManagerObject.renderTextToScreen(durationText, x + 120, dateY, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
@@ -307,7 +307,7 @@ namespace UI {
                 // the third
                 if (hovered.score != 0) {
                     if (hovered.score >= 81) {
-                        DAT_TextManagerObject.renderTextToScreen(s_3___005ab788,
+                        DAT_TextManagerObject.renderTextToScreen(S_3___005AB788,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -316,7 +316,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     } else if (hovered.score >= 51) {
-                        DAT_TextManagerObject.renderTextToScreen(s_2___005ab780,
+                        DAT_TextManagerObject.renderTextToScreen(S_2___005AB780,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -325,7 +325,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     } else {
-                        DAT_TextManagerObject.renderTextToScreen(s_1___005ab778,
+                        DAT_TextManagerObject.renderTextToScreen(S_1___005AB778,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -334,11 +334,11 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     }
-                    DAT_TextManagerObject.renderTextToScreen(s___005ab5d4,
+                    DAT_TextManagerObject.renderTextToScreen(S___005AB5D4,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 176,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
-                    OpenSHC::OS::_sprintf(trailName, s__s__005ab7a0,
+                    OpenSHC::OS::_sprintf(trailName, S__S__005AB7A0,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, hovered.score));
                     DAT_TextManagerObject.renderTextToScreen(trailName,
@@ -354,7 +354,7 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 11), gamesX,
                     gamesY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
-                DAT_TextManagerObject.renderTextToScreen(s___005a745c,
+                DAT_TextManagerObject.renderTextToScreen(S___005A745C,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 176,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 550, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
@@ -398,39 +398,42 @@ namespace UI {
                     }
                 }
                 if (DAT_00ed27a0 == 31) {
-                    // "Turn off" (when the filter is on) and "Custom Games Only"; y is named ahead of x for every call
-                    // here as well, x is one variable for all of them
-                    int textX;
-                    if (DAT_00ed3124 == OpenSHC::Game::Skirmish::Enums::LBF_CUSTOM_GAMES_ONLY) {
+                    // "Custom Games Only", after "Turn off" when the filter is on (one x for both arms loses the match)
+                    if (DAT_00ed3124 != OpenSHC::Game::Skirmish::Enums::LBF_CUSTOM_GAMES_ONLY) {
+                        int const customGamesY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100;
+                        int const customGamesX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 250;
+                        DAT_TextManagerObject.renderTextToScreen(
+                            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
+                            customGamesX, customGamesY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF,
+                            17, FALSE, 0);
+                    } else {
                         if (DAT_TextManagerObject.gameLanguage == OpenSHC::Text::GL_FRENCH) {
                             int const turnOffY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100;
-                            textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 200;
+                            int const turnOffX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 200;
                             DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                                          OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 12),
-                                textX, turnOffY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
+                                turnOffX, turnOffY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
                                 FALSE, 0);
-                            textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 204;
+                            int const customGamesY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100;
+                            int const customGamesX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 204;
+                            DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                         OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
+                                customGamesX, customGamesY, OpenSHC::Text::TTA_LEFT,
+                                OpenSHC::Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
                         } else {
                             int const turnOffY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100;
-                            textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 250;
+                            int const turnOffX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 250;
                             DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                                          OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 12),
-                                textX, turnOffY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
+                                turnOffX, turnOffY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
                                 FALSE, 0);
-                            textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 254;
+                            int const customGamesY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100;
+                            int const customGamesX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 254;
+                            DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                         OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
+                                customGamesX, customGamesY, OpenSHC::Text::TTA_LEFT,
+                                OpenSHC::Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
                         }
-                        int const customGamesY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100;
-                        DAT_TextManagerObject.renderTextToScreen(
-                            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
-                            textX, customGamesY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
-                            TRUE, 0);
-                    } else {
-                        int const customGamesY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100;
-                        textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 250;
-                        DAT_TextManagerObject.renderTextToScreen(
-                            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
-                            textX, customGamesY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
-                            FALSE, 0);
                     }
                 }
                 // a column header: "Sort by" and the column's name, 2 "Score", 3 "Map Name", 5 "Time Played" or

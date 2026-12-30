@@ -134,9 +134,8 @@ namespace Map {
                     gfx = 62;
                 }
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-                    int const buildRange = this->getCastleBuildRangeForMapSize();
                     if (DAT_PathFindingState.isOpponentBuildingInRange(DAT_GameSynchronyState.currentPlayerSlotID, x, y,
-                            searchRange, -1, -1, buildRange + CBRG_OPPONENT_MARGIN)
+                            searchRange, -1, -1, this->getCastleBuildRangeForMapSize() + CBRG_OPPONENT_MARGIN)
                         != 0) {
                         gfx = 62;
                     }
@@ -144,24 +143,19 @@ namespace Map {
             }
         }
 
-        uint const tileX = *(uint volatile*)&x;
-        x = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + tileX;
-        {
-            int brushY;
-            if (mapper != OpenSHC::Map::M_MAPPER_DUGMOAT && mapper != OpenSHC::Map::M_MAPPER_UNDUGMOAT
-                && mapper != OpenSHC::Map::M_MAPPER_MOAT && mapper != OpenSHC::Map::M_MAPPER_ANTIMOAT) {
-                brushY = y;
-                for (int index = 0; index < brushSize; index++) {
-                    this->getTileForBrush(TRUE, index, (int*)&x, &brushY, baseTile, y);
-                    this->ConstructionGFXLayer[x] = gfx;
-                }
-            } else {
-                int index = 0;
-                brushY = y;
-                for (; index < 9; index++) {
-                    this->getTileForBrush(FALSE, index, (int*)&x, &brushY, baseTile, y);
-                    this->ConstructionGFXLayer[x] = gfx;
-                }
+        int tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+        int index;
+        int brushY;
+        if (mapper != OpenSHC::Map::M_MAPPER_DUGMOAT && mapper != OpenSHC::Map::M_MAPPER_UNDUGMOAT
+            && mapper != OpenSHC::Map::M_MAPPER_MOAT && mapper != OpenSHC::Map::M_MAPPER_ANTIMOAT) {
+            for (index = 0, brushY = y; index < brushSize; ++index) {
+                this->getTileForBrush(TRUE, index, &tile, &brushY, baseTile, y);
+                this->ConstructionGFXLayer[tile] = gfx;
+            }
+        } else {
+            for (index = 0, brushY = y; index < 9; ++index) {
+                this->getTileForBrush(FALSE, index, &tile, &brushY, baseTile, y);
+                this->ConstructionGFXLayer[tile] = gfx;
             }
         }
     }

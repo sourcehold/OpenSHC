@@ -34,18 +34,16 @@ void Rendering::BlitMapImageWithVerticalClipAndYOffset()
     int height = DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].height - 7;
     int skip = 0;
     int nextSkip = 160 - DAT_RenderMap_YOffset;
-    int rowsLeft = DAT_RenderMap_RowsLeft;
-    if (rowsLeft <= 0) {
+    if (DAT_RenderMap_RowsLeft <= 0) {
         return;
     }
     if (drawY < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start) {
-        int const clippedRows = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start - drawY;
-        rowsLeft -= clippedRows;
+        skip = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start - drawY;
+        // the clipped rows written out again: with skip, the two counts trade registers
+        nextSkip += DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start - drawY;
         drawY = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start;
-        nextSkip += clippedRows;
-        DAT_RenderMap_RowsLeft = rowsLeft;
-        height -= clippedRows;
-        skip = clippedRows;
+        DAT_RenderMap_RowsLeft -= skip;
+        height -= skip;
     }
     if (DAT_RenderMap_RowsLeft + drawY >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
         DAT_RenderMap_RowsLeft = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end - drawY;

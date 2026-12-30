@@ -14,17 +14,16 @@ namespace AI {
     {
         int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
         BOOLEnum isPausing = FALSE;
+        int stepIncrement = 1;
 
         if (aivID <= 0) {
             return;
         }
 
-        int stepIncrement = 1;
-
         if (DAT_GameState.playerDataArray[playerID].resourceRebuildDelay != 0) {
             ++DAT_GameState.playerDataArray[playerID].resourceRebuildDelay;
-            if (DAT_GameState.playerDataArray[playerID].resourceRebuildDelay
-                < DAT_AICState.getResourceRebuildDelay(playerID)) {
+            int const rebuildDelay = DAT_AICState.getResourceRebuildDelay(playerID);
+            if (DAT_GameState.playerDataArray[playerID].resourceRebuildDelay < rebuildDelay) {
                 return;
             }
             DAT_GameState.playerDataArray[playerID].resourceRebuildDelay = 0;
@@ -92,7 +91,7 @@ namespace AI {
                 ++DAT_GameState.playerDataArray[playerID].aivCurrentPauseIndex;
                 return;
             }
-            // the step goal advances faster when the player is rich
+            // the step goal can advance by 2 when the player is rich
             this->aivs[aivID].currentStepGoal += stepIncrement;
         }
 

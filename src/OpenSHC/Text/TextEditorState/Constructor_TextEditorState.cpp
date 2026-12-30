@@ -38,15 +38,5 @@ namespace Text {
         }
     }
 
-    // The original linker folds this into AlphaAndButtonSurface::~AlphaAndButtonSurface (0x0045D0B0), whose code is
-    // identical: both free the buffer at offset 0.
-    // FUNCTION: STRONGHOLDCRUSADER 0x0045D0B0 FOLDED
-    TextEditorState::~TextEditorState()
-    {
-        if (this->helpTextBuffer != NULL) {
-            OpenSHC::OS::_free_base(this->helpTextBuffer);
-        }
-    }
-
 }
 }

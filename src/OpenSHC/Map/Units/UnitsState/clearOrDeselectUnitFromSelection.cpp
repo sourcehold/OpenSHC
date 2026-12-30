@@ -16,7 +16,7 @@ namespace Map {
                 DAT_TribesState.clearTribesOfUnitType(playerID, unitType);
                 return;
             }
-            if (unitID == 4294967294) {
+            if (unitID == -2) {
                 DAT_TribesState.clearTribesNotOfUnitType(playerID, unitType);
                 return;
             }

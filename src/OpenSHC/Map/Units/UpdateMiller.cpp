@@ -355,7 +355,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.miller
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.miller;
-                if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                     DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
                 }
                 // read again, not `workplace`: the original loads the workplace from the unit here

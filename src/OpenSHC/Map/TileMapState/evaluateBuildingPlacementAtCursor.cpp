@@ -40,18 +40,18 @@ namespace Map {
     void TileMapState::evaluateBuildingPlacementAtCursor(int playerID, uint x, uint y)
     {
         int moatTile = 0;
+        uint anchorX = x;
+        uint anchorY = y;
         bool const valid = DAT_ViewportRenderState.xyAreValid(x, y);
         if (!valid) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
-        uint anchorX = x;
-        uint anchorY = y;
         this->buildingPlacementFail = BPFS_NONE;
         int wallTile = DAT_ViewportRenderState.viewportState.cursorWallTile;
         if (DAT_ViewportRenderState.viewportState.ownMoatAtCursor != 0) {
             moatTile = DAT_ViewportRenderState.viewportState.cursorTile;
-            this->savedCursorTile = DAT_ViewportRenderState.viewportState.cursorTile;
+            this->savedCursorTile = moatTile;
         }
 
         int buildingID;
@@ -121,7 +121,10 @@ namespace Map {
             return;
         }
 
-        if (buildingID <= 0 || (DAT_BuildingsState.buildings[buildingID].owner != playerID && playerID != 0)) {
+        // Two arms with the same store: as one condition joined by || the registers of playerID and anchorY swap.
+        if (buildingID <= 0) {
+            this->buildingPlacementFail = BPFS_BLOCKED;
+        } else if (DAT_BuildingsState.buildings[buildingID].owner != playerID && playerID != 0) {
             this->buildingPlacementFail = BPFS_BLOCKED;
         }
 

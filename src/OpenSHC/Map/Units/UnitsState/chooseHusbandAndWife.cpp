@@ -33,6 +33,8 @@ namespace Map {
                 if (unitID == DAT_00ee102c || unitID == DAT_00ee1028) {
                     continue;
                 }
+                // unused: a second read here keeps MSVC from sharing the read of the switch with the test above
+                int const unitType = this->units[unitID].unitType;
                 switch (this->units[unitID].unitType) {
                 case OpenSHC::Map::Units::UT_BREWER:
                 case OpenSHC::Map::Units::UT_TANNER:
@@ -87,14 +89,14 @@ namespace Map {
             }
             *husbandID = _husband;
             *wifeID = _wife;
+            DAT_00ee102c = _husband;
+            DAT_00ee1028 = _wife;
             for (int i = 7; i > 0; --i) {
                 DAT_00ee0fe8[i * 2] = DAT_00ee0fe8[(i - 1) * 2];
                 DAT_00ee0fe8[i * 2 + 1] = DAT_00ee0fe8[(i - 1) * 2 + 1];
             }
             DAT_00ee0fe8[0] = _husband;
             DAT_00ee0fe8[1] = _wife;
-            DAT_00ee102c = _husband;
-            DAT_00ee1028 = _wife;
             return TRUE;
         }
 

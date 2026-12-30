@@ -13,7 +13,7 @@
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 
 namespace OpenSHC {
 namespace Game {
@@ -31,7 +31,9 @@ namespace Game {
             this->playerDataArray[playerID].someCount43 = 0;
             this->playerDataArray[playerID].popularity = this->mapAndTime.startingPopularity * 10;
             this->playerDataArray[playerID].storedPopularityPercent = this->playerDataArray[playerID].popularity;
-            this->playerDataArray[playerID].popularityAtLastSpeech = (short)this->playerDataArray[playerID].popularity;
+            // the named copy gives the nervousBikCountdown store below the original's operand order
+            int const popularity = this->playerDataArray[playerID].popularity;
+            this->playerDataArray[playerID].popularityAtLastSpeech = (short)popularity;
             this->playerDataArray[playerID].taxesSetting = 3;
             this->playerDataArray[playerID].rationsSetting = 2;
             int const currentPlayerRations
@@ -87,17 +89,17 @@ namespace Game {
                 }
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                     this->playerDataArray[playerID].startResources[Resources::RT_GOLD]
-                        = DAT_RenderingDefinedData
-                              .field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
-                                                 + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
+                        = DAT_RenderingDefinedData2
+                              .field_0x8[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
+                                             + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                                       * 2
                                   + 12]
                         * gameTypeMultiplier;
                 } else if (DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
                     this->playerDataArray[playerID].startResources[Resources::RT_GOLD]
-                        = DAT_RenderingDefinedData
-                              .field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
-                                                 + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
+                        = DAT_RenderingDefinedData2
+                              .field_0x8[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
+                                             + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                                       * 2
                                   + 13]
                         * gameTypeMultiplier;

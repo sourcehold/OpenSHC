@@ -28,8 +28,7 @@ namespace Map {
         int const baseY = y;
         for (int index = 0; index < brushSize; index++) {
             this->getTileForBrush(TRUE, index, &tile, &y, baseTile, baseY);
-            int const brushTile = *(int volatile*)&tile;
-            uint const logic = this->LogicLayer[brushTile];
+            uint const logic = this->LogicLayer[tile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
             }
@@ -43,7 +42,7 @@ namespace Map {
                 != 0) {
                 continue;
             }
-            if (this->BuildingLayer[brushTile] != 0) {
+            if (this->BuildingLayer[tile] != 0) {
                 continue;
             }
             int minHeight;
@@ -58,30 +57,29 @@ namespace Map {
                 minHeight = 8;
                 maxHeight = 128;
             }
-            *(uint volatile*)&this->LogicLayer[brushTile] &= ~L_ROCKY;
-            if ((this->LogicLayer[brushTile] & L_RIVER) != 0) {
-                this->HeightLayer[brushTile] += 8;
+            this->LogicLayer[tile] &= ~L_ROCKY;
+            if ((this->LogicLayer[tile] & L_RIVER) != 0) {
+                this->HeightLayer[tile] += 8;
             }
-            this->ChangedLayer[brushTile] = 2;
-            byte const& height = this->HeightLayer[brushTile];
-            if (height <= minHeight) {
-                this->HeightLayer[brushTile] = minHeight;
+            this->ChangedLayer[tile] = 2;
+            if (this->HeightLayer[tile] <= minHeight) {
+                this->HeightLayer[tile] = minHeight;
             }
-            if (height > 0 || change >= 0) {
-                this->HeightLayer[brushTile] += change;
-                this->Logic2Layer[brushTile] = 0;
+            if (this->HeightLayer[tile] > 0 || change >= 0) {
+                this->HeightLayer[tile] += change;
+                this->Logic2Layer[tile] = 0;
             }
-            if (height < minHeight) {
-                this->HeightLayer[brushTile] = minHeight;
+            if (this->HeightLayer[tile] < minHeight) {
+                this->HeightLayer[tile] = minHeight;
             }
-            if (height > maxHeight) {
-                this->HeightLayer[brushTile] = maxHeight;
+            if (this->HeightLayer[tile] > maxHeight) {
+                this->HeightLayer[tile] = maxHeight;
             }
-            this->DefaultHeightLayer[brushTile] = height;
-            if ((this->LogicLayer[brushTile] & L_RIVER) != 0) {
-                this->HeightLayer[brushTile] -= 8;
+            this->DefaultHeightLayer[tile] = this->HeightLayer[tile];
+            if ((this->LogicLayer[tile] & L_RIVER) != 0) {
+                this->HeightLayer[tile] -= 8;
             }
-            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, brushTile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, tile);
         }
         this->forceUpdateTextureTilemap = 1;
         this->forceUpdateLogicalAndMiscDisplayLayers = 1;

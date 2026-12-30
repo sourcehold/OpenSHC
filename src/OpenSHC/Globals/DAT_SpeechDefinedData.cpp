@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Audio::Speech::SpeechDefinedData DAT_SpeechDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Audio::Speech::SpeechDefinedData DAT_SpeechDefinedData = {
     { 0 }, // padding_0x0
     { { { "Null.wav", "Null.wav", "Null.wav", "Null.wav", "Null.wav", "Null.wav", "Null.wav", "Null.wav" },
           { "fx\\button4 22k.wav", "Null.wav", "Null.wav", "Null.wav", "Null.wav", "Null.wav", "Null.wav", "Null.wav" },

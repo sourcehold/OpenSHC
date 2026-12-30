@@ -3,8 +3,8 @@
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
-#include "OpenSHC/string-literals.hpp"
-#include "OpenSHC/wstring-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
+#include "OpenSHC/wstring-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -34,19 +34,15 @@ namespace Synchrony {
         *(int*)this->field_0x79c = 0;
         DAT_GameSynchronyState.relativeTickTime = 0;
         // L"Crusader"
-        Global::PrintToDestination(this->DPLAYX_SessionName, u_Crusader_005a6f40);
+        Global::PrintToDestination(this->DPLAYX_SessionName, U_CRUSADER_005A6F40);
         DAT_LowLevelMemory.copyData(
             // "Contestant"
-            12, (void*)s_Contestant_005a74a8, this->DPLAY_PlayerShortName);
+            12, (void*)S_CONTESTANT_005A74A8, this->DPLAY_PlayerShortName);
         this->scrollBarItemCount = 0;
         this->setupSkirmishLobby();
         this->readGameSpyConfig();
         this->skirmishAutoSaveEveryMinutes = 10;
     }
-
-    // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).
-    // FUNCTION: STRONGHOLDCRUSADER 0x00469F10 FOLDED
-    GameSynchronyState::~GameSynchronyState() {}
 
 }
 }

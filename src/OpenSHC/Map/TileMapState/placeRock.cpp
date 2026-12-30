@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::MapOrientation;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BOULDERS;
@@ -47,61 +48,64 @@ namespace Map {
     using OpenSHC::Map::Rocks::Enums::RT_NONE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB4D0
-    void TileMapState::placeRock(uint x, uint y, int kind)
+    void TileMapState::placeRock(uint x, uint y, ushort kind)
     {
         int size = 1;
         RockType rockType = RT_NONE;
         if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return;
         }
-        short const rockKind = *(short volatile*)&kind;
-        if (rockKind == 0) {
+        if (kind == 0) {
+            size = 1;
             rockType = RT_1X1_A;
-        } else if (rockKind == 1) {
+        } else if (kind == 1) {
+            size = 1;
             rockType = RT_1X1_B;
-        } else if (rockKind == 2) {
+        } else if (kind == 2) {
+            size = 1;
             rockType = RT_1X1_C;
-        } else if (rockKind == 3) {
+        } else if (kind == 3) {
+            size = 1;
             rockType = RT_1X1_D;
-        } else if (rockKind == 4) {
+        } else if (kind == 4) {
             size = 2;
             rockType = RT_2X2_A;
-        } else if (rockKind == 5) {
+        } else if (kind == 5) {
             size = 2;
             rockType = RT_2X2_B;
-        } else if (rockKind == 6) {
+        } else if (kind == 6) {
             size = 2;
             rockType = RT_2X2_C;
-        } else if (rockKind == 7) {
+        } else if (kind == 7) {
             size = 2;
             rockType = RT_2X2_D;
-        } else if (rockKind == 8) {
+        } else if (kind == 8) {
             size = 3;
             rockType = RT_3X3_A;
-        } else if (rockKind == 9) {
+        } else if (kind == 9) {
             size = 3;
             rockType = RT_3X3_B;
-        } else if (rockKind == 10) {
+        } else if (kind == 10) {
             size = 3;
             rockType = RT_3X3_C;
-        } else if (rockKind == 11) {
+        } else if (kind == 11) {
             size = 3;
             rockType = RT_3X3_D;
-        } else if (rockKind == 12) {
+        } else if (kind == 12) {
             rockType = RT_4X4_A;
             size = 4;
-        } else if (rockKind == 13) {
+        } else if (kind == 13) {
             rockType = RT_4X4_B;
             size = 4;
-        } else if (rockKind == 14) {
+        } else if (kind == 14) {
             rockType = RT_4X4_C;
             size = 4;
-        } else if (rockKind == 15) {
+        } else if (kind == 15) {
             rockType = RT_4X4_D;
             size = 4;
         }
 
-        kind = 1000;
+        int lowest = 1000;
         int highest = 0;
         int index = 0;
         do {
@@ -120,28 +124,28 @@ namespace Map {
             if (this->HeightLayer[tile] > highest) {
                 highest = this->HeightLayer[tile];
             }
-            if (this->HeightLayer[tile] < kind) {
-                kind = this->HeightLayer[tile];
+            if (this->HeightLayer[tile] < lowest) {
+                lowest = this->HeightLayer[tile];
             }
             index++;
         } while (index < this->constructionTileCount);
 
-        int const height = (highest - *(int volatile*)&kind) / 2 + kind;
-        int const rockID = DAT_LandscapeState.createRock(x, y, rockType, size, this->rockOrientation);
-        kind = rockID + 2000;
+        int const averageHeight = (highest - lowest) / 2 + lowest;
+        MapOrientation const orientation = this->rockOrientation;
+        int const rockID = DAT_LandscapeState.createRock(x, y, rockType, size, orientation);
         index = 0;
         do {
             this->getBuildingSizeIndexMappingData(index, size);
             index++;
             int const tile
                 = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
-            this->HeightLayer[tile] = height;
-            this->DefaultHeightLayer[tile] = height;
+            this->HeightLayer[tile] = averageHeight;
+            this->DefaultHeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] &= ~(L_SEA | L_PLAIN2_AND_PITCH | L_UNNAMED_0x40 | L_BOULDERS | L_PEBBLES | L_IRON
                 | L_RIVER | L_FORD | L_MARSH | L_MOAT | L_OIL);
             this->Logic2Layer[tile] = 0;
             this->LogicLayer[tile] |= L_ROCKY;
-            this->OrganismLayer[tile] = kind;
+            this->OrganismLayer[tile] = rockID + 2000;
         } while (index < this->constructionTileCount);
         DAT_PathFindingState.updateWalkAndPathLayer(9, x, y);
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;

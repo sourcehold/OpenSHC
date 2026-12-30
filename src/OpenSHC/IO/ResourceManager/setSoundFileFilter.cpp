@@ -1,6 +1,6 @@
 #include "../ResourceManager.func.hpp"
 
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextInputDefinedData.hpp"
 
@@ -14,7 +14,7 @@ namespace IO {
         this->openFileNameA.lpstrFilter = DAT_TextInputDefinedData.wavFileExtension;
         this->openFileNameA.nFilterIndex = 1;
         this->openFileNameA.lpstrDefExt = DAT_TextInputDefinedData.wavFileExtension;
-        this->openFileNameA.lpstrInitialDir = s_fx__005a5a2c;
+        this->openFileNameA.lpstrInitialDir = S_FX__005A5A2C;
     }
 
 } // namespace IO

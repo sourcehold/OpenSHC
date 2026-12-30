@@ -3,7 +3,8 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Game::MissionAestheticsDefinedData DAT_MissionAestheticsDefinedData = {
+__declspec(selectany)
+__declspec(align(4)) OpenSHC::Game::MissionAestheticsDefinedData DAT_MissionAestheticsDefinedData = {
     "action_fair.bik", // RandomEvent1VideoName
     "action_plague.bik", // RandomEvent2VideoName
     "action_wheat_die.bik", // RandomEvent3VideoName

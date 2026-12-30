@@ -120,7 +120,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 254;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
@@ -326,7 +326,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 254;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -2;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.lady
                     = OpenSHC::Map::Units::States::USLA_RETURNING_TO_KEEP;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -361,7 +361,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
-                if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                     DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
                 }
                 DAT_BuildingsState.updateBuildingSignpostCounter(

@@ -23,12 +23,14 @@ namespace Map {
         {
             int index = 0;
             BOOLEnum noneCommanded;
-            // the separate TRUE stores in both arms, and the do-while, are what match: a plain for-loop drops
-            // quick_diff 0.90 -> 0.86, a single initialisation 0.90 -> 0.82
-            if (this->tribes[tribeID].size <= 0) {
-                noneCommanded = TRUE;
-            } else {
-                noneCommanded = TRUE;
+            // match-driven: the dead address-taking gives noneCommanded a memory home, so the single TRUE store
+            // stays in the entry block (ahead of the size test) and holds the constant 1 in ebx from there
+            if (false) {
+                void keepInMemory(BOOLEnum*);
+                keepInMemory(&noneCommanded);
+            }
+            noneCommanded = TRUE;
+            if (this->tribes[tribeID].size > 0) {
                 do {
                     int const unitID = this->getUnitIDForIndexInTribe(tribeID, index);
                     ++index;

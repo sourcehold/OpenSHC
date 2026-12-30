@@ -54,13 +54,15 @@ namespace Map {
             UnitTypeInt _unitType;
             int _unitType1Count;
             int siegePlayerID;
+            // the siege loop's row offset is a variable of its own: sharing _unitType1Count swaps two stack slots
+            int siegeRowOffset;
             int _destinationIndex;
             _tribeType = (AITribeType)0;
-            BOOLEnum siegeSpawned = FALSE;
 
             _unitType = ((UnitType)0);
             int _destinationIndexTracker = 0;
-            BOOLEnum goodsSpawned = FALSE;
+            // one flag for the goods and the siege waves (the original keeps it in ebx with a stack home)
+            BOOLEnum anySpawned = FALSE;
             if (DAT_GameCore.gameMode_2 != Game::GM_EDITOR && DAT_GameCore.gameMode_2 != Game::GM_SIEGE_THAT
                 && (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
                     || (((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
@@ -221,9 +223,7 @@ namespace Map {
                         DAT_GameState.mapAndTime.countUpTo201++;
                         if (RFW_CAMPAIGN_INTERVAL < DAT_GameState.mapAndTime.countUpTo201) {
                             DAT_GameState.mapAndTime.countUpTo201 = 0;
-                            // a do loop: as a for it compiles differently (reccmp normalized 90.2% -> 89.8%)
-                            slotIndex = 0;
-                            do {
+                            for (slotIndex = 0; slotIndex < 10; slotIndex++) {
                                 if (slotIndex == 7) {
                                     slotIndex = 8;
                                 }
@@ -283,15 +283,14 @@ namespace Map {
                                                 (int)(campgroundEntry[1]), _playerID, (UnitType)((int)(_unitType)),
                                                 ((UnitType)0), _unitType1Count, 0);
                                             DAT_TribesState.tribes[newTribeID].behaviorTickCounter = 50;
-                                            goodsSpawned = TRUE;
+                                            anySpawned = TRUE;
                                         }
                                         _playerID++;
                                         campgroundEntry += 3709;
                                     } while (_playerID < 9);
                                     break;
                                 }
-                                slotIndex++;
-                            } while (slotIndex < 10);
+                            }
                             for (slotIndex = 10; slotIndex < 20; slotIndex++) {
                                 if (DAT_GameState.mapAndTime.startGoods[slotIndex + 25] != 0) {
                                     switch (slotIndex) {
@@ -345,7 +344,7 @@ namespace Map {
                                                 (int)(campgroundEntry[1]), playerID, (UnitType)((int)(_unitType)),
                                                 ((UnitType)0), _unitType1Count, 0);
                                             DAT_TribesState.tribes[newTribeID].behaviorTickCounter = 50;
-                                            goodsSpawned = TRUE;
+                                            anySpawned = TRUE;
                                         }
                                         playerID++;
                                         campgroundEntry += 3709;
@@ -353,7 +352,7 @@ namespace Map {
                                     break;
                                 }
                             }
-                            if (!goodsSpawned) {
+                            if (!anySpawned) {
                                 DAT_GameState.mapAndTime.countUpTo201 = -1;
                             }
                         }
@@ -368,7 +367,7 @@ namespace Map {
                         if (DAT_GameState.mapAndTime.countUpTo201 > waveInterval) {
                             DAT_GameState.mapAndTime.countUpTo201 = 0;
                             siegePlayerID = 1;
-                            _unitType1Count = 20;
+                            siegeRowOffset = 20;
                             campgroundEntry = &DAT_GameState.playerDataArray[1]
                                                    .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                                    .xEntry;
@@ -380,7 +379,7 @@ namespace Map {
                                             slotIndex = 8;
                                         }
                                         if (*(int*)(DAT_GameState.mapAndTime.unused_0x3ff00
-                                                + (_unitType1Count + slotIndex) * 4)
+                                                + (siegeRowOffset + slotIndex) * 4)
                                             != 0) {
                                             switch (slotIndex) {
                                             case 0:
@@ -452,27 +451,27 @@ namespace Map {
                                                 _unitType = Map::Units::UT_S_FBALLISTA;
                                             }
                                             siegeCount = *(int*)(DAT_GameState.mapAndTime.unused_0x3ff00
-                                                + (_unitType1Count + slotIndex) * 4);
+                                                + (siegeRowOffset + slotIndex) * 4);
                                             if (RFW_MAX_UNITS_PER_TRIBE < siegeCount) {
                                                 siegeCount = RFW_MAX_UNITS_PER_TRIBE;
                                             }
                                             *(int*)(DAT_GameState.mapAndTime.unused_0x3ff00
-                                                + (_unitType1Count + slotIndex) * 4) -= siegeCount;
+                                                + (siegeRowOffset + slotIndex) * 4) -= siegeCount;
                                             newTribeID = DAT_TribesState.spawnUnitsIntoNewTribe(
                                                 _destinationIndexTracker++, _tribeType, (int)(*campgroundEntry),
                                                 (int)(campgroundEntry[1]), siegePlayerID, (UnitType)((int)(_unitType)),
                                                 ((UnitType)0), siegeCount, 0);
                                             DAT_TribesState.tribes[newTribeID].behaviorTickCounter = 50;
-                                            siegeSpawned = TRUE;
+                                            anySpawned = TRUE;
                                             break;
                                         }
                                     }
                                 }
-                                _unitType1Count += 20;
+                                siegeRowOffset += 20;
                                 campgroundEntry += 3709;
                                 siegePlayerID++;
                             } while (siegePlayerID < 9);
-                            if (!siegeSpawned) {
+                            if (!anySpawned) {
                                 DAT_GameState.mapAndTime.countUpTo201 = -1;
                             }
                         }

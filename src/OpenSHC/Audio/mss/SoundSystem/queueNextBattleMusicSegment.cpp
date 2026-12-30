@@ -18,18 +18,11 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047BF20
         void SoundSystem::queueNextBattleMusicSegment()
         {
-            if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState != 5) {
-                return;
-            }
-
-            // NOTE: Current state has a mismatch with the bytes of this condition: The following early return is
-            //   directly placed under it. So resolve this, one can move the first early return inside this if as or,
-            //   which will produce the proper code for this position, but messes with the rest of the function in such
-            //   a way that is produces a lower match. Due to the amount of time already spend, the function is kept in
-            //   this state and maybe one day tackled again when the last once are cleaned up.
-            if (!DAT_GameCore.getAreWeInAInGameMenu()
-                && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_SCENARIO_DESCRIPTION
-                    || !DAT_GameCore.gameSuspended)) {
+            // the state is checked again inside because the first operand also leads here
+            if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState != 5
+                || (!DAT_GameCore.getAreWeInAInGameMenu()
+                    && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_SCENARIO_DESCRIPTION
+                        || !DAT_GameCore.gameSuspended))) {
                 if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
                     DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
                 }
@@ -37,9 +30,11 @@ namespace Audio {
             }
 
             BOOLEnum shouldStartNewTrackUnk = TRUE;
+            BOOLEnum segmentQueued = FALSE;
             if (DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel == 0) {
                 switch (DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel) {
                 case 1:
+                    segmentQueued = TRUE;
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker == 0) {
                         DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker = 1;
                         this->openSound(DAT_SFXDefinedData.Pointers[23].musicFile);
@@ -49,12 +44,10 @@ namespace Audio {
                             DAT_GameCore.battleLevel2 += 2000;
                         }
                     }
-                    if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                        ++this->streamFlagsAndLoopCount[0];
-                    }
-                    return;
+                    break;
 
                 case 2:
+                    segmentQueued = TRUE;
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker == 0) {
                         DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker = 1;
                         this->openSound(DAT_SFXDefinedData.Pointers[25].musicFile);
@@ -64,12 +57,10 @@ namespace Audio {
                             DAT_GameCore.battleLevel2 += 2000;
                         }
                     }
-                    if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                        ++this->streamFlagsAndLoopCount[0];
-                    }
-                    return;
+                    break;
 
                 case 5:
+                    segmentQueued = TRUE;
                     ++DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker;
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker > 2) {
                         DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker = 1;
@@ -79,16 +70,10 @@ namespace Audio {
                     }
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker == 1) {
                         this->openSound(DAT_SFXDefinedData.Pointers[25].musicFile);
-                        if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                            ++this->streamFlagsAndLoopCount[0];
-                        }
                     } else {
                         this->openSound(DAT_SFXDefinedData.Pointers[27].musicFile);
-                        if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                            ++this->streamFlagsAndLoopCount[0];
-                        }
                     }
-                    return;
+                    break;
                 }
             } else if (DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel == 1) {
                 if (DAT_SoundEffectsHelperData1.SEC_Section1079.battleEndHandled == 0) {
@@ -103,22 +88,17 @@ namespace Audio {
                         }
                     }
                     ++DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker;
-                    if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                        ++this->streamFlagsAndLoopCount[0];
-                    }
-                    return;
+                    segmentQueued = TRUE;
+                } else {
+                    DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
+                    shouldStartNewTrackUnk = FALSE;
                 }
-                DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
-                shouldStartNewTrackUnk = FALSE;
             } else {
                 if (DAT_SoundEffectsHelperData1.SEC_Section1079.battleEndHandled == 0) {
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker == 0) {
                         if (this->playingMusicID != 25) {
                             this->openSound(DAT_SFXDefinedData.Pointers[25].musicFile);
-                            if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                                ++this->streamFlagsAndLoopCount[0];
-                            }
-                            return;
+                            segmentQueued = TRUE;
                         }
                     } else {
                         if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker < 2) {
@@ -173,30 +153,29 @@ namespace Audio {
                             this->openSound(DAT_SFXDefinedData.Pointers[sfxIndex].musicFile);
                             DAT_SoundEffectsHelperData1.currentBattleTrackID = sfxIndex;
                         }
-                        if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                            ++this->streamFlagsAndLoopCount[0];
-                        }
-                        return;
+                        segmentQueued = TRUE;
                     }
                 } else {
                     DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
                     shouldStartNewTrackUnk = FALSE;
                 }
             }
-            if (this->nextMusicFileHandle != -1) {
-                DAT_SoundEffectsHelperData1.isMusicFileLocked = TRUE;
-                OS::_ucrt_close(this->nextMusicFileHandle);
-                this->nextMusicFileHandle = -1;
-                DAT_SoundEffectsHelperData1.isMusicFileLocked = FALSE;
+            if (!segmentQueued) {
+                if (this->nextMusicFileHandle != -1) {
+                    DAT_SoundEffectsHelperData1.isMusicFileLocked = TRUE;
+                    OS::_ucrt_close(this->nextMusicFileHandle);
+                    this->nextMusicFileHandle = -1;
+                    DAT_SoundEffectsHelperData1.isMusicFileLocked = FALSE;
+                }
+                if (shouldStartNewTrackUnk) {
+                    if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 1) {
+                        this->streamFlagsAndLoopCount[0] &= ~FLAG_SOUND_LOOP_COUNT_FIELD;
+                    }
+                    return;
+                }
             }
-            if (shouldStartNewTrackUnk) {
-                if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 1) {
-                    this->streamFlagsAndLoopCount[0] &= ~FLAG_SOUND_LOOP_COUNT_FIELD;
-                }
-            } else {
-                if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                    ++this->streamFlagsAndLoopCount[0];
-                }
+            if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
+                ++this->streamFlagsAndLoopCount[0];
             }
         }
 

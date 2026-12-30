@@ -1,7 +1,7 @@
 #include "../SFXState.func.hpp"
 
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -33,13 +33,13 @@ namespace Audio {
                 DAT_VictoryMusicVariation = 1;
             }
             if (DAT_VictoryMusicVariation == 0) {
-                this->playWAVSFX(s_general_victory6_wav_005a4dc0);
+                this->playWAVSFX(S_GENERAL_VICTORY6_WAV_005A4DC0);
             }
             if (DAT_VictoryMusicVariation == 1) {
-                this->playWAVSFX(s_general_victory7_wav_005a4da8);
+                this->playWAVSFX(S_GENERAL_VICTORY7_WAV_005A4DA8);
             }
             if (DAT_VictoryMusicVariation == 2) {
-                this->playWAVSFX(s_general_victory8_wav_005a4d90);
+                this->playWAVSFX(S_GENERAL_VICTORY8_WAV_005A4D90);
             }
             ++DAT_VictoryMusicVariation;
             if (2 < DAT_VictoryMusicVariation) {

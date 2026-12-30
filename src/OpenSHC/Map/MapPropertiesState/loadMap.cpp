@@ -94,14 +94,12 @@ namespace Map {
         }
         DAT_GameState.mapAndTime.isJesterEnabled = (short)jester;
         DAT_GameState.mapAndTime.isLadyEnabled = (short)lady;
+        DAT_GameSynchronyState.currentPlayerSlotID = playerSlotID;
         for (int i = 0; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); i++) {
             DAT_GameSynchronyState.currentPlayerFullIDArray[i] = -1;
         }
-        DAT_GameSynchronyState.currentPlayerSlotID = playerSlotID;
-        // restored in two halves around the slot write, as the original orders the stores
-        memcpy(&DAT_GameState.mapAndTime.hintRevealed[0], &savedFields[0], sizeof(savedFields) / 2);
         DAT_GameSynchronyState.currentPlayerFullIDArray[playerSlotID] = 1;
-        memcpy(&DAT_GameState.mapAndTime.hintRevealed[4], &savedFields[4], sizeof(savedFields) / 2);
+        memcpy(DAT_GameState.mapAndTime.hintRevealed, savedFields, sizeof(savedFields));
         for (int i = 1; i < countof(DAT_GameState.playerDataArray); i++) {
             DAT_GameState.playerDataArray[i].tacticalPowersBarLevel = 0;
         }

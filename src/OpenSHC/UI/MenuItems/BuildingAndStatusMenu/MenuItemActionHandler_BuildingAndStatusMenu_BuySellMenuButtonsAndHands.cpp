@@ -8,7 +8,7 @@
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/BOOL_CurrentMenuClickState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -60,7 +60,7 @@ namespace UI {
                             (ResourceType)DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .marketSelectedResourceType);
                         // "space_warning8.wav": not enough gold
-                        DAT_SFXState.playWAVSFX(s_space_warning8_wav_005a5964);
+                        DAT_SFXState.playWAVSFX(S_SPACE_WARNING8_WAV_005A5964);
                         return;
                     }
                     int const space = DAT_BuildingsState.getResourceSpace(DAT_GameSynchronyState.currentPlayerSlotID,
@@ -75,19 +75,19 @@ namespace UI {
                                 .storageMarketFailState
                             == Game::Player::Enums::SMFS_NO_STOCKPILE) {
                             // "space_warning2.wav": no stockpile built
-                            DAT_SFXState.playWAVSFX(s_space_warning2_wav_005a5950);
+                            DAT_SFXState.playWAVSFX(S_SPACE_WARNING2_WAV_005A5950);
                         }
                         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .storageMarketFailState
                             == Game::Player::Enums::SMFS_NO_GRANARY) {
                             // "space_warning1.wav": no granary built
-                            DAT_SFXState.playWAVSFX(s_space_warning1_wav_005a593c);
+                            DAT_SFXState.playWAVSFX(S_SPACE_WARNING1_WAV_005A593C);
                         }
                         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .storageMarketFailState
                             == Game::Player::Enums::SMFS_NO_ARMORY) {
                             // "space_warning3.wav": no armory built
-                            DAT_SFXState.playWAVSFX(s_space_warning3_wav_005a5928);
+                            DAT_SFXState.playWAVSFX(S_SPACE_WARNING3_WAV_005A5928);
                         }
                         return;
                     }
@@ -100,22 +100,25 @@ namespace UI {
                                 .storageMarketFailState
                             == Game::Player::Enums::SMFS_NO_SPACE_IN_STOCKPILE) {
                             // "space_warning5.wav": no space in the stockpile
-                            DAT_SFXState.playWAVSFX(s_space_warning5_wav_005a50b0);
+                            DAT_SFXState.playWAVSFX(S_SPACE_WARNING5_WAV_005A50B0);
                         }
                         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .storageMarketFailState
                             == Game::Player::Enums::SMFS_NO_SPACE_IN_GRANARY) {
                             // "space_warning4.wav": no space in the granary
-                            DAT_SFXState.playWAVSFX(s_space_warning4_wav_005a5914);
+                            DAT_SFXState.playWAVSFX(S_SPACE_WARNING4_WAV_005A5914);
                         }
                         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .storageMarketFailState
                             == Game::Player::Enums::SMFS_NO_SPACE_IN_ARMORY) {
                             // "space_warning6.wav": no space in the armory
-                            DAT_SFXState.playWAVSFX(s_space_warning6_wav_005a5900);
+                            DAT_SFXState.playWAVSFX(S_SPACE_WARNING6_WAV_005A5900);
                         }
                         return;
                     }
+                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].storageMarketFailState
+                        = Game::Player::Enums::SMFS_NONE;
                 } else if (button == 1) {
                     ResourceType const resource
                         = (ResourceType)DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -126,11 +129,9 @@ namespace UI {
                         OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetStorageMarketFailState(
                             Game::Player::Enums::SMFS_NOT_ENOUGH_GOODS, resource);
                         // "space_warning7.wav": not enough goods
-                        DAT_SFXState.playWAVSFX(s_space_warning7_wav_005a58ec);
+                        DAT_SFXState.playWAVSFX(S_SPACE_WARNING7_WAV_005A58EC);
                         return;
                     }
-                }
-                if (button == 0 || button == 1) {
                     DAT_SFXState.scheduleSFX(Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].storageMarketFailState
                         = Game::Player::Enums::SMFS_NONE;

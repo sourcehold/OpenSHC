@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Rendering::BlendingDefinedData DAT_BlendingDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Rendering::BlendingDefinedData DAT_BlendingDefinedData = {
     66000, // field_0x0
     { "_single.act", "_blue.act", "_red.act", "_orange.act", "_yellow.act", "_purple.act", "_black.act",
         "_turquoise.act", "_green.act", "_shadow.act" }, // field_0x4

@@ -13,7 +13,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -58,7 +58,7 @@ namespace UI {
                     switch (DAT_MapPropertiesState.SEC_U3_MapType2_1) {
                     case OpenSHC::Map::MT_SIEGE:
                         // " - "
-                        DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_MenuHandlerState.x + 140,
+                        DAT_TextManagerObject.renderTextToScreen(S___005A2304, DAT_MenuHandlerState.x + 140,
                             DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                         // "Siege"
@@ -68,7 +68,7 @@ namespace UI {
                         break;
                     case OpenSHC::Map::MT_INVASION:
                         // " - "
-                        DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_MenuHandlerState.x + 140,
+                        DAT_TextManagerObject.renderTextToScreen(S___005A2304, DAT_MenuHandlerState.x + 140,
                             DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                         if (DAT_GameCore.mapU3EndInt == 0) {
@@ -85,7 +85,7 @@ namespace UI {
                         break;
                     case OpenSHC::Map::MT_ECONOMIC:
                         // " - "
-                        DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_MenuHandlerState.x + 140,
+                        DAT_TextManagerObject.renderTextToScreen(S___005A2304, DAT_MenuHandlerState.x + 140,
                             DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                         // "Economic"
@@ -95,7 +95,7 @@ namespace UI {
                         break;
                     case OpenSHC::Map::MT_JUST_BUILD:
                         // " - "
-                        DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_MenuHandlerState.x + 140,
+                        DAT_TextManagerObject.renderTextToScreen(S___005A2304, DAT_MenuHandlerState.x + 140,
                             DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                         // "Landscape"
@@ -111,7 +111,7 @@ namespace UI {
                         textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
                 }
                 // " - "
-                DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_MenuHandlerState.x + 140,
+                DAT_TextManagerObject.renderTextToScreen(S___005A2304, DAT_MenuHandlerState.x + 140,
                     DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17,
                     TRUE, 0);
                 if (INT_00b960e4 == 0) {
@@ -149,7 +149,7 @@ namespace UI {
                 DAT_MinimapViewState.needsRedraw = TRUE;
                 char sizeText[20];
                 // "%dx%d"
-                OpenSHC::OS::_sprintf(sizeText, s__dx_d_005a22fc, mapSize, mapSize);
+                OpenSHC::OS::_sprintf(sizeText, S__DX_D_005A22FC, mapSize, mapSize);
                 int width;
                 switch (mapSize) {
                 case OpenSHC::Map::MC_MAP_SIZE_100:
@@ -250,7 +250,7 @@ namespace UI {
             }
             if (DAT_GameCore.isTimeHalted2 != 0) {
                 // "Game Paused"
-                DAT_TextManagerObject.renderInGameTextWithShadow(s_Game_Paused_005a22f0, 798, 576,
+                DAT_TextManagerObject.renderInGameTextWithShadow(S_GAME_PAUSED_005A22F0, 798, 576,
                     OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_00A2FF,
                     OpenSHC::Rendering::Colors::COL_003E66, 17, FALSE, 0);
             }

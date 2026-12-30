@@ -1,0 +1,20 @@
+# Symbols the linker looks up first, in this order (/include, CMakeLists.txt). It lays out the library data in the order
+# it meets the symbols, and in the original it met these in another order than here. No import is listed: their order
+# follows from the code (docs/wiki/import-order.md), and an /include of one would change it.
+#
+# The runtime's floating-point symbols in front of its security cookie, and the time and memset ones that follow them in
+# the original: they put the cookie at the original's distance from the runtime's data around it (memset's object has an
+# empty data section that starts at a multiple of 16).
+__fltused
+__isnan
+__HUGE
+__ftol2_sse
+__CIatan
+__CIsqrt
+__CItan
+__CIcos
+__CIsin
+__localtime64_s
+__time64
+_memset
+___security_cookie

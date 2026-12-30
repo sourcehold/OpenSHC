@@ -114,34 +114,34 @@ namespace UI {
                 if (goods == 6) {
                     goods = 7;
                 } else if (goods <= 0) {
+                    // here and below y, x and the text index are taken before the text is looked up, in this order
+                    int const textY = DAT_ButtonY + 36;
+                    int const textX = DAT_ButtonX + 36;
                     DAT_TextManagerObject.renderTextToScreen(
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ALLIES, 13),
-                        DAT_ButtonX + 36, DAT_ButtonY + 36, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ALLIES, 13), textX,
+                        textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                     return;
                 }
-                // the three values both arms use are read first (read inside the arms, the match drops)
-                int const goodsX = DAT_ButtonX + 36;
-                int const amount = DAT_SentOrRequestedGoodsAmount;
-                int const goodsY = DAT_ButtonY;
-                if (amount == 0) {
+                if (DAT_SentOrRequestedGoodsAmount == 0) {
                     DAT_TextureRenderCoreObject.renderGM(
-                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, goods * 2 + 618, goodsX, goodsY + 24);
+                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, goods * 2 + 618, DAT_ButtonX + 36, DAT_ButtonY + 24);
+                    int const textY = DAT_ButtonY + 36;
+                    int const textX = DAT_ButtonX + 84;
                     DAT_TextManagerObject.renderTextToScreen(
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ALLIES, 14),
-                        DAT_ButtonX + 84, DAT_ButtonY + 36, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ALLIES, 14), textX,
+                        textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                     return;
                 }
-                DAT_TextManagerObject.renderNumberWithShadow(amount, goodsX, goodsY + 36, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(DAT_SentOrRequestedGoodsAmount, DAT_ButtonX + 36,
+                    DAT_ButtonY + 36, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, goods * 2 + 618,
                     DAT_TextManagerObject.currentXOffset + 46 + DAT_ButtonX, DAT_ButtonY + 24);
+                int const textY = DAT_ButtonY + 36;
+                int const textX = DAT_ButtonX + 96;
+                int const nameIndex = DAT_RequestedGoodsByWhoArray[0] + 1;
                 DAT_TextManagerObject.renderTextToScreen(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                        OpenSHC::DE::SHCDE::TEXT_GOODS, DAT_RequestedGoodsByWhoArray[0] + 1),
-                    DAT_ButtonX + 96, DAT_ButtonY + 36, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF,
-                    17, TRUE, 0);
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GOODS, nameIndex),
+                    textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
                 return;
             }
             // the amount buttons

@@ -146,9 +146,7 @@ namespace Map {
                         DAT_GameState.playerDataArray[owner].availableCows += 1;
                         DAT_UnitsState.units[cowID].workplaceBuildingUID
                             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].uid;
-                        // The field is declared byte, but the original stores -1 as a signed char: it shares one
-                        // register holding -1 with the substate store
-                        *(char*)&DAT_UnitsState.units[cowID].engineerManningSiegeStateRef_checkType = -1;
+                        DAT_UnitsState.units[cowID].engineerManningSiegeStateRef_checkType = -1;
                         DAT_UnitsState.units[cowID].substate = -1;
                         DAT_UnitsState.units[cowID].workplaceBuildingID_1 = DAT_CurrentBuildingID;
                         DAT_UnitsState.units[cowID].idInTribe = slot;

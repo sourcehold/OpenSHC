@@ -39,7 +39,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 255;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -1;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.fireEater
                     = OpenSHC::Map::Units::States::USFE_CHOOSING_NEXT_ACT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;

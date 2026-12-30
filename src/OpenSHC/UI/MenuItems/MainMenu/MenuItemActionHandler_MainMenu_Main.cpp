@@ -18,7 +18,7 @@
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -121,7 +121,7 @@ namespace UI {
                 DAT_GameSynchronyState.currentPlayerFullIDArray[1] = 1;
                 DAT_MapPropertiesState.loadMap(
                     // "Crusader_tutorial.map"
-                    (char*)s_Crusader_tutorial_map_005a1ff8);
+                    (char*)S_CRUSADER_TUTORIAL_MAP_005A1FF8);
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = OpenSHC::UI::Enums::BMTT_CASTLE;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
                 DAT_MenuTextInputState.clearPreviousModalDialogs();

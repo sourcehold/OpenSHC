@@ -183,10 +183,10 @@ these, small functions **patch individual bits** after the rule has run.
   orientation. It only ever sets bits.
 - **Siege towers**, `updatePathLinkageTileMapRelatedToSiegeTower` (`0x0049A2E0`). This sets a
   fixed cross-shaped pattern of north–south and east–west links across the tower's footprint.
-- **Making a tile two-way**, `updatePathLinkageLayerAtTileForSomeLogicalReason` (`0x00499DC0`).
+- **Making a tile two-way**, `mirrorPathLinkageToNeighbours` (`0x00499DC0`).
   For each neighbour that is not border or impassable, this copies the tile's own bits onto the
-  neighbour's opposite bit. Afterwards every link of that tile works in both directions. We have
-  not traced its callers yet.
+  neighbour's opposite bit. Afterwards every link of that tile works in both directions.
+  `traceAndCommitPathPlan` calls it when the trace of a path finds no next step.
 
 ## Links are one-way
 

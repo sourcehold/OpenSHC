@@ -79,11 +79,12 @@ namespace UI {
                     DAT_MissionDefinedData.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
             if (INT_00ed27bc == 1) {
+                int const y = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 50;
+                int const x = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30;
                 DAT_TextManagerObject.firstCharIconEnabled = 1;
                 // "Briefing"
                 DAT_TextManagerObject.renderTextToScreen(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MISSION_BUTTONS, 6),
-                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 50,
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MISSION_BUTTONS, 6), x, y,
                     Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 textOffset = 40;
             } else {
@@ -135,9 +136,9 @@ namespace UI {
                                 = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                             DAT_TextureRenderCoreObject.renderGM(DE::SHCDE::GM_INTERFACE_ICONS3, 20,
                                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40, y - 2);
-                            int const textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 65;
                             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                             if (DAT_GameState.mapAndTime.hintRevealed[i] == 0) {
+                                int const textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 65;
                                 // "Click to reveal a hint"
                                 DAT_TextManagerObject.renderTextToScreen(
                                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_HINTS, 4), textX,
@@ -149,8 +150,9 @@ namespace UI {
                                 }
                                 break;
                             }
-                            DAT_TextManagerObject.renderMultilineTextFromTextGroupNoBlend(
-                                hintSection, i + 2, textX, y, 695, Rendering::Colors::COL_C2F0EB, 18);
+                            DAT_TextManagerObject.renderMultilineTextFromTextGroupNoBlend(hintSection, i + 2,
+                                DAT_WindowAndDirectDraw.mainMenuBorderWidth + 65, y, 695, Rendering::Colors::COL_C2F0EB,
+                                18);
                             y += DAT_TextManagerObject.lastMultilineTextHeight;
                         }
                     }

@@ -1,7 +1,6 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
-#include "OpenSHC/Globals/MSVC_SecurityCookie.hpp"
 
 namespace OpenSHC {
 namespace Map {

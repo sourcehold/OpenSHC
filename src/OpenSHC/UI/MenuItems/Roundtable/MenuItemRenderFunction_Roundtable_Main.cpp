@@ -103,16 +103,17 @@ namespace UI {
                     }
                     // the lord's name. Its arguments are read into locals first, in this order: the original has
                     // all five loaded before the first push, and written inline they are loaded one at a time
-                    // between the pushes.
+                    // between the pushes. The text index is the first name's index with 231 and the variation added
+                    // to it in place: as a separate sum it lands in ecx, not in the first name's eax.
                     int const color
                         = DAT_RenderingDefinedData.ColorTable1[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]];
                     int const nameY = DAT_ButtonY + 80;
-                    int const firstName = DAT_GameSynchronyState.currentAIArray[playerID] * 9;
+                    int nameIndex = DAT_GameSynchronyState.currentAIArray[playerID] * 9;
                     int const nameX = DAT_ButtonX + 32;
                     int const variation = DAT_GameSynchronyState.aiVariationArray[playerID];
                     DAT_TextManagerObject.renderInGameTextWithShadow(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, firstName + 231 + variation),
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, nameIndex += 231 + variation),
                         nameX, nameY, OpenSHC::Text::TTA_CENTER, color, 0, 18, FALSE, 0);
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;

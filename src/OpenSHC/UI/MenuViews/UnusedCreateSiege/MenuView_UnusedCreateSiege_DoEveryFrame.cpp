@@ -13,7 +13,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
@@ -66,7 +66,7 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 34), titleX,
                     titleY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
                 // " - "
-                DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_MenuHandlerState.x + 140,
+                DAT_TextManagerObject.renderTextToScreen(S___005A2304, DAT_MenuHandlerState.x + 140,
                     DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17,
                     TRUE, 0);
                 if (INT_00b960e4 == 0) {
@@ -98,7 +98,7 @@ namespace UI {
                     DAT_MinimapViewState.needsRedraw = TRUE;
                     char sizeText[20];
                     // "%dx%d"
-                    OpenSHC::OS::_sprintf(sizeText, s__dx_d_005a22fc, mapSize, mapSize);
+                    OpenSHC::OS::_sprintf(sizeText, S__DX_D_005A22FC, mapSize, mapSize);
                     // x and y move to the preview's top left corner
                     int previewSize;
                     switch (mapSize) {
