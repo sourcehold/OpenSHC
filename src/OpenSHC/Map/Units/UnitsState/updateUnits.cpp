@@ -62,7 +62,7 @@ namespace Map {
             DAT_GameState.playerDataArray[8].healerCount = 0;
             this->unitCount = 0;
             this->maxUnitCount = 0;
-            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < OPENSHC_MAX_UNITS; ++DAT_CurrentUnitSlotID) {
                 if (this->units[DAT_CurrentUnitSlotID].logicalState == OpenSHC::Map::Units::ULS_INVISIBLE) {
                     continue;
                 }

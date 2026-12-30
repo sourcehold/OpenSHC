@@ -109,6 +109,8 @@ import re
 import sys
 
 MARK = re.compile(r'// FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)[^\n]*\n')
+# a function that only Crusader Extreme has carries only its marker
+MARK_EXTREME = re.compile(r'// FUNCTION: STRONGHOLDCRUSADEREXTREME (0x[0-9A-Fa-f]+)[^\n]*\n')
 NAMESPACE = re.compile(r'namespace\s+(\w+)\s*\{|(\{)|\}')
 DEFINITION = re.compile(r'([\w:]+)\s*\(')
 INLINE = 'inline '
@@ -122,7 +124,7 @@ def marked_functions(text):
     """[(address, fully qualified name, text between the marker and the name)] for the functions marked in TEXT,
     the names as the definitions spell them."""
     out = []
-    for m in MARK.finditer(text):
+    for m in list(MARK.finditer(text)) or list(MARK_EXTREME.finditer(text)):
         stack = []  # namespace name, or None for any other brace
         for t in NAMESPACE.finditer(text, 0, m.start()):
             if t.group(1) or t.group(2):
@@ -292,6 +294,7 @@ def main(argv):
     data_manifest = argv[4] if len(argv) > 4 else None
     order_manifest = argv[5] if len(argv) > 5 else None
     padding_manifest = argv[6] if len(argv) > 6 else None
+    layout_manifest = argv[7] if len(argv) > 7 else None  # groups of one layout only (cmake/extreme)
     root = os.path.abspath(root)
     sources = [l.strip() for l in io.open(sources_list, encoding='utf-8') if l.strip()]
 
@@ -309,6 +312,10 @@ def main(argv):
                         where.setdefault(n, in_build[os.path.normcase(os.path.abspath(p))])
 
     entries, headers = parse_manifest(manifest)
+    if layout_manifest:
+        more, more_headers = parse_manifest(layout_manifest)
+        entries += more
+        headers |= more_headers
 
     # Header functions must be defined `inline`, and are never grouped.
     not_inline = sorted(h for h in headers if h in where and not is_inline_definition(read(os.path.join(root, where[h])), h))

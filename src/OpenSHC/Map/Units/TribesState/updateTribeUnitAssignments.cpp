@@ -30,7 +30,7 @@ namespace Map {
               `if (0x4e1 < instance) {}` had an empty body, which made this loop run
               forever.
              */
-            for (OpenSHC::DAT_CurrentTribeID = 1; (int)OpenSHC::DAT_CurrentTribeID < 1250;
+            for (OpenSHC::DAT_CurrentTribeID = 1; (int)OpenSHC::DAT_CurrentTribeID < OPENSHC_MAX_TRIBES;
                 OpenSHC::DAT_CurrentTribeID = OpenSHC::DAT_CurrentTribeID + 1) {
                 /*
                   The state, the size and the time are all compared as 16-bit values

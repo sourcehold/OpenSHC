@@ -36,8 +36,8 @@ namespace Synchrony {
                 }
             }
             this->DAT_CurrentGameCommandID = this->DAT_GameCommandArrayIndex;
-            DAT_LowLevelMemory.fillMemory_ByteValue(
-                1260, 0, &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
+            DAT_LowLevelMemory.fillMemory_ByteValue(OPENSHC_GAME_COMMAND_PARAMETERS_SIZE, 0,
+                &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].processingState = Synchrony::GCS_UNPROCESSED;
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].senderPlayerHandle = dxPlayerHandle;
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType = commandCategory;

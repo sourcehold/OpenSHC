@@ -25,8 +25,13 @@ namespace UI {
         OpenSHC::OS::_memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
         INT_00b95b64 = 1;
         DAT_ResourceManager.discoverMapFiles(
+#ifdef OPENSHC_EXTREME
+            // Crusader Extreme lists the maps of its own folder
+            S_MAPSEXTREME_MAP_005A649C);
+#else
             // "maps\\*.map"
             S_MAPS_MAP_005A64B0);
+#endif
         DAT_ResourceManager.mapNames_filterMapsIfMapLock();
         this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;
         int i = 0;

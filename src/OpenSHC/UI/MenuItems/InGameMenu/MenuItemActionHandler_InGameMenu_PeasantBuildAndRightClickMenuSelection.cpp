@@ -107,7 +107,7 @@ namespace UI {
             }
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
                 // a call in each arm with its own constant: the original pushes the constant inside the arm
-                if (DAT_UnitsState.unitCount >= 2300) {
+                if (DAT_UnitsState.unitCount >= OPENSHC_MAX_UNITS - 200) {
                     OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                         OpenSHC::UI::Enums::DEID_PEOPLE_LEFT_TO_PLACE, 1);
                 } else {

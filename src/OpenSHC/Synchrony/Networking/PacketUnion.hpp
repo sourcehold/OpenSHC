@@ -19,7 +19,8 @@ namespace Synchrony {
         using OpenSHC::Synchrony::Networking::PrefixedPacket;
 
 #pragma pack(push, 1)
-        // SIZE: 0x0000EE48
+        // SIZE: 0x0000EE48 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+        // limit's too
         typedef union PacketUnion {
 
             Packet packet; // 0x00000000 length: 60999
@@ -28,7 +29,7 @@ namespace Synchrony {
         } PacketUnion;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(PacketUnion) == 61000, PacketUnion);
+        static_assert_cpp98_obj(!OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(PacketUnion) == 61000, PacketUnion);
     } // namespace Networking
 } // namespace Synchrony
 } // namespace OpenSHC

@@ -23,7 +23,8 @@ namespace Map {
         using OpenSHC::Map::Units::Behavior::UnitStanceEnumShort;
 
 #pragma pack(push, 1)
-        // SIZE: 0x00000334
+        // SIZE: 0x00000334 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+        // limit's too
         typedef struct Tribe {
 
             short field_0x0; // 0x00000000 length: 2
@@ -48,7 +49,7 @@ namespace Map {
             short selectionTargetUnitID; // 0x00000032 length: 2
             short size; // 0x00000034 length: 2
             short size2Unk; // 0x00000036 length: 2
-            short unitSelectionBitMasked[200]; // 0x00000038 length: 400
+            short unitSelectionBitMasked[OPENSHC_UNIT_BITMASK_WORDS]; // 0x00000038 length: 400
             byte field_0x1c8; // 0x000001C8 length: 1
             undefined1 padding_0x1c9[11]; // 0x000001C9 length: 11
             short attackerUnitIDs[10]; // 0x000001D4 length: 20
@@ -56,6 +57,11 @@ namespace Map {
             undefined1 padding_0x1ea[6]; // 0x000001EA length: 6
             short freeUnitSpeeds; // 0x000001F0 length: 2
             short supportTribeID; // 0x000001F2 length: 2
+#if OPENSHC_UNIT_BITMASK_WORDS % 2
+            // an odd number of bitmask words, such as Crusader Extreme's 625, leaves the int below two bytes short of
+            // a multiple of four, where the compiler puts it
+            undefined1 padding_supportTribeUID[2];
+#endif
             int supportTribeUID; // 0x000001F4 length: 4
             short tribeID; // 0x000001F8 length: 2
             ushort minimumMovementSpeed; // 0x000001FA length: 2
@@ -132,7 +138,7 @@ namespace Map {
         } Tribe;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(Tribe) == 820, Tribe);
+        static_assert_cpp98_obj(sizeof(Tribe) == OPENSHC_TRIBE_BYTES, Tribe);
     } // namespace Units
 } // namespace Map
 } // namespace OpenSHC

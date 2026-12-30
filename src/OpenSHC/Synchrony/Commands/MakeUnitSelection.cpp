@@ -15,7 +15,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00480E60
     void Commands::MakeUnitSelection()
     {
-        DAT_GameSynchronyState.DAT_CommandSize = 402;
+        DAT_GameSynchronyState.DAT_CommandSize = sizeof(DAT_UnitsState.selectedUnitsBitFlags) + 2;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_UnitsState.selectedUnitsBitFlags,
                 sizeof(DAT_UnitsState.selectedUnitsBitFlags), OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,

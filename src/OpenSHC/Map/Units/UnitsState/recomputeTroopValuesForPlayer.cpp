@@ -47,7 +47,8 @@ namespace Map {
                 && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                 return;
             }
-            DAT_LowLevelMemory.fillMemory_ByteValue(5000, '\0', DAT_GameState.playerDataArray[playerID].enemyIDArray);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_GameState.playerDataArray[playerID].enemyIDArray), '\0',
+                DAT_GameState.playerDataArray[playerID].enemyIDArray);
             for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
                 if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
@@ -131,10 +132,10 @@ namespace Map {
                     }
                 }
                 int _enemySlot = DAT_GameState.playerDataArray[playerID].enemies;
-                if (_enemySlot >= 2499) {
-                    int const _randomSlot = SEC_RNG.currentNumber2 % 2500;
+                if (_enemySlot >= OPENSHC_MAX_NOTICED_ENEMIES - 1) {
+                    int const _randomSlot = SEC_RNG.currentNumber2 % OPENSHC_MAX_NOTICED_ENEMIES;
                     SEC_RNG.nextRandomNumber2();
-                    if (_randomSlot >= 2499) {
+                    if (_randomSlot >= OPENSHC_MAX_NOTICED_ENEMIES - 1) {
                         continue;
                     }
                     _enemySlot = _randomSlot;

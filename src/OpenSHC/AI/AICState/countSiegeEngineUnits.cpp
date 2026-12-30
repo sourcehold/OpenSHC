@@ -12,7 +12,7 @@ namespace AI {
     int AICState::countSiegeEngineUnits(int playerID)
     {
         int count = 0;
-        for (int unitID = 1; unitID < 2500; unitID++) {
+        for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; unitID++) {
             if (DAT_UnitsState.units[unitID].logicalState == OpenSHC::Map::Units::ULS_INVISIBLE)
                 continue;
             if (DAT_UnitsState.units[unitID].owner != playerID)

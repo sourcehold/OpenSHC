@@ -47,7 +47,7 @@ namespace Map {
             }
             int _tribeID = 1;
             DAT_TroopValueState.attackInfo.tribeIDArraySize = 0;
-            for (; _tribeID < 1250; ++_tribeID) {
+            for (; _tribeID < OPENSHC_MAX_TRIBES; ++_tribeID) {
                 if (DAT_TribesState.tribes[_tribeID].tribeState && DAT_TribesState.tribes[_tribeID].owner == _playerID
                     && DAT_TribesState.tribes[_tribeID].attackWave == attackWave
                     && DAT_TribesState.tribes[_tribeID].tribeType == AI::Tribes::AITT_TUNNELERS) {

@@ -19,7 +19,7 @@ namespace IO {
             return FALSE;
         }
 
-        this->tempMem = OS::_malloc(6000000);
+        this->tempMem = OS::_malloc(OPENSHC_FILE_BUFFER_SIZE);
         if (!this->tempMem) {
             return FALSE;
         }

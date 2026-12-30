@@ -31,8 +31,11 @@ TARGET = os.environ.get("OPENSHC_TARGET", "OpenSHC.exe")
 RECCMP_DIR = Path("reccmp/exe")
 DIFF_JSON = RECCMP_DIR / "diff.json"
 
-FUNCTION_RE = re.compile(r"//\s*FUNCTION:\s*STRONGHOLDCRUSADER\s+(0x[0-9A-Fa-f]+)")
-ORIGINAL_EXE = Path("_original/Stronghold Crusader.exe")
+# the Extreme preset is compared with Stronghold Crusader Extreme, at the addresses of its own markers
+TARGET_NAME = "STRONGHOLDCRUSADEREXTREME" if PRESET == "Extreme" else "STRONGHOLDCRUSADER"
+FUNCTION_RE = re.compile(r"//\s*FUNCTION:\s*%s\s+(0x[0-9A-Fa-f]+)" % TARGET_NAME)
+ORIGINAL_EXE = Path("_original/Stronghold_Crusader_Extreme.exe" if PRESET == "Extreme"
+                    else "_original/Stronghold Crusader.exe")
 # ---------------------------------------------------------------- original image
 
 

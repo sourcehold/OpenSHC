@@ -1,3 +1,5 @@
+// Crusader Extreme keeps the long map name in the lobby settings and has no upgrade of the old ones
+#ifndef OPENSHC_EXTREME
 #include "../Synchrony.func.hpp"
 
 #include "OpenSHC/Globals/DAT_SkirmishLobbySetupStructureLongMapName.hpp"
@@ -45,3 +47,4 @@ void Synchrony::VersionUpgradeOldSection1124()
 }
 
 }
+#endif

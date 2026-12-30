@@ -124,7 +124,13 @@ namespace UI {
         this->height = height;
         this->widthFactor = widthFactor;
         this->heightFactor = heightFactor;
+#ifdef OPENSHC_EXTREME
+        // Match-driven: a third placement of vanishing tests (see the refresh progress above); in Crusader Extreme
+        // both pixel loops reload widthFactor before heightFactor
+        KEEP_ALIVE(xPos, this->x = xPos);
+#else
         this->x = xPos;
+#endif
         this->y = yPos;
         this->oneOrTwo = scale;
         int const viewWidth = DAT_ViewportRenderState.viewportState.viewportHeight - 5;

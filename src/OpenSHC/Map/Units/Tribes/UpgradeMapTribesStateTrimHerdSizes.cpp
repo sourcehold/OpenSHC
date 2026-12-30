@@ -12,7 +12,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00523E30
         void Tribes::UpgradeMapTribesStateTrimHerdSizes()
         {
-            for (int tribeID = 1; tribeID < 1250; ++tribeID) {
+            for (int tribeID = 1; tribeID < OPENSHC_MAX_TRIBES; ++tribeID) {
                 if (DAT_TribesState.tribes[tribeID].tribeState != 0) {
                     if (DAT_TribesState.tribes[tribeID].size > AHSL_MAX_HERD) {
                         DAT_TribesState.trimTribeToSize(tribeID, AHSL_MAX_HERD);

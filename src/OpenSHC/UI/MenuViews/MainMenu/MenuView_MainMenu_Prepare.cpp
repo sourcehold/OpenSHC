@@ -26,7 +26,11 @@ namespace UI {
         {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_main.tgx"
+#ifdef OPENSHC_EXTREME
+            DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_MAIN_EXTREME_TGX_005A1FB4);
+#else
             DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_MAIN_TGX_005A1FB0);
+#endif
             // "frontend_main2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_MAIN2_TGX_005A1F9C);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();

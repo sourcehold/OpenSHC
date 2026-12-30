@@ -173,6 +173,7 @@
 #include "OpenSHC/Globals/DAT_DisableTutorialRestrictions.hpp"
 #include "OpenSHC/Globals/DAT_EnemyArrayIndex.hpp"
 #include "OpenSHC/Globals/DAT_EnoughGoldForRequestedUnit.hpp"
+#include "OpenSHC/Globals/DAT_ExtremeTrailCsvField.hpp"
 #include "OpenSHC/Globals/DAT_FileDoesntExist.hpp"
 #include "OpenSHC/Globals/DAT_FinalResultsOrderByColumn.hpp"
 #include "OpenSHC/Globals/DAT_FoodTypes.hpp"
@@ -553,8 +554,14 @@ __declspec(selectany) _GUID const GUID_DPAID_Modem
     = { 0xF6DCC200, 0xA2FE, 0x11D0, { 0x9C, 0x4F, 0x00, 0xA0, 0xC9, 0x05, 0x42, 0x5E } };
 __declspec(selectany) _GUID const GUID_DPAID_INet
     = { 0xC4A54DA0, 0xE0AF, 0x11CF, { 0x9C, 0x4E, 0x00, 0xA0, 0xC9, 0x05, 0x42, 0x5E } };
+// Crusader Extreme has its own DirectPlay application, so its sessions and the original's do not see each other
+#ifdef OPENSHC_EXTREME
+__declspec(selectany) _GUID const GUID_APP
+    = { 0x490C4DF0, 0x9BC7, 0x4C4C, { 0xB9, 0x59, 0xD4, 0x1F, 0x1C, 0xCE, 0x46, 0x0E } };
+#else
 __declspec(selectany) _GUID const GUID_APP
     = { 0x1D5E2F48, 0xE8C0, 0x49E5, { 0xAE, 0xD8, 0xB1, 0x24, 0xDA, 0x9E, 0x30, 0x59 } };
+#endif
 __declspec(selectany) _GUID const GUID_NULL
     = { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } };
 // This and the other PTR_ globals set to "bad allocation" are copies of <exception>'s _bad_alloc_Message, a
@@ -825,6 +832,9 @@ __declspec(selectany) int INT_ARRAY_00eb0b28[48][4];
 __declspec(selectany) int INT_00eb0b24;
 __declspec(selectany) undefined4 DAT_00eb0b20;
 __declspec(selectany) byte UNK_Unused_00eb0b1c[4];
+#ifdef OPENSHC_EXTREME
+__declspec(selectany) char DAT_ExtremeTrailCsvField[1000];
+#endif
 __declspec(selectany) DWORD TIME_LastThanksBikPlaybackTime;
 __declspec(selectany) byte UNK_Unused_00eb0b14[4];
 __declspec(selectany) int INT_ARRAY_00eb0af0[9];

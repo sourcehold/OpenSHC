@@ -7,7 +7,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00523790
         void TribesState::consumeFlaggedTribesOfType(int tribeType, int maxTribesToConsume)
         {
-            for (int _tribeID = 1; _tribeID < 1250; ++_tribeID) {
+            for (int _tribeID = 1; _tribeID < OPENSHC_MAX_TRIBES; ++_tribeID) {
                 if (maxTribesToConsume <= 0) {
                     return;
                 }

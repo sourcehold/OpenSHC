@@ -32,10 +32,17 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004410D0
         void LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots()
         {
+#ifdef OPENSHC_EXTREME
+            // the plain sum: Crusader Extreme keeps it in the register of the selected map, loaded first (0x004412A4)
+            if (DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
+                        + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
+                    >= 0
+#else
             // both read up front, the scroll offset first: the plain sum loads them the other way round
             int const scrollOffset = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
             int const relativeSelected = DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
             if (relativeSelected + scrollOffset >= 0
+#endif
                 || (!DAT_GameSynchronyState.isHost && strlen(DAT_GameSynchronyState.mapName) != 0)) {
                 char mapFileName[1008];
                 strcpy(mapFileName, DAT_GameSynchronyState.mapName);

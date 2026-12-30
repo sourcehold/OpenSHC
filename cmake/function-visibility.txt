@@ -1077,6 +1077,7 @@ OpenSHC::AI::AICState::getCurrentDesiredAttackRaidUnitCount
     OpenSHC::AI::AICState::renderDebugDataAiInfo
     OpenSHC::Game::Skirmish::StoreCurrentGameIntoTemporarySKMasterEntry
     OpenSHC::AI::AICState::setInitialAIC
+    OpenSHC::AI::AICState::loadExtremeTrailCsv
     OpenSHC::AI::AICState::aiRegisterTribeAndAssignTarget
     OpenSHC::AI::AICState::decideOnTribeAttackLocation
     OpenSHC::AI::AICState::sellExcessGoods

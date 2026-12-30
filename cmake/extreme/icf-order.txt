@@ -1,0 +1,61 @@
+# cmake/icf-order.txt for the ExtremeOriginal preset: where Stronghold_Crusader_Extreme.exe keeps the code of functions
+# that the linker folds with an identical one. Its link has other functions, so its linker keeps other copies of some.
+# Checked by cmake/check-icf-order.py --extreme after the link. Syntax: SYMBOL after|before SYMBOL.
+
+# ios_base's scalar deleting destructor (0x00467A10) is folded with basic_ios's; Extreme keeps ios_base's copy, among
+# the header functions in front of stopMusicPlayback.
+??_Gios_base@std@@UAEPAXI@Z after ?do_encoding@codecvt_base@std@@MBEHXZ
+??_Gios_base@std@@UAEPAXI@Z before ?stopMusicPlayback@SoundSystem@MSS@Audio@OpenSHC@@QAEXXZ
+
+# codecvt<char,char,int>'s scalar deleting destructor (0x00467990) is folded with locale::facet's; Extreme keeps
+# facet's copy, after locale's destructor.
+??_G?$codecvt@DDH@std@@MAEPAXI@Z after ??1locale@std@@QAE@XZ
+??_G?$codecvt@DDH@std@@MAEPAXI@Z before ?do_always_noconv@codecvt_base@std@@MBE_NXZ
+
+# basic_streambuf::sync (0x00472930) is folded with showmanyc; Extreme keeps showmanyc's copy, after overflow.
+?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ after ?overflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z
+?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ before ?underflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ
+
+# basic_streambuf::imbue and TileMapState::noop1 are one function; Extreme keeps imbue's copy (0x00472980).
+?noop1@TileMapState@Map@OpenSHC@@QAEXI@Z after ?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEPAV12@PADH@Z
+?noop1@TileMapState@Map@OpenSHC@@QAEXI@Z before ?_Gnavail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IBEHXZ
+
+# The destructors of locale::facet, codecvt_base and ctype_base are one function (0x00467930); Extreme keeps a copy
+# between facet::_Decref and locale::~locale.
+??1ctype_base@std@@UAE@XZ after ?_Decref@facet@locale@std@@QAEPAV123@XZ
+??1ctype_base@std@@UAE@XZ before ??1locale@std@@QAE@XZ
+
+# The scalar deleting destructors of runtime_error and ios_base::failure are one function (0x00476BE0); Extreme keeps
+# failure's copy, after the constructors.
+??_Gruntime_error@std@@UAEPAXI@Z after ??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+??_Gruntime_error@std@@UAEPAXI@Z before ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+
+# The destructors of runtime_error and ios_base::failure are one function too (0x00475D60); Extreme keeps
+# runtime_error's copy, in front of its what.
+??1failure@ios_base@std@@UAE@XZ after ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+??1failure@ios_base@std@@UAE@XZ before ?what@runtime_error@std@@UBEPBDXZ
+
+# The runtime's empty _fpclear and _initp_misc_winxfltr are one `ret` (0x0057F092); Extreme keeps _fpclear's, in front
+# of _cfltcvt_init.
+__fpclear before __cfltcvt_init
+
+# unicows.lib's stubs that only fail: GetLocaleInfoW's and GetStringTypeW's are one function (0x0057D2E2), and
+# CompareStringW's and LCMapStringW's (0x0057D312). Extreme keeps GetStringTypeW's and LCMapStringW's copies.
+_GodotFailGetLocaleInfoW@16 after _GodotFailGetShortPathNameW@12
+_GodotFailGetLocaleInfoW@16 before _GodotFailIsValidCodePage@4
+_GodotFailLCMapStringW@24 after _GodotFailIsValidCodePage@4
+
+# The runtime's __init_collate, __init_dummy and _matherr are one `xor eax, eax; ret` (0x00592821); Extreme keeps
+# __init_collate's, in front of strcat_s.
+___init_collate after ___init_monetary
+___init_collate before _strcat_s
+
+# Global::DoNothing and the empty destructors folded into it (0x00469F10 in the original): Extreme keeps the copy of
+# Entities::UpdateEntityType16, behind Entities::UpdateBrazierEntity (0x00402AE0).
+?DoNothing@Global@OpenSHC@@YAXXZ after ?UpdateBrazierEntity@Entities@Map@OpenSHC@@YAXXZ
+?DoNothing@Global@OpenSHC@@YAXXZ before ?updateEntityMicroMovement@EntityState@Entities@Map@OpenSHC@@QAEXH@Z
+
+# The empty constructors (Init::Constructor_Empty, 0x00467F50 in the original): Extreme keeps PencilRenderCore's copy,
+# between InsertKeyState's constructor and PencilRenderCore::setupPencilSurface (0x00468E70).
+??0PencilRenderCore@Drawing@UI@OpenSHC@@QAE@XZ after ??0InsertKeyState@Input@OpenSHC@@QAE@XZ
+??0PencilRenderCore@Drawing@UI@OpenSHC@@QAE@XZ before ?setupPencilSurface@PencilRenderCore@Drawing@UI@OpenSHC@@QAEXXZ

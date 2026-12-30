@@ -17,6 +17,10 @@ namespace Map {
 
             void __cdecl UpgradeMapTribesStateTrimHerdSizes();
 
+#ifdef OPENSHC_EXTREME
+            void __cdecl UpgradeMapTribesStateVersionTo_171();
+#endif
+
             void __cdecl UpgradeMapTribesStateRefreshHasUnitsFlags();
 
         } // namespace Tribes

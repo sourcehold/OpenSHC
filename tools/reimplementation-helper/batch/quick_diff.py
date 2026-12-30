@@ -61,13 +61,13 @@ ROOT = str(common.ROOT).replace(chr(92), '/')
 os.chdir(ROOT)
 ENV = common.build_env()
 ENV['PATH'] = os.path.join(ROOT, 'MSVC1400-SP1', 'Common7', 'IDE') + os.pathsep + ENV['PATH']
-cc = json.load(open('build-RelWithDebInfo/compile_commands.json'))
+cc = json.load(open(str(common.BUILD_DIR / 'compile_commands.json')))
 cands = [e for e in cc if 'OpenSHC.exe.dir' in e['command'] and '/src/OpenSHC/' in e['file'].replace(chr(92), '/')]
 # a /GL object writes no /FA listing, so take the command of a file outside cmake/compiler-flags-gl.txt
 base = ([e for e in cands if ' /GL' not in e['command']] or cands)[0]
 base = dict(base, command=base['command'].replace(' /GL', ''))
 # QD_OUT picks the output folder, so concurrent runs (quick_reorder.py) do not share x.asm
-out = ROOT + '/build-RelWithDebInfo/batch/' + os.environ.get('QD_OUT', 'quick')
+out = ROOT + '/' + common.BUILD_DIR.as_posix() + '/batch/' + os.environ.get('QD_OUT', 'quick')
 os.makedirs(out, exist_ok=True)
 
 image = common.original_image()
@@ -230,7 +230,8 @@ def ours(f, cls, name):
         print('no code found for %s::%s' % (cls, name))
         return None
     res = []
-    # `_x$ = -16` lines define each local's offset; `_x$[esp+44H]` then means [esp + 0x44 - 16]
+    # `_x$ = -16` lines define each local's offset; `_x$[esp+44H]` then means [esp + 0x44 - 16], and in a function
+    # with an ebp frame `_x$[ebp]` means [ebp - 16]
     pre = txt[txt.rfind('_TEXT	SEGMENT', 0, m.start()):m.start()]
     slots = {k: int(v) for k, v in re.findall(r'^(\w+\$\w*|tv\d+) = (-?\d+)', pre, re.M)}
 
@@ -242,7 +243,7 @@ def ours(f, cls, name):
         v = off if base is None else base + off
         idx = ' + ' + index.replace('*', '*0x') + '' if index else ''
         idx = re.sub(r'\*0x(\d+)', lambda m: '*' + hex(int(m.group(1))), idx)
-        return '[esp' + idx + (' + ' + hex(v) if v >= 0 else ' - ' + hex(-v)) + ']'
+        return '[' + mm.group(0).split('[')[1][:3] + idx + (' + ' + hex(v) if v >= 0 else ' - ' + hex(-v)) + ']'
     del our_lines[:]
     del our_flow[:]
     line = 0
@@ -260,7 +261,7 @@ def ours(f, cls, name):
         if not l or l.endswith(':') or re.match(r'^\w+\$\w* = ', l) or l.startswith('npad') or l.startswith('$') or l.startswith('DD') or l.startswith('DB') or l.startswith('_'):
             continue
         l = l.replace('\t', ' ')
-        l = re.sub(r'(\w+\$\w*|tv\d+)\[esp(?:\+(\w+\*\d+))?(?:([+-][0-9a-fA-F]+H|[+-]\d+))?\]', slot, l)
+        l = re.sub(r'(\w+\$\w*|tv\d+)\[e[sb]p(?:\+(\w+\*\d+))?(?:([+-][0-9a-fA-F]+H|[+-]\d+))?\]', slot, l)
         op = l.split(' ')[0]
         target = None
         if op.startswith('j') and 'DWORD PTR' not in l:
@@ -327,7 +328,9 @@ def streams(f):
     # the definition follows the marker: `Type Class::name(` for a method, `Type name(` for a
     # free function, in which case the mangled scope is the innermost enclosing namespace.
     # With --name, the marker of that function is used instead of the first one in the file.
-    marker = r'FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)[^\n]*\n[^\n(]*?(?:(\w+)::)?(\w+)\('
+    # (the marker of the other target can stand between the marker and the definition)
+    marker = (r'FUNCTION: %s (0x[0-9A-Fa-f]+)[^\n]*\n(?:\s*// FUNCTION:[^\n]*\n)*[^\n(]*?(?:(\w+)::)?(\w+)\('
+              % common.TARGET_NAME)
     found = [m for m in re.finditer(marker, src) if want is None or m.group(3) == want]
     if not found:
         sys.exit('%s: no `// FUNCTION:` marker%s' % (f, '' if want is None else ' for ' + want))

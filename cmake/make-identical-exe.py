@@ -1,8 +1,9 @@
 """Write a copy of the Original preset's exe that is byte for byte the original executable.
 
-    python cmake/make-identical-exe.py EXE ORIGINAL_EXE OUT_EXE
+    python cmake/make-identical-exe.py [--extreme] EXE ORIGINAL_EXE OUT_EXE
 
-The target OpenSHC.exe.identical of the Original preset calls it. The linker gives EXE the original's sections, but the
+The target OpenSHC.exe.identical of the Original preset calls it, and with --extreme that of the ExtremeOriginal preset,
+whose ORIGINAL_EXE is Stronghold_Crusader_Extreme.exe. The linker gives EXE the original's sections, but the
 file's header tells when and from which objects an exe was made. This script replaces what it says by the original's:
 
 - the build date;
@@ -19,6 +20,7 @@ import struct
 import sys
 
 BUILD_DATE = 0x5AAF93BD  # March 2018
+BUILD_DATE_EXTREME = 0x5AAFAD64  # Crusader Extreme, linked a few hours later; its Rich header is the same
 
 # The Rich header's entries in the original's order: product id, build, number of objects
 # (tools/compiler-internals/rich_header.py names the products)
@@ -89,12 +91,12 @@ def parts(data):
     return [('header', 0, sections[0][1])] + sections
 
 
-def make_identical(data):
+def make_identical(data, build_date):
     pe = struct.unpack_from('<I', data, PE_OFFSET_FIELD)[0]
     section_count = struct.unpack_from('<H', data, pe + SECTION_COUNT)[0]
     header_end = parts(data)[0][2]
     pe_header = bytearray(data[pe:pe + SECTION_TABLE + SECTION_ENTRY_SIZE * section_count])
-    struct.pack_into('<I', pe_header, DATE, BUILD_DATE)
+    struct.pack_into('<I', pe_header, DATE, build_date)
     struct.pack_into('<I', pe_header, CHECKSUM, 0)
     dos = bytearray(data[:DOS_SIZE])
     struct.pack_into('<I', dos, PE_OFFSET_FIELD, NEW_PE_OFFSET)
@@ -105,13 +107,17 @@ def make_identical(data):
 
 
 def main():
-    if len(sys.argv) != 4:
+    args = sys.argv[1:]
+    extreme = '--extreme' in args
+    if extreme:
+        args.remove('--extreme')
+    if len(args) != 3:
         sys.exit(__doc__)
-    exe_path, original_path, out_path = sys.argv[1:]
+    exe_path, original_path, out_path = args
     if os.path.exists(out_path):
         os.remove(out_path)
     with open(exe_path, 'rb') as f:
-        result = make_identical(f.read())
+        result = make_identical(f.read(), BUILD_DATE_EXTREME if extreme else BUILD_DATE)
     with open(original_path, 'rb') as f:
         original = f.read()
     if result != original:

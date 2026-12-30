@@ -65,7 +65,7 @@ namespace UI {
                 INT_00b9844c = 1;
             }
             // a call in each arm, as above
-            if (DAT_UnitsState.unitCount >= 2300) {
+            if (DAT_UnitsState.unitCount >= OPENSHC_MAX_UNITS - 200) {
                 DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(Enums::DEID_PEOPLE_LEFT_TO_PLACE, 1);
             } else {
                 DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(Enums::DEID_PEOPLE_LEFT_TO_PLACE, 0);

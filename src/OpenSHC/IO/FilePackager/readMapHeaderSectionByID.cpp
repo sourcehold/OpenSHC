@@ -18,7 +18,7 @@ namespace IO {
         RenderLoadAndSaveBar* _loadAndSaveBarFunc = this->loadAndSaveBarFunc;
         this->loadAndSaveBarFunc = NULL;
 
-        this->tempMem = OS::_malloc(6000000);
+        this->tempMem = OS::_malloc(OPENSHC_FILE_BUFFER_SIZE);
         if (!this->tempMem) {
             return;
         }

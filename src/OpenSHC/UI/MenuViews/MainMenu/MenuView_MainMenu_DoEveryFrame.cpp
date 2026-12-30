@@ -73,7 +73,11 @@ namespace UI {
             // the version, "V1.41", in the bottom left corner
             char version[100];
             // "V1.%d"
+#ifdef OPENSHC_EXTREME
+            OpenSHC::OS::_sprintf(version, S_V1_D_1_E_005A1FE8, 41);
+#else
             OpenSHC::OS::_sprintf(version, S_V1_D_005A1FDC, 41);
+#endif
             DAT_TextManagerObject.renderTextToScreen(version, DAT_MenuHandlerState.x + 2, DAT_MenuHandlerState.y + 588,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_7CAAAF, 19, FALSE, 0);
         }

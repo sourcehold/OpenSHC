@@ -13,7 +13,8 @@ namespace Map {
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
             if (receivedMapVersion != packagerMapVersion && receivedMapVersion < 169) {
-                for (int tribeIndex = countof(this->tribes) - 1; tribeIndex >= 0; --tribeIndex) {
+                // such a map holds the original's tribes; the tribes a larger unit limit adds stay empty
+                for (int tribeIndex = OPENSHC_MAX_TRIBES_ORIGINAL - 1; tribeIndex >= 0; --tribeIndex) {
                     char* const oldRecord = (char*)this->tribes + tribeIndex * 620;
                     Tribe* const tribe = &this->tribes[tribeIndex];
                     if ((void*)tribe != oldRecord) {
@@ -24,6 +25,10 @@ namespace Map {
                         tribe->unitSelectionBitMasked[wordIndex] = 0;
                     }
                 }
+#if OPENSHC_CONVERTS_ORIGINAL_FILES
+                memset(&this->tribes[OPENSHC_MAX_TRIBES_ORIGINAL], 0,
+                    sizeof(this->tribes) - OPENSHC_MAX_TRIBES_ORIGINAL * sizeof(this->tribes[0]));
+#endif
             }
         }
 

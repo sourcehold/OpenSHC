@@ -29,7 +29,12 @@ namespace IO {
         char configPath[1000];
         // NOTE: Requires direct, non-resolved call due to copy elision.
         strcpy(configPath, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
+#ifdef OPENSHC_EXTREME
+        // Crusader Extreme keeps its settings apart from the original's
+        strcat(configPath, S_CRUSADEREXTREME_CFG_005A75F4);
+#else
         strcat(configPath, S_CRUSADER_CFG_005A75BC);
+#endif
 
         FILE* _File = OS::_fopen(configPath, S_WB_005A5510);
         if (!_File) {

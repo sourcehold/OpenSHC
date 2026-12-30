@@ -13,7 +13,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00525790
         void TribesState::removeSelectedUnitsFromTheirCurrentTribes(int playerID)
         {
-            char unitRemovedFromTribeByID[1250];
+            char unitRemovedFromTribeByID[OPENSHC_MAX_TRIBES];
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(unitRemovedFromTribeByID), '\0', unitRemovedFromTribeByID);
             for (int unitID = 1; unitID < (int)DAT_UnitsState.maxUnitCount; ++unitID) {
                 if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL && DAT_UnitsState.units[unitID].dying == 0

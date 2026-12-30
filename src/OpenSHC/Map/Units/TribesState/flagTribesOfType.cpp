@@ -7,7 +7,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00523750
         void TribesState::flagTribesOfType(int tribeType)
         {
-            for (int _tribeID = 1; _tribeID < 1250; ++_tribeID) {
+            for (int _tribeID = 1; _tribeID < OPENSHC_MAX_TRIBES; ++_tribeID) {
                 Tribe& _tribe = this->tribes[_tribeID];
                 if (_tribe.tribeState && _tribe.tribeType == tribeType) {
                     _tribe.unknownBool02 = 1;

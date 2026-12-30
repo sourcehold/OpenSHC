@@ -20,7 +20,11 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00478AE0
     void ResourceManager::loadMapHeaders(BOOLEnum drawLoadingBar)
     {
+#ifdef OPENSHC_EXTREME
+        this->discoverMapFiles(S_MAPSEXTREME_MAP_005A649C);
+#else
         this->discoverMapFiles(S_MAPS_MAP_005A64B0);
+#endif
         this->loadedMapsCount = this->mapFileCounter;
 
         for (int mapIndex = 0; mapIndex < this->mapFileCounter; ++mapIndex) {

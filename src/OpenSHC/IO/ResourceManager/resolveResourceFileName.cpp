@@ -68,7 +68,12 @@ namespace IO {
             return;
 
         case FRT_MAPS: {
+#ifdef OPENSHC_EXTREME
+            // Crusader Extreme keeps its maps apart from the original's
+            strcpy(this->resourceFileNameArray[resourceType], S_MAPSEXTREME__005A64EC);
+#else
             strcpy(this->resourceFileNameArray[resourceType], S_MAPS__005A64C4);
+#endif
             strcat(this->resourceFileNameArray[resourceType], shortFileName);
 
             if (this->doesFileExist(this->resourceFileNameArray[resourceType])) {

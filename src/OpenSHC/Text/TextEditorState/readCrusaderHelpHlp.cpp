@@ -19,7 +19,11 @@ namespace Text {
 
         WCHAR searchedPartWide[200];
         DAT_WideCharMultiByteState.multiByteToWideCharacter(searchedPartWide, searchedPart);
+#ifdef OPENSHC_EXTREME
+        DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, S_CRUSADER_EXTREME_HELP_HLP_005A5630);
+#else
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, S_CRUSADER_HELP_HLP_005A5620);
+#endif
 
         char const* const _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         FILE* _File = OS::_fopen(_Filename, S_RB_005A4E18);

@@ -25,7 +25,8 @@ namespace Map {
             for (int tile = 0; tile < countof(DAT_TileMapState.UnitLayer); ++tile) {
                 int unitID = DAT_TileMapState.UnitLayer[tile];
                 /* the window was reset to 0 above; comparing against it keeps the signed jl/jge pair */
-                if (unitID < DAT_GameState.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow || unitID >= 2500) {
+                if (unitID < DAT_GameState.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow
+                    || unitID >= OPENSHC_MAX_UNITS) {
                     DAT_TileMapState.UnitLayer[tile] = 0;
                     continue;
                 }

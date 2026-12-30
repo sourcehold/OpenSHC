@@ -16,6 +16,11 @@ namespace Map {
         {
             OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateTrimHerdSizes();
             OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateRefreshHasUnitsFlags();
+#ifdef OPENSHC_EXTREME
+            if (receivedMapVersion != packagerMapVersion && receivedMapVersion < 171) {
+                OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateVersionTo_171();
+            }
+#endif
             if (receivedMapVersion != packagerMapVersion && receivedMapVersion < 142) {
                 OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateVersionTo_142();
             }

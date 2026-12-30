@@ -12,7 +12,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004038B0
     void Entities::VersionUpgradeSetFlagEntityColor()
     {
-        for (DAT_CurrentEntityID = 1; (int)DAT_CurrentEntityID < 3000; ++DAT_CurrentEntityID) {
+        for (DAT_CurrentEntityID = 1; (int)DAT_CurrentEntityID < OPENSHC_MAX_ENTITIES; ++DAT_CurrentEntityID) {
             if (DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState == 2
                 && (DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_1
                     || DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_4

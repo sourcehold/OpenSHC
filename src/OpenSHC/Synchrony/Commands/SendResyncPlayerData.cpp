@@ -16,7 +16,7 @@ namespace Synchrony {
     void Commands::SendResyncPlayerData()
     {
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
-        DAT_GameSynchronyState.DAT_CommandSize = 14840;
+        DAT_GameSynchronyState.DAT_CommandSize = 4 + sizeof(DAT_GameState.playerDataArray[0]);
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,

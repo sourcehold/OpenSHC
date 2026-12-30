@@ -4,6 +4,9 @@
     python cmake/check-icf-order.py --search ROOT BUILD [--from N] [--to N] [--jobs N]
     python cmake/check-icf-order.py --write-source SOURCE COUNT
 
+With --extreme the first two forms take cmake/extreme/icf-order.txt and cmake/extreme/icf-padding.txt, those of the
+ExtremeOriginal preset.
+
 When the linker folds identical functions (ICF) it keeps one of the copies, and its code lies where that copy was
 emitted. It sorts all functions of the link, also those /OPT:REF drops, with the C runtime's qsort by whether they are
 referenced, their number of relocations, their size and checksums, and keeps the first of the identical ones. That sort
@@ -33,6 +36,8 @@ import threading
 
 SYMBOL = re.compile(r'^\s*[0-9a-fA-F]{4}:[0-9a-fA-F]{8}\s+(\S+)\s+([0-9a-fA-F]{8})\s')
 PADDING_OBJECT = 'icf-padding.cpp.obj'
+# The folder of icf-order.txt and icf-padding.txt in the repository: cmake, or cmake/extreme with --extreme
+LAYOUT = ['cmake']
 
 
 def padding_source(count):
@@ -50,21 +55,21 @@ def write_source(path, count):
 
 
 def read_padding(root):
-    for line in io.open(os.path.join(root, 'cmake', 'icf-padding.txt'), encoding='utf-8'):
+    for line in io.open(os.path.join(root, *LAYOUT + ['icf-padding.txt']), encoding='utf-8'):
         if re.match(r'^\d+$', line.strip()):
             return int(line)
     return 0
 
 
 def write_padding(root, count):
-    path = os.path.join(root, 'cmake', 'icf-padding.txt')
+    path = os.path.join(root, *LAYOUT + ['icf-padding.txt'])
     text = io.open(path, encoding='utf-8').read()
     io.open(path, 'w', encoding='utf-8', newline='\n').write(re.sub(r'(?m)^\d+$', str(count), text, count=1))
 
 
 def read_order(root):
     rules = []
-    for number, line in enumerate(io.open(os.path.join(root, 'cmake', 'icf-order.txt'), encoding='utf-8'), 1):
+    for number, line in enumerate(io.open(os.path.join(root, *LAYOUT + ['icf-order.txt']), encoding='utf-8'), 1):
         words = line.split()
         if not words or words[0].startswith('#'):
             continue
@@ -172,6 +177,9 @@ def search(root, build, first, last, jobs):
 
 
 def main():
+    if '--extreme' in sys.argv:
+        sys.argv.remove('--extreme')
+        LAYOUT[:] = ['cmake', 'extreme']
     if sys.argv[1] == '--write-source':
         write_source(sys.argv[2], int(sys.argv[3] or 0))
         return 0

@@ -32,10 +32,17 @@ namespace UI {
             int const titleY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 130;
             int const titleX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 400;
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+#ifdef OPENSHC_EXTREME
+            // Crusader Extreme's title is a text of its own
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 26),
+                titleX, titleY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
+#else
             // "Choose type of Crusader game"
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 0), titleX,
                 titleY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
+#endif
             if (DAT_HighlightedSkirmishType == 1) {
                 int const nameY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 400;
                 int const nameX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 400;
@@ -60,11 +67,19 @@ namespace UI {
                     nameX, nameY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
                 int const descriptionY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 440;
                 int const descriptionX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 400;
+#ifdef OPENSHC_EXTREME
+                // Crusader Extreme describes the custom game with a text of its own
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 25),
+                    descriptionX, descriptionY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
+                    FALSE, 0);
+#else
                 // "Customize your own Crusader game."
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 4),
                     descriptionX, descriptionY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
                     FALSE, 0);
+#endif
             }
             if (DAT_HighlightedSkirmishType == 3) {
                 int const nameY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 400;

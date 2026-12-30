@@ -21,7 +21,7 @@ namespace Map {
                 DAT_LowLevelMemory.fillMemory_ByteValue(
                     sizeof(this->seagullArray[seagullID]), 0, &this->seagullArray[seagullID]);
             }
-            this->maxEntityCount = 3000;
+            this->maxEntityCount = OPENSHC_MAX_ENTITIES;
             this->everyTenTicks = OpenSHC::Map::Entities::Enums::EC_POPUP_RESERVED;
         }
 

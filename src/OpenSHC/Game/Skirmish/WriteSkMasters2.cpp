@@ -23,7 +23,11 @@ namespace Game {
         char path[1000];
         // NOTE: Direct use to support copy elision
         strcpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
+#ifdef OPENSHC_EXTREME
+        strcat(path, S_SKMASTERSEX_DAT_005AADD0);
+#else
         strcat(path, S_SKMASTERS2_DAT_005AAD80);
+#endif
 
         FILE* _File = OpenSHC::OS::_fopen(path, S_WB_005A5510);
         if (!_File) {
