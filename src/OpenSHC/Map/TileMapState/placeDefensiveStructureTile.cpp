@@ -54,20 +54,42 @@ namespace Map {
             this->LogicLayer[tile] |= L_CRENEL;
             byte& height = this->HeightLayer[tile];
             height += WALL_HIGH_CRENAL_HEIGHT;
+#if defined(UNICODE) && !defined(OPENSHC_CJK)
+            // Nested in the Russian and Ukrainian versions: the crenel and low crenel arms share these tests there
+            if ((x & 1) == 1) {
+                if ((y & 1) == 0) {
+                    this->LogicLayer[tile] |= L_CRENEL_MERLON;
+                }
+            } else if ((y & 1) == 1) {
+                this->LogicLayer[tile] |= L_CRENEL_MERLON;
+            }
+#else
             if ((x & 1) == 1 && (y & 1) == 0) {
                 this->LogicLayer[tile] |= L_CRENEL_MERLON;
             } else if ((x & 1) == 0 && (y & 1) == 1) {
                 this->LogicLayer[tile] |= L_CRENEL_MERLON;
             }
+#endif
         } else if (command == OpenSHC::Map::M_MAPPER_CRENAL2) {
             this->LogicLayer[tile] |= L_CRENEL;
             byte& height = this->HeightLayer[tile];
             height += WALL_LOW_CRENAL_HEIGHT;
+#if defined(UNICODE) && !defined(OPENSHC_CJK)
+            // Nested in the Russian and Ukrainian versions: the crenel and low crenel arms share these tests there
+            if ((x & 1) == 1) {
+                if ((y & 1) == 0) {
+                    this->LogicLayer[tile] |= L_CRENEL_MERLON;
+                }
+            } else if ((y & 1) == 1) {
+                this->LogicLayer[tile] |= L_CRENEL_MERLON;
+            }
+#else
             if ((x & 1) == 1 && (y & 1) == 0) {
                 this->LogicLayer[tile] |= L_CRENEL_MERLON;
             } else if ((x & 1) == 0 && (y & 1) == 1) {
                 this->LogicLayer[tile] |= L_CRENEL_MERLON;
             }
+#endif
         } else if (command == OpenSHC::Map::M_MAPPER_STAIR1) {
             this->LogicLayer[tile] |= L_STAIRS;
             this->HeightLayer[tile] += 80;
