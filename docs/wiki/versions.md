@@ -19,7 +19,8 @@ for the PE file header. This page records where that work stands and what is lef
 
 - Flags: `UNICODE` and `OPENSHC_LOCALIZED` for every language version, `OPENSHC_CJK` as well for Chinese and
   Japanese, `OPENSHC_LANGUAGE_<LANGUAGE>`, and `OPENSHC_EXTREME` for the Extreme ones. The Russian versions link the
-  SP1 runtime (`OPENSHC_RUNTIME`).
+  SP1 runtime (`OPENSHC_RUNTIME`). That runtime comes from the local toolchain branch `versions/sp1-runtime` of
+  `msvc1400-sp1`, which is not pushed; the other versions use KB2538218's runtime.
 - Layout files (`unit-order.txt`, `unit-groups.txt`, `unit-padding.txt`, `openshc-sources.txt`, `icf-order.txt`,
   `icf-padding.txt`, `link-symbol-order.txt`, ...) are looked up in `cmake/versions/<game>-<language>`, then in
   `cmake/versions/<game>-chinese`, then `cmake/extreme` (Extreme only), then `cmake`. The first one found is used.
