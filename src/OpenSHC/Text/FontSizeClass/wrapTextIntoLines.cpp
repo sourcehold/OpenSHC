@@ -106,11 +106,11 @@ namespace Text {
                 }
 
                 if (_wordWidth + currentWidthOfLine > allowedWidth && wordsInLine) {
+                    currentWidthOfLine = 0;
+                    wordsInLine = 0;
                     DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine] = '\0';
                     ++lineIndex;
 
-                    currentWidthOfLine = 0;
-                    wordsInLine = 0;
                     if (32 <= lineIndex) {
                         lineIndex = 31;
                         break;
