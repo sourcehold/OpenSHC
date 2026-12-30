@@ -95,6 +95,17 @@ namespace Text {
 
         int _runXPos = xPos;
         int _runYPos = yPos;
+#ifdef UNICODE
+        // the language versions declare the line height among the counters
+        int _nextWordCutStartIndex = 0;
+        int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
+        int writtenWords = 0;
+        int yLineOffset = singleLineHeight;
+        int finalTextWidth = 0;
+        int maxXPosition = xPos + maxWidth;
+        BOOLEnum stopRenderingUnk = FALSE;
+        int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
+#else
         int _nextWordCutStartIndex = 0;
         int writtenWords = 0;
         int finalTextWidth = 0;
@@ -103,6 +114,7 @@ namespace Text {
         int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
         int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
         int yLineOffset = singleLineHeight;
+#endif
         if (DAT_TextManagerObject.lineHeightOverride) {
             singleLineHeight = DAT_TextManagerObject.lineHeightOverride;
         }
@@ -179,6 +191,15 @@ namespace Text {
                         continue;
                     }
 
+#ifdef UNICODE
+                    // the language versions write the piece before they measure it
+                    if (modeUnk == 0) {
+                        this->renderText(_wordReceiver, length, _runXPos, _runYPos, color, blendStrength);
+                    }
+
+                    _runXPos += this->getWidthOfText(_wordReceiver, length);
+                    renderedChars += length;
+#else
                     int measuredWordWidth = this->getWidthOfText(_wordReceiver, length);
 
                     if (modeUnk == 0) {
@@ -187,6 +208,7 @@ namespace Text {
 
                     renderedChars += length;
                     _runXPos += measuredWordWidth;
+#endif
 
                     if (renderedChars >= wordLength) {
                         break;
