@@ -3,3 +3,19 @@ targets:
     path: ../../_original/Stronghold Crusader.exe
   STRONGHOLDCRUSADEREXTREME:
     path: ../../_original/Stronghold_Crusader_Extreme.exe
+  STRONGHOLDCRUSADEREXTREME_RUSSIAN:
+    path: ../../_original/Stronghold_Crusader_Extreme - Russian.exe
+  STRONGHOLDCRUSADER_CHINESE:
+    path: ../../_original/Stronghold Crusader - Chinese.exe
+  STRONGHOLDCRUSADER_JAPANESE:
+    path: ../../_original/Stronghold Crusader - Japanese.exe
+  STRONGHOLDCRUSADER_RUSSIAN:
+    path: ../../_original/Stronghold Crusader - Russian.exe
+  STRONGHOLDCRUSADER_UKRAINIAN:
+    path: ../../_original/Stronghold Crusader - Ukrainian.exe
+  STRONGHOLDCRUSADEREXTREME_CHINESE:
+    path: ../../_original/Stronghold_Crusader_Extreme - Chinese.exe
+  STRONGHOLDCRUSADEREXTREME_JAPANESE:
+    path: ../../_original/Stronghold_Crusader_Extreme - Japanese.exe
+  STRONGHOLDCRUSADEREXTREME_UKRAINIAN:
+    path: ../../_original/Stronghold_Crusader_Extreme - Ukrainian.exe

@@ -72,6 +72,39 @@ Code still differing in the Crusader versions (bytes that differ, Russian):
 Many byte counts in the large functions are a tail of address shifts behind a smaller real difference near their
 start. Look at the first differing block, not at the total.
 
+## reccmp
+
+`reccmp/exe/reccmp-project.yml` has a target per version (`STRONGHOLDCRUSADER_RUSSIAN`,
+`STRONGHOLDCRUSADEREXTREME_UKRAINIAN`, ...). Those versions have no markers in the source (Chinese and Japanese
+Crusader have 60). So each target reads a data source instead: `reccmp/functions-<game>-<language>.csv`. It lists the
+original's address of each function, string, float, vtable and global, with the decorated name our build gives the
+same item. reccmp pairs those rows by symbol, and C functions also by plain name (`malloc`). `library` rows are paired
+but not scored. The rows come from the pairing of the scoring tools (see Tools): functions by their code, data by
+their bytes at or near the same address.
+
+The language presets link without `/debug`, so there is no pdb. Before running reccmp on a version,
+`python tools/versions/relink_pdb.py build-<preset>` links that build's objects again with `/debug /OPT:REF`, into
+`build-<preset>/reccmp/`, where `reccmp-build.yml` looks. Then `reccmp-reccmp --target <TARGET>` in `reccmp/exe`.
+
+Scores on 2026-12-30:
+
+| target | scored | at 100% | average | game functions with other instructions |
+| --- | --- | --- | --- | --- |
+| `STRONGHOLDCRUSADEREXTREME_RUSSIAN` | 3961 | 3703 | 98.91% | 3 |
+| `STRONGHOLDCRUSADEREXTREME_UKRAINIAN` | 3968 | 3548 | 98.89% | 2 |
+| `STRONGHOLDCRUSADEREXTREME_JAPANESE` | 3973 | 3498 | 98.85% | 6 |
+| `STRONGHOLDCRUSADEREXTREME_CHINESE` | 3986 | 3666 | 98.94% | 14 |
+| `STRONGHOLDCRUSADER_JAPANESE` | 3953 | 3782 | 99.10% | 5 |
+| `STRONGHOLDCRUSADER_CHINESE` | 3972 | 3610 | 99.06% | 22 |
+| `STRONGHOLDCRUSADER_RUSSIAN` | 3939 | 3548 | 98.89% | 19 |
+| `STRONGHOLDCRUSADER_UKRAINIAN` | 3965 | 1070 | 85.59% | 94 |
+
+Most functions below 100% differ only in references that reccmp cannot name on the original's side. Those are calls
+to copies of folded functions that the original keeps apart, calls through our `/alternatename` aliases, and data the
+CSV does not place. About 50 per version are runtime code or exception data that the pairing gets wrong. The
+Ukrainian Crusader build's `.bss` lies 0x20 bytes lower than the original's (`DAT_TroopValueState` and everything
+after it), so its CSV pairs most globals wrongly. That is a real layout difference: fix it, then regenerate the CSV.
+
 ## What is left, in order
 
 ### 1. Extreme Russian: which copy each fold group keeps
@@ -160,6 +193,8 @@ The analysis scripts are not in the repository. They are in `OpenSHC-worktrees/v
 (copied from the session scratchpad, with paths rewritten). They assume the build worktree
 `OpenSHC-worktrees/match105`.
 
+- `versions/all_reccmp.sh` (rebuild, pairing, `datarows.py`, `relink_pdb.py`, `reccmp_csv.py` for each version) and
+  `reccmp_all.py` (runs every reccmp target and sorts the functions below 100%) write the reccmp CSVs and scores.
 - `versions/score_<v>.sh` (`ru uk cn exr exu exc exj`): `align.py`, `bytescore.py` (writes `bytescore.<v>.tsv`:
   differing bytes, our address, original address, size, name), `misplaced.py`, `seccmp.py`.
 - `versions/realdiff.sh VER BUILD NAME DELTA [N]`: instruction diff of one function. `trysrc.py`, `trysrc2.py`,

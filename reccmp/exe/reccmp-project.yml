@@ -27,3 +27,115 @@ targets:
       allow_hash_mismatch: false
     report:
       ignore_functions: []
+  STRONGHOLDCRUSADEREXTREME_RUSSIAN:
+    filename: Stronghold_Crusader_Extreme - Russian.exe
+    source_root: ../../src
+    hash:
+      sha256: 755dcc78995be1bd32c9cf0320ed13f0e8e8436eebc63ad94f63830ed7563212
+    data_sources:
+      - ../functions-extreme-russian.csv
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+  STRONGHOLDCRUSADER_CHINESE:
+    filename: Stronghold Crusader - Chinese.exe
+    source_root: ../../src
+    hash:
+      sha256: 9a5c52f616a0a09424c1dd2ecc2dc2f056fc9f82a9d69e610c3ca61a0f60ac4c
+    data_sources:
+      - ../functions-crusader-chinese.csv
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+  STRONGHOLDCRUSADER_JAPANESE:
+    filename: Stronghold Crusader - Japanese.exe
+    source_root: ../../src
+    hash:
+      sha256: c58d1610ddb34b9f1be5669668cf4ad43462657cf497afe81a35d4c9e8ac87fd
+    data_sources:
+      - ../functions-crusader-japanese.csv
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+  STRONGHOLDCRUSADER_RUSSIAN:
+    filename: Stronghold Crusader - Russian.exe
+    source_root: ../../src
+    hash:
+      sha256: a2938edd27b4bf42274c527a46ac6aa5a006465bedc1f53cb94e80aee981b57c
+    data_sources:
+      - ../functions-crusader-russian.csv
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+  STRONGHOLDCRUSADER_UKRAINIAN:
+    filename: Stronghold Crusader - Ukrainian.exe
+    source_root: ../../src
+    hash:
+      sha256: e7c7afb39653a45e2f66d5f5c17f075749e3637f4a2ef30de4c8aca24843e69a
+    data_sources:
+      - ../functions-crusader-ukrainian.csv
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+  STRONGHOLDCRUSADEREXTREME_CHINESE:
+    filename: Stronghold_Crusader_Extreme - Chinese.exe
+    source_root: ../../src
+    hash:
+      sha256: 424ff9aac5043471a122822e8395ce3fbc835e919638cab488f6ca8ddc144da9
+    data_sources:
+      - ../functions-extreme-chinese.csv
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+  STRONGHOLDCRUSADEREXTREME_JAPANESE:
+    filename: Stronghold_Crusader_Extreme - Japanese.exe
+    source_root: ../../src
+    hash:
+      sha256: e06506ed68c29af699770fd2f761e004a5dd2804ae4dfca58b552dc1a610f984
+    data_sources:
+      - ../functions-extreme-japanese.csv
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+  STRONGHOLDCRUSADEREXTREME_UKRAINIAN:
+    filename: Stronghold_Crusader_Extreme - Ukrainian.exe
+    source_root: ../../src
+    hash:
+      sha256: 0c90204f7bf622b768cc1fd9ebc0ec5c6cf8e60ea84911c0fdc7ffcbb2119ba8
+    data_sources:
+      - ../functions-extreme-ukrainian.csv
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
