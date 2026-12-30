@@ -24,7 +24,10 @@ namespace UI {
         int strongRoundingRowIndents[22]; // 0x0000002C length: 88
         byte UserTextHandler_CharacterFilter_B_1_8_9[256]; // 0x00000084 length: 256
         byte UserTextHandler_CharacterFilter_A_2_3[256]; // 0x00000184 length: 256
+#ifndef UNICODE
+        // the bitmap fonts' images; the language versions draw text with GDI and have no table
         short CharToImageSeqIDMapping[2][256]; // 0x00000284 length: 1024
+#endif
         NumberOfDigitsThreshold numberOfDigitsThresholds[8]; // 0x00000684 length: 64
         int field_0x6c4[10]; // 0x000006C4 length: 40
         char field_0x6ec[4]; // 0x000006EC length: 4
@@ -49,6 +52,10 @@ namespace UI {
     } TextInputDefinedData;
 #pragma pack(pop)
 
+#ifdef UNICODE
+    static_assert_cpp98_obj(sizeof(TextInputDefinedData) == 820, TextInputDefinedData);
+#else
     static_assert_cpp98_obj(sizeof(TextInputDefinedData) == 1844, TextInputDefinedData);
+#endif
 } // namespace UI
 } // namespace OpenSHC
