@@ -3466,8 +3466,8 @@ _real@3fe0000000000000
 ?DAT_MapNameCache@OpenSHC@@3PA_WA
 ?INT_00b95f64@OpenSHC@@3HA
 ?INT_00b95f68@OpenSHC@@3HA
-?DAT_UnitTypeRelatedCounter@OpenSHC@@3PAHA
 ?INT_00b95f6c@OpenSHC@@3HA
+?DAT_UnitTypeRelatedCounter@OpenSHC@@3PAHA
 ?INT_00b960b0@OpenSHC@@3HA
 ?DAT_SiegeRemainingPoints@OpenSHC@@3IA
 ?INT_ARRAY_00b960b8@OpenSHC@@3PAHA
@@ -3765,6 +3765,7 @@ _real@3fe0000000000000
 ?DAT_PerformanceCounterFrequency@OpenSHC@@3T_LARGE_INTEGER@@A
 ?COL_LIGHT_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 ?DAT_MultiByteFileNameOfCurrentActiveResource@IO@OpenSHC@@3PADA
+?UNK_Unused_00df5b00@OpenSHC@@3PAEA
 ?DAT_CurrentResourceCoreName@OpenSHC@@3PA_WA
 ?DAT_MultiByteTextStringInGroup@Text@OpenSHC@@3PADA
 ?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA

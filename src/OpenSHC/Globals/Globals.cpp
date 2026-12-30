@@ -1116,6 +1116,9 @@ __declspec(selectany) __declspec(align(4)) byte UNK_Unused_00df563c[132];
 __declspec(selectany) byte UNK_Unused_00df56c4[4];
 __declspec(selectany) byte UNK_Unused_00df56e8[4];
 __declspec(selectany) byte UNK_Unused_00df5714[4];
+#endif
+#ifdef UNICODE
+// and between the two resource names, which every language version has
 __declspec(selectany) __declspec(align(4)) byte UNK_Unused_00df5b00[16];
 #endif
 
