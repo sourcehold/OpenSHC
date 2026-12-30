@@ -185,7 +185,9 @@ namespace Game {
     } RenderingDefinedData;
 #pragma pack(pop)
 
-#ifdef OPENSHC_EXTREME
+#if defined(OPENSHC_EXTREME) && defined(OPENSHC_CJK)
+    static_assert_cpp98_obj(sizeof(RenderingDefinedData) == 337792 + 8 * sizeof(MenuItem), RenderingDefinedData);
+#elif defined(OPENSHC_EXTREME)
     static_assert_cpp98_obj(sizeof(RenderingDefinedData) == 337792 + 5 * sizeof(MenuItem), RenderingDefinedData);
 #elif defined(OPENSHC_CJK)
     // the CJK versions: the four items of the notice's menu, one item less in the network provider menu
