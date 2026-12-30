@@ -43,6 +43,12 @@ Manifest syntax, one name per line (fully qualified, as the definition in the .c
 A manifest without `inline` lines and comments means what it meant before header functions existed, and gives the
 same wrappers and units.cmake.
 
+LAYOUT_MANIFEST (the 8th argument, a layout's unit-groups.txt) has the same syntax and adds its entries to MANIFEST's.
+There an indented `- NAME` takes the pair (caller, NAME) out of MANIFEST's entries instead: for a function that the
+original's layout defined in a translation unit of its own, away from its callers. A name may also be the path of a
+.cpp, spelled as in SOURCES_LIST: it stands for that file's functions. Overloads share their qualified name, and the
+functions only a language version has carry no marker of the English module, which the names are read from.
+
 units.cmake sets OPENSHC_VISIBILITY_UNIT_FILES (the wrappers), OPENSHC_VISIBILITY_MEMBER_FILES (the sources they
 replace, spelled as in SOURCES_LIST) and OPENSHC_VISIBILITY_SOURCES_IN_ORDER (SOURCES_LIST with each wrapper in the
 place of its median member, so the link order stays that of the list where most of each unit's members are). Only sources in the build are grouped; an
@@ -269,6 +275,11 @@ def parse_manifest(manifest):
         text = line.strip()
         if not text or text.startswith('#'):
             continue
+        if line.startswith((' ', '\t')) and text.startswith('-'):
+            if not cur:
+                sys.exit('%s:%d: a `- NAME` line belongs under a caller' % (manifest, number))
+            cur[1].append((text[1:].strip(), None))  # None: the pair is dropped (LAYOUT_MANIFEST)
+            continue
         inline = text.startswith(INLINE)
         name = text[len(INLINE):].strip() if inline else text
         if inline:
@@ -312,10 +323,18 @@ def main(argv):
                         where.setdefault(n, in_build[os.path.normcase(os.path.abspath(p))])
 
     entries, headers = parse_manifest(manifest)
+    if any(m is None for _, callees in entries for _, m in callees):
+        sys.exit('function-visibility: `- NAME` lines only belong in a layout\'s unit-groups.txt: %s' % manifest)
     if layout_manifest:
         more, more_headers = parse_manifest(layout_manifest)
-        entries += more
+        drops = set((c, n) for c, callees in more for n, m in callees if m is None)
+        entries = [(c, [(n, m) for n, m in callees if (c, n) not in drops]) for c, callees in entries]
+        entries += [(c, [(n, m) for n, m in callees if m is not None]) for c, callees in more]
         headers |= more_headers
+    # a .cpp path (as SOURCES_LIST spells it) stands for its file: for overloads, which share their name
+    for n in set(n for c, callees in entries for n in [c] + [x for x, _ in callees] if n.endswith('.cpp')):
+        if key(n) in in_build:
+            where[n] = in_build[key(n)]
 
     # Header functions must be defined `inline`, and are never grouped.
     not_inline = sorted(h for h in headers if h in where and not is_inline_definition(read(os.path.join(root, where[h])), h))
