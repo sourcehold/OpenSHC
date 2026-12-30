@@ -1066,7 +1066,11 @@ __declspec(selectany) int DAT_UnitTypeRelatedCounter[80];
 __declspec(selectany) int INT_00b95f6c;
 __declspec(selectany) int INT_00b95f68;
 __declspec(selectany) int INT_00b95f64;
+#ifdef UNICODE
+__declspec(selectany) TCHAR DAT_MapNameCache[1002];
+#else
 __declspec(selectany) TCHAR DAT_MapNameCache[1004];
+#endif
 __declspec(selectany) int INT_00b95b74;
 __declspec(selectany) undefined4 DAT_00b95b70;
 __declspec(selectany) undefined4 DAT_00b95b6c;

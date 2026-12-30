@@ -3467,8 +3467,8 @@ _real@3fe0000000000000
 ?INT_00b95f64@OpenSHC@@3HA
 ?DAT_Unknown60CheckTime@OpenSHC@@3HA
 ?INT_00b95f68@OpenSHC@@3HA
-?INT_00b95f6c@OpenSHC@@3HA
 ?DAT_UnitTypeRelatedCounter@OpenSHC@@3PAHA
+?INT_00b95f6c@OpenSHC@@3HA
 ?INT_00b960b0@OpenSHC@@3HA
 ?DAT_SiegeRemainingPoints@OpenSHC@@3IA
 ?INT_ARRAY_00b960b8@OpenSHC@@3PAHA
