@@ -18,3 +18,8 @@ OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
 # The wide overload of setCustomHelpText (0x004624D0) is in the help dialogs' unit, in front of the narrow one
 OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
     src/OpenSHC/Text/TextEditorState/setCustomHelpTextWide.cpp
+
+# The Russian version's TileMapState::noop1 is not in the unit of setupLogicalMapBorders: the copy of the fold group of
+# basic_streambuf::imbue that the original keeps lies right in front of markAllTilesAndSectionsChanged (0x004F7840)
+OpenSHC::Map::TileMapState::setupLogicalMapBorders
+    - OpenSHC::Map::TileMapState::noop1

@@ -1,0 +1,67 @@
+# cmake/icf-order.txt for the ExtremeOriginalRussian preset: where Stronghold_Crusader_Extreme - Russian.exe keeps the
+# code of functions that the linker folds with an identical one (cmake/extreme/icf-order.txt explains the syntax). Each
+# group's lines name the functions right before and after its copy in that exe.
+
+# ??1codecvt_base@std@@UAE@XZ, ??1facet@locale@std@@UAE@XZ, ??1ctype_base@std@@UAE@XZ, kept at 0x00467B40
+??1codecvt_base@std@@UAE@XZ after ?_Decref@facet@locale@std@@QAEPAV123@XZ
+??1codecvt_base@std@@UAE@XZ before ??1locale@std@@QAE@XZ
+
+# The empty destructors (??1AIVState@AI@OpenSHC@@QAE@XZ, ...), kept at 0x004ED820 (AIVState's copy)
+??1AIVState@AI@OpenSHC@@QAE@XZ after ?mapperIsWoodCuttersHutWhileNoWoodAvailable@AICState@AI@OpenSHC@@QAEHIW4MappersEnum@Map@3@@Z
+??1AIVState@AI@OpenSHC@@QAE@XZ before ?setAvailableAIV@AIVState@AI@OpenSHC@@QAEXXZ
+
+# The empty constructors (??0PencilRenderCore@Drawing@UI@OpenSHC@@QAE@XZ, ...), kept at 0x00456180
+??0PencilRenderCore@Drawing@UI@OpenSHC@@QAE@XZ after ?loadGmFiles@TextureRenderCore@Drawing@UI@OpenSHC@@QAEXPAD@Z
+??0PencilRenderCore@Drawing@UI@OpenSHC@@QAE@XZ before ?clearMapAndTimeAndPlayerData@GameStateStructures@Game@OpenSHC@@QAEXXZ
+
+# ?returnFalseStub@UnitsState@Units@Map@OpenSHC@@QAEHH@Z and the functions folded with it, kept at 0x00533EA0
+?returnFalseStub@UnitsState@Units@Map@OpenSHC@@QAEHH@Z after ?computeDistanceToNearestEnemyForLegacyMissions@UnitsState@Units@Map@OpenSHC@@QAEHH@Z
+?returnFalseStub@UnitsState@Units@Map@OpenSHC@@QAEHH@Z before ?setRandomShootLocation@UnitsState@Units@Map@OpenSHC@@QAEXHHHH@Z
+
+# ?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ and the functions folded with it, kept at 0x0046C8D0
+?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ after ?getCurrentResourceSize@ResourceManager@IO@OpenSHC@@QAEHXZ
+?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ before ?fileHashFunctionByteByByte@ResourceManager@IO@OpenSHC@@QAEHXZ
+
+# ??_E?$basic_ios@DU?$char_traits@D@std@@@std@@UAEPAXI@Z and the functions folded with it, kept at 0x0046FC50
+??_E?$basic_ios@DU?$char_traits@D@std@@@std@@UAEPAXI@Z after ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ
+??_E?$basic_ios@DU?$char_traits@D@std@@@std@@UAEPAXI@Z before ?_Pnavail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IBEHXZ
+
+# ??_Gfailure@ios_base@std@@UAEPAXI@Z and the functions folded with it, kept at 0x004768E0
+??_Gfailure@ios_base@std@@UAEPAXI@Z after ?what@runtime_error@std@@UBEPBDXZ
+??_Gfailure@ios_base@std@@UAEPAXI@Z before ??1_Locinfo@std@@QAE@XZ
+
+# ??1runtime_error@std@@UAE@XZ, ??1failure@ios_base@std@@UAE@XZ, kept at 0x00477690
+??1runtime_error@std@@UAE@XZ after ??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+??1runtime_error@std@@UAE@XZ before ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+
+# ??_E?$codecvt@DDH@std@@MAEPAXI@Z and the functions folded with it, kept at 0x00478B10
+??_E?$codecvt@DDH@std@@MAEPAXI@Z after ?do_length@?$codecvt@DDH@std@@MBEHABHPBD1I@Z
+??_E?$codecvt@DDH@std@@MAEPAXI@Z before ?discoverMapFiles@ResourceManager@IO@OpenSHC@@QAEXPB_W@Z
+
+# ?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEXABVlocale@2@@Z (folded), kept at 0x004F7840
+?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEXABVlocale@2@@Z after ?setupMenuForRendering@MenuHandlerState@UI@OpenSHC@@QAEXW4MenuViewType@Enums@23@@Z
+?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEXABVlocale@2@@Z before ?markAllTilesAndSectionsChanged@TileMapState@Map@OpenSHC@@QAEXXZ
+
+# _GodotFailLoadIconW@8 and the functions folded with it, kept at 0x0057E02A
+_GodotFailLoadIconW@8 after _GodotFailCreateWindowExW@48
+_GodotFailLoadIconW@8 before _GodotFailPeekMessageW@20
+
+# _GodotFailGetStringTypeW@16 and the functions folded with it, kept at 0x0057E044
+_GodotFailGetStringTypeW@16 after _GodotFailPeekMessageW@20
+_GodotFailGetStringTypeW@16 before _GodotFailRegisterClassW@4
+
+# _GodotFailCompareStringW@24, _GodotFailLCMapStringW@24, kept at 0x0057DFA3
+_GodotFailCompareStringW@24 after _GodotFailIsValidCodePage@4
+_GodotFailCompareStringW@24 before _GodotFailMultiByteToWideChar@24
+
+# _GodotFailPeekMessageW@20, _GodotFailWriteConsoleW@20, kept at 0x0057E037
+_GodotFailPeekMessageW@20 after _GodotFailLoadIconW@8
+_GodotFailPeekMessageW@20 before _GodotFailGetStringTypeW@16
+
+# __initp_misc_winxfltr, __fpclear, kept at 0x0057FD47
+__initp_misc_winxfltr after ??1_Init_atexit@@QAE@XZ
+__initp_misc_winxfltr before __cfltcvt_init
+
+# __matherr, ___init_dummy and ___init_collate, kept at 0x00585CF5 (___init_dummy's copy, in setlocal.obj)
+__matherr after _sync_legacy_variables_lk
+__matherr before __strcats

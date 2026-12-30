@@ -792,6 +792,7 @@ src/OpenSHC/UI/Drawing/TextureRenderCore/drawGfxOnFlaggedSurface.cpp
 src/OpenSHC/UI/Drawing/TextureRenderCore/adaptGmColorsToRGB565IfRequired.cpp
 src/OpenSHC/UI/Drawing/TextureRenderCore/loadGMFile.cpp
 src/OpenSHC/UI/Drawing/TextureRenderCore/loadGmFiles.cpp
+src/OpenSHC/Game/GameStateStructures/GameStateStructures.cpp
 src/OpenSHC/Game/GameStateStructures/clearMapAndTimeAndPlayerData.cpp
 src/OpenSHC/Game/GameStateStructures/clearCurrentResourcesAndStrongWalls.cpp
 src/OpenSHC/Game/GameStateStructures/resetVariousCountsAndStatisticsAndStartGoodsAndResources.cpp
@@ -1054,7 +1055,6 @@ src/OpenSHC/UI/ScrollingHandler/Constructor_ScrollingHandler.cpp
 src/OpenSHC/UI/ScrollingHandler/handleScrolling.cpp
 src/OpenSHC/UI/ScrollingHandler/getScrollDistanceBase.cpp
 src/OpenSHC/Input/InsertKeyState/Constructor_InsertKeyState.cpp
-src/OpenSHC/Game/GameStateStructures/GameStateStructures.cpp
 src/OpenSHC/Global/Init/Constructor_Empty.cpp
 src/OpenSHC/Global/UnknownClass1/UnknownClass1.cpp
 src/OpenSHC/Global/UnusedClass1/UnusedClass1.cpp
@@ -1094,7 +1094,6 @@ src/OpenSHC/Text/FontSizeClass/setupFontSizeClassObject.cpp
 src/OpenSHC/Text/FontSizeClass/createFont.cpp
 src/OpenSHC/Text/TextManager/setupFontSizeClassObjects.cpp
 src/OpenSHC/AI/AICState/Destructor_AICState.cpp
-src/OpenSHC/AI/AIVState/Destructor_AIVState.cpp
 src/OpenSHC/Audio/mss/SoundSystem/Destructor_SoundSystem.cpp
 src/OpenSHC/Game/GameStateStructures/Destructor_GameStateStructures.cpp
 src/OpenSHC/Global/DoNothing.cpp
@@ -1294,7 +1293,6 @@ src/OpenSHC/IO/BitMapState/loadAndBlitBitmap.cpp
 src/OpenSHC/IO/DecoderState/doImplode.cpp
 src/OpenSHC/IO/DecoderState/doExplode.cpp
 src/OpenSHC/Global/GetStringBasedOnHardcodedMapsMultiByte.cpp
-src/OpenSHC/Map/TileMapState/noop1.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/setDisplayModeAndReinitializeDirectDraw.cpp
 src/OpenSHC/Input/MouseState/drawMouseBasedBox.cpp
 src/OpenSHC/UI/Drawing/PencilRenderCore/drawLine.cpp
@@ -2393,6 +2391,7 @@ src/OpenSHC/AI/AICState/shouldNotBeBuildingGranary.cpp
 src/OpenSHC/AI/AICState/shouldNotBeBuildingArmoury.cpp
 src/OpenSHC/AI/AICState/shouldNotBuildKillingPits.cpp
 src/OpenSHC/AI/AICState/mapperIsWoodCuttersHutWhileNoWoodAvailable.cpp
+src/OpenSHC/AI/AIVState/Destructor_AIVState.cpp
 src/OpenSHC/AI/AIVState/setAvailableAIV.cpp
 src/OpenSHC/AI/AIVState/hostChecksLobbyAIVAvailability.cpp
 src/OpenSHC/AI/AIVState/setAIVFilePresenceByFileHashArray.cpp
@@ -2511,6 +2510,7 @@ src/OpenSHC/UI/MenuHandlerState/initializeUI.cpp
 src/OpenSHC/UI/MenuItems/MenuItemRenderFunction_General_DisplayConditionalText.cpp
 src/OpenSHC/UI/MenuItems/MenuItemActionHandler_General_ExpireConditionalText.cpp
 src/OpenSHC/UI/MenuHandlerState/setupMenuForRendering.cpp
+src/OpenSHC/Map/TileMapState/noop1.cpp
 src/OpenSHC/Map/TileMapState/markAllTilesAndSectionsChanged.cpp
 src/OpenSHC/Map/TileMapState/setupMovementDirectionTranslationMatrix.cpp
 src/OpenSHC/Map/TileMapState/setupLogicalMapBorders.cpp
@@ -3015,9 +3015,9 @@ src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp
 src/OpenSHC/Map/Units/UnitsState/recomputeTroopValuesForPlayer.cpp
 src/OpenSHC/Map/Units/UnitsState/getArmySize.cpp
 src/OpenSHC/Map/Units/UnitsState/computeDistanceToNearestEnemyForLegacyMissions.cpp
+src/OpenSHC/Map/Units/UnitsState/returnFalseStub.cpp
 src/OpenSHC/Map/Units/UnitsState/setRandomShootLocation.cpp
 src/OpenSHC/Map/Units/UnitsState/getRemainingRequiredEngineers.cpp
-src/OpenSHC/Map/Units/UnitsState/returnFalseStub.cpp
 src/OpenSHC/Map/Units/UnitsState/checkTargetBuildingPossibilityOrState.cpp
 src/OpenSHC/Map/Units/UnitsState/findAndAttackNearbyEnemyLaddermanInPosition.cpp
 src/OpenSHC/Map/Units/UnitsState/findAndDestroyAdjacentEnemyLadder.cpp

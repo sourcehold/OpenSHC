@@ -7,6 +7,8 @@
 # constructors and destructors that the original folds into Init::Constructor_Empty and Global::DoNothing
 # follow those two, so whichever copy the linker keeps lies at 0x00467F50 and 0x00469F10. takeScreenshot goes out last
 # but is read before loadMapHeaders: basic_ofstream's complete destructor (0x00478AC0) is numbered right behind it.
+# AIVState's destructor and GameStateStructures' constructor are not members here: the Russian exe keeps the copies
+# of their fold groups beside setAvailableAIV and clearMapAndTimeAndPlayerData (openshc-sources.txt puts them there).
 unit without-pch
     src/OpenSHC/Globals/COL_MAGENTA.cpp
     src/OpenSHC/Audio/mss/SoundSystem/stopMusicPlayback.cpp
@@ -151,7 +153,6 @@ unit without-pch
     src/OpenSHC/Text/TextManager/setupFontSizeClassObjects.cpp
     src/OpenSHC/Global/DoNothing.cpp
     src/OpenSHC/AI/AICState/Destructor_AICState.cpp
-    src/OpenSHC/AI/AIVState/Destructor_AIVState.cpp
     src/OpenSHC/Audio/mss/SoundSystem/Destructor_SoundSystem.cpp
     src/OpenSHC/Game/GameStateStructures/Destructor_GameStateStructures.cpp
     src/OpenSHC/Global/UnknownClass1/Destructor_UnknownClass1.cpp
@@ -203,7 +204,6 @@ unit without-pch
     src/OpenSHC/Random/RNG/nextRandomNumber2.cpp
     src/OpenSHC/Random/RNG/nextRandomNumber1.cpp
     src/OpenSHC/Global/Init/Constructor_Empty.cpp
-    src/OpenSHC/Game/GameStateStructures/GameStateStructures.cpp
     src/OpenSHC/Global/UnknownClass1/UnknownClass1.cpp
     src/OpenSHC/Global/UnusedClass1/UnusedClass1.cpp
     src/OpenSHC/IO/LowLevelMemory/LowLevelMemory.cpp
