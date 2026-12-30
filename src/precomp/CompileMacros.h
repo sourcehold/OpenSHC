@@ -201,6 +201,13 @@
 #define OPENSHC_CHAT_LINE_STEP 14
 #endif
 
+// The scenario editor's value text ("%d"): 10 wide characters in the language versions, 12 bytes in the English
+#ifdef UNICODE
+#define OPENSHC_EDITOR_VALUE_TEXT_LENGTH 10
+#else
+#define OPENSHC_EDITOR_VALUE_TEXT_LENGTH 12
+#endif
+
 // The text of the network session buttons: its font size and its distance below the button's top, larger in the
 // CJK versions
 #ifdef OPENSHC_CJK

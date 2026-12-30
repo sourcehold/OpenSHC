@@ -66,7 +66,7 @@ namespace UI {
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_TRADER_SETTINGS, FALSE);
                 return;
             case 41: {
-                TCHAR text[12];
+                TCHAR text[OPENSHC_EDITOR_VALUE_TEXT_LENGTH];
                 // the attacking force on a siege map, the starting goods otherwise
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
                     // The attacking force's rows start at 20
@@ -129,7 +129,7 @@ namespace UI {
                 DAT_GameState.mapAndTime.year = DAT_MapPropertiesState.SEC_StartingYear;
                 return;
             case 42: {
-                TCHAR text[12];
+                TCHAR text[OPENSHC_EDITOR_VALUE_TEXT_LENGTH];
                 // a new invasion, on an invasion map
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_INVASION) {
                     return;
@@ -164,7 +164,7 @@ namespace UI {
                 return;
             }
             case 43: {
-                TCHAR text[12];
+                TCHAR text[OPENSHC_EDITOR_VALUE_TEXT_LENGTH];
                 // a new event; not on a just-build map
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_JUST_BUILD) {
                     return;
