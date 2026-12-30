@@ -34,9 +34,15 @@ namespace Text {
                     this->renderText(DAT_TextManagerObject.wrappedLines[0], lengthStr, _runXPos, yPos, color, 0);
                 } else {
                     if (0 < lengthUnk - 1) {
+#ifdef UNICODE
+                        // the language versions copy the wide line in a loop
                         for (int i = 0; i < lengthStr; ++i) {
                             strBuffer[i] = DAT_TextManagerObject.wrappedLines[0][i];
                         }
+#else
+                        OpenSHC::OS::_memcpy(
+                            strBuffer, DAT_TextManagerObject.wrappedLines[0], TCHAR_BYTES(lengthStr));
+#endif
                         strBuffer[lengthUnk - 1] = '\0';
                         this->renderText(strBuffer, lengthUnk - 1, _runXPos, yPos, color, 0);
                         _runXPos = this->getWidthOfText(strBuffer, lengthUnk - 1);
@@ -62,9 +68,15 @@ namespace Text {
                 }
 
                 if (0 < lengthUnk - 1) {
+#ifdef UNICODE
+                    // the language versions copy the wide line in a loop
                     for (int i = 0; i < lengthStr; ++i) {
                         strBuffer[i] = DAT_TextManagerObject.wrappedLines[_index][i];
                     }
+#else
+                    OpenSHC::OS::_memcpy(
+                        strBuffer, DAT_TextManagerObject.wrappedLines[_index], TCHAR_BYTES(lengthStr));
+#endif
                     strBuffer[lengthUnk - 1] = '\0';
                     this->renderText(strBuffer, lengthUnk - 1, xPos, _runYPos, color, 0);
                     _runXPos = this->getWidthOfText(strBuffer, lengthUnk - 1);
