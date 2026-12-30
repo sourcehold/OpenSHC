@@ -4,6 +4,9 @@
 #include "../FontSizeClass.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
@@ -11,7 +14,7 @@
 namespace OpenSHC {
 namespace Text {
 
-#ifdef UNICODE
+#ifdef OPENSHC_CJK
     // The language versions break lines between any two characters, measured with the surface's device context
     // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00472020
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00472020
@@ -67,7 +70,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00469C40
     void FontSizeClass::wrapTextIntoLines(TCHAR* text, int allowedWidth)
     {
-        int const _textLength = strlen(text);
+        int const _textLength = _tcslen(text);
         int const _textWidth = this->getWidthOfText(text, _textLength);
         int currentIndexInLine = 0;
         int wordCutIndex = 0;
@@ -82,14 +85,14 @@ namespace Text {
         }
 
         if (_textWidth <= allowedWidth && _textLength <= 127) {
-            strcpy(DAT_TextManagerObject.wrappedLines[0], text);
+            _tcscpy(DAT_TextManagerObject.wrappedLines[0], text);
             DAT_TextManagerObject.wrappedLineCount = 1;
         } else if (_textWidth > allowedWidth) {
             do {
-                char _wordReceiver[64];
+                TCHAR _wordReceiver[64];
                 int _wordStartIndex;
                 int _wordLengthWithoutNull = this->getWordStartingFromPos(
-                    text, wordCutIndex, _wordReceiver, sizeof(_wordReceiver) - 1, &_wordStartIndex);
+                    text, wordCutIndex, _wordReceiver, TCHAR_COUNT(sizeof(_wordReceiver)) - 1, &_wordStartIndex);
 
                 if (_wordLengthWithoutNull == 0)
                     break;
@@ -115,8 +118,13 @@ namespace Text {
                     currentIndexInLine = 0;
                 }
 
+#ifdef UNICODE
+                Global::PrintToDestination(&DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine],
+                    TEXT(S__S_005A5A08), _wordReceiver);
+#else
                 OpenSHC::OS::_sprintf(
                     &DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine], s__s_005a5a08, _wordReceiver);
+#endif
 
                 ++wordsInLine;
                 currentWidthOfLine += _wordWidth + whiteSpaceWidth; // printf adds "%s "

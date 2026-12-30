@@ -7,7 +7,7 @@
 namespace OpenSHC {
 namespace Text {
 
-#ifdef UNICODE
+#ifdef OPENSHC_CJK
     // The language versions break lines between any two characters, measured with the surface's device context
     // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00471D60
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00471D60
@@ -90,7 +90,7 @@ namespace Text {
     int FontSizeClass::renderOrMeasureMultilineText(
         TCHAR* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
     {
-        int _textLength = strlen(text);
+        int _textLength = _tcslen(text);
         int textWidth = this->getWidthOfText(text, _textLength);
 
         int _runXPos = xPos;
@@ -127,10 +127,10 @@ namespace Text {
         }
 
         do {
-            char _wordReceiver[64];
+            TCHAR _wordReceiver[64];
             int _wordStartIndex;
             int wordLength = this->getWordStartingFromPos(
-                text, _nextWordCutStartIndex, _wordReceiver, sizeof(_wordReceiver) - 1, &_wordStartIndex);
+                text, _nextWordCutStartIndex, _wordReceiver, TCHAR_COUNT(sizeof(_wordReceiver)) - 1, &_wordStartIndex);
             if (!wordLength) {
                 break;
             }
@@ -143,7 +143,7 @@ namespace Text {
                 do {
                     // from here on the variable holds the width left on the line, minus the hyphen's
                     _wordStartIndex = maxXPosition - charWidth - _runXPos;
-                    int wordReceiverBufferLength = strlen(_wordReceiver) + 1;
+                    int wordReceiverBufferLength = _tcslen(_wordReceiver) + 1;
                     int length = 1;
                     for (; length < wordReceiverBufferLength; ++length) {
                         if (this->getWidthOfText(_wordReceiver, length) > _wordStartIndex) {
@@ -189,10 +189,14 @@ namespace Text {
 
                     if (modeUnk == 0) {
                         // "-"
+#ifdef UNICODE
+                        this->renderText(TEXT(S___005A2280), 1, _runXPos, _runYPos, color, blendStrength);
+#else
                         this->renderText(s___005a2280, sizeof(char), _runXPos, _runYPos, color, blendStrength);
+#endif
                     }
 
-                    for (int i = 0; i < (int)sizeof(_wordReceiver); ++i) {
+                    for (int i = 0; i < (int)TCHAR_COUNT(sizeof(_wordReceiver)); ++i) {
                         _wordReceiver[i] = _wordReceiver[length + i];
                         if (_wordReceiver[i] == '\0') {
                             break;

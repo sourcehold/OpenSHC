@@ -7,7 +7,7 @@
 namespace OpenSHC {
 namespace Text {
 
-#ifdef UNICODE
+#ifdef OPENSHC_CJK
     // Keeps the device context for getCharWidthInSurfaceDC, which measures one character after the other
     // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046A0F0
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046A0F0
