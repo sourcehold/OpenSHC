@@ -156,6 +156,8 @@ _isleadbyte
 __isctype_l
 __fileno
 __freebuf
+___globallocalestatus
+___initiallocinfo
 __iob
 __filbuf
 __NMSG_WRITE
@@ -185,12 +187,13 @@ __crt_debugger_hook
 ___init_time
 ___init_numeric
 ___init_monetary
+___lc_time_c
+___lconv_c
+___mb_cur_max
 _strcat_s
 _strcspn
 _strncpy_s
-___lc_time_c
 ___rg_country
-__matherr
 _memcmp
 ___crtGetStringTypeA
 _strncmp
@@ -221,6 +224,7 @@ _realloc
 _wcslen
 ?_ValidateRead@@YAHPBXI@Z
 _strrchr
+__matherr
 __atodbl_l
 __fptostr
 ___dtold
@@ -234,6 +238,7 @@ __87except
 __fputwc_nolock
 __get_printf_count_output
 __aulldvrm
+__lpdays
 __getenv_helper_nolock
 _wctomb_s
 __iswctype_l
