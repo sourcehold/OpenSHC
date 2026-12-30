@@ -36,7 +36,7 @@
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_00b960f8.hpp"
@@ -99,7 +99,7 @@ namespace UI {
         Game::GameModeInt const gameMode = DAT_GameSynchronyState.currentGameMode;
         DAT_GameCore.missionNumber1to20 = 1;
         strcpy(mapFileName, DAT_GameSynchronyState.mapName);
-        strcat(mapFileName, s__map_005a2294);
+        strcat(mapFileName, S__MAP_005A2294);
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, mapFileName);
         DAT_TileMapState.setupAllMapSections();
 

@@ -25,7 +25,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
     { 0 }, // padding_0x0
     { "tile_null", "tile_land8", "tile_chevrons", "tile_null", "tile_sea8", "tile_buildings1", "tile_buildings2",
         "tile_workshops", "tile_cliffs", "tile_walls", "tile_null", "tile_land3", "tile_null", "tile_farmland",

@@ -9,7 +9,7 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/Enums/HelpTextPicturePositionToken.hpp"
-#include "OpenSHC/wstring-literals.hpp"
+#include "OpenSHC/wstring-macros.hpp"
 
 #include "OpenSHC/Globals/COL_DARK_LIME.hpp"
 #include "OpenSHC/Globals/DAT_00df3348.hpp"
@@ -142,23 +142,23 @@ namespace Text {
                     // (`soundDone`). That decides the order in which MSVC merges their common tails (STRING keeps the
                     // print tail, as in the original) and where the text code after the switch is laid out
                     // (tools/compiler-internals/tailmerge_probe.py).
-                    Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c,
+                    Global::PrintToDestination(wideTextBuffer, U__PIC__D__S__005A583C,
                         this->helpTextBuffer[textMemIndex], this->graphicFileNames[this->helpTextBuffer[textMemIndex]]);
                     ++textMemIndex;
                     Enums::HelpTextPicturePositionToken positionToken
                         = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
-                        wcscat(wideTextBuffer, u_LEFT__005a5494);
+                        wcscat(wideTextBuffer, U_LEFT__005A5494);
                         break;
                     case Enums::HTPPT_RIGHT:
-                        wcscat(wideTextBuffer, u_RIGHT__005a5484);
+                        wcscat(wideTextBuffer, U_RIGHT__005A5484);
                         break;
                     case Enums::HTPPT_CENTRE:
-                        wcscat(wideTextBuffer, u_CENTRE__005a5474);
+                        wcscat(wideTextBuffer, U_CENTRE__005A5474);
                         break;
                     case Enums::HTPPT_HERE:
-                        wcscat(wideTextBuffer, u_HERE__005a5468);
+                        wcscat(wideTextBuffer, U_HERE__005A5468);
                         break;
                     }
                     textMemIndex += 2;
@@ -261,13 +261,8 @@ namespace Text {
                             ++this->imageHotspotCount;
                             // Match-driven: two tests that fall away (three identical arms); the read of lineEndY gives
                             // it one more stack slot reference (only the first test counts), see the end case below
-                            if (lineEndY > 12345678) {
-                                DAT_TextManagerObject.helpTextLinkActive = FALSE;
-                            } else if (hotspotStepCountUnk > 87654321) {
-                                DAT_TextManagerObject.helpTextLinkActive = FALSE;
-                            } else {
-                                DAT_TextManagerObject.helpTextLinkActive = FALSE;
-                            }
+                            IDENTICAL_ARMS_3(lineEndY > 12345678, hotspotStepCountUnk > 87654321,
+                                DAT_TextManagerObject.helpTextLinkActive = FALSE);
                             abortProcessing = true;
                         }
                     } else {
@@ -281,7 +276,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[textMemIndex]);
+                        wideTextBuffer, U__FONT__D__005A5454, this->helpTextBuffer[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                 } else {
@@ -301,7 +296,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__COLOUR__S__005a5824,
+                    Global::PrintToDestination(wideTextBuffer, U__COLOUR__S__005A5824,
                         DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -333,7 +328,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
+                    Global::PrintToDestination(wideTextBuffer, U__LINKCOLOUR__S__005A5804,
                         DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -354,7 +349,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__LINK_S__005a57ec,
+                    Global::PrintToDestination(wideTextBuffer, U__LINK_S__005A57EC,
                         DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -371,7 +366,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__INCLUDE_S__005a57cc,
+                    Global::PrintToDestination(wideTextBuffer, U__INCLUDE_S__005A57CC,
                         DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
@@ -385,7 +380,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[textMemIndex]]);
+                        wideTextBuffer, U__SOUND_S__005A57B0, this->soundFileNames[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     // match-driven: this jump has to follow the `break`s of the STRING and CENTRE arms in the list of
@@ -406,7 +401,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__LINK__005a53d4);
+                    wcscpy(wideTextBuffer, U__LINK__005A53D4);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -421,7 +416,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[textMemIndex]);
+                        wideTextBuffer, U__STRING__D__005A5358, this->helpTextBuffer[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
@@ -433,7 +428,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__CENTRE__005a539c);
+                    wcscpy(wideTextBuffer, U__CENTRE__005A539C);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -445,7 +440,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__CENTRE__005a5388);
+                    wcscpy(wideTextBuffer, U__CENTRE__005A5388);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -513,7 +508,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__NEWPARAGRAPH__005a5790);
+                    wcscpy(wideTextBuffer, U__NEWPARAGRAPH__005A5790);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -523,7 +518,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__tab__005a5784);
+                    wcscpy(wideTextBuffer, U__TAB__005A5784);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -577,13 +572,8 @@ namespace Text {
                         if (lineStartY < this->helpContentScrollOffsetY) {
                             // Match-driven: two tests that fall away (three identical arms); one more stack slot
                             // reference for currentFontClass (only the first test counts), see below
-                            if ((int)currentFontClass > 12345678) {
-                                this->helpContentScrollOffsetY = lineStartY;
-                            } else if (hotspotStepCountUnk > 87654321) {
-                                this->helpContentScrollOffsetY = lineStartY;
-                            } else {
-                                this->helpContentScrollOffsetY = lineStartY;
-                            }
+                            IDENTICAL_ARMS_3((int)currentFontClass > 12345678, hotspotStepCountUnk > 87654321,
+                                this->helpContentScrollOffsetY = lineStartY);
                         }
                         if (lineEndY > this->helpContentScrollOffsetY + this->dialogContentHeight) {
                             this->helpContentScrollOffsetY = (lineEndY - this->dialogContentHeight) + 5;
@@ -612,13 +602,7 @@ namespace Text {
                     } else {
                         _ReadWriteBarrier();
                         int const offset = hotspotIndexOffset;
-                        if (offset > 12345678) {
-                            DAT_00df3348 = offset;
-                        } else if (offset > 87654321) {
-                            DAT_00df3348 = offset;
-                        } else {
-                            DAT_00df3348 = offset;
-                        }
+                        KEEP_ALIVE(offset, DAT_00df3348 = offset);
                     }
                     if (!hotspotHandled && this->activeHelpHotspotIndex && DAT_00df334c) {
                         --this->activeHelpHotspotIndex;
@@ -738,13 +722,7 @@ namespace Text {
                                 if (isPlainTextTokenUnk) {
                                     // Match-driven: two tests that fall away (three identical arms); one more
                                     // stack slot reference for tokenStartIndex, see the end case
-                                    if (tokenStartIndex > 12345678) {
-                                        _ReadWriteBarrier();
-                                    } else if (lineY > 87654321) {
-                                        _ReadWriteBarrier();
-                                    } else {
-                                        _ReadWriteBarrier();
-                                    }
+                                    IDENTICAL_ARMS_3(tokenStartIndex > 12345678, lineY > 87654321, _ReadWriteBarrier());
                                     this->hoveredTextIndex = tokenStartIndex + i;
                                     this->currentLinkId = currentLinkId;
                                 } else {

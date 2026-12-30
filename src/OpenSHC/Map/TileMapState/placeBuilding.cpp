@@ -82,11 +82,8 @@ namespace Map {
             // match-driven: identical arms of an arbitrary test, merged again after register allocation. The extra
             // block lowers the colouring key of the zero (live across it unused) below command's, so that command
             // keeps ebx across checkBuildingCanBePlacedHere and the zero stays in a scratch register.
-            if (this->constructionTileCount == 77) {
-                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(7, (BuildingType)shortType);
-            } else {
-                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(7, (BuildingType)shortType);
-            }
+            IDENTICAL_ARMS_2(this->constructionTileCount == 77,
+                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(7, (BuildingType)shortType));
         }
 
         int index = 0;

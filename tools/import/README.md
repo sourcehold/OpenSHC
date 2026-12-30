@@ -26,14 +26,28 @@ Use `-Gzf "path/to/gzf/file.gzf"` to read a different .gzf file.
 
 When reading a .gzf, the importer also reads the compiler-generated initializers in `Global::Init` and the atexit
 destructors they register (see [the global constructors tutorial](../../docs/wiki/tutorials/global-constructors-tutorial.md)).
-From those it writes, for every class with a global instance, a real constructor in place of `Constructor_X`, the
-destructor the original registered, and `StructResolver::ConstructedInstance` in the `Globals/` header of each global
-built with constructor arguments, as `convert_global_ctors.py` does. Ghidra itself keeps the `Constructor_X` names.
+From those it writes, for every class with a global instance, a real constructor in place of `Constructor_X` and the
+destructor the original registered. Ghidra itself keeps the `Constructor_X` names.
+
+Some classes get less than that:
+
+- A class with a global instance for which the original has no initializer gets no destructor. Even an empty one would
+  be registered with atexit, by an initializer. The importer finds these classes itself.
+- The classes in `aggregate_classes` in `ghidra-importer.py` get no constructor, destructor or assignment operator. The
+  original has arrays of them inside other classes, and any of those would make MSVC add calls the original lacks.
 
 The generated initializers and atexit destructors are left out of `Init.hpp` and `Meta.hpp` (and their `.func.hpp`):
 the compiler writes them, so there is nothing to declare or resolve. Only the ones still written by hand, such as
 `Constructor_CRelated`, remain. Pass `--no-omit-synthetic-functions` to `ghidra-importer.py` to declare them all. A
 SARIF export has no instructions, so with `-Sarif` the constructors come out as ordinary `Constructor_X` methods.
+
+### What the importer adds to Ghidra's data
+
+Some declarations need something Ghidra cannot store. `ghidra-importer.py` holds those: `function_overrides` (`const`
+parameters, `throw()`, `__declspec(noreturn)`), `const_globals`, `omit_varargs`, and the changes to single headers in
+`write_patches`, which logs a warning when a header no longer has the text it looks for. The files in
+`injected-headers` are copied as they are. `reimport-ghidra.ps1` leaves the string headers and the `*Constants.hpp`
+headers alone, because they do not come from Ghidra.
 
 ## Usage with a .sarif
 

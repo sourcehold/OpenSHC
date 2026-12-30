@@ -10,7 +10,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/AlphaAndButtonSurfaceObj.hpp"
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
@@ -84,12 +84,12 @@ namespace UI {
                         // One call per colour (one call with a colour local: quick_diff 0.9000 -> 0.8018)
                         if (!DAT_ButtonCurrentlyInteracting) {
                             // "!"
-                            DAT_TextManagerObject.renderTextToScreen(s___005aa7fc, DAT_ButtonW / 2 + DAT_ButtonX,
+                            DAT_TextManagerObject.renderTextToScreen(S___005AA7FC, DAT_ButtonW / 2 + DAT_ButtonX,
                                 DAT_ButtonY + 6, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE,
                                 0);
                         } else {
                             // "!"
-                            DAT_TextManagerObject.renderTextToScreen(s___005aa7fc, DAT_ButtonW / 2 + DAT_ButtonX,
+                            DAT_TextManagerObject.renderTextToScreen(S___005AA7FC, DAT_ButtonW / 2 + DAT_ButtonX,
                                 DAT_ButtonY + 6, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE,
                                 0);
                         }

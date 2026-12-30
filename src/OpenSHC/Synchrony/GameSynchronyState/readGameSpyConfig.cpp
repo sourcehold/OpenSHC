@@ -3,7 +3,7 @@
 #include "../GameSynchronyState.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "string.h"
 
@@ -17,19 +17,19 @@ namespace Synchrony {
         DWORD _valueType;
         DWORD _valueSize = 512;
         this->gameSpyArcadeAvailable = 0;
-        LONG _result = RegOpenKeyExA(HKEY_CURRENT_USER, s_Software_GameSpy_GameSpy_Arcade_005a6f6c, 0, KEY_READ, &_key);
+        LONG _result = RegOpenKeyExA(HKEY_CURRENT_USER, S_SOFTWARE_GAMESPY_GAMESPY_ARCADE_005A6F6C, 0, KEY_READ, &_key);
         if (!_result) {
             _result = RegQueryValueExA(
-                _key, s_InstDir_005a6f64, (DWORD*)0x0, &_valueType, (BYTE*)this->shellExecuteTarget, &_valueSize);
+                _key, S_INSTDIR_005A6F64, (DWORD*)0x0, &_valueType, (BYTE*)this->shellExecuteTarget, &_valueSize);
             RegCloseKey(_key);
             if (!_result) {
                 // The original indexes with the full length, so this reads the terminator and the
                 // branch is always taken; a trailing-separator test would have wanted length - 1.
                 if (this->shellExecuteTarget[strlen(this->shellExecuteTarget)] != '\\') {
-                    strcat(this->shellExecuteTarget, s___005a6f60);
+                    strcat(this->shellExecuteTarget, S___005A6F60);
                 }
-                strcat(this->shellExecuteTarget, s_aphex_exe_005a6f54);
-                FILE* _file = OS::_fopen(this->shellExecuteTarget, s_rb_005a4e18);
+                strcat(this->shellExecuteTarget, S_APHEX_EXE_005A6F54);
+                FILE* _file = OS::_fopen(this->shellExecuteTarget, S_RB_005A4E18);
                 if (_file != (FILE*)0) {
                     this->gameSpyArcadeAvailable = 1;
                     OS::_fclose(_file);

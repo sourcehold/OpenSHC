@@ -6,7 +6,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/AlphaAndButtonSurfaceObj.hpp"
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
@@ -86,59 +86,59 @@ namespace UI {
                 switch (button) {
                 case 0:
                     // "Editable"
-                    text = s_Editable_005a7660;
+                    text = S_EDITABLE_005A7660;
                     break;
                 case 1:
                     // "Playable"
-                    text = s_Playable_005a7654;
+                    text = S_PLAYABLE_005A7654;
                     break;
                 case 2:
                     // "Mission"
-                    text = s_Mission_005a764c;
+                    text = S_MISSION_005A764C;
                     break;
                 case 3:
                     // "Siege"
-                    text = s_Siege_005a7644;
+                    text = S_SIEGE_005A7644;
                     break;
                 case 4:
                     // "Invasion"
-                    text = s_Invasion_005a7638;
+                    text = S_INVASION_005A7638;
                     break;
                 case 5:
                     // "Economic"
-                    text = s_Economic_005a762c;
+                    text = S_ECONOMIC_005A762C;
                     break;
                 case 6:
                     // "Just Build"
-                    text = s_Just_Build_005a7620;
+                    text = S_JUST_BUILD_005A7620;
                     break;
                 case 10:
                     // "Single"
-                    text = s_Single_005a7618;
+                    text = S_SINGLE_005A7618;
                     break;
                 case 11:
                     // "Multi"
-                    text = s_Multi_005a7610;
+                    text = S_MULTI_005A7610;
                     break;
                 case 12:
                     // "King of the Hill"
-                    text = s_King_of_the_Hill_005a75fc;
+                    text = S_KING_OF_THE_HILL_005A75FC;
                     break;
                 case 20:
                     // "160x160"
-                    text = s_160x160_005a75f4;
+                    text = S_160X160_005A75F4;
                     break;
                 case 21:
                     // "200x200"
-                    text = s_200x200_005a75ec;
+                    text = S_200X200_005A75EC;
                     break;
                 case 22:
                     // "300x300"
-                    text = s_300x300_005a75e4;
+                    text = S_300X300_005A75E4;
                     break;
                 case 23:
                     // "400x400"
-                    text = s_400x400_005a75dc;
+                    text = S_400X400_005A75DC;
                     break;
                 }
                 // two calls, one per colour (one call with a colour local: 100.0% -> 88.0%)

@@ -43,20 +43,12 @@ namespace UI {
             // and fields of the selected building so that its offset is computed once, before the arms.
             short employees;
             BOOLEnum noPeasantWalking;
-            if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].spriteID > 7) {
-                employees
-                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentEmployeeCount;
-                noPeasantWalking = TRUE;
-            } else if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].renderColorPlayerID
-                > 6) {
-                employees
-                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentEmployeeCount;
-                noPeasantWalking = TRUE;
-            } else {
-                employees
-                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentEmployeeCount;
-                noPeasantWalking = TRUE;
-            }
+            IDENTICAL_ARMS_3(DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].spriteID > 7,
+                DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].renderColorPlayerID > 6, {
+                    employees
+                        = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentEmployeeCount;
+                    noPeasantWalking = TRUE;
+                });
             if (employees == 0
                 && DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentlyNeededEmployeeCount
                     == 0) {

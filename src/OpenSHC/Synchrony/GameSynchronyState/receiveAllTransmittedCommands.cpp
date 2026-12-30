@@ -10,7 +10,7 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -82,7 +82,7 @@ namespace Synchrony {
                     // Any other system message is formatted into a debug text that nothing reads.
                     char text[100];
                     // "DP SYS Message: %x"
-                    OS::_sprintf(text, s_DP_SYS_Message___x_005a74c0, messageType);
+                    OS::_sprintf(text, S_DP_SYS_MESSAGE___X_005A74C0, messageType);
                 }
                 continue;
             }

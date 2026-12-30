@@ -1,7 +1,7 @@
 #include "../WindowAndDirectDraw.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
 #include "OpenSHC/Globals/DAT_UIDragDropDefinedData.hpp"
@@ -68,7 +68,7 @@ namespace UI {
                 if (request == 1) {
                     // a debug text with the two surface pointers, built and never shown (the original keeps the call)
                     char debugText[2000];
-                    OpenSHC::OS::_sprintf(debugText, s_Vid__d__sys__d_005a6208,
+                    OpenSHC::OS::_sprintf(debugText, S_VID__D__SYS__D_005A6208,
                         this->directDrawBackbufferSurfacePointer, this->directDrawOffscreenSurfacePointer_screenMenu);
                 }
                 if (this->runGameAsExclusiveFullscreen) {

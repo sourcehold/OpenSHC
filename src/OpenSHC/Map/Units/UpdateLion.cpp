@@ -7,7 +7,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/UnitsConstants.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -216,7 +216,7 @@ namespace Map {
                 return;
             }
             // "General_Warning17.wav"
-            DAT_SFXState.playWAVSFX(s_General_Warning17_wav_005abe40);
+            DAT_SFXState.playWAVSFX(S_GENERAL_WARNING17_WAV_005ABE40);
             DWORD_00ee1058 = timeGetTime();
             return;
         }

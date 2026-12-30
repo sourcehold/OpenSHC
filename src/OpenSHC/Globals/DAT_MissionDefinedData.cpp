@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Game::MissionDefinedData DAT_MissionDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Game::MissionDefinedData DAT_MissionDefinedData = {
     "victory_banquet.tgx", // field_0x0
     "victory_economic.tgx", // field_0x4
     "victory_military_big.tgx", // field_0x8

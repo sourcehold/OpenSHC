@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::AI::AttackInfo::AttackInfoDefinedData DAT_AttackInfoDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::AI::AttackInfo::AttackInfoDefinedData DAT_AttackInfoDefinedData = {
     { 0, 0, 100, 4, 0, 0, 5, 5, 5, 5 }, // AICasDisThreshold
     { 0, 0, 800, 300, 0, 0, 200, 200, 200, 200 }, // AIAttackWaveAdvanceDelay
     { 0, 0, 0, 100, 400, 0, 0, 200, 200, 200 }, // AttackWaveDurationPerAttacker

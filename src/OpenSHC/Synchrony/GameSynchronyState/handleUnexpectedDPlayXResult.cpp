@@ -1,7 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 namespace OpenSHC {
 namespace Synchrony {
@@ -53,7 +53,7 @@ namespace Synchrony {
             && this->DPLAYX_SendAndReceiveREsult != DPERR_CONNECTIONLOST) {
             char message[100];
             // "Error:DirectPlay unknown %x"
-            OS::_sprintf(message, s_Error_DirectPlay_unknown__x_005a6f8c, this->DPLAYX_SendAndReceiveREsult);
+            OS::_sprintf(message, S_ERROR_DIRECTPLAY_UNKNOWN__X_005A6F8C, this->DPLAYX_SendAndReceiveREsult);
         }
     }
 

@@ -5,7 +5,7 @@
 
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_LastSpeechSFXFilename.hpp"
@@ -39,10 +39,10 @@ namespace Audio {
 
             char fullSoundPath[64];
             if (DAT_GameCore.historicCampaignNumber == 2) {
-                OS::_sprintf(fullSoundPath, s_fx_speech_s_005a4d68,
+                OS::_sprintf(fullSoundPath, S_FX_SPEECH_S_005A4D68,
                     DAT_SpeechDefinedData.SpeechEffectPathArray[soundVariantIndex + speechEffectID].arabianSound);
             } else {
-                OS::_sprintf(fullSoundPath, s_fx_speech_s_005a4d68,
+                OS::_sprintf(fullSoundPath, S_FX_SPEECH_S_005A4D68,
                     DAT_SpeechDefinedData.SpeechEffectPathArray[soundVariantIndex + speechEffectID].europeanSound);
             }
 

@@ -1,6 +1,6 @@
 #include "../Global.func.hpp"
 
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/IID_IDirectDraw7.hpp"
 
@@ -12,19 +12,19 @@ typedef HRESULT(WINAPI* DirectDrawCreateExFunc)(GUID* guid, void** directDraw, R
 Global::DirectDrawStatus Global::DetectDXVersionByLoadingDDRAW()
 {
     // "DDRAW.DLL"
-    HMODULE const ddrawModule = LoadLibraryA(s_DDRAW_DLL_005a61ec);
+    HMODULE const ddrawModule = LoadLibraryA(S_DDRAW_DLL_005A61EC);
     if (ddrawModule == NULL) {
         return Rendering::Enums::DD7_NOT_LOADED;
     }
     IUnknown* directDraw;
     // "DirectDrawCreate"
-    if (GetProcAddress(ddrawModule, s_DirectDrawCreate_005a61d8) == NULL) {
+    if (GetProcAddress(ddrawModule, S_DIRECTDRAWCREATE_005A61D8) == NULL) {
         FreeLibrary(ddrawModule);
         return Rendering::Enums::DD7_NOT_LOADED;
     }
     // "DirectDrawCreateEx"
     DirectDrawCreateExFunc const directDrawCreateEx
-        = (DirectDrawCreateExFunc)GetProcAddress(ddrawModule, s_DirectDrawCreateEx_005a61c4);
+        = (DirectDrawCreateExFunc)GetProcAddress(ddrawModule, S_DIRECTDRAWCREATEEX_005A61C4);
     if (directDrawCreateEx == NULL) {
         FreeLibrary(ddrawModule);
         return Rendering::Enums::DD7_NOT_LOADED;

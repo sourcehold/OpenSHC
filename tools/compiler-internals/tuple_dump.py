@@ -4,6 +4,7 @@ usage: tuple_dump.py FILE.cpp --name FUNC                 every phase, side by s
        tuple_dump.py FILE.cpp --name FUNC --at P[,P...]   only these phases (names below)
        tuple_dump.py FILE.cpp --name FUNC --diff A B      unified diff of two phases
        tuple_dump.py FILE.cpp --name FUNC --raw           the raw field dump as well
+       tuple_dump.py FILE.cpp --name FUNC --lines         each tuple's source line as well
        tuple_dump.py --tables                             refresh c2_tables.json from c2.dll
 
 Why: `quick_diff.py` and reccmp show what the compiler *ended up with*. When the final code
@@ -170,19 +171,25 @@ def dump_script():
         '.printf ' + Q + 'SOFF %x %x %x' + N + Q + ', @$t8, poi(@$t2+0x24), poi(@$t2+8) } }; '
         # base / index operands of a memory form: each is a leaf whose [[+0x1c]+0x1c] is the register
         '.if ((@$t7 == 0x27c) | (@$t7 == 0x27d)) { .if (poi(@$t8+0x2c) != 0) { r $t2=poi(poi(@$t8+0x2c)+0x1c); .printf ' + Q + 'BASE %x ' + Q + ', @$t8; ' + name + ' } }; '
-        '.if ((@$t7 >= 0x27d) & (@$t7 <= 0x27f)) { .if (poi(@$t8+0x30) != 0) { r $t2=poi(poi(@$t8+0x30)+0x1c); .printf ' + Q + 'INDEX %x ' + Q + ', @$t8; ' + name + ' } }'
+        '.if ((@$t7 >= 0x27d) & (@$t7 <= 0x27f)) { .if (poi(@$t8+0x30) != 0) { r $t2=poi(poi(@$t8+0x30)+0x1c); .printf ' + Q + 'INDEX %x ' + Q + ', @$t8; ' + name + ' } }; '
+        # the raw symbol records behind a register, base and index (and what each aliases, +8):
+        # color_probe.py --uses matches them against the candidates' symbols
+        '.if (@$t7 == 0x279) { r $t2=poi(@$t8+0x1c); .if (@$t2 != 0) { .printf ' + Q + 'RAW %x R %x %x' + N + Q + ', @$t8, @$t2, poi(@$t2+8) } }; '
+        '.if ((@$t7 == 0x27a) | (@$t7 == 0x27b)) { r $t2=poi(@$t8+0x18); .if (@$t2 != 0) { .printf ' + Q + 'RAW %x S %x %x' + N + Q + ', @$t8, @$t2, poi(@$t2+8) } }; '
+        '.if ((@$t7 == 0x27c) | (@$t7 == 0x27d)) { .if (poi(@$t8+0x2c) != 0) { r $t2=poi(poi(@$t8+0x2c)+0x1c); .if (@$t2 != 0) { .printf ' + Q + 'RAW %x B %x %x' + N + Q + ', @$t8, @$t2, poi(@$t2+8) } } }; '
+        '.if ((@$t7 >= 0x27d) & (@$t7 <= 0x27f)) { .if (poi(@$t8+0x30) != 0) { r $t2=poi(poi(@$t8+0x30)+0x1c); .if (@$t2 != 0) { .printf ' + Q + 'RAW %x I %x %x' + N + Q + ', @$t8, @$t2, poi(@$t2+8) } } }'
     )
     lines = [
-        '.printf ' + Q + 'PHASE ${$arg2} fn=%x' + N + Q + ', ${$arg1}',
+        '.printf ' + Q + 'PHASE ${$arg2} fn=%x base=%x' + N + Q + ', ${$arg1}, poi(${$arg1}+0x44)',
         'r $t3=poi(poi(${$arg1}+8)); r $t4=0',
-        '.while ((@$t3 != 0) & (@$t4 < 0n400)) {',
+        '.while ((@$t3 != 0) & (@$t4 < 0n6000)) {',
         '  .printf ' + Q + 'BLK %d %x num=%d' + N + Q + ', @$t4, @$t3, poi(@$t3+0x178);',
         '  r $t5=poi(@$t3+8); .while (@$t5 != 0) { .printf ' + Q + 'PRED %x' + N + Q + ', poi(@$t5+8); r $t5=poi(@$t5+4) };',
         '  r $t5=poi(@$t3+0xc); .while (@$t5 != 0) { .printf ' + Q + 'SUCC %x' + N + Q + ', poi(@$t5+0xc); r $t5=poi(@$t5) };',
         '  r $t5=poi(poi(@$t3+0x1c)); r $t6=0;',
         '  .while ((@$t5 != 0) & (@$t6 < 0n2000) & (@$t5 != poi(@$t3+0x20))) {',
-        '    .printf ' + Q + 'TUP %x op=%x k=%x f=%x w=%x d1c=%x d20=%x d24=%x d28=%x d2c=%x d30=%x' + N + Q +
-        ', @$t5, poi(@$t5+4), (poi(@$t5+8)&0xff), (poi(@$t5+9)&0xff), (poi(@$t5+0xa)&0xffff), poi(@$t5+0x1c), poi(@$t5+0x20), poi(@$t5+0x24), poi(@$t5+0x28), poi(@$t5+0x2c), poi(@$t5+0x30);',
+        '    .printf ' + Q + 'TUP %x op=%x k=%x f=%x w=%x d1c=%x d20=%x d24=%x d28=%x d2c=%x d30=%x ln=%x' + N + Q +
+        ', @$t5, poi(@$t5+4), (poi(@$t5+8)&0xff), (poi(@$t5+9)&0xff), (poi(@$t5+0xa)&0xffff), poi(@$t5+0x1c), poi(@$t5+0x20), poi(@$t5+0x24), poi(@$t5+0x28), poi(@$t5+0x2c), poi(@$t5+0x30), (poi(@$t5+0x14)&0xffff);',
         # operand lists only for real instructions (flags bit 0, as LiPrintBlock counts them):
         # a pseudo tuple's +0x28/+0x2c hold other things, and following them aborts the script
         '    .if ((poi(@$t5+9)&1) != 0) {',
@@ -190,6 +197,14 @@ def dump_script():
         '    r $t8=poi(@$t5+0x2c); r $t1=0; .while ((@$t8 != 0) & (@$t1 < 0n16)) { r $t1=@$t1+1; ' + opr.replace('${$arg3}', 'S') + '; r $t8=poi(@$t8) } };',
         '    r $t5=poi(@$t5); r $t6=@$t6+1 };',
         '  r $t3=poi(@$t3); r $t4=@$t4+1 }',
+        # c2's virtual-to-physical line table (LinVirtualToPhysicalExtended): a list of
+        # {next, prev, vfirst, vlast, pfirst, file (wide), ..}; only the ranges near the function
+        'r $t2=poi(${$arg1}+0x44); r $t3=poi(0x10d0eeec); r $t1=0',
+        '.while ((@$t3 != 0) & (poi(@$t3+4) != 0) & (@$t1 < 0n100000)) { r $t3=poi(@$t3+4); r $t1=@$t1+1 }',
+        'r $t1=0',
+        '.while ((@$t3 != 0) & (@$t1 < 0n100000)) { .if ((poi(@$t3+0xc) >= @$t2) & (poi(@$t3+8) <= @$t2+0x10000)) { '
+        '.printf ' + Q + 'LIN %x %x %x %mu' + N + Q + ', poi(@$t3+8), poi(@$t3+0xc), poi(@$t3+0x10), poi(@$t3+0x14) }; '
+        'r $t3=poi(@$t3); r $t1=@$t1+1 }',
         '.printf ' + Q + 'ENDPHASE' + N + Q,
     ]
     return lines
@@ -279,12 +294,31 @@ def probe(src, name, phases):
 # ----------------------------------------------------------------------------------------------
 # decoding
 
+LINES = {}       # phase -> (the Function's base virtual line, [(vfirst, vlast, pfirst, file)])
+TUPLINE = {}     # tuple address -> (phase, line offset from the base)
+
+
+def source_line(taddr):
+    """(file, line) of a tuple, the way the listing writer gets it (LiListFunction: word +0x14 plus the
+    Function's +0x44 is a virtual line; LinVirtualToPhysicalExtended maps it), or None."""
+    tag, off = TUPLINE.get(taddr, (None, 0))
+    if tag is None or not off:
+        return None
+    base, ranges = LINES.get(tag, (0, []))
+    v = base + off
+    for first, last, pfirst, f in ranges:
+        if first <= v <= last:
+            return f.strip().strip('"'), pfirst - first + v
+    return None
+
+
 class Opr(object):
     __slots__ = ('addr', 'op', 'b8', 'd10', 'b14', 'd18', 'd1c', 'd24', 'd28', 'd2c', 'd30',
-                 'reg', 'sym', 'soff', 'sbase', 'base', 'index')
+                 'reg', 'sym', 'soff', 'sbase', 'base', 'index', 'raw')
 
     def __init__(self):
         self.reg = self.base = self.index = None
+        self.raw = {}                       # 'R'/'B'/'I' -> (symbol record, its alias)
         self.sym = None
         self.soff = self.sbase = 0
 
@@ -302,6 +336,12 @@ def parse(txt):
         if line.startswith('PHASE '):
             tag = line.split()[1]
             cur = phases.setdefault(tag, [])
+            m = re.search(r'base=([0-9a-f]+)', line)
+            LINES[tag] = (int(m.group(1), 16) if m else 0, [])
+            continue
+        if line.startswith('LIN '):
+            f = line.split(' ', 4)
+            LINES[tag][1].append((int(f[1], 16), int(f[2], 16), int(f[3], 16), f[4] if len(f) > 4 else ''))
             continue
         if cur is None:
             continue
@@ -318,6 +358,8 @@ def parse(txt):
             if not m:
                 continue
             tup = [int(m.group(i), 16) for i in range(1, 8)] + [[], [], int(m.group(8), 16)]
+            ml = re.search(r' ln=([0-9a-f]+)', line)
+            TUPLINE[tup[0]] = (tag, int(ml.group(1), 16)) if ml else (tag, 0)
             blk[5].append(tup)
         elif line.startswith('OPR'):
             m = re.match(r'OPR([DS]) ([0-9a-f]+) ([0-9a-f]+) b8=([0-9a-f]+) d10=([0-9a-f]+) b14=([0-9a-f]+) d18=([0-9a-f]+) d1c=([0-9a-f]+) d24=([0-9a-f]+) d28=([0-9a-f]+) d2c=([0-9a-f]+) d30=([0-9a-f]+)', line)
@@ -341,6 +383,10 @@ def parse(txt):
                 o.sym = val
             else:
                 setattr(o, {'REG': 'reg', 'BASE': 'base', 'INDEX': 'index'}[m.group(1)], val)
+        elif line.startswith('RAW '):
+            a, which, sym, alias = line.split()[1:5]
+            if int(a, 16) in oprs:
+                oprs[int(a, 16)].raw[which] = (int(sym, 16), int(alias, 16))
         elif line.startswith('SOFF '):
             a, off, base = line.split()[1:4]
             if int(a, 16) in oprs:
@@ -444,7 +490,7 @@ class Renderer(object):
             self.labels[addr] = 'L%d' % (len(self.labels) + 1)
         return self.labels[addr]
 
-    def render(self, blocks, raw=False):
+    def render(self, blocks, raw=False, lines_=False):
         lines = []
         for idx, addr, num, preds, succs, tuples in blocks:
             # label every tuple that is a branch target so jumps read as `jne L3`
@@ -475,6 +521,10 @@ class Renderer(object):
                 extra = ''
                 if raw:
                     extra = '   ; %x k=%x f=%x w=%x' % (taddr, kind, flags, w)
+                if lines_:
+                    sl = source_line(taddr)
+                    if sl:
+                        extra += '   ; line %d' % sl[1]
                 lines.append('      ' + text + extra)
         return lines
 
@@ -534,7 +584,7 @@ def main():
         if tag not in data:
             print('### %s (%s): no dump - the phase did not run for this function' % (tag, sym))
             continue
-        rendered[tag] = r.render(data[tag], raw)
+        rendered[tag] = r.render(data[tag], raw, '--lines' in argv)
     if '--diff' in argv:
         import difflib
         a, b = want

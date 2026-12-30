@@ -10,7 +10,7 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/Text/GameLanguage.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_NumberOfStoredMenuStrings.hpp"
@@ -26,25 +26,25 @@ namespace UI {
         {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "sktrail_win.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_sktrail_win_tgx_005ab768);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_SKTRAIL_WIN_TGX_005AB768);
             // "endframe1.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_endframe1_tgx_005ab758);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_ENDFRAME1_TGX_005AB758);
             // "endframe2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_endframe2_tgx_005ab748);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_ENDFRAME2_TGX_005AB748);
             // "endframe3.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_endframe3_tgx_005ab738);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_ENDFRAME3_TGX_005AB738);
             // "endframe4.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_endframe4_tgx_005ab728);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_ENDFRAME4_TGX_005AB728);
             // "endframe5.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_endframe5_tgx_005ab718);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_ENDFRAME5_TGX_005AB718);
             // "endframe6.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_endframe6_tgx_005ab708);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_ENDFRAME6_TGX_005AB708);
             // "endframe7.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_endframe7_tgx_005ab6f8);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_ENDFRAME7_TGX_005AB6F8);
             // "endframe8.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_endframe8_tgx_005ab6e8);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_ENDFRAME8_TGX_005AB6E8);
             // "jesterlast.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_jesterlast_tgx_005ab6d8);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_JESTERLAST_TGX_005AB6D8);
             UI::Credits::ResetCredits();
             DAT_NumberOfStoredMenuStrings = 0;
             // the five texts are written out: a loop over them loses (quick_diff 0.9985 -> 0.9718)
@@ -70,63 +70,63 @@ namespace UI {
             UI::Credits::AppendCreditsTextCommand(15, 0, 15, 0, 400, 232, 0, 1);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 1, 106, 53, 4);
             // "rt_vict1.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_rt_vict1_bik_005a78fc, 106, 53, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_RT_VICT1_BIK_005A78FC, 106, 53, 0, 0);
             // "fx\\speech\\rt_anger_04.wav"
-            UI::Credits::AppendCreditsBinkVideoWithAudioCommand((char*)s_fx_speech_rt_anger_04_wav_005ab6bc, 3, 0, 100);
+            UI::Credits::AppendCreditsBinkVideoWithAudioCommand((char*)S_FX_SPEECH_RT_ANGER_04_WAV_005AB6BC, 3, 0, 100);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(4, 3);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 2, 331, 24, 4);
             // "sn_vict2.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_sn_vict2_bik_005a78ec, 331, 24, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_SN_VICT2_BIK_005A78EC, 331, 24, 0, 0);
             // "fx\\speech\\sn_add_player.wav"
             UI::Credits::AppendCreditsBinkVideoWithAudioCommand(
-                (char*)s_fx_speech_sn_add_player_wav_005ab6a0, 3, 0, 100);
+                (char*)S_FX_SPEECH_SN_ADD_PLAYER_WAV_005AB6A0, 3, 0, 100);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(4, 3);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 3, 557, 53, 4);
             // "pg_taunt2.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_pg_taunt2_bik_005a7c44, 557, 53, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_PG_TAUNT2_BIK_005A7C44, 557, 53, 0, 0);
             // "fx\\speech\\pg_add_player.wav"
             UI::Credits::AppendCreditsBinkVideoWithAudioCommand(
-                (char*)s_fx_speech_pg_add_player_wav_005ab684, 3, 0, 100);
+                (char*)S_FX_SPEECH_PG_ADD_PLAYER_WAV_005AB684, 3, 0, 100);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(4, 3);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 4, 640, 223, 4);
             // "wf_anger1.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_wf_anger1_bik_005a7b20, 640, 223, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_WF_ANGER1_BIK_005A7B20, 640, 223, 0, 0);
             // "fx\\speech\\wf_anger_04.wav"
-            UI::Credits::AppendCreditsBinkVideoWithAudioCommand((char*)s_fx_speech_wf_anger_04_wav_005ab668, 3, 0, 100);
+            UI::Credits::AppendCreditsBinkVideoWithAudioCommand((char*)S_FX_SPEECH_WF_ANGER_04_WAV_005AB668, 3, 0, 100);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(4, 3);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 5, 557, 394, 4);
             // "saladin_angry.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_saladin_angry_bik_005a7b0c, 557, 394, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_SALADIN_ANGRY_BIK_005A7B0C, 557, 394, 0, 0);
             // "fx\\speech\\sa_extra_01.wav"
-            UI::Credits::AppendCreditsBinkVideoWithAudioCommand((char*)s_fx_speech_sa_extra_01_wav_005ab64c, 3, 0, 100);
+            UI::Credits::AppendCreditsBinkVideoWithAudioCommand((char*)S_FX_SPEECH_SA_EXTRA_01_WAV_005AB64C, 3, 0, 100);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(4, 3);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 6, 332, 436, 4);
             // "sultan_natural.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_sultan_natural_bik_005a78a4, 332, 436, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_SULTAN_NATURAL_BIK_005A78A4, 332, 436, 0, 0);
             // "fx\\speech\\su_congrats_01.wav"
             UI::Credits::AppendCreditsBinkVideoWithAudioCommand(
-                (char*)s_fx_speech_su_congrats_01_wav_005ab62c, 3, 0, 100);
+                (char*)S_FX_SPEECH_SU_CONGRATS_01_WAV_005AB62C, 3, 0, 100);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(4, 3);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 7, 106, 394, 4);
             // "richard_taunting.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_richard_taunting_bik_005a7d00, 106, 394, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_RICHARD_TAUNTING_BIK_005A7D00, 106, 394, 0, 0);
             // "fx\\speech\\ri_congrats_01.wav"
             UI::Credits::AppendCreditsBinkVideoWithAudioCommand(
-                (char*)s_fx_speech_ri_congrats_01_wav_005ab60c, 3, 0, 100);
+                (char*)S_FX_SPEECH_RI_CONGRATS_01_WAV_005AB60C, 3, 0, 100);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(4, 3);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 8, 35, 223, 4);
             // "bad_arab_taunt.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_bad_arab_taunt_bik_005a7d2c, 35, 223, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_BAD_ARAB_TAUNT_BIK_005A7D2C, 35, 223, 0, 0);
             // "fx\\speech\\ca_add_player_01.wav"
             UI::Credits::AppendCreditsBinkVideoWithAudioCommand(
-                (char*)s_fx_speech_ca_add_player_01_wav_005ab5ec, 3, 0, 100);
+                (char*)S_FX_SPEECH_CA_ADD_PLAYER_01_WAV_005AB5EC, 3, 0, 100);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(4, 3);
             // 17 in Italian, 16 otherwise
@@ -161,70 +161,70 @@ namespace UI {
             UI::Credits::AppendCreditsSoundStreamCommand(8, 1);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 9, 106, 53, 4);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 106, 53, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 106, 53, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(8, 2);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 9, 331, 24, 4);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 331, 24, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 331, 24, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(8, 3);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 9, 557, 53, 4);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 557, 53, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 557, 53, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(8, 4);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 9, 640, 223, 4);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 640, 223, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 640, 223, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(8, 5);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 9, 557, 394, 4);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 557, 394, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 557, 394, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(8, 6);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 9, 332, 436, 4);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 332, 436, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 332, 436, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(8, 7);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 9, 106, 394, 4);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 106, 394, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 106, 394, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(8, 8);
             UI::Credits::AppendCreditsImageTransitionCommand(5, 9, 35, 223, 4);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 35, 223, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 35, 223, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsImageEndCommand(42, 0);
             UI::Credits::AppendCreditsTextEndCommand(16, 3);
             UI::Credits::AppendCreditsSegmentEndCommand();
             // Written out too: the original has no loop here.
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 106, 53, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 106, 53, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 331, 24, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 331, 24, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 557, 53, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 557, 53, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 640, 223, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 640, 223, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 557, 394, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 557, 394, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 332, 436, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 332, 436, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 106, 394, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 106, 394, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             // "action_jester.bik"
-            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)s_action_jester_bik_005aa504, 35, 223, 0, 0);
+            UI::Credits::AppendCreditsBinkVideoCommand(12, (char*)S_ACTION_JESTER_BIK_005AA504, 35, 223, 0, 0);
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsClearImageCommand();
             OpenSHC::Util::Timing::TicksStartCounter();

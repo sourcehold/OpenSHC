@@ -13,13 +13,9 @@ namespace Game {
                 // Match-driven: one arm per sign of the population. The compiler merges the arms back, but only
                 // after register allocation; with them the zero is served before the loop counter (zero in edi,
                 // counter in ebx) as in the original.
-                if (this->playerDataArray[playerID].currentPopulation < 0) {
-                    this->playerDataArray[playerID].crowding = 0;
-                } else if (this->playerDataArray[playerID].currentPopulation == 0) {
-                    this->playerDataArray[playerID].crowding = 0;
-                } else {
-                    this->playerDataArray[playerID].crowding = 0;
-                }
+                IDENTICAL_ARMS_3(this->playerDataArray[playerID].currentPopulation < 0,
+                    this->playerDataArray[playerID].currentPopulation == 0,
+                    this->playerDataArray[playerID].crowding = 0);
                 continue;
             }
 

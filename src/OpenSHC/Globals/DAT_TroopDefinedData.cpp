@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Game::TroopDefinedData DAT_TroopDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Game::TroopDefinedData DAT_TroopDefinedData = {
     { 0 }, // padding_0x0
     { -20, -15, -12, -10, -9, -8, -7, -6, -5, -5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9,
         10 }, // PeasantSpawnClockIncrementSolitaryPopLessThan101

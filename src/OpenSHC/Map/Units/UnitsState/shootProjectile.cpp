@@ -184,43 +184,13 @@ namespace Map {
                 // of a scratch temporary; the four tests on unitID give the unit ID enough references to be
                 // served before it and keep eax. With exactly this count the argument loads of the call take
                 // the original's registers; one test more or fewer and they do not.
-                if (DAT_UnitsState.units[unitID].uid == 23456) {
+                IDENTICAL_ARMS_6(DAT_UnitsState.units[unitID].uid == 23456, unitID > 99999, unitID > 199999,
+                    unitID > 299999, unitID > 399999,
                     DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                         this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
                         this->units[unitID].microYPosition,
                         this->units[unitID].buildingHeight + PRLH_BALLISTA + this->units[unitID].terrainOrClimbHeight,
-                        targetX, targetY, targetZUnk, projectileType, 0);
-                } else if (unitID > 99999) {
-                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
-                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
-                        this->units[unitID].microYPosition,
-                        this->units[unitID].buildingHeight + PRLH_BALLISTA + this->units[unitID].terrainOrClimbHeight,
-                        targetX, targetY, targetZUnk, projectileType, 0);
-                } else if (unitID > 199999) {
-                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
-                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
-                        this->units[unitID].microYPosition,
-                        this->units[unitID].buildingHeight + PRLH_BALLISTA + this->units[unitID].terrainOrClimbHeight,
-                        targetX, targetY, targetZUnk, projectileType, 0);
-                } else if (unitID > 299999) {
-                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
-                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
-                        this->units[unitID].microYPosition,
-                        this->units[unitID].buildingHeight + PRLH_BALLISTA + this->units[unitID].terrainOrClimbHeight,
-                        targetX, targetY, targetZUnk, projectileType, 0);
-                } else if (unitID > 399999) {
-                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
-                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
-                        this->units[unitID].microYPosition,
-                        this->units[unitID].buildingHeight + PRLH_BALLISTA + this->units[unitID].terrainOrClimbHeight,
-                        targetX, targetY, targetZUnk, projectileType, 0);
-                } else {
-                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
-                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
-                        this->units[unitID].microYPosition,
-                        this->units[unitID].buildingHeight + PRLH_BALLISTA + this->units[unitID].terrainOrClimbHeight,
-                        targetX, targetY, targetZUnk, projectileType, 0);
-                }
+                        targetX, targetY, targetZUnk, projectileType, 0));
             }
             int const _tribeID = this->units[unitID].tribeID;
             if (_tribeID != 0) {
