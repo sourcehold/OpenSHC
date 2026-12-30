@@ -59,9 +59,9 @@ namespace Text {
         // for wide text that convert it to theirs. The English declarations keep their order: it numbers the symbols.
         int getWidthOfText(TCHAR const* text, int length);
 
-#ifndef UNICODE
+#ifndef OPENSHC_CJK
         int getWordStartingFromPos(
-            char* text, int startAndRunIndex, char* wordReceiver, int maxWordBufferSize, int* wordStartIndexOutPtr);
+            TCHAR* text, int startAndRunIndex, TCHAR* wordReceiver, int maxWordBufferSize, int* wordStartIndexOutPtr);
 #endif
 
         void wrapTextIntoLines(TCHAR* text, int allowedWidth);
