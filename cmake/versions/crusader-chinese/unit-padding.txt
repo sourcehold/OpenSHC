@@ -27,3 +27,6 @@ src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 57
 src/OpenSHC/UI/MenuItems/NetworkSessions/MenuItemRenderFunction_NetworkSessions_Buttons.cpp 16
 src/OpenSHC/UI/MenuItems/Campaign/TrimStoredMenuString.cpp 40
+# placeDefensiveStructureTile (0x00503CF0) keeps the crenel arms apart only with 4 symbols fewer in front of it, which
+# the 0x800 wrap of the symbol numbers gives; the padding must come before this member, the last one where it works
+src/OpenSHC/Map/TileMapState/updateLogicAndMiscDisplayLayers.cpp 2044

@@ -107,13 +107,15 @@ namespace UI {
             // the description: the map's own text, or one from the string table
             if (!DAT_GameCore.mapDescUseStringTable) {
 #ifdef OPENSHC_LOCALIZED
-                // the language versions leave out a description that begins with these three characters
-                if (!(DAT_GameCore.mapDescription[0] == 0x3f00 && DAT_GameCore.mapDescription[1] == 0x3f3f
-                        && DAT_GameCore.mapDescription[2] == 0x9b3f)) {
-                    DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100,
-                        y - DAT_00b960f4 + 11, DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
-                        (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
+                // the language versions leave out a description that begins with these three characters; the skip
+                // goes to the end's call, which the original shares with the string table's description
+                if (DAT_GameCore.mapDescription[0] == 0x3f00 && DAT_GameCore.mapDescription[1] == 0x3f3f
+                    && DAT_GameCore.mapDescription[2] == 0x9b3f) {
+                    goto done;
                 }
+                DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100,
+                    y - DAT_00b960f4 + 11, DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
+                    (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
 #else
                 DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100, y - DAT_00b960f4 + 11,
                     DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
@@ -128,6 +130,9 @@ namespace UI {
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
             }
+#ifdef OPENSHC_LOCALIZED
+        done:
+#endif
             DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
         }
 
