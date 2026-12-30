@@ -55,6 +55,11 @@
 #include "OpenSHC/Globals/INT_00b95b64.hpp"
 #include "OpenSHC/Globals/INT_00b960e4.hpp"
 
+#ifdef UNICODE
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#endif
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
@@ -104,6 +109,10 @@ namespace UI {
                     _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
                     // ".msv"
                     _tcscat(fileName, TEXT(S__MSV_005A7498));
+#ifdef UNICODE
+                    // the language versions keep the client's copy of the host's code apart
+                    _ReadWriteBarrier();
+#endif
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 }
                 DAT_UserTextHandlerState.allowUserTextInput = 0;
