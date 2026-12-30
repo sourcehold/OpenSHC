@@ -663,9 +663,9 @@ src/OpenSHC/UI/StatusMenus/RenderStatusMenu_Weapons.cpp
 src/OpenSHC/UI/MenuItems/BuildingAndStatusPanel/MenuItemActionHandler_BuildingAndStatusMenu_ReturnToBuildMenu.cpp
 src/OpenSHC/UI/MenuItems/BuildingAndStatusPanel/CountPlayerUnitsByType.cpp
 src/OpenSHC/UI/MenuViews/UnusedHelpTextEditor/MenuView_UnusedHelpTextEditor_Prepare.cpp
+src/OpenSHC/UI/MenuViews/EditScenario/MenuView_General_DoInitial_OnlySetMenuXY.cpp
 src/OpenSHC/UI/MenuViews/UnusedHelpTextEditor/MenuView_UnusedHelpTextEditor_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuItems/General/MenuItemActionHandler_General_PassClickThrough.cpp
-src/OpenSHC/UI/MenuViews/EditScenario/MenuView_General_DoInitial_OnlySetMenuXY.cpp
 src/OpenSHC/UI/MenuItems/UnusedOldTitleMenu/MenuItemActionHandler_UnusedOldTitleMenu_General.cpp
 src/OpenSHC/UI/MenuItems/General/SetCursorDependingOnProgramState.cpp
 src/OpenSHC/UI/MenuViews/Unknown60/MenuView_Unknown60_DoEveryFrame.cpp

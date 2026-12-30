@@ -9,6 +9,11 @@ OpenSHC::UI::Actions::LaunchSkirmishGame
 
 # The Chinese version's groups (cmake/versions/crusader-chinese/unit-groups.txt), but for its own PassClickThrough:
 # Extreme Chinese has General's PassClickThrough where the original has it (0x004409F0)
+# Extreme Chinese has General's OnlySetMenuXY in the menus' unit, between UnusedHelpTextEditor's Prepare and
+# DoEveryFrame (0x004409B0)
+OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
+    src/OpenSHC/UI/MenuViews/EditScenario/MenuView_General_DoInitial_OnlySetMenuXY.cpp
+
 # The Chinese version's view Unknown60 (0x004408D0) is in the menus' unit, between SetCursorDependingOnProgramState
 # and GameStartEnterName's Prepare
 OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
