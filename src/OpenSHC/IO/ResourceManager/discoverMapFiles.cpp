@@ -93,8 +93,9 @@ namespace IO {
             // since all strings are of type ptr, I can not get the length of the string during runtime via sizeof
             // "magic numbers" here consider the length of "mission" and in relation to that
 
-#if defined(UNICODE) && defined(OPENSHC_EXTREME)
-            // the old name: OLDNAMES.lib takes it to _wcsnicmp, so the runtime's object comes behind the unicows thunks
+#if defined(UNICODE) && (defined(OPENSHC_EXTREME) || defined(OPENSHC_LANGUAGE_RUSSIAN))
+            // the old name (Extreme and the Russian version): OLDNAMES.lib takes it to _wcsnicmp, so the runtime's
+            // object comes behind the unicows thunks
             if (_missionMaps && !wcsnicmp(this->loadedMapNames[this->mapFileCounter], TEXT(S_MISSION_005A6494), 7)
 #elif defined(UNICODE)
             if (_missionMaps && !_wcsnicmp(this->loadedMapNames[this->mapFileCounter], TEXT(S_MISSION_005A6494), 7)

@@ -84,7 +84,7 @@ __close
 __read
 ?_open@@YAHPBDHH@Z
 _rand
-__write
+# behind _write
 __tell
 __lseek
 _memcpy
@@ -280,4 +280,3 @@ ___crtsetenv
 __strdup
 __mbschr
 _strchr
-__wcsnicmp
