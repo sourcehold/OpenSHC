@@ -77,7 +77,10 @@
 
 #pragma comment(linker, "/include:_atol")
 
+// not in Extreme's language versions
+#if !defined(OPENSHC_EXTREME) || !defined(UNICODE)
 #pragma comment(linker, "/include:_strncpy")
+#endif
 
 // LIBRARY: STRONGHOLDCRUSADEREXTREME 0x00583B90
 // LIBRARY: STRONGHOLDCRUSADER 0x00583760
