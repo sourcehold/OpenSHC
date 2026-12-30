@@ -6,7 +6,7 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
@@ -23,7 +23,7 @@ namespace UI {
             DAT_GameSynchronyState.field_0x1072e8 = -1;
             DAT_GameSynchronyState.field_0x1072ec = -1;
             // "Game Speed"
-            OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__d_005a2284,
+            OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__D_005A2284,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 82),
                 DAT_GameSynchronyState.skirmishGameSpeedLevel);
             DAT_UserTextHandlerState.copyIntoTextArray(DAT_GameSynchronyState.receivedChatMessage);

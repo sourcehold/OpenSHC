@@ -31,3 +31,4 @@ src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 16
 src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 10
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 57
+src/OpenSHC/UI/MenuItems/SinglePlayerMapChoice/MenuItemActionHandler_SingleplayerMapChoice_ButtonsAndHands.cpp 51

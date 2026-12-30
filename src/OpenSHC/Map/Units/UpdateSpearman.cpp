@@ -19,7 +19,7 @@
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/Map/UnitsConstants.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -682,7 +682,7 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner != DAT_GameSynchronyState.currentPlayerSlotID
                 && timeGetTime() - DWORD_00ee1050 > 180000 && moatOwner == DAT_GameSynchronyState.currentPlayerSlotID) {
                 // "General_Warning11.wav"
-                DAT_SFXState.playWAVSFX(s_General_Warning11_wav_005abe28);
+                DAT_SFXState.playWAVSFX(S_GENERAL_WARNING11_WAV_005ABE28);
                 DWORD_00ee1050 = timeGetTime();
             }
             return;

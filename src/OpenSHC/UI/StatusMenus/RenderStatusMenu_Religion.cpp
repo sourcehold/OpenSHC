@@ -7,7 +7,7 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b98448.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -96,7 +96,7 @@ namespace UI {
                 nextLevel, x + 225, y + 104, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             DAT_TextManagerObject.renderTextToScreen(
                 // "%"
-                s_percentage_005a2770, x + 226, y + 104, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+                S_PERCENTAGE_005A2770, x + 226, y + 104, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         } else {
             // "Max bonus achieved."
             DAT_TextManagerObject.renderTextToScreen(

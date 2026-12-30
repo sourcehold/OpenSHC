@@ -6,7 +6,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -48,7 +48,7 @@ namespace UI {
                             DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]],
                             0, 18, FALSE, 0);
                         // "ms"
-                        DAT_TextManagerObject.renderInGameTextWithShadow(s_ms_005a77d4, posX + 76, yPosition,
+                        DAT_TextManagerObject.renderInGameTextWithShadow(S_MS_005A77D4, posX + 76, yPosition,
                             OpenSHC::Text::TTA_LEFT,
                             DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]],
                             0, 18, FALSE, 0);

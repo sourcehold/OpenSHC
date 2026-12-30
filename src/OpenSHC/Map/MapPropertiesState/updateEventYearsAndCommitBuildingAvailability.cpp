@@ -2,7 +2,7 @@
 
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
@@ -20,7 +20,7 @@ namespace Map {
         DAT_UserTextHandlerState.resetToTextIndex(10);
         char yearText[12];
         // "%d"
-        OS::_sprintf(yearText, s__d_005aa7f0, this->SEC_StartingYear);
+        OS::_sprintf(yearText, S__D_005AA7F0, this->SEC_StartingYear);
         DAT_UserTextHandlerState.copyIntoTextArray(yearText);
         DAT_MapPropertiesState.eventListSelection = -1;
         DAT_MapPropertiesState.eventListScrollOffset = 0;

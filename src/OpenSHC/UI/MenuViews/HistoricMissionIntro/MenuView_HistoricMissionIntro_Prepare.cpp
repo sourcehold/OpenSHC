@@ -8,7 +8,7 @@
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00eb0b20.hpp"
 #include "OpenSHC/Globals/DAT_00ed2780.hpp"
@@ -31,7 +31,7 @@ namespace UI {
             // the mission's map
             char fileName[16];
             // "m%dmap.tgx"
-            OpenSHC::OS::_sprintf(fileName, s_m_dmap_tgx_005ab0b8, DAT_GameCore.missionNumber1to20);
+            OpenSHC::OS::_sprintf(fileName, S_M_DMAP_TGX_005AB0B8, DAT_GameCore.missionNumber1to20);
             DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(fileName);
             // the mission's story group: "Mission N", its title and the story
             DAT_NumberOfStoredMenuStrings = 0;

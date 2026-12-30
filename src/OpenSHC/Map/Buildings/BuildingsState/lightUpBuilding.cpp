@@ -7,7 +7,7 @@
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -71,7 +71,7 @@ namespace Map {
                     > FALM_TICKS_BETWEEN_WARNINGS) {
                 DAT_GameState.playerDataArray[this->buildings[buildingID].owner].ignitionTime
                     = DAT_GameCore.mapTimeInTicks;
-                DAT_SFXState.playWAVSFX(SFX_BuildingsAreOnFireSire);
+                DAT_SFXState.playWAVSFX(SFX_BUILDINGSAREONFIRESIRE);
             }
             int const x = this->buildings[buildingID].x;
             int const y = this->buildings[buildingID].y;

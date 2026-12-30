@@ -4,7 +4,7 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_WHITE.hpp"
@@ -35,7 +35,7 @@ namespace UI {
             DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                 DAT_ButtonY + DAT_ButtonH, DAT_PencilRenderCore.boxColor_0x0);
             // "Test map"
-            DAT_TextManagerObject.renderTextToScreen(s_Test_map_005a22e4, DAT_ButtonX, DAT_ButtonY + 6,
+            DAT_TextManagerObject.renderTextToScreen(S_TEST_MAP_005A22E4, DAT_ButtonX, DAT_ButtonY + 6,
                 (TextAlignment)DAT_ButtonW, DAT_TextManagerObject.textColor, 17, FALSE, 0);
         }
 

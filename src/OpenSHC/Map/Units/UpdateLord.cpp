@@ -32,7 +32,7 @@
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -896,7 +896,7 @@ namespace Map {
                         DAT_GameSynchronyState.addChatMessageToDisplayList(
                             owner, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);
                         // "%s %d %s"
-                        OpenSHC::OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__d__s_005abed0,
+                        OpenSHC::OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__D__S_005ABED0,
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 41),
                             gold,
@@ -980,7 +980,7 @@ namespace Map {
                             && DAT_UnitsState.units[enemyID].state.generic
                                 == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
                             // "General_Warning12.wav"
-                            DAT_SFXState.playWAVSFX(s_General_Warning12_wav_005abe58);
+                            DAT_SFXState.playWAVSFX(S_GENERAL_WARNING12_WAV_005ABE58);
                             DWORD_00ee105c = timeGetTime();
                         }
                     }

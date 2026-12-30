@@ -9,7 +9,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b95b68.hpp"
 #include "OpenSHC/Globals/DAT_00b9845c.hpp"
@@ -51,25 +51,13 @@ namespace UI {
         // and both share edi; measured worse: x > y / y > x (one mov more), y > 4 / y > 2 and y > 4 / x > 2.
         int const titleY = y + 467;
         int const titleX = x + 25;
-        if (y > 4) {
+        IDENTICAL_ARMS_3(y > 4, y > x, {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             // "Army"
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
                 titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-        } else if (y > x) {
-            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            // "Army"
-            DAT_TextManagerObject.renderTextToScreen(
-                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
-                titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-        } else {
-            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            // "Army"
-            DAT_TextManagerObject.renderTextToScreen(
-                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
-                titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-        }
+        });
         int groupSize;
         if (DAT_00b95b68 == 2) {
             groupSize = 8;
@@ -103,7 +91,7 @@ namespace UI {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel * 5,
                     x + 162, top + 25, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
                 // "%"
-                DAT_TextManagerObject.renderInGameTextWithShadow(s_percentage_005a2770, x + 164, top + 25,
+                DAT_TextManagerObject.renderInGameTextWithShadow(S_PERCENTAGE_005A2770, x + 164, top + 25,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
                 // the tail is written in both bonus arms (merged again by MSVC): with the store of 1 in each arm the
                 // constant 1 earns edi there, as in the original
@@ -120,7 +108,7 @@ namespace UI {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel * 5,
                     x + 152, top + 25, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
                 // "%"
-                DAT_TextManagerObject.renderInGameTextWithShadow(s_percentage_005a2770, x + 154, top + 25,
+                DAT_TextManagerObject.renderInGameTextWithShadow(S_PERCENTAGE_005A2770, x + 154, top + 25,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 DAT_TextManagerObject.renderPlusSignForNumbers = FALSE;

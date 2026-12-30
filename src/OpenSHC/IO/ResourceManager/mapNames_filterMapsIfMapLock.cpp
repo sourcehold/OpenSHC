@@ -4,7 +4,7 @@
 #include "../ResourceManager.func.hpp"
 
 #include "OpenSHC/IO/FilePackager.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -24,7 +24,7 @@ namespace IO {
 
             char mapFileName[1008];
             strcpy(mapFileName, mapName);
-            strcat(mapFileName, s__map_005a2294);
+            strcat(mapFileName, S__MAP_005A2294);
             this->resolveResourceFileName(FRT_MAPS, mapFileName);
             FilePackagerObj.readMapHeader(FALSE);
             if (DAT_GameCore.savedMapLocked == Map::MLS_EDITABLE) {

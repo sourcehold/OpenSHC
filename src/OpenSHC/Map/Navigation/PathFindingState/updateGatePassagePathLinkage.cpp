@@ -41,13 +41,8 @@ namespace Map {
                 // Match-driven: two tests that fall away (three identical arms) keep y alive past the row sum, so the
                 // row is formed with lea in another register as in the original; the byte-sized first test limits y
                 // to a byte register, which puts it in ebx as in the original
-                if ((char)y == 77) {
-                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
-                } else if (y > 87654321) {
-                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
-                } else {
-                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
-                }
+                IDENTICAL_ARMS_3(
+                    (char)y == 77, y > 87654321, otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1]);
                 if (DAT_TileMapState.LogicLayer[tile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                             | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
@@ -84,14 +79,7 @@ namespace Map {
                     blocked = TRUE;
                 }
                 if (blocked) {
-                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-                    if (blocked > 12345678) {
-                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
-                    } else if (blocked > 87654321) {
-                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
-                    } else {
-                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
-                    }
+                    KEEP_ALIVE(blocked, DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40);
                     DAT_TileMapState.PathLinkageLayer[tile - 1] &= ~4;
                 } else {
                     DAT_TileMapState.PathLinkageLayer[tile] |= 0x40;

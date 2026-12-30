@@ -11,7 +11,7 @@
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/CursorType.hpp"
 #include "OpenSHC/UI/ScrollSpeed.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/AlphaAndButtonSurfaceObj.hpp"
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
@@ -79,91 +79,91 @@ namespace UI {
                     switch (DAT_MenuTextInputState.menuCurrentlySelectedResolution) {
                     case OpenSHC::Rendering::SRE_800x600:
                         // "800x600"
-                        DAT_TextManagerObject.renderTextToScreen(s_800x600_005a7598, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_800X600_005A7598, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1024x600:
                         // "1024x600"
-                        DAT_TextManagerObject.renderTextToScreen(s_1024x600_005a758c, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1024X600_005A758C, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1024x768:
                         // "1024x768"
-                        DAT_TextManagerObject.renderTextToScreen(s_1024x768_005a7580, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1024X768_005A7580, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1280x1024:
                         // "1280x1024"
-                        DAT_TextManagerObject.renderTextToScreen(s_1280x1024_005a7574, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1280X1024_005A7574, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1600x1200:
                         // "1600x1200"
-                        DAT_TextManagerObject.renderTextToScreen(s_1600x1200_005a7568, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1600X1200_005A7568, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1280x720:
                         // "1280x720"
-                        DAT_TextManagerObject.renderTextToScreen(s_1280x720_005a755c, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1280X720_005A755C, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1440x900:
                         // "1440x900"
-                        DAT_TextManagerObject.renderTextToScreen(s_1440x900_005a7550, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1440X900_005A7550, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1920x1080:
                         // "1920x1080"
-                        DAT_TextManagerObject.renderTextToScreen(s_1920x1080_005a7544, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1920X1080_005A7544, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1920x1200:
                         // "1920x1200"
-                        DAT_TextManagerObject.renderTextToScreen(s_1920x1200_005a7538, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1920X1200_005A7538, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_2560x1440:
                         // "2560x1440"
-                        DAT_TextManagerObject.renderTextToScreen(s_2560x1440_005a752c, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_2560X1440_005A752C, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_2560x1600:
                         // "2560x1600"
-                        DAT_TextManagerObject.renderTextToScreen(s_2560x1600_005a7520, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_2560X1600_005A7520, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1366x768:
                         // "1366x768"
-                        DAT_TextManagerObject.renderTextToScreen(s_1366x768_005a7514, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1366X768_005A7514, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1360x768:
                         // "1360x768"
-                        DAT_TextManagerObject.renderTextToScreen(s_1360x768_005a7508, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1360X768_005A7508, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1680x1050:
                         // "1680x1050"
-                        DAT_TextManagerObject.renderTextToScreen(s_1680x1050_005a74fc, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1680X1050_005A74FC, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;
                     case OpenSHC::Rendering::SRE_1600x900:
                         // "1600x900"
-                        DAT_TextManagerObject.renderTextToScreen(s_1600x900_005a74f0, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_TextManagerObject.renderTextToScreen(S_1600X900_005A74F0, DAT_ButtonW / 2 + DAT_ButtonX,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         return;

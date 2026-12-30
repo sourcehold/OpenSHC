@@ -233,10 +233,10 @@ while (ptr < 0x401000) {
 
 
 ## 12. Literal strings should be imported
-Literal strings should be replaced with the appropriate entry from:
-`src/OpenSHC/string-literals.hpp` or `src/OpenSHC/wstring-literals.hpp`
+Literal strings should be replaced with the appropriate macro from:
+`src/OpenSHC/string-macros.hpp` or `src/OpenSHC/wstring-macros.hpp`
 
-**neutral** in most cases, if not use `src/OpenSHC/string-macros.hpp` or `src/OpenSHC/wstring-macros.hpp`
+**neutral**: a macro is the literal itself.
 
 ## 13. One function per file, and the file is named after it
 
@@ -410,6 +410,10 @@ Without it, the next person "fixes" your code and loses the match again.
 // Strangely only produces matching code if not using "this"
 MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(enums::SND_STR_SPEECH_1);
 ```
+
+When only extra uses of a variable help, do not write the `if` with the same statement in every arm out. Use the macros
+of `src/precomp/CompileMacros.h`: `KEEP_ALIVE(value, statement)`, or `IDENTICAL_ARMS_N(tests, statement)` when the tests
+matter. For one access that has to go to memory, there is `IN_MEMORY(type, variable)`.
 
 Use `fixme:` when the code is wrong but matching, and say what is wrong:
 

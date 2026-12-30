@@ -10,7 +10,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960f4.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -36,7 +36,7 @@ namespace UI {
                 DAT_MapEditorProperties_ClickedButton = 0;
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "frontend_builder2.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder2_tgx_005a206c);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_BUILDER2_TGX_005A206C);
                 if (DAT_GameCore.U2_mapType_singleOrMulti != 0) {
                     // count the players with a first building and clear every player's start goods and the map's
                     DAT_GameCore.mapU2PlayersCount = 0;

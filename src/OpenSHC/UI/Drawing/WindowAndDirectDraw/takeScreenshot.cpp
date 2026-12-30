@@ -6,7 +6,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -29,7 +29,7 @@ namespace UI {
             } else {
                 char fileName[1000];
                 // "screen_capture_%03d.bmp"
-                OpenSHC::OS::_sprintf(fileName, s_screen_capture__03d_bmp_005a6520, screenshotNumber);
+                OpenSHC::OS::_sprintf(fileName, S_SCREEN_CAPTURE__03D_BMP_005A6520, screenshotNumber);
                 strcat(path, fileName);
             }
 

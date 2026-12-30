@@ -5,7 +5,7 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
@@ -19,25 +19,25 @@ namespace UI {
         {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "bullet2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_bullet2_tgx_005ab220);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BULLET2_TGX_005AB220);
             // "p4.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_p4_tgx_005ab1d4);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_P4_TGX_005AB1D4);
             // "p3.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_p3_tgx_005ab1cc);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_P3_TGX_005AB1CC);
             // "p1.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_p1_tgx_005ab1c4);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_P1_TGX_005AB1C4);
             // "p2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_p2_tgx_005ab1bc);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_P2_TGX_005AB1BC);
             // "demo1.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_demo1_tgx_005ab214);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_DEMO1_TGX_005AB214);
             // "demo2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_demo2_tgx_005ab208);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_DEMO2_TGX_005AB208);
             // "demo3.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_demo3_tgx_005ab1fc);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_DEMO3_TGX_005AB1FC);
             // "demo4.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_demo4_tgx_005ab1f0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_DEMO4_TGX_005AB1F0);
             // "logo_280x100.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_logo_280x100_tgx_005ab1dc);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_LOGO_280X100_TGX_005AB1DC);
             for (int line = 0; line < 5; ++line) {
                 // the demo's five feature lines, from "Cut a path through an increasingly tough extreme trail."
                 OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(

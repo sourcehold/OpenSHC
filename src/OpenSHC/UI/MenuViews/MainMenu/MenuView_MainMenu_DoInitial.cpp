@@ -5,7 +5,7 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
@@ -43,7 +43,7 @@ namespace UI {
             DAT_MenuHandlerState.y = borderHeight;
             INT_00b95f68 = FALSE;
             // "richard_swordswing.bik"
-            DAT_BinkControlState.playBINK(0, s_richard_swordswing_bik_005a1fc4, 0, 0,
+            DAT_BinkControlState.playBINK(0, S_RICHARD_SWORDSWING_BIK_005A1FC4, 0, 0,
                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 508, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 22,
                 0);
             DAT_MainMenuSwingSwordBool = 0;

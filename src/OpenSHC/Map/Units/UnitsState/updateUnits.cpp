@@ -524,11 +524,8 @@ namespace Map {
                             // allocation. The original reads a second field of the unit here: it leaves the unit's
                             // address behind (a dead lea) where the steps below leave the counter's address. A test of
                             // any field of the unit gives that code, so which one it was is not known.
-                            if (this->units[DAT_CurrentUnitSlotID].stateBasedSpeed != 0) {
-                                ++this->units[DAT_CurrentUnitSlotID].loopFrame16;
-                            } else {
-                                ++this->units[DAT_CurrentUnitSlotID].loopFrame16;
-                            }
+                            IDENTICAL_ARMS_2(this->units[DAT_CurrentUnitSlotID].stateBasedSpeed != 0,
+                                ++this->units[DAT_CurrentUnitSlotID].loopFrame16);
                             if (this->units[DAT_CurrentUnitSlotID].loopFrame16 >= 16) {
                                 this->units[DAT_CurrentUnitSlotID].loopFrame16 = 0;
                             }

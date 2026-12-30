@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_LoadingBarProgress.hpp"
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"
@@ -27,7 +27,7 @@ namespace Audio {
 
                 char* variation = soundNames;
                 for (int i = 0; i < 8; ++i) {
-                    if (!strcmp(variation, s_Null_wav_005a4cf8))
+                    if (!strcmp(variation, S_NULL_WAV_005A4CF8))
                         break;
 
                     ++this->DAT_SoundStructures2[soundStructure2Index].variationNameCount;
@@ -36,7 +36,7 @@ namespace Audio {
 
                 variation = soundNames;
                 for (int i = 0; i < 8; ++i) {
-                    if (!strcmp(variation, s_Null_wav_005a4cf8))
+                    if (!strcmp(variation, S_NULL_WAV_005A4CF8))
                         break;
 
                     int soundID = DAT_SoundSystemState.loadSoundFileAndGetIndex(variation);

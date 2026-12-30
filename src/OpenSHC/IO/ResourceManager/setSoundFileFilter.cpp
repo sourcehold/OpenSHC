@@ -1,6 +1,6 @@
 #include "../ResourceManager.func.hpp"
 
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextInputDefinedData.hpp"
 

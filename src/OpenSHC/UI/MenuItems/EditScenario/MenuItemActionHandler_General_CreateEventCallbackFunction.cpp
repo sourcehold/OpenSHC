@@ -25,7 +25,6 @@
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/ScenarioTextIndex.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -185,7 +184,7 @@ namespace UI {
                     // "Rabbits are breeding at an alarming rate Liege.  Our crops are threatened."
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 7),
-                        DAT_MissionAestheticsDefinedData.RandomEvent7VideoName, (char*)s_Random_Events7_wav_005aa8d8);
+                        DAT_MissionAestheticsDefinedData.RandomEvent7VideoName, (char*)S_RANDOM_EVENTS7_WAV_005AA8D8);
                 }
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                 return;
