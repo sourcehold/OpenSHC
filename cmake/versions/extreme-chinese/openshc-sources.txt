@@ -361,6 +361,8 @@ src/OpenSHC/Map/Buildings/UpdateWoodGate1.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/recomputeAccessibilityForAllBuildings.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/updateHeatmapBasedOnBuildingAccessibility.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/applyVersionUpgradeAccessibilityRecompute.cpp
+src/OpenSHC/Global/PrintToDestination.cpp
+src/OpenSHC/Text/TextManager/renderTextToScreenNoBlend.cpp
 src/OpenSHC/Text/TextManager/renderInGameText.cpp
 src/OpenSHC/Text/TextManager/renderTextFromTextGroupWithShadowNoBlend.cpp
 src/OpenSHC/Text/TextManager/renderTextFromTextGroupNoBlend.cpp
@@ -383,10 +385,10 @@ src/OpenSHC/UI/MenuViews/IntroLogos/MenuView_IntroLogos_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuItems/IntroLogos/MenuItemActionHandler_IntroLogos_General.cpp
 src/OpenSHC/UI/MenuViews/IntroVideo/MenuView_IntroVideo_Prepare.cpp
 src/OpenSHC/UI/MenuViews/IntroVideo/MenuView_IntroVideo_DoEveryFrame.cpp
-src/OpenSHC/UI/MenuItems/Unknown60/MenuItemActionHandler_Unknown60_Buttons.cpp
-src/OpenSHC/UI/MenuModals/Unknown60/MenuModalRenderFunction_Unknown60.cpp
-src/OpenSHC/UI/MenuViews/Unknown60/MenuView_Unknown60_DoInitial.cpp
 src/OpenSHC/UI/MenuViews/Unknown60/MenuView_Unknown60_Prepare.cpp
+src/OpenSHC/UI/MenuViews/Unknown60/MenuView_Unknown60_DoInitial.cpp
+src/OpenSHC/UI/MenuModals/Unknown60/MenuModalRenderFunction_Unknown60.cpp
+src/OpenSHC/UI/MenuItems/Unknown60/MenuItemActionHandler_Unknown60_Buttons.cpp
 src/OpenSHC/UI/MenuItems/Unknown60/MenuItemRenderFunction_Unknown60_Buttons.cpp
 src/OpenSHC/UI/MenuViews/GameStartEnterName/MenuView_GameStartEnterName_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuViews/General/LoadTGX_shc_back.cpp
@@ -493,7 +495,6 @@ src/OpenSHC/UI/MenuItems/MapEditorProperties/MenuItemRenderFunction_MapEditorPro
 src/OpenSHC/UI/MenuItems/MapEditorProperties/MenuItemActionHandler_MapEditorProperties_MapDescriptionBox.cpp
 src/OpenSHC/UI/MenuItems/MapEditorProperties/MenuItemActionHandler_MapEditorProperties_MapDescriptionScrollbar.cpp
 src/OpenSHC/UI/MenuItems/MapEditorProperties/MenuItemRenderFunction_MapEditorProperties_MapDescriptionScrollbar.cpp
-src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp
 src/OpenSHC/UI/MenuViews/NewMapMaptype/MenuView_NewMapMaptype_Prepare.cpp
 src/OpenSHC/UI/MenuItems/NewMapMaptype/InitializeBasicMap.cpp
 src/OpenSHC/UI/MenuItems/NewMapMaptype/MenuItemRenderFunction_NewMapMaptype_Buttons.cpp
@@ -900,8 +901,6 @@ src/OpenSHC/Game/GameStateStructures/spawnPoisonCloudsAtRandomStorageOrArmyBuild
 src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp
 src/OpenSHC/Game/GameStateStructures/processSingleTimeTick.cpp
 src/OpenSHC/Game/GameStateStructures/processGameTick.cpp
-src/OpenSHC/Global/PrintToDestination.cpp
-src/OpenSHC/Text/TextManager/renderTextToScreenNoBlend.cpp
 src/OpenSHC/Text/TextEditorState/setHelpWindowBounds.cpp
 src/OpenSHC/Text/TextEditorState/resetHelpStateFields.cpp
 src/OpenSHC/Text/TextEditorState/findHelpSectionIndexByName.cpp
@@ -1966,6 +1965,7 @@ src/OpenSHC/UI/MenuItems/EditScenario/RestoreScenarioGold.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_BaseMenuButtons.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_DateYearBox.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_Scrollbar.cpp
+src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_EventAndInvasionList.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_EditScenario_EventAndInvasionList.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_UpDownButtons.cpp
