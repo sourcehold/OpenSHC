@@ -49,7 +49,6 @@ namespace UI {
                 x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
         }
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D5BA0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D5810
         void Campaign::RenderGreatestLordScreen()
         {

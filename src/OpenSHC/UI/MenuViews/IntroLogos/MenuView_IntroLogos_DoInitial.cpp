@@ -13,7 +13,6 @@ namespace UI {
 
             using OpenSHC::UI::Menu;
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424780
             // FUNCTION: STRONGHOLDCRUSADER 0x00424770
             void MenuView_IntroLogos_DoInitial()
             {

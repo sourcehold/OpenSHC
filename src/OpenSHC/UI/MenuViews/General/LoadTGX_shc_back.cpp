@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424BE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00424BD0
         void General::LoadTGX_shc_back() { DAT_TextureRenderCoreObject.loadGfxFile(S_SHC_BACK_TGX_005A1F8C); }
     }

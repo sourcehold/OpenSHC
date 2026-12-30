@@ -27,7 +27,6 @@ namespace UI {
     namespace MenuViews {
         namespace HistoricCampaignIntro {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DBF50
             // FUNCTION: STRONGHOLDCRUSADER 0x004DBBC0
             void MenuView_HistoricCampaignIntro_DoEveryFrame()
             {

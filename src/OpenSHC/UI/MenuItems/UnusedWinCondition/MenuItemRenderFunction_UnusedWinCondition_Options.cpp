@@ -23,7 +23,6 @@ namespace UI {
 
         using OpenSHC::Rendering::Colors::BGR24;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AAAE0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AA970
         void UnusedWinCondition::MenuItemRenderFunction_UnusedWinCondition_Options(int value)
         {

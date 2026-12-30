@@ -12,7 +12,6 @@ namespace UI {
     namespace MenuViews {
         namespace NewMapMaptype {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042F010
             // FUNCTION: STRONGHOLDCRUSADER 0x0042EFE0
             void MenuView_NewMapMaptype_Prepare()
             {

@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424A60
         // FUNCTION: STRONGHOLDCRUSADER 0x00424A50
         void IntroVideo::MenuView_IntroVideo_Prepare()
         {

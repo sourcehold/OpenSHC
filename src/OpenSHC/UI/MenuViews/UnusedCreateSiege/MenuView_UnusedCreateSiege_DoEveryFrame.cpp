@@ -39,7 +39,6 @@ namespace UI {
     namespace MenuViews {
         namespace UnusedCreateSiege {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00430780
             // FUNCTION: STRONGHOLDCRUSADER 0x004306D0
             void MenuView_UnusedCreateSiege_DoEveryFrame()
             {

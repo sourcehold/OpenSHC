@@ -14,7 +14,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AA360
     // FUNCTION: STRONGHOLDCRUSADER 0x004AA1F0
     void MenuModalComposition::update()
     {

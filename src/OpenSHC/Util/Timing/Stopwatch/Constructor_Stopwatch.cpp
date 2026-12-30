@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Util {
     namespace Timing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D0E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0046CEC0
         Stopwatch::Stopwatch()
         {

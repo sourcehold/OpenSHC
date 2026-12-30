@@ -19,7 +19,6 @@ namespace UI {
             using OpenSHC::UI::Enums::MenuModalType;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E1DB0
             // FUNCTION: STRONGHOLDCRUSADER 0x004E1A20
             void MenuView_UnusedExtremeAd_Prepare()
             {

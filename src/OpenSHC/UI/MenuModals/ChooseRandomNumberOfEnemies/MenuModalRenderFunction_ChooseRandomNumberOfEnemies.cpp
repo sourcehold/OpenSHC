@@ -11,7 +11,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AE1E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AE070
         void ChooseRandomNumberOfEnemies::MenuModalRenderFunction_ChooseRandomNumberOfEnemies(
             int x, int y, int width, int height)

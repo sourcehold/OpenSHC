@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B67B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004B6640
     void MinimapViewState::setMapPropertyDependingOnMapSize(uint x, int y)
     {

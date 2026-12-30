@@ -14,7 +14,6 @@ namespace UI {
     namespace MenuViews {
         namespace EditScenario {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BED80
             // FUNCTION: STRONGHOLDCRUSADER 0x004BEC10
             void MenuView_EditScenario_Prepare()
             {

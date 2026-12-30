@@ -13,7 +13,6 @@ namespace UI {
     namespace MenuViews {
         namespace CrusadeMissionIntro {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D8E40
             // FUNCTION: STRONGHOLDCRUSADER 0x004D8AB0
             void MenuView_CrusadeMissionIntro_Prepare()
             {

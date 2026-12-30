@@ -17,7 +17,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493AE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00493980
     void MenuTextInputState::activateLoadOrSaveMapUI(MenuModalType loadOrSaveMap)
     {

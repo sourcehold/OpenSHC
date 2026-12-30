@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B5280
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5110
     void MinimapViewState::scrollViewportToMinimapClick()
     {

@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D360
         // FUNCTION: STRONGHOLDCRUSADER 0x0047D190
         void FindingNetworkSessions::MenuModalRenderFunction_FindingNetworkSessions(int x, int y, int width, int height)
         {

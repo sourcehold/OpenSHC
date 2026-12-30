@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B6490
     // FUNCTION: STRONGHOLDCRUSADER 0x004B6320
     void MinimapViewState::convertLoadedMinimapColors()
     {

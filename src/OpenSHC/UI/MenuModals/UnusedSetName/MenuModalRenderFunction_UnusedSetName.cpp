@@ -14,7 +14,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00426790
         // FUNCTION: STRONGHOLDCRUSADER 0x004266E0
         void UnusedSetName::MenuModalRenderFunction_UnusedSetName(int x, int y, int width, int height)
         {

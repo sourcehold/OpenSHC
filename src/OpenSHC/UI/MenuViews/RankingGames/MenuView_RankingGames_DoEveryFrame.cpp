@@ -39,7 +39,6 @@ namespace UI {
 
         using OpenSHC::IO::SkMasterDataEntry;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DFF20
         // FUNCTION: STRONGHOLDCRUSADER 0x004DFB90
         void RankingGames::MenuView_RankingGames_DoEveryFrame()
         {
