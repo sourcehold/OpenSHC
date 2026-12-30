@@ -5,7 +5,7 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonX.hpp"
 #include "OpenSHC/Globals/DAT_ButtonY.hpp"
@@ -31,7 +31,7 @@ namespace UI {
                 DAT_ButtonX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
             if (DAT_GameSynchronyState.hasHostAddress[1]) {
                 // "   %d.%d.%d.%d  /  %d.%d.%d.%d"
-                OpenSHC::OS::_sprintf(ipText, s__d_d_d_d____d_d_d_d_005a6f10,
+                OpenSHC::OS::_sprintf(ipText, S__D_D_D_D____D_D_D_D_005A6F10,
                     DAT_GameSynchronyState.hostAddress[0].S_un.S_un_b.s_b1,
                     DAT_GameSynchronyState.hostAddress[0].S_un.S_un_b.s_b2,
                     DAT_GameSynchronyState.hostAddress[0].S_un.S_un_b.s_b3,
@@ -42,7 +42,7 @@ namespace UI {
                     DAT_GameSynchronyState.hostAddress[1].S_un.S_un_b.s_b4);
             } else {
                 // "   %d.%d.%d.%d"
-                OpenSHC::OS::_sprintf(ipText, s__d_d_d_d_005a6f00,
+                OpenSHC::OS::_sprintf(ipText, S__D_D_D_D_005A6F00,
                     DAT_GameSynchronyState.hostAddress[0].S_un.S_un_b.s_b1,
                     DAT_GameSynchronyState.hostAddress[0].S_un.S_un_b.s_b2,
                     DAT_GameSynchronyState.hostAddress[0].S_un.S_un_b.s_b3,

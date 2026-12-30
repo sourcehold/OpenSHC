@@ -4,7 +4,7 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_WHITE.hpp"
@@ -34,7 +34,7 @@ namespace UI {
                 DAT_ButtonY + DAT_ButtonH, DAT_PencilRenderCore.boxColor_0x0);
             DAT_TextManagerObject.renderTextToScreen(
                 // "Exit"
-                s_Exit_005a22d0, DAT_ButtonX, DAT_ButtonY + 6, (OpenSHC::Text::TextAlignment)DAT_ButtonW,
+                S_EXIT_005A22D0, DAT_ButtonX, DAT_ButtonY + 6, (OpenSHC::Text::TextAlignment)DAT_ButtonW,
                 DAT_TextManagerObject.textColor, 17, FALSE, 0);
         }
 

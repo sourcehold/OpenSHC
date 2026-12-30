@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -22,12 +22,12 @@ namespace UI {
             if (DAT_GameState.playerDataArray[playerID].snoozedBuildings[buildingType]) {
                 DAT_GameState.playerDataArray[playerID].snoozedBuildings[buildingType] = false;
                 if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    DAT_SFXState.playWAVSFX(s_other_warning7_wav_005a58b0);
+                    DAT_SFXState.playWAVSFX(S_OTHER_WARNING7_WAV_005A58B0);
                 }
             } else {
                 DAT_GameState.playerDataArray[playerID].snoozedBuildings[buildingType] = true;
                 if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    DAT_SFXState.playWAVSFX(SFX_WorkHaltedMyLord);
+                    DAT_SFXState.playWAVSFX(SFX_WORKHALTEDMYLORD);
                 }
             }
             DAT_BuildingsState.updateAllBuildingsSnoozedState(playerID, buildingType);

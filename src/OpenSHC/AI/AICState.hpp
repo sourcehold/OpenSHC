@@ -390,7 +390,7 @@ namespace AI {
 
         BOOLEnum sendUnitsToAttackBreachedCastle(int attackingPlayerIndex);
 
-        void updateAIStrengthState(int playerID, BOOLEnum isMonthlyUpdate);
+        void updateAIStrengthState(int playerID, bool isMonthlyUpdate);
 
         void computeNervousness(int playerID);
 

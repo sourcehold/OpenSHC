@@ -4,7 +4,7 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_00b95b3c.hpp"
@@ -30,21 +30,21 @@ namespace UI {
                     // each arm resets the loaded pictures itself (one store in front of the test loses the match)
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "credits_1.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_credits_1_tgx_005a20e8);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_CREDITS_1_TGX_005A20E8);
                     // "credits_2.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_credits_2_tgx_005a20d8);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_CREDITS_2_TGX_005A20D8);
                     // "credits_3.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_credits_3_tgx_005a20c8);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_CREDITS_3_TGX_005A20C8);
                     // "credits_4.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_credits_4_tgx_005a20b8);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_CREDITS_4_TGX_005A20B8);
                 } else {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "end_credit.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_end_credit_tgx_005a20a8);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_END_CREDIT_TGX_005A20A8);
                 }
                 // "credits.hlp"
                 DAT_TextEditorState.openCreditsScrollDialog(
-                    DAT_TextEditorState.findOrAddHelpSectionName((char*)s_credits_hlp_005a209c));
+                    DAT_TextEditorState.findOrAddHelpSectionName((char*)S_CREDITS_HLP_005A209C));
                 DAT_TextEditorState.helpContentScrollOffsetY = -600;
                 DAT_00b95b3c = 0;
                 INT_00b960d0 = timeGetTime();

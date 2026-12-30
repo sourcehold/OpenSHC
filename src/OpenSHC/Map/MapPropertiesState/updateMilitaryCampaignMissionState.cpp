@@ -9,7 +9,7 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -93,7 +93,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 1),
-                        (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit21_wav_005aaa58);
+                        (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C, (char*)S_AP_MILIT21_WAV_005AAA58);
                     DAT_GameState.mapAndTime.yearCopy = DAT_GameState.mapAndTime.year;
                     DAT_GameState.mapAndTime.monthCopy = DAT_GameState.mapAndTime.month + 3;
                     if (DAT_GameState.mapAndTime.month >= 12) {
@@ -110,7 +110,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 2;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 2),
-                        (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit22_wav_005aaa48);
+                        (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C, (char*)S_AP_MILIT22_WAV_005AAA48);
                     this->spawnAttackWaveForPlayer(
                         2, 24, MCWV_MISSION_16_SPEARMEN, 75, MCWV_MISSION_16_ARABIAN_SWORDSMEN, 3);
                     DAT_GameState.playerDataArray[2].currentWaveRandomAttackingStrength = 0;
@@ -130,7 +130,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 3;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 3),
-                        (char*)s_bad_arab_taunt_bik_005a7d2c, (char*)s_Ap_Milit23_wav_005aaa38);
+                        (char*)S_BAD_ARAB_TAUNT_BIK_005A7D2C, (char*)S_AP_MILIT23_WAV_005AAA38);
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0) {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 3;
@@ -147,7 +147,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 4;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 4),
-                        (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit24_wav_005aaa28);
+                        (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT24_WAV_005AAA28);
                     DAT_GameState.mapAndTime.yearCopy = DAT_GameState.mapAndTime.year;
                     DAT_GameState.mapAndTime.monthCopy = DAT_GameState.mapAndTime.month + 1;
                     if (DAT_GameState.mapAndTime.month >= 12) {
@@ -163,7 +163,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 5),
-                        (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit25_wav_005aaa00);
+                        (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C, (char*)S_AP_MILIT25_WAV_005AAA00);
                     DAT_GameState.mapAndTime.yearCopy = DAT_GameState.mapAndTime.year;
                     DAT_GameState.mapAndTime.monthCopy = DAT_GameState.mapAndTime.month + 2;
                     if (DAT_GameState.mapAndTime.month >= 12) {
@@ -180,7 +180,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 2;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 6),
-                        (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit26_wav_005aa9f0);
+                        (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C, (char*)S_AP_MILIT26_WAV_005AA9F0);
                     this->spawnAttackWaveForPlayer(2, 72, MCWV_MISSION_17_SLINGERS, 71, MCWV_MISSION_17_SLAVES, 3);
                     DAT_GameState.playerDataArray[2].currentWaveRandomAttackingStrength = 0;
                 }
@@ -192,7 +192,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 3;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 7),
-                        (char*)s_bad_soldier_taunt_bik_005a7824, (char*)s_Ap_Milit27_wav_005aa9e0);
+                        (char*)S_BAD_SOLDIER_TAUNT_BIK_005A7824, (char*)S_AP_MILIT27_WAV_005AA9E0);
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0) {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 5;
@@ -217,7 +217,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 5;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 8),
-                        (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit28_wav_005aa9d0);
+                        (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT28_WAV_005AA9D0);
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0) {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 5;
@@ -234,7 +234,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 6;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 9),
-                        (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit29_wav_005aa9c0);
+                        (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT29_WAV_005AA9C0);
                     DAT_GameState.mapAndTime.yearCopy = DAT_GameState.mapAndTime.year;
                     DAT_GameState.mapAndTime.monthCopy = DAT_GameState.mapAndTime.month + 1;
                     if (DAT_GameState.mapAndTime.month >= 12) {
@@ -259,7 +259,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 2;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 10),
-                        (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit30_wav_005aa9b0);
+                        (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C, (char*)S_AP_MILIT30_WAV_005AA9B0);
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0
                     && DAT_GameState.playerDataArray[3].lordKilledByPlayerID != 0) {
@@ -271,7 +271,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 3;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 12),
-                        (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit32_wav_005aa9a0);
+                        (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT32_WAV_005AA9A0);
                 }
             } else if (DAT_GameState.mapAndTime.militaryCampaignStage == 3) {
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0
@@ -279,7 +279,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 4;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 13),
-                        (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit33_wav_005aa990);
+                        (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT33_WAV_005AA990);
                     DAT_GameState.mapAndTime.yearCopy = DAT_GameState.mapAndTime.year;
                     DAT_GameState.mapAndTime.monthCopy = DAT_GameState.mapAndTime.month + 1;
                     if (DAT_GameState.mapAndTime.month >= 12) {
@@ -302,7 +302,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 14),
-                        (char*)s_bad_soldier_taunt_bik_005a7824, (char*)s_Ap_Milit34_wav_005aa980);
+                        (char*)S_BAD_SOLDIER_TAUNT_BIK_005A7824, (char*)S_AP_MILIT34_WAV_005AA980);
                     this->spawnAttackWaveForPlayer(
                         2, 70, MCWV_MISSION_19_ARABIAN_ARCHERS, 72, MCWV_MISSION_19_SLINGERS, 2);
                     DAT_GameState.playerDataArray[2].currentWaveRandomAttackingStrength = 0;
@@ -316,7 +316,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 2;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 15),
-                        (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit35_wav_005aa970);
+                        (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C, (char*)S_AP_MILIT35_WAV_005AA970);
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0
                     && DAT_GameState.playerDataArray[3].lordKilledByPlayerID != 0) {
@@ -327,7 +327,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 3;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 16),
-                        (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit36_wav_005aa960);
+                        (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT36_WAV_005AA960);
                     DAT_GameState.mapAndTime.emenyHitArray[3] = 0;
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0
@@ -339,10 +339,10 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 4;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 17),
-                        (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit37_wav_005aa950);
+                        (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT37_WAV_005AA950);
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 18),
-                        (char*)s_bad_soldier_taunt_bik_005a7824, (char*)s_Ap_Milit38_wav_005aa940);
+                        (char*)S_BAD_SOLDIER_TAUNT_BIK_005A7824, (char*)S_AP_MILIT38_WAV_005AA940);
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0
                     && DAT_GameState.playerDataArray[3].lordKilledByPlayerID != 0) {
@@ -376,7 +376,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 19),
-                        (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit39_wav_005aa930);
+                        (char*)S_GOOD_SOLDIER_NERVOUS_BIK_005AA81C, (char*)S_AP_MILIT39_WAV_005AA930);
                 }
             } else if (DAT_GameState.mapAndTime.militaryCampaignStage == 1) {
                 if (DAT_GameState.playerDataArray[3].lordKilledByPlayerID != 0) {
@@ -394,7 +394,7 @@ namespace Map {
                         && DAT_GameState.mapAndTime.year == DAT_GameState.mapAndTime.yearCopy) {
                         DAT_VideoBikQueue.playEventVideoBik(
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 20),
-                            (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit40_wav_005aa920);
+                            (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT40_WAV_005AA920);
                         DAT_GameState.mapAndTime.militaryCampaignFlags |= 16;
                     }
                 }
@@ -414,7 +414,7 @@ namespace Map {
                         if (DAT_GameState.playerDataArray[4].lordKilledByPlayerID == 0) {
                             DAT_VideoBikQueue.playEventVideoBik(
                                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 21),
-                                (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit41_wav_005aa910);
+                                (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT41_WAV_005AA910);
                         }
                         DAT_GameState.mapAndTime.militaryCampaignFlags |= 32;
                     }
@@ -435,7 +435,7 @@ namespace Map {
                         if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID == 0) {
                             DAT_VideoBikQueue.playEventVideoBik(
                                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 21),
-                                (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit41_wav_005aa910);
+                                (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT41_WAV_005AA910);
                         }
                         DAT_GameState.mapAndTime.militaryCampaignFlags |= 64;
                     }
@@ -445,14 +445,14 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignAttackTauntPlayed = 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 22),
-                        (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit42_wav_005aa900);
+                        (char*)S_GOOD_SOLDIER_TAUNT_BIK_005AAA10, (char*)S_AP_MILIT42_WAV_005AA900);
                 }
                 if (enemy3Down && enemy2Down && enemy4Down
                     && DAT_GameState.playerDataArray[5].lordKilledByPlayerID != 0) {
                     DAT_GameState.mapAndTime.militaryCampaignStage += 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 23),
-                        (char*)s__005a5339, (char*)s__005a5339);
+                        (char*)S__005A5339, (char*)S__005A5339);
                     missionWon = true;
                 }
             }

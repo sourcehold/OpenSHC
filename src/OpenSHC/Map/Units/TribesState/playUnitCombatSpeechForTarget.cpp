@@ -79,7 +79,7 @@ namespace Map {
             }
             case Map::Units::UT_E_KNIGHT: {
                 // volatile: a plain copy costs an extra move
-                int const count = *(int volatile*)&selectedCount;
+                int const count = IN_MEMORY(int, selectedCount);
                 if (count == 1) {
                     DAT_SFXState.playSFXAtLocationFullVolume(DAT_UnitsState.units[otherUnitID].x,
                         DAT_UnitsState.units[otherUnitID].y, DE::SHCDE::FX_HORSES_1);

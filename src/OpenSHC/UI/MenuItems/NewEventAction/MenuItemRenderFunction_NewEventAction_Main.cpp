@@ -13,7 +13,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/AlphaAndButtonSurfaceObj.hpp"
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
@@ -128,7 +128,7 @@ namespace UI {
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     if (iconOffset > -1) {
                         // " - "
-                        DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_ButtonX + 20, DAT_ButtonY + 7,
+                        DAT_TextManagerObject.renderTextToScreen(S___005A2304, DAT_ButtonX + 20, DAT_ButtonY + 7,
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iconOffset + 128,
@@ -157,7 +157,7 @@ namespace UI {
                         return;
                     case 178:
                         // "%"
-                        DAT_TextManagerObject.renderTextToScreen(s_percentage_005a2770, DAT_ButtonW + DAT_ButtonX - 14,
+                        DAT_TextManagerObject.renderTextToScreen(S_PERCENTAGE_005A2770, DAT_ButtonW + DAT_ButtonX - 14,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
@@ -183,7 +183,7 @@ namespace UI {
                 }
                 if (iconOffset > -1) {
                     // " - "
-                    DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_ButtonX + 20, DAT_ButtonY + 7,
+                    DAT_TextManagerObject.renderTextToScreen(S___005A2304, DAT_ButtonX + 20, DAT_ButtonY + 7,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iconOffset + 128,

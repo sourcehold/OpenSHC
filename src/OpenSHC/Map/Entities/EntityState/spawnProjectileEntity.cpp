@@ -188,20 +188,19 @@ namespace Map {
                 this->entityArray[entityID].uid = DAT_GameCore.uniqueGameObjectTracker;
                 ++DAT_GameCore.uniqueGameObjectTracker;
             }
-            dword const spawnTime = DAT_GameCore.mapTimeInTicks;
-            this->entityArray[entityID].targetY = (short)targetY;
+            this->entityArray[entityID].spawnTick = DAT_GameCore.mapTimeInTicks;
             this->entityArray[entityID].shooterUnitID_OR_seagullID = (short)unitID;
-            this->entityArray[entityID].targetZ = (short)targetZUnk;
-            this->entityArray[entityID].spawnTick = spawnTime;
             this->entityArray[entityID].unitID = (short)variant;
             this->entityArray[entityID].owner = (short)ownerPlayerID;
             this->entityArray[entityID].microX = (short)microX;
-            this->entityArray[entityID].heightDifference = targetZUnk - totalHeight;
             this->entityArray[entityID].x_2 = (short)microX;
             this->entityArray[entityID].logicalState = Enums::ELS_SPAWNED;
             this->entityArray[entityID].microY = (short)microY;
-            this->entityArray[entityID].targetX = (short)targetX;
             this->entityArray[entityID].y_2 = (short)microY;
+            this->entityArray[entityID].targetX = (short)targetX;
+            this->entityArray[entityID].targetY = (short)targetY;
+            this->entityArray[entityID].targetZ = (short)targetZUnk;
+            this->entityArray[entityID].heightDifference = targetZUnk - totalHeight;
             short const height = (short)totalHeight;
             this->entityArray[entityID].height = height;
             this->entityArray[entityID].startingHeight_2 = height;

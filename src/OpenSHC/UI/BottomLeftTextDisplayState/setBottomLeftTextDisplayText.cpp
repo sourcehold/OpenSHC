@@ -4,7 +4,7 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
 #include "OpenSHC/UI/Enums/TextMessageBLLookupStructTypeEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
@@ -60,7 +60,7 @@ namespace UI {
             if (messageTypeUnk == 1 && textGroupIndex == OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK
                 && textNumInGroup == OpenSHC::Map::Buildings::BFRE_NOT_ENOUGH_WORKERS) {
                 // "placement_warning1.wav"
-                DAT_SFXState.playWAVSFX(s_placement_warning1_wav_005ab8f4);
+                DAT_SFXState.playWAVSFX(S_PLACEMENT_WARNING1_WAV_005AB8F4);
             }
         }
         this->displayedTextSubject.buildingType = (MappersEnum)associatedTypeUnk;

@@ -14,7 +14,7 @@ namespace Text {
 
         TTA_LEFT = 0, // 0x00000000
         TTA_CENTER = 1, // 0x00000001
-        TTA_RIGHT = 4294967295 // 0xFFFFFFFF
+        TTA_RIGHT = -1 // 0xFFFFFFFF
 
     } TextAlignment;
 

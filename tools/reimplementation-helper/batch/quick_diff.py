@@ -1,6 +1,6 @@
 """Compile ONE source file and diff its code against the original function, in seconds.
 
-usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [-r] [-l] [--structural] [--name FUNCTION] [--runs N | --sbs [A-B]]
+usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [-r] [-l] [--structural] [--targets] [--name FUNCTION] [--runs N | --sbs [A-B]]
 
 Compiles each file with a DLL compile command plus /FA (no link, no reccmp), disassembles the original function
 at the file's `// FUNCTION:` address straight from `_original/` with capstone, normalizes both streams (globals,
@@ -16,6 +16,11 @@ of our lines with the source line it came from, `--runs N` lists only the mismat
 together with the source lines they cover - the list of places to work on, biggest first in practice - and
 `--sbs A-B` prints the aligned streams side by side for original instructions A..B (all of them without a range),
 our source line in the last column. All three imply `-r`.
+
+`--targets` lists the branches that sit at matching places but land on different instructions. The diff folds
+every label to `L` and cannot show that; a tail merged into another copy changes the regions the scheduler works
+on, and with them the order of the instructions around the label (msvc-backend.md, "Where a callee-saved `pop`
+lands").
 
 `--structural` adds `structural_diff.py`'s tiers for the same compile - `kind` (mnemonics only), `shape`
 (registers and constants anonymised) and `delta` (per-mnemonic count mismatches, listed) - and prints the diff on
@@ -34,6 +39,7 @@ import difflib
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 
@@ -138,7 +144,20 @@ def orig(va):
                     s = i.mnemonic + ' F'
             except ValueError:
                 # an indirect jump through a table: `jmp dword ptr [ecx*4 + 0x41c9d0]` - the table
-                # address is a global like any other
+                # address is a global like any other. Its entries are targets too: a case block that
+                # is reached only through the table would otherwise end the function early.
+                table = re.search(r'\*4 \+ (0x[0-9a-f]+)\]', i.op_str)
+                if i.mnemonic == 'jmp' and table:
+                    entry = int(table.group(1), 16)
+                    for _ in range(1024):
+                        eo = off(entry)
+                        if eo is None:
+                            break
+                        t = struct.unpack_from('<I', d, eo)[0]
+                        if not va <= t < min(va + 20000, int(table.group(1), 16)):
+                            break
+                        maxtarget = max(maxtarget, t)
+                        entry += 4
                 s = re.sub(r'0x[0-9a-f]+|\b\d+\b', num, s)
                 s = re.sub(r'(\w+) [+] G\b', r'\1 + G', s)
         else:
@@ -191,6 +210,13 @@ def ours(f, cls, name):
     cmd = base['command']
     cmd = re.sub(r'/Fo\S+', lambda m: '/Fo' + win_path(out + '/x.obj') + ' /FA /Fa' + win_path(out + '/x.asm'), cmd)
     cmd = re.sub(r'-c \S+$', lambda m: '-c ' + win_path(f), cmd)
+    # QD_FLAGS: extra compiler switches, put before `-c` so they override the build's (flag experiments).
+    # QD_NOPCH=1 compiles without the precompiled header (the header is still force-included): with it the
+    # compiler ignores optimisation switches that differ from the ones the header was built with (C4653).
+    if os.environ.get('QD_NOPCH'):
+        cmd = re.sub(r' /(?:Yu|Fp)' + chr(92) + 'S+', '', cmd)
+    if os.environ.get('QD_FLAGS'):
+        cmd = cmd.replace(' -c ', ' ' + os.environ['QD_FLAGS'] + ' -c ', 1)
     if os.name == 'nt':
         r = subprocess.run(cmd, cwd=base['directory'], env=ENV, capture_output=True, text=True)
     else:
@@ -269,7 +295,7 @@ def ours(f, cls, name):
             l = re.sub(r'\[([^\]]*)\]', lambda m: '[' + re.sub(r'(?<=\w)([+-])(?=\w)', r' \1 ', m.group(1)) + ']', l)
             l = re.sub(r'ptr \[G\]', 'ptr [G]', l)
             l = re.sub(r'(dword|word|byte) ptr G\b', r'\1 ptr [G]', l)
-            l = re.sub(r'^imul (\w+), (0x[0-9a-f]+|-?\d+)$', r'imul \1, \1, \2', l)
+            l = re.sub(r'^imul (\w+), (-?0x[0-9a-f]+|-?\d+)$', r'imul \1, \1, \2', l)
             l = re.sub(r'^lea (\w+), dword ptr ', r'lea \1, ', l)
         res.append(l.strip())
         our_lines.append(line)
@@ -346,6 +372,40 @@ def side_by_side(a_raw, b_raw, a, b, lines, first, last):
             print('%-44s %s %-44s %s' % (x[:44], ' ' if op == 'equal' else '|', y[:44], ln))
 
 
+def branch_targets(a, b, lines):
+    """Print the branches that sit at matching places but land on different instructions. The diff folds
+    every label to `L`, so a tail merged into another copy, or a jump into the middle of what is one block
+    on the other side, is invisible in it - and it changes the regions the scheduler works on."""
+    if len(orig_flow) != len(a) or len(our_flow) != len(b):
+        print('targets: flow lists do not line up with the listings')
+        return
+    pair = {}
+    # aligned on the mnemonics, so that a register difference does not unpair a line; a replaced run of
+    # the same length on both sides is paired line by line as well
+    ka, kb = [x.split()[0] for x in a], [x.split()[0] for x in b]
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ka, kb, autojunk=False).get_opcodes():
+        if op == 'equal' or op == 'replace' and i2 - i1 == j2 - j1:
+            for k in range(i2 - i1):
+                pair[i1 + k] = j1 + k
+    at = dict((addr, i) for i, (addr, _) in enumerate(orig_flow))
+    label = {}
+    for j, (labels, _) in enumerate(our_flow):
+        for name in labels:
+            label[name] = j
+    found = 0
+    for i, j in sorted(pair.items()):
+        to, tu = orig_flow[i][1], our_flow[j][1]
+        if to is None or tu is None or to not in at or tu not in label:
+            continue
+        ti, tj = at[to], label[tu]
+        if pair.get(ti) == tj:
+            continue
+        found += 1
+        print('target  orig %5d %-8s -> %5d %-34s ours %5d -> %5d %-34s src %d' % (
+            i + 1, a[i].split()[0], ti + 1, a[ti][:34], j + 1, tj + 1, b[tj][:34], lines[j]))
+    print('targets: %d branch(es) land elsewhere' % found)
+
+
 def main():
     global keep_slots, keep_direction, want
     argv = sys.argv[1:]
@@ -372,6 +432,7 @@ def main():
     keep_direction = '-d' in flags
     tag_lines = '-l' in flags
     structural = '--structural' in flags
+    targets = '--targets' in flags
     reg = '-r' in flags or tag_lines or runs is not None or sbs is not None
     files = [os.path.abspath(f) for f in argv if not f.startswith('-')]
     if not files:
@@ -396,6 +457,8 @@ def main():
                 ' '.join('%s %d/%d' % (k, n, o) for k, n, o in m['deltas'])))
             ca, cb = [structural_diff.shape(l) for l in a], [structural_diff.shape(l) for l in b]
         lines = list(our_lines)
+        if targets:
+            branch_targets(a, b, lines)
         if runs is not None:
             for op, (i1, i2), (j1, j2), where in mismatch_runs(ca, cb, lines, runs):
                 print('%-7s orig %5d-%-5d ours %5d-%-5d  src %s' % (op, i1, i2, j1, j2, where))

@@ -29,21 +29,18 @@ namespace Game {
                 DAT_BuildingsState.destroyBuilding(
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id);
             }
-            short orientation = DAT_BuildingsState.buildings[buildingID].orientation;
-            entryX = DAT_BuildingsState.buildings[buildingID].x;
-            entryY = DAT_BuildingsState.buildings[buildingID].y;
-            if (orientation == 4) {
-                entryX += 3;
-                --entryY;
-            } else if (orientation == 2) {
-                --entryX;
-                entryY += 3;
-            } else if (orientation == 6) {
-                entryX += 7;
-                entryY += 3;
+            if (DAT_BuildingsState.buildings[buildingID].orientation == 4) {
+                entryX = DAT_BuildingsState.buildings[buildingID].x + 3;
+                entryY = DAT_BuildingsState.buildings[buildingID].y - 1;
+            } else if (DAT_BuildingsState.buildings[buildingID].orientation == 2) {
+                entryX = DAT_BuildingsState.buildings[buildingID].x - 1;
+                entryY = DAT_BuildingsState.buildings[buildingID].y + 3;
+            } else if (DAT_BuildingsState.buildings[buildingID].orientation == 6) {
+                entryX = DAT_BuildingsState.buildings[buildingID].x + 7;
+                entryY = DAT_BuildingsState.buildings[buildingID].y + 3;
             } else {
-                entryX += 3;
-                entryY += 7;
+                entryX = DAT_BuildingsState.buildings[buildingID].x + 3;
+                entryY = DAT_BuildingsState.buildings[buildingID].y + 7;
             }
             if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
                 DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
@@ -53,89 +50,90 @@ namespace Game {
                 }
             }
         } else {
-            // The original reads the building entrance once for all of these categories and jumps to it, the
-            // same goes for the destroy call. Writing the read out in every arm (MSVC merges the copies only after
-            // register allocation) makes buildingID look hot enough to keep in a register: 33.5% instead of 64.0%.
-            int existingID;
             if (category == Player::PDBCE_MARKETPLACE) {
-                existingID = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MARKETPLACE].id;
+                if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MARKETPLACE].id > 0) {
+                    DAT_BuildingsState.destroyBuilding(
+                        this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MARKETPLACE].id);
+                }
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
             } else if (category == Player::PDBCE_ENGINEERSGUILD) {
-                existingID = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_ENGINEERSGUILD].id;
+                if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_ENGINEERSGUILD].id > 0) {
+                    DAT_BuildingsState.destroyBuilding(
+                        this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_ENGINEERSGUILD].id);
+                }
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
             } else if (category == Player::PDBCE_TUNNELERSGUILD) {
-                existingID = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_TUNNELERSGUILD].id;
+                if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_TUNNELERSGUILD].id > 0) {
+                    DAT_BuildingsState.destroyBuilding(
+                        this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_TUNNELERSGUILD].id);
+                }
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
             } else if (category == Player::PDBCE_STOCKPILE) {
-                // a storage building of this kind already exists, keep the old entry
                 if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_STOCKPILE].id > 0) {
                     return;
                 }
-                goto readEntry;
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
             } else if (category == Player::PDBCE_ARMORY) {
-                // a storage building of this kind already exists, keep the old entry
                 if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_ARMORY].id > 0) {
                     return;
                 }
-                goto readEntry;
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
             } else if (category == Player::PDBCE_GRANARY) {
-                // a storage building of this kind already exists, keep the old entry
                 if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_GRANARY].id > 0) {
                     return;
                 }
-                goto readEntry;
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
             } else if (category == Player::PDBCE_BARRACKS) {
-                existingID = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_BARRACKS].id;
-            } else if (category == Player::PDBCE_MERCENARYPOST) {
-                existingID = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MERCENARYPOST].id;
-            } else if (category == Player::PDBCE_OILSMELTER) {
-                goto readEntry;
-            } else if (category == Player::PDBCE_CAMPGROUND) {
-                short orientation = DAT_BuildingsState.buildings[buildingID].orientation;
-                entryX = DAT_BuildingsState.buildings[buildingID].x;
-                entryY = DAT_BuildingsState.buildings[buildingID].y;
-                if (orientation == 4) {
-                    entryX += 3;
-                    entryY += 6;
-                } else if (orientation == 2) {
-                    entryY += 3;
-                } else if (orientation == 6) {
-                    entryX += 6;
-                    entryY += 3;
-                } else {
-                    entryX += 3;
+                if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_BARRACKS].id > 0) {
+                    DAT_BuildingsState.destroyBuilding(
+                        this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_BARRACKS].id);
                 }
-                goto checkEntry;
-            } else {
-                goto checkEntry;
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
+            } else if (category == Player::PDBCE_MERCENARYPOST) {
+                if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MERCENARYPOST].id > 0) {
+                    DAT_BuildingsState.destroyBuilding(
+                        this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MERCENARYPOST].id);
+                }
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
+            } else if (category == Player::PDBCE_OILSMELTER) {
+                entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
+            } else if (category == Player::PDBCE_CAMPGROUND) {
+                if (DAT_BuildingsState.buildings[buildingID].orientation == 4) {
+                    entryX = DAT_BuildingsState.buildings[buildingID].x + 3;
+                    entryY = DAT_BuildingsState.buildings[buildingID].y + 6;
+                } else if (DAT_BuildingsState.buildings[buildingID].orientation == 2) {
+                    entryX = DAT_BuildingsState.buildings[buildingID].x;
+                    entryY = DAT_BuildingsState.buildings[buildingID].y + 3;
+                } else if (DAT_BuildingsState.buildings[buildingID].orientation == 6) {
+                    entryX = DAT_BuildingsState.buildings[buildingID].x + 6;
+                    entryY = DAT_BuildingsState.buildings[buildingID].y + 3;
+                } else {
+                    entryX = DAT_BuildingsState.buildings[buildingID].x + 3;
+                    entryY = DAT_BuildingsState.buildings[buildingID].y;
+                }
             }
-            if (existingID > 0) {
-                DAT_BuildingsState.destroyBuilding(existingID);
-            }
-        // the one read of the entrance the arms above jump to
-        readEntry:
-            entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
-            entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
         }
-    // the campground and any other category skip the read
-    checkEntry:
-        if (entryX < 0) {
-            return;
-        }
-        if (entryX >= 400) {
-            return;
-        }
-        if (entryY < 0) {
-            return;
-        }
-        if (entryY >= 400) {
+        if (entryX < 0 || entryX >= 400 || entryY < 0 || entryY >= 400) {
             return;
         }
         if (DAT_ViewportRenderState.validTiles[entryY * 400 + entryX] != 0) {
-            int const tile = DAT_ViewportRenderState.translationMatrix[entryY].addXgetTile + entryX;
             this->playerDataArray[playerID].buildingEntryInfos[category].id = buildingID;
             this->playerDataArray[playerID].buildingEntryInfos[category].yEntry = entryY;
             this->playerDataArray[playerID].buildingEntryInfos[category].xEntry = entryX;
-            this->playerDataArray[playerID].buildingEntryInfos[category].tileEntry = tile;
+            this->playerDataArray[playerID].buildingEntryInfos[category].tileEntry
+                = DAT_ViewportRenderState.translationMatrix[entryY].addXgetTile + entryX;
             this->playerDataArray[playerID].buildingEntryInfos[category].areaEntry
-                = DAT_TileMapState.PathConnectionLayer[tile];
+                = DAT_TileMapState
+                      .PathConnectionLayer[this->playerDataArray[playerID].buildingEntryInfos[category].tileEntry];
             DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 0;
         }
     }

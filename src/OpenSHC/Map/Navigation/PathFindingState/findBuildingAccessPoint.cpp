@@ -2,8 +2,6 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
-#include "OpenSHC/Map/Navigation/Algorithms/XYPair.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -17,7 +15,6 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
-        using OpenSHC::Map::Navigation::Algorithms::XYPair;
 
         /*
           Finds where a unit should stand to work on a building. Every perimeter tile of the building whose height is
@@ -28,22 +25,24 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8860
         int PathFindingState::findBuildingAccessPoint(int unitID, int buildingID, int* pResultTile)
         {
-            OpenSHC::Map::Buildings::Building* const building = &DAT_BuildingsState.buildings[buildingID];
-            int const buildingY = building->y;
-            int const foundationHeight = DAT_TileMapState.DefaultHeightLayer[building->currentTilePositionAdjusted];
-            int const buildingX = building->x;
-            int const unitOwner = DAT_UnitsState.units[unitID].owner;
+            int const buildingX = DAT_BuildingsState.buildings[buildingID].x;
+            int const buildingY = DAT_BuildingsState.buildings[buildingID].y;
             int validCount = 0;
-            uint const buildingSize = building->widthOrHeight;
+            uint const buildingSize = DAT_BuildingsState.buildings[buildingID].widthOrHeight;
+            int const foundationHeight
+                = DAT_TileMapState
+                      .DefaultHeightLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted];
             int const unitArea = (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile];
+            int const unitOwner = DAT_UnitsState.units[unitID].owner;
             int const accessibleTilesCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCount[buildingSize];
             int accessibleIndex = 0;
             // pairs of access tile and the building tile next to it
             int accessPoints[200][2];
             for (int n = 0; n < accessibleTilesCount; ++n) {
                 DAT_BuildingsState.setupBuildingEntrancesOffset(buildingSize, 1, accessibleIndex, 0);
-                int const yOffset = DAT_BuildingsState.DAT_TempYOffset;
-                int const accessTile = DAT_ViewportRenderState.translationMatrix[buildingY + yOffset].addXgetTile
+                int const accessTile
+                    = DAT_ViewportRenderState.translationMatrix[buildingY + DAT_BuildingsState.DAT_TempYOffset]
+                          .addXgetTile
                     + DAT_BuildingsState.DAT_TempXOffset + buildingX;
                 int const height = DAT_TileMapState.HeightLayer[accessTile];
                 if (abs(foundationHeight - height) < 32
@@ -51,14 +50,17 @@ namespace Map {
                         || DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                unitOwner, unitArea, (short)DAT_TileMapState.PathConnectionLayer[accessTile], 0)
                             != 0)
-                    && abs(building->terrainHeight - height) < 16) {
+                    && abs(DAT_BuildingsState.buildings[buildingID].terrainHeight - height) < 16) {
                     accessPoints[validCount][0] = accessTile;
                     accessPoints[validCount][1] = 0;
                     for (int i = 0; i < 4; ++i) {
-                        XYPair* const dir = &DAT_ClimbLogicDefinedData.CardinalHorizontalFirstSearchOrder[i];
                         int const buildingTile
-                            = DAT_ViewportRenderState.translationMatrix[dir->y + yOffset + buildingY].addXgetTile
-                            + dir->x + DAT_BuildingsState.DAT_TempXOffset + buildingX;
+                            = DAT_ViewportRenderState
+                                  .translationMatrix[buildingY + DAT_BuildingsState.DAT_TempYOffset
+                                      + DAT_ClimbLogicDefinedData.CardinalHorizontalFirstSearchOrder[i].y]
+                                  .addXgetTile
+                            + buildingX + DAT_BuildingsState.DAT_TempXOffset
+                            + DAT_ClimbLogicDefinedData.CardinalHorizontalFirstSearchOrder[i].x;
                         if (DAT_TileMapState.BuildingLayer[buildingTile] == buildingID) {
                             accessPoints[validCount][1] = buildingTile;
                             break;

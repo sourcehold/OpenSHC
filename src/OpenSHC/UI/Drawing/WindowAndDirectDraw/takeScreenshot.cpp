@@ -6,7 +6,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -29,7 +29,7 @@ namespace UI {
             } else {
                 char fileName[1000];
                 // "screen_capture_%03d.bmp"
-                OpenSHC::OS::_sprintf(fileName, s_screen_capture__03d_bmp_005a6520, screenshotNumber);
+                OpenSHC::OS::_sprintf(fileName, S_SCREEN_CAPTURE__03D_BMP_005A6520, screenshotNumber);
                 strcat(path, fileName);
             }
 
@@ -48,8 +48,10 @@ namespace UI {
             fileHeader.bfSize
                 = this->numPixel_GameX_x_3_x_GameY_0x4c + sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
             fileHeader.bfOffBits = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
+            // the bytes of both headers are named for the match: passed directly, the calls' registers change
             for (uint i = 0; i < sizeof(fileHeader); ++i) {
-                file << ((char*)&fileHeader)[i];
+                int const value = ((byte*)&fileHeader)[i];
+                file << (char)value;
             }
 
             BITMAPINFOHEADER infoHeader;
@@ -62,7 +64,8 @@ namespace UI {
             infoHeader.biCompression = BI_RGB;
             infoHeader.biSizeImage = this->numPixel_GameX_x_3_x_GameY_0x4c;
             for (uint i = 0; i < sizeof(infoHeader); ++i) {
-                file << ((char*)&infoHeader)[i];
+                int const value = ((byte*)&infoHeader)[i];
+                file << (char)value;
             }
 
             // RGB565 rows, bottom-up, written as BGR24. The walking pointer and the named char locals are both needed

@@ -1,7 +1,7 @@
 #include "../ResourceManager.func.hpp"
 
 #include "OpenSHC/Input/MouseState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MouseState.hpp"
 
@@ -13,7 +13,7 @@ namespace IO {
     {
         this->resetOpenFileNameStruct();
         this->setHelpFileFilter();
-        this->openFileNameA.lpstrTitle = s_Select_help_file_to_save_005a6284;
+        this->openFileNameA.lpstrTitle = S_SELECT_HELP_FILE_TO_SAVE_005A6284;
         DAT_MouseState.resetMouseButtonStates();
         return GetSaveFileNameA((LPOPENFILENAMEA) & this->openFileNameA) != NULL;
     }

@@ -171,22 +171,21 @@ namespace UI {
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                 return;
             case OpenSHC::UI::Enums::STI_RABBIT_EXPLOSION:
-                // only with a hops or wheat farm
-                if (!DAT_TribesState.hasAvailableSpawnSlotForWildlifeOrMercs()
-                    || (!DAT_BuildingsState.findBuildingOfTypeForPlayer(
+                // only with a hops or wheat farm; the success path falls into the close that both paths share
+                if (DAT_TribesState.hasAvailableSpawnSlotForWildlifeOrMercs()
+                    && (DAT_BuildingsState.findBuildingOfTypeForPlayer(
                             DAT_GameSynchronyState.currentPlayerSlotID, OpenSHC::Map::Buildings::BT_HOPFARM)
-                        && !DAT_BuildingsState.findBuildingOfTypeForPlayer(
+                        || DAT_BuildingsState.findBuildingOfTypeForPlayer(
                             DAT_GameSynchronyState.currentPlayerSlotID, OpenSHC::Map::Buildings::BT_WHEATFARM))) {
-                    DAT_MenuTextInputState.clearAnyOtherModalDialogs();
-                    return;
+                    DAT_GameState.mapAndTime.eventCountdownRabbitInfestation = 1200;
+                    DAT_TribesState.spawnRabbitAtFirstFreeSpawnPoint();
+                    DAT_MinimapViewState.setSpawnMoment(
+                        DAT_TribesState.lastRabbitSpawnX, DAT_TribesState.lastRabbitSpawnY);
+                    // "Rabbits are breeding at an alarming rate Liege.  Our crops are threatened."
+                    DAT_VideoBikQueue.playEventVideoBik(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 7),
+                        DAT_MissionAestheticsDefinedData.RandomEvent7VideoName, (char*)S_RANDOM_EVENTS7_WAV_005AA8D8);
                 }
-                DAT_GameState.mapAndTime.eventCountdownRabbitInfestation = 1200;
-                DAT_TribesState.spawnRabbitAtFirstFreeSpawnPoint();
-                DAT_MinimapViewState.setSpawnMoment(DAT_TribesState.lastRabbitSpawnX, DAT_TribesState.lastRabbitSpawnY);
-                // "Rabbits are breeding at an alarming rate Liege.  Our crops are threatened."
-                DAT_VideoBikQueue.playEventVideoBik(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 7),
-                    DAT_MissionAestheticsDefinedData.RandomEvent7VideoName, S_RANDOM_EVENTS7_WAV_005AA8D8);
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                 return;
             case OpenSHC::UI::Enums::STI_TREE_FUNGUS:

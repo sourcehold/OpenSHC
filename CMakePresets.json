@@ -62,6 +62,15 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "${presetName}"
       }
+    },
+    {
+      "name": "Original",
+      "inherits": "configure-base",
+      "description": "VS2005 NMake (Release without the compatibility changes, laid out like the original) x86",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "OPENSHC_COMPATIBILITY": "OFF"
+      }
     }
   ],
   "buildPresets": [
@@ -95,6 +104,11 @@
       "name": "Release",
       "inherits": "build-base",
       "configurePreset": "Release"
+    },
+    {
+      "name": "Original",
+      "inherits": "build-base",
+      "configurePreset": "Original"
     }
   ]
 }

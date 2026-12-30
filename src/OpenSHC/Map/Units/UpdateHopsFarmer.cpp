@@ -32,7 +32,6 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00552F80
     void Units::UpdateHopsFarmer()
     {
-        int unitID = DAT_CurrentUnitSlotID;
         int const farm = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState
             = OpenSHC::Map::Units::States::USHF_WAITING_FOR_FIELD_WORK;
@@ -111,8 +110,9 @@ namespace Map {
                 if (OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreak(DAT_CurrentUnitSlotID)) {
                     return;
                 }
-                if (DAT_UnitsState.setDestinationForUnit(
-                        unitID, DAT_UnitsState.units[unitID].targetX_2, DAT_UnitsState.units[unitID].targetY_2, 0)) {
+                if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetX_2,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetY_2, 0)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
                 } else {
@@ -333,10 +333,8 @@ namespace Map {
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_STOCK_HOPS);
             } else {
-                // the original reads the slot again here (without this line: quick_diff 0.9971 -> 0.9949)
-                unitID = DAT_CurrentUnitSlotID;
                 int const storage = DAT_BuildingsState.getBuildingThatCanStoreThisResource(
-                    OpenSHC::Game::Resources::RT_HOPS, 1, DAT_UnitsState.units[unitID].owner);
+                    OpenSHC::Game::Resources::RT_HOPS, 1, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);
                 if (DAT_BuildingsState.buildingIsAccessible(storage, 1) != 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID = storage;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID = DAT_BuildingsState.buildings[storage].uid;
@@ -354,31 +352,35 @@ namespace Map {
             }
             // read again: the original reloads workplaceBuildingID_1 after the calls (reusing farm: 0.9272)
             int const ownFarm = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
-            if (DAT_BuildingsState.setNewOnFarmDestination(ownFarm)
-                && DAT_BuildingsState.buildings[ownFarm].farmerNextState
-                    == OpenSHC::Map::Units::States::USHF_WALKING_TO_HARVEST) {
+            if (!DAT_BuildingsState.setNewOnFarmDestination(ownFarm)
+                || DAT_BuildingsState.buildings[ownFarm].farmerNextState
+                    != OpenSHC::Map::Units::States::USHF_WALKING_TO_HARVEST) {
+                OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hopsFarmer
-                    = OpenSHC::Map::Units::States::USHF_WALKING_TO_HARVEST;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition
-                    = DAT_ViewportRenderState
-                          .tileTranslationMatrix_YComponent[DAT_BuildingsState.farmerDestinationTile];
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition
-                    = DAT_BuildingsState.farmerDestinationTile
-                    - DAT_ViewportRenderState
-                          .translationMatrix[DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition]
-                          .addXgetTile;
-                if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition
-                            + DAT_BuildingsState.hopFarmerDestinationOffsetX,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition
-                            + DAT_BuildingsState.hopFarmerDestinationOffsetY,
-                        0)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationTilePosition
-                        = DAT_BuildingsState.farmerDestinationTile;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile
-                        = DAT_BuildingsState.farmerDestinationTile;
-                    return;
-                }
+                    = OpenSHC::Map::Units::States::USHF_GOING_TO_WORKPLACE;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
+                    = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
+                return;
+            }
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hopsFarmer
+                = OpenSHC::Map::Units::States::USHF_WALKING_TO_HARVEST;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition
+                = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_BuildingsState.farmerDestinationTile];
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition = DAT_BuildingsState.farmerDestinationTile
+                - DAT_ViewportRenderState
+                      .translationMatrix[DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition]
+                      .addXgetTile;
+            if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition
+                        + DAT_BuildingsState.hopFarmerDestinationOffsetX,
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition
+                        + DAT_BuildingsState.hopFarmerDestinationOffsetY,
+                    0)) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationTilePosition
+                    = DAT_BuildingsState.farmerDestinationTile;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile
+                    = DAT_BuildingsState.farmerDestinationTile;
+                return;
             }
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hopsFarmer

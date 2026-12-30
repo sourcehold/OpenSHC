@@ -1,7 +1,7 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
-#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -27,91 +27,30 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA000
     void TileMapState::determineBuildingPlacementRotation(int x, int y)
     {
-        int volatile wallTileCount = 0;
+        int walls[countof(DAT_TerrainDefinedData.footprintSideOffsets)];
+        int wallTileCount = 0;
         this->field_0x554944 = 128;
         this->uiBuildingRotation = CD_UPPER_LIMIT;
         if (this->buildingPlacementFail) {
             return;
         }
 
-        int walls[countof(DAT_TerrainDefinedData.footprintSideOffsets)];
-        int* volatile wall = walls;
-        for (int rotation = 0; rotation < countof(walls); rotation++, wall++) {
-            *wall = 0;
-            {
-                int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].y + y;
-                if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState.validTiles[tileY * MC_MAP_XY_LIMIT
-                           + DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x]
-                        != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x]
-                           & L_WALL_OR_GATEHOUSE)
-                        != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x]
-                           & (L_STOCKPILE | L_STAIRS))
-                        == 0) {
-                    wallTileCount++;
-                    *wall = 1;
-                }
-            }
-            {
-                int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].y + y;
-                if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState.validTiles[tileY * MC_MAP_XY_LIMIT
-                           + DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x]
-                        != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x]
-                           & L_WALL_OR_GATEHOUSE)
-                        != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x]
-                           & (L_STOCKPILE | L_STAIRS))
-                        == 0) {
-                    *wall += 1;
-                    wallTileCount++;
-                }
-            }
-            {
-                int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].y + y;
-                if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState.validTiles[tileY * MC_MAP_XY_LIMIT
-                           + DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x]
-                        != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x]
-                           & L_WALL_OR_GATEHOUSE)
-                        != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x]
-                           & (L_STOCKPILE | L_STAIRS))
-                        == 0) {
-                    *wall += 1;
-                    wallTileCount++;
-                }
-            }
-            {
-                int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].y + y;
-                if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState.validTiles[tileY * MC_MAP_XY_LIMIT
-                           + DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x]
-                        != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x]
-                           & L_WALL_OR_GATEHOUSE)
-                        != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x]
-                           & (L_STOCKPILE | L_STAIRS))
-                        == 0) {
-                    *wall += 1;
-                    wallTileCount++;
+        // Count the wall and gatehouse tiles along each of the four sides of the footprint.
+        for (int rotation = 0; rotation < countof(walls); ++rotation) {
+            walls[rotation] = 0;
+            for (int i = 0; i < countof(DAT_TerrainDefinedData.footprintSideOffsets[rotation]); ++i) {
+                if (DAT_ViewportRenderState.xyAreValid(DAT_TerrainDefinedData.footprintSideOffsets[rotation][i].x + x,
+                        DAT_TerrainDefinedData.footprintSideOffsets[rotation][i].y + y)) {
+                    int const tile
+                        = DAT_ViewportRenderState
+                              .translationMatrix[DAT_TerrainDefinedData.footprintSideOffsets[rotation][i].y + y]
+                              .addXgetTile
+                        + DAT_TerrainDefinedData.footprintSideOffsets[rotation][i].x + x;
+                    if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0
+                        && (this->LogicLayer[tile] & (L_STOCKPILE | L_STAIRS)) == 0) {
+                        walls[rotation]++;
+                        wallTileCount++;
+                    }
                 }
             }
         }
@@ -133,14 +72,18 @@ namespace Map {
             this->uiBuildingRotation = CD_SOUTH;
         } else if (walls[3] == 4) {
             this->uiBuildingRotation = CD_WEST;
+        } else if (wallTileCount == 0) {
+            // both arms store the same: the original counts wallTileCount and has no other reader for it
+            this->uiBuildingRotation = CD_UPPER_LIMIT;
+        } else {
+            this->uiBuildingRotation = CD_UPPER_LIMIT;
         }
 
         int relative;
         if (this->uiBuildingRotation != CD_UPPER_LIMIT) {
             relative = this->uiBuildingRotation - this->mapOrientation;
             if (relative < 0) {
-                this->field_0x554944 = (relative + CD_UPPER_LIMIT) * 16;
-                return;
+                relative += CD_UPPER_LIMIT;
             }
         } else {
             relative = CD_UPPER_LIMIT;

@@ -13,5 +13,5 @@
 
 namespace OpenSHC {
 
-extern int INT_ARRAY_00b4d0f0[9];
+extern int INT_ARRAY_00b4d0f0[18];
 } // namespace OpenSHC

@@ -11,7 +11,7 @@
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00df5540.hpp"
 #include "OpenSHC/Globals/DAT_00df5544.hpp"
@@ -86,7 +86,7 @@ namespace UI {
                 && !DAT_SoundSystemState.isSampleOrStreamPlaying(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2)) {
                 char speechFileName[32];
                 // "%s%s", "fx\\speech\\"
-                OpenSHC::OS::_sprintf(speechFileName, s__s_s_005aa800, s_fx_speech__005a64cc,
+                OpenSHC::OS::_sprintf(speechFileName, S__S_S_005AA800, S_FX_SPEECH__005A64CC,
                     DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[INT_00df5644 + 34][0]);
                 DAT_SoundSystemState.playAmbientStreamWithLoop(speechFileName);
             }

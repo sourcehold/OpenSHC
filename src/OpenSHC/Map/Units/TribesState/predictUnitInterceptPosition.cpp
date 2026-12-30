@@ -23,9 +23,13 @@ namespace Map {
             if (DAT_UnitsState.units[unitID].movementStatus != 2) {
                 return;
             }
-            short const unitTribeID = DAT_UnitsState.units[unitID].tribeID;
             short const targetSpeed = this->tribes[DAT_UnitsState.units[targetUnitID].tribeID].minimumMovementSpeed;
-            int targetFactor = targetSpeed > 1 ? targetSpeed : 1;
+            // int, read after the target speed: the original sign-extends it as it loads it (one movsx)
+            int const unitTribeID = DAT_UnitsState.units[unitID].tribeID;
+            // Match-driven: the factor is set in three identical arms (two tests that fall away), which serves the
+            // target speed before the tribe ID at register colouring: the speed takes edx and the tribe ID esi
+            int targetFactor;
+            KEEP_ALIVE((int)unitCurrentY, targetFactor = targetSpeed > 1 ? targetSpeed : 1);
             targetFactor *= 4;
             short const unitSpeed = this->tribes[unitTribeID].minimumMovementSpeed;
             int unitStep = unitSpeed > 1 ? unitSpeed : 1;

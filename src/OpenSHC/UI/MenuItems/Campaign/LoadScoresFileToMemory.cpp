@@ -1,7 +1,7 @@
 #include "../Campaign.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MissionScores.hpp"
 
@@ -13,7 +13,7 @@ namespace UI {
         void Campaign::LoadScoresFileToMemory(char* filename)
         {
             // "rb"
-            FILE* const file = OS::_fopen(filename, s_rb_005a4e18);
+            FILE* const file = OS::_fopen(filename, S_RB_005A4E18);
             if (file == NULL) {
                 return;
             }

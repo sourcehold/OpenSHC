@@ -7,7 +7,7 @@
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00eb0b20.hpp"
 #include "OpenSHC/Globals/DAT_00ed2780.hpp"
@@ -29,19 +29,19 @@ namespace UI {
             switch (DAT_GameCore.historicCampaignNumber) {
             case 1:
                 // "c1pic.tgx"
-                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c1pic_tgx_005ab0ec);
+                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(S_C1PIC_TGX_005AB0EC);
                 break;
             case 2:
                 // "c2pic.tgx"
-                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c2pic_tgx_005ab0e0);
+                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(S_C2PIC_TGX_005AB0E0);
                 break;
             case 3:
                 // "c3pic.tgx"
-                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c3pic_tgx_005ab0d4);
+                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(S_C3PIC_TGX_005AB0D4);
                 break;
             case 4:
                 // "c4pic.tgx"
-                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c4pic_tgx_005ab0c8);
+                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(S_C4PIC_TGX_005AB0C8);
                 break;
             }
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();

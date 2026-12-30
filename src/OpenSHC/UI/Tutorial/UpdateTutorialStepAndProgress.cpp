@@ -10,7 +10,7 @@
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00df5540.hpp"
 #include "OpenSHC/Globals/DAT_00df5544.hpp"
@@ -73,7 +73,7 @@ namespace UI {
         if (!INT_00df5650 && DAT_00df5558 > 0 && DAT_00df5558 < DAT_00df555c && timeGetTime() - DWORD_00df564c > 1000) {
             INT_00df5650 = 1;
             // "%s%s", "fx\\speech\\"
-            OS::_sprintf(speechPath, s__s_s_005aa800, s_fx_speech__005a64cc,
+            OS::_sprintf(speechPath, S__S_S_005AA800, S_FX_SPEECH__005A64CC,
                 DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_TutorialCurrentStep][DAT_00df5558]);
             if (OpenSHC::UI::Tutorial::FileExists(speechPath)) {
                 DAT_SoundSystemState.playAmbientStreamWithLoop(speechPath);
@@ -97,7 +97,7 @@ namespace UI {
             DWORD const fade = (now - DWORD_00df5548) / 32;
             if (fade >= 32) {
                 // "%s%s", "fx\\speech\\"
-                OS::_sprintf(speechPath, s__s_s_005aa800, s_fx_speech__005a64cc,
+                OS::_sprintf(speechPath, S__S_S_005AA800, S_FX_SPEECH__005A64CC,
                     DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_TutorialCurrentStep][0]);
                 if (OpenSHC::UI::Tutorial::FileExists(speechPath)) {
                     DAT_SoundSystemState.playAmbientStreamWithLoop(speechPath);
@@ -330,7 +330,7 @@ namespace UI {
             if (DAT_MissionAestheticsDefinedData.TutorialStepSpeechTrigger[DAT_TutorialCurrentStep] == 2) {
                 char praisePath[32];
                 // "%s%s", "fx\\speech\\"
-                OS::_sprintf(praisePath, s__s_s_005aa800, s_fx_speech__005a64cc,
+                OS::_sprintf(praisePath, S__S_S_005AA800, S_FX_SPEECH__005A64CC,
                     DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_00df556c++][0]);
                 DAT_SoundSystemState.playAmbientStreamWithLoop(praisePath);
                 if (DAT_00df556c > 39) {

@@ -9,7 +9,7 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/Enums/HelpTextPicturePositionToken.hpp"
-#include "OpenSHC/wstring-literals.hpp"
+#include "OpenSHC/wstring-macros.hpp"
 
 #include "OpenSHC/Globals/COL_DARK_LIME.hpp"
 #include "OpenSHC/Globals/DAT_00df3348.hpp"
@@ -20,16 +20,11 @@
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_UserHelpDefinedData.hpp"
 
-// Even now, part of the logic after the L' ' is pulled into the switch, but not the right way
-// the position after endlink might be related to being the first position that has no +2 on the the memindex, but still
-// sets the wideBuffer; no idea how to trigger it, though
+// useAlternateHelpTab is only set for the map description editor, whose text has a cursor: activeHelpHotspotIndex is
+// its position, cursorLineMove is -1 / 1 for the up / down key, the drawLine calls draw it
 
-// It is possible to move the pulled section by messing with certain branches, however, this likely really requires the
-// right structure over all cases, it might even involve mixed structures, since a human wrote it
-
-// most unmarked things are related to the alternate help text, which only seems to be active for the map editor text,
-// which is strange. So either this is a left over, or maybe the help text editor hat a switch for this in some way
-
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 namespace OpenSHC {
 namespace Text {
 
@@ -46,6 +41,8 @@ namespace Text {
         wchar_t wideTextBuffer[100];
 
         int centeringXOffset;
+        int i;
+        int wordLength;
 
         int currentLinkId = -1;
         int textMemIndex = 0;
@@ -105,174 +102,172 @@ namespace Text {
             tokenStartIndex = textMemIndex;
             textToRender.value = this->getWideCharOrWideCharPointer(&textMemIndex);
             if (this->useAlternateHelpTab && textToRender.value < L' '
-                && textToRender.helpToken != Enums::HTT_NEWPARAGRAPH
-                && tokenStartIndex == this->activeHelpHotspotIndex) {
-                lineStartY = lineY;
-                lineEndY = lineY + currentFontLineHeight;
-                if (interactionModeUnk == 1) {
-                    int xModify = 0;
-                    if (centerCurrentLine) {
-                        xModify = this->lineLayoutTable[lineY].widthForCentering / 2;
-                    }
-                    hotspotIndexOffset = tokenStartIndex - currentHotspotIndex;
-                    if (this->cursorLineMove < 0) {
-                        this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348;
-                        if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
-                            this->activeHelpHotspotIndex = currentHotspotIndex - 1;
+                && textToRender.helpToken != Enums::HTT_NEWPARAGRAPH) {
+                if (tokenStartIndex == this->activeHelpHotspotIndex) {
+                    lineStartY = lineY;
+                    lineEndY = lineY + currentFontLineHeight;
+                    if (interactionModeUnk == 1) {
+                        int xModify = 0;
+                        if (centerCurrentLine) {
+                            xModify = this->lineLayoutTable[lineY].widthForCentering / 2;
                         }
-                        this->cursorLineMove = 0;
+                        hotspotIndexOffset = tokenStartIndex - currentHotspotIndex;
+                        if (this->cursorLineMove < 0) {
+                            this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348;
+                            if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
+                                this->activeHelpHotspotIndex = currentHotspotIndex - 1;
+                            }
+                            this->cursorLineMove = 0;
+                        }
+                        hotspotStepCountUnk = 0;
+                        int xPos = this->dialogContentX + xModify;
+                        int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
+                        DAT_PencilRenderCore.drawLine(xPos + leftPosition - 1, yPos + lineY - 1,
+                            xPos + leftPosition - 1, yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
+                        xPos = this->dialogContentX + xModify;
+                        yPos = this->dialogContentY - this->helpContentScrollOffsetY;
+                        DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos + lineY - 1, xPos + leftPosition,
+                            yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
+                        hotspotHandled = TRUE;
                     }
-                    hotspotStepCountUnk = 0;
-                    int xPos = this->dialogContentX + xModify;
-                    int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                    DAT_PencilRenderCore.drawLine(xPos + leftPosition - 1, yPos + lineY - 1, xPos + leftPosition - 1,
-                        yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
-                    xPos = this->dialogContentX + xModify;
-                    yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                    DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos + lineY - 1, xPos + leftPosition,
-                        yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
-                    hotspotHandled = TRUE;
                 }
             }
-
             switch (textToRender.helpToken) {
             case Enums::HTT_PIC: {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c,
+                    // Match-driven: the debug view arms from PIC to INCLUDE are written as if / else without a `break`
+                    // in the debug part, and SOUND leaves through a `break` of its own behind the TAB arm
+                    // (`soundDone`). That decides the order in which MSVC merges their common tails (STRING keeps the
+                    // print tail, as in the original) and where the text code after the switch is laid out
+                    // (tools/compiler-internals/tailmerge_probe.py).
+                    Global::PrintToDestination(wideTextBuffer, U__PIC__D__S__005A583C,
                         this->helpTextBuffer[textMemIndex], this->graphicFileNames[this->helpTextBuffer[textMemIndex]]);
-                    Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex + 1];
                     ++textMemIndex;
+                    Enums::HelpTextPicturePositionToken positionToken
+                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
-                        wcscat(wideTextBuffer, u_LEFT__005a5494);
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
+                        wcscat(wideTextBuffer, U_LEFT__005A5494);
                         break;
                     case Enums::HTPPT_RIGHT:
-                        wcscat(wideTextBuffer, u_RIGHT__005a5484);
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
+                        wcscat(wideTextBuffer, U_RIGHT__005A5484);
                         break;
                     case Enums::HTPPT_CENTRE:
-                        wcscat(wideTextBuffer, u_CENTRE__005a5474);
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
+                        wcscat(wideTextBuffer, U_CENTRE__005A5474);
                         break;
                     case Enums::HTPPT_HERE:
-                        wcscat(wideTextBuffer, u_HERE__005a5468);
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
+                        wcscat(wideTextBuffer, U_HERE__005A5468);
                         break;
-                    default:
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
-                        break;
-                    }
-                    break;
-                }
-                ++imageCount;
-
-                bool validImageIndex = false;
-                int imageIndex;
-                if (interactionModeUnk == 1 && this->helpTextBuffer[textMemIndex + 1] == Enums::HTPPT_HERE) {
-                    imageIndex = this->helpTextBuffer[textMemIndex];
-                    validImageIndex = true;
-                } else if (!interactionModeUnk
-                    && (imageCount == this->imageHotspotCount
-                        || this->helpTextBuffer[textMemIndex + 1] == Enums::HTPPT_HERE)) {
-                    imageIndex = this->helpTextBuffer[textMemIndex];
-                    if (imageCount == this->imageHotspotCount) {
-                        this->imageHotspotTable[this->imageHotspotCount].yPos = lineY + 25;
-                        this->imageHotspotTable[this->imageHotspotCount].imageIndex = imageIndex;
-                        this->imageHotspotTable[this->imageHotspotCount].linkId = currentLinkId;
-                    }
-                    validImageIndex = true;
-                }
-                if (validImageIndex) {
-                    Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex + 1];
-                    ++textMemIndex;
-                    int imageWidth = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].width;
-                    int imageHeight = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].height;
-                    switch (positionToken) {
-                    case Enums::HTPPT_LEFT: {
-                        this->imageHotspotTable[this->imageHotspotCount].xPos = this->lineLayoutTable[lineY].leftBorder;
-                        int newLeftBorder = this->lineLayoutTable[lineY].leftBorder + 25 + imageWidth;
-                        for (int i = 0; i < imageHeight + 50; ++i) {
-                            this->lineLayoutTable[lineY + i].leftBorder = newLeftBorder;
-                        }
-                        break;
-                    }
-                    case Enums::HTPPT_RIGHT: {
-                        this->imageHotspotTable[this->imageHotspotCount].xPos
-                            = this->lineLayoutTable[lineY].rightBorder - imageWidth;
-                        int newRightBorder = this->lineLayoutTable[lineY].rightBorder - imageWidth - 25;
-                        for (int i = 0; i < imageHeight + 50; ++i) {
-                            this->lineLayoutTable[lineY + i].rightBorder = newRightBorder;
-                        }
-                        break;
-                    }
-                    case Enums::HTPPT_CENTRE:
-                        this->imageHotspotTable[this->imageHotspotCount].xPos
-                            = (this->dialogContentWidth - imageWidth) / 2;
-                        for (int i = 0; i < imageHeight + 50; ++i) {
-                            this->lineLayoutTable[lineY + i].leftBorder = -1;
-                        }
-                        break;
-                    case Enums::HTPPT_HERE: {
-                        int const hereWidth = imageWidth + 3;
-                        if (hereWidth + leftPosition > this->lineLayoutTable[lineY].rightBorder) {
-                            lineHasGlyphsUnk = FALSE;
-                            if (centerCurrentLine) {
-                                this->lineLayoutTable[lineY].widthForCentering
-                                    = this->lineLayoutTable[lineY].rightBorder - leftPosition;
-                                centerCurrentLine = centreActive;
-                            }
-                            do {
-                                lineY += currentFontLineHeight + 1;
-                                do {
-                                    leftPosition = this->lineLayoutTable[++lineY].leftBorder;
-                                } while (leftPosition == -1);
-                            } while (leftPosition + hereWidth > this->lineLayoutTable[lineY].rightBorder);
-                            if (this->useAlternateHelpTab && interactionModeUnk == 1) {
-                                previousHotspotIndex = currentHotspotIndex;
-                                currentHotspotIndex = tokenStartIndex;
-                                ++hotspotStepCountUnk;
-                                if (0 < this->cursorLineMove && 2 <= hotspotStepCountUnk) {
-                                    hotspotStepCountUnk = -10000;
-                                    this->activeHelpHotspotIndex = previousHotspotIndex + hotspotIndexOffset;
-                                    if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
-                                        this->activeHelpHotspotIndex = currentHotspotIndex - 1;
-                                    }
-                                    this->cursorLineMove = 0;
-                                }
-                            }
-                            currentFontLineHeight = currentFontClass->lineHeight_0x14;
-                        }
-                        if (imageHeight > currentFontLineHeight) {
-                            currentFontLineHeight = imageHeight;
-                        }
-                        leftPosition += hereWidth;
-                        if (interactionModeUnk != 1 && imageCount == this->imageHotspotCount) {
-                            this->imageHotspotTable[this->imageHotspotCount].xPos = leftPosition - hereWidth;
-                            this->imageHotspotTable[this->imageHotspotCount].yPos = lineY;
-                            ++this->imageHotspotCount;
-                        }
-                        break;
-                    }
                     }
                     textMemIndex += 2;
-                    if (positionToken != Enums::HTPPT_HERE && !interactionModeUnk) {
-                        ++this->imageHotspotCount;
-                        DAT_TextManagerObject.helpTextLinkActive = FALSE;
-                        abortProcessing = true;
-                        // continue;
-                    }
+                    textToRender.text = wideTextBuffer;
                 } else {
-                    textMemIndex += 3;
+                    ++imageCount;
+
+                    bool validImageIndex = false;
+                    int imageIndex;
+                    if (interactionModeUnk == 1 && this->helpTextBuffer[textMemIndex + 1] == Enums::HTPPT_HERE) {
+                        imageIndex = this->helpTextBuffer[textMemIndex];
+                        validImageIndex = true;
+                    } else if (!interactionModeUnk
+                        && (imageCount == this->imageHotspotCount
+                            || this->helpTextBuffer[textMemIndex + 1] == Enums::HTPPT_HERE)) {
+                        imageIndex = this->helpTextBuffer[textMemIndex];
+                        if (imageCount == this->imageHotspotCount) {
+                            this->imageHotspotTable[this->imageHotspotCount].yPos = lineY + 25;
+                            this->imageHotspotTable[this->imageHotspotCount].imageIndex = imageIndex;
+                            this->imageHotspotTable[this->imageHotspotCount].linkId = currentLinkId;
+                        }
+                        validImageIndex = true;
+                    }
+                    if (validImageIndex) {
+                        ++textMemIndex;
+                        Enums::HelpTextPicturePositionToken positionToken
+                            = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
+                        int imageWidth = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].width;
+                        int imageHeight = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].height;
+                        switch (positionToken) {
+                        case Enums::HTPPT_LEFT: {
+                            this->imageHotspotTable[this->imageHotspotCount].xPos
+                                = this->lineLayoutTable[lineY].leftBorder;
+                            int newLeftBorder = this->lineLayoutTable[lineY].leftBorder + 25 + imageWidth;
+                            for (int i = 0; i < imageHeight + 50; ++i) {
+                                this->lineLayoutTable[lineY + i].leftBorder = newLeftBorder;
+                            }
+                            break;
+                        }
+                        case Enums::HTPPT_RIGHT: {
+                            this->imageHotspotTable[this->imageHotspotCount].xPos
+                                = this->lineLayoutTable[lineY].rightBorder - imageWidth;
+                            int newRightBorder = this->lineLayoutTable[lineY].rightBorder - imageWidth - 25;
+                            for (int i = 0; i < imageHeight + 50; ++i) {
+                                this->lineLayoutTable[lineY + i].rightBorder = newRightBorder;
+                            }
+                            break;
+                        }
+                        case Enums::HTPPT_CENTRE:
+                            this->imageHotspotTable[this->imageHotspotCount].xPos
+                                = (this->dialogContentWidth - imageWidth) / 2;
+                            for (int i = 0; i < imageHeight + 50; ++i) {
+                                this->lineLayoutTable[lineY + i].leftBorder = -1;
+                            }
+                            break;
+                        case Enums::HTPPT_HERE: {
+                            int const hereWidth = imageWidth + 3;
+                            if (hereWidth + leftPosition > this->lineLayoutTable[lineY].rightBorder) {
+                                lineHasGlyphsUnk = FALSE;
+                                if (centerCurrentLine) {
+                                    this->lineLayoutTable[lineY].widthForCentering
+                                        = this->lineLayoutTable[lineY].rightBorder - leftPosition;
+                                    centerCurrentLine = centreActive;
+                                }
+                                do {
+                                    lineY += currentFontLineHeight + 1;
+                                    do {
+                                        leftPosition = this->lineLayoutTable[++lineY].leftBorder;
+                                    } while (leftPosition == -1);
+                                } while (leftPosition + hereWidth > this->lineLayoutTable[lineY].rightBorder);
+                                if (this->useAlternateHelpTab && interactionModeUnk == 1) {
+                                    previousHotspotIndex = currentHotspotIndex;
+                                    currentHotspotIndex = tokenStartIndex;
+                                    ++hotspotStepCountUnk;
+                                    if (0 < this->cursorLineMove && 2 <= hotspotStepCountUnk) {
+                                        hotspotStepCountUnk = -10000;
+                                        this->activeHelpHotspotIndex = previousHotspotIndex + hotspotIndexOffset;
+                                        if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
+                                            this->activeHelpHotspotIndex = currentHotspotIndex - 1;
+                                        }
+                                        this->cursorLineMove = 0;
+                                    }
+                                }
+                                currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                            }
+                            if (imageHeight > currentFontLineHeight) {
+                                currentFontLineHeight = imageHeight;
+                            }
+                            leftPosition += hereWidth;
+                            if (interactionModeUnk != 1 && imageCount == this->imageHotspotCount) {
+                                this->imageHotspotTable[this->imageHotspotCount].xPos = leftPosition - hereWidth;
+                                this->imageHotspotTable[this->imageHotspotCount].yPos = lineY;
+                                ++this->imageHotspotCount;
+                            }
+                            break;
+                        }
+                        }
+                        textMemIndex += 2;
+                        if (positionToken != Enums::HTPPT_HERE && !interactionModeUnk) {
+                            ++this->imageHotspotCount;
+                            // Match-driven: two tests that fall away (three identical arms); the read of lineEndY gives
+                            // it one more stack slot reference (only the first test counts), see the end case below
+                            IDENTICAL_ARMS_3(lineEndY > 12345678, hotspotStepCountUnk > 87654321,
+                                DAT_TextManagerObject.helpTextLinkActive = FALSE);
+                            abortProcessing = true;
+                        }
+                    } else {
+                        textMemIndex += 3;
+                    }
                 }
                 break;
             }
@@ -281,19 +276,19 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[textMemIndex]);
+                        wideTextBuffer, U__FONT__D__005A5454, this->helpTextBuffer[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
-                }
-                int fontSize = this->helpTextBuffer[textMemIndex];
-                if (fontSize < 15) {
-                    fontSize += 5;
-                }
-                textMemIndex += 2;
-                currentFontClass = &DAT_TextManagerObject.fontSizeClassArray[fontSize];
-                if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
-                    currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                } else {
+                    int fontSize = this->helpTextBuffer[textMemIndex];
+                    if (fontSize < 15) {
+                        fontSize += 5;
+                    }
+                    textMemIndex += 2;
+                    currentFontClass = &DAT_TextManagerObject.fontSizeClassArray[fontSize];
+                    if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
+                        currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                    }
                 }
                 break;
             }
@@ -301,31 +296,31 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__COLOUR__S__005a5824,
+                    Global::PrintToDestination(wideTextBuffer, U__COLOUR__S__005A5824,
                         DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
-                }
-                if (interactionModeUnk == 1) {
-                    int const colorIndex = this->helpTextBuffer[textMemIndex];
-
-                    uint colorRed;
-                    uint colorGreen;
-                    uint colorBlue;
-                    if (this->helpDialogVariant == 2 && colorIndex == 1) {
-                        colorRed = 215;
-                        colorGreen = 210;
-                        colorBlue = 164;
-                    } else {
-                        colorRed = DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4;
-                        colorGreen = DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8;
-                        colorBlue = DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc;
-                    }
-                    textMemIndex += 2;
-                    color = RGB(colorRed, colorGreen, colorBlue);
                 } else {
-                    textMemIndex += 2;
+                    if (interactionModeUnk == 1) {
+                        int const colorIndex = this->helpTextBuffer[textMemIndex];
+
+                        uint colorRed;
+                        uint colorGreen;
+                        uint colorBlue;
+                        if (this->helpDialogVariant == 2 && colorIndex == 1) {
+                            colorRed = 215;
+                            colorGreen = 210;
+                            colorBlue = 164;
+                        } else {
+                            colorRed = DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4;
+                            colorGreen = DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8;
+                            colorBlue = DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc;
+                        }
+                        textMemIndex += 2;
+                        color = RGB(colorRed, colorGreen, colorBlue);
+                    } else {
+                        textMemIndex += 2;
+                    }
                 }
                 break;
             }
@@ -333,20 +328,20 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
+                    Global::PrintToDestination(wideTextBuffer, U__LINKCOLOUR__S__005A5804,
                         DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
-                }
-                if (interactionModeUnk == 1) {
-                    int const colorIndex = this->helpTextBuffer[textMemIndex];
-                    textMemIndex += 2;
-                    linkColor = RGB(DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4,
-                        DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8,
-                        DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc);
                 } else {
-                    textMemIndex += 2;
+                    if (interactionModeUnk == 1) {
+                        int const colorIndex = this->helpTextBuffer[textMemIndex];
+                        textMemIndex += 2;
+                        linkColor = RGB(DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4,
+                            DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8,
+                            DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc);
+                    } else {
+                        textMemIndex += 2;
+                    }
                 }
                 break;
             }
@@ -354,30 +349,30 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__LINK_S__005a57ec,
+                    Global::PrintToDestination(wideTextBuffer, U__LINK_S__005A57EC,
                         DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
+                } else {
+                    currentLinkId = this->helpTextBuffer[textMemIndex];
+                    if (interactionModeUnk == 1) {
+                        DAT_TextManagerObject.helpTextLinkActive = TRUE;
+                    }
+                    textMemIndex += 2;
                 }
-                currentLinkId = this->helpTextBuffer[textMemIndex];
-                if (interactionModeUnk == 1) {
-                    DAT_TextManagerObject.helpTextLinkActive = TRUE;
-                }
-                textMemIndex += 2;
                 break;
             }
             case Enums::HTT_INCLUDE: {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__INCLUDE_S__005a57cc,
+                    Global::PrintToDestination(wideTextBuffer, U__INCLUDE_S__005A57CC,
                         DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
+                } else {
+                    textMemIndex += 2;
                 }
-                textMemIndex += 2;
                 break;
             }
             case Enums::HTT_SOUND: {
@@ -385,10 +380,12 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[textMemIndex]]);
+                        wideTextBuffer, U__SOUND_S__005A57B0, this->soundFileNames[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
+                    // match-driven: this jump has to follow the `break`s of the STRING and CENTRE arms in the list of
+                    // jumps to the code after the switch, see the comment in the PIC arm
+                    goto soundDone;
                 }
                 if (interactionModeUnk == 1) {
                     int const visibleY = lineY - this->helpContentScrollOffsetY;
@@ -404,7 +401,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__LINK__005a53d4);
+                    wcscpy(wideTextBuffer, U__LINK__005A53D4);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -419,7 +416,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[textMemIndex]);
+                        wideTextBuffer, U__STRING__D__005A5358, this->helpTextBuffer[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
@@ -431,7 +428,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__CENTRE__005a539c);
+                    wcscpy(wideTextBuffer, U__CENTRE__005A539C);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -443,7 +440,7 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__CENTRE__005a5388);
+                    wcscpy(wideTextBuffer, U__CENTRE__005A5388);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -464,14 +461,14 @@ namespace Text {
                         if (centerCurrentLine) {
                             xModify = this->lineLayoutTable[lineY].widthForCentering / 2;
                         }
-                        int xPos = this->dialogContentX + xModify;
+                        // a reference: with a local copy of the value the terms are added in another order
+                        int const& contentX = this->dialogContentX;
                         int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                        DAT_PencilRenderCore.drawLine(xPos - 1 + leftPosition, yPos - 1 + lineStartY,
-                            xPos - 1 + leftPosition, yPos + 1 + lineEndY, COL_DARK_LIME.shortValue);
-                        xPos = this->dialogContentX + xModify;
+                        DAT_PencilRenderCore.drawLine(contentX + xModify + leftPosition - 1, yPos + lineStartY - 1,
+                            contentX + xModify + leftPosition - 1, yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
                         yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                        DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos - 1 + lineStartY, xPos + leftPosition,
-                            yPos + 1 + lineEndY, COL_DARK_LIME.shortValue);
+                        DAT_PencilRenderCore.drawLine(contentX + xModify + leftPosition, yPos + lineStartY - 1,
+                            contentX + xModify + leftPosition, yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
                         hotspotHandled = TRUE;
                     }
                 }
@@ -511,17 +508,17 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__NEWPARAGRAPH__005a5790);
+                    wcscpy(wideTextBuffer, U__NEWPARAGRAPH__005A5790);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
                 break;
             }
-            case Enums::HTT_TAB: { // TODO?: unknown token
+            case Enums::HTT_TAB: { // 30 pixels wide
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    wcscpy(wideTextBuffer, u__tab__005a5784);
+                    wcscpy(wideTextBuffer, U__TAB__005A5784);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -556,8 +553,10 @@ namespace Text {
                 }
                 leftPosition += 30;
                 break;
+            soundDone:
+                break;
             }
-            case (wchar_t*)0: { // TODO?: unknown token, or just NULL, meaning end?
+            case Enums::HTT_NONE: { // end of the text
                 if (interactionModeUnk == 0) {
                     this->topVisibleLineIndex = lineY + currentFontLineHeight - 1;
                     do {
@@ -571,7 +570,10 @@ namespace Text {
                     this->topVisibleLineIndex += 5;
                     if (this->useAlternateHelpTab) {
                         if (lineStartY < this->helpContentScrollOffsetY) {
-                            this->helpContentScrollOffsetY = lineStartY;
+                            // Match-driven: two tests that fall away (three identical arms); one more stack slot
+                            // reference for currentFontClass (only the first test counts), see below
+                            IDENTICAL_ARMS_3((int)currentFontClass > 12345678, hotspotStepCountUnk > 87654321,
+                                this->helpContentScrollOffsetY = lineStartY);
                         }
                         if (lineEndY > this->helpContentScrollOffsetY + this->dialogContentHeight) {
                             this->helpContentScrollOffsetY = (lineEndY - this->dialogContentHeight) + 5;
@@ -580,13 +582,27 @@ namespace Text {
                         }
                     }
                 } else if (this->useAlternateHelpTab) {
-                    DAT_00df3348 = hotspotIndexOffset;
-                    if (0 < this->cursorLineMove && hotspotStepCountUnk == 1) {
-                        this->activeHelpHotspotIndex = hotspotIndexOffset + currentHotspotIndex;
-                        if (this->activeHelpHotspotIndex > this->customHelpTextLength) {
-                            this->activeHelpHotspotIndex = this->customHelpTextLength;
+                    // Match-driven: the store is written at the head of both arms, so MSVC merges the two copies after
+                    // register allocation and places them between the compare and its jump, as in the original. The
+                    // barrier keeps the load from being moved in front of the compare; in the else arm the offset is a
+                    // local read by two tests that fall away (three identical arms), which puts it in eax like the
+                    // then arm. The second load of hotspotIndexOffset raises its stack weight by one: the tests on
+                    // lineEndY, currentFontClass and tokenStartIndex (above and in the render loop) keep the slots.
+                    if (0 < this->cursorLineMove) {
+                        _ReadWriteBarrier();
+                        int const offset = hotspotIndexOffset;
+                        DAT_00df3348 = offset;
+                        if (hotspotStepCountUnk == 1) {
+                            this->activeHelpHotspotIndex = offset + currentHotspotIndex;
+                            if (this->activeHelpHotspotIndex > this->customHelpTextLength) {
+                                this->activeHelpHotspotIndex = this->customHelpTextLength;
+                            }
+                            this->cursorLineMove = 0;
                         }
-                        this->cursorLineMove = 0;
+                    } else {
+                        _ReadWriteBarrier();
+                        int const offset = hotspotIndexOffset;
+                        KEEP_ALIVE(offset, DAT_00df3348 = offset);
                     }
                     if (!hotspotHandled && this->activeHelpHotspotIndex && DAT_00df334c) {
                         --this->activeHelpHotspotIndex;
@@ -635,8 +651,8 @@ namespace Text {
                     if (centerCurrentLine) {
                         centeringXOffset = this->lineLayoutTable[lineY].widthForCentering / 2;
                     }
-                    int wordLength = wcslen(textToRender.text);
-                    for (int i = 0; i < wordLength; ++i) {
+                    wordLength = wcslen(textToRender.text);
+                    for (i = 0; i < wordLength; ++i) {
                         int wideCharWidth = currentFontClass->getWideCharWidth(textToRender.text[i]);
                         while (leftPosition + wideCharWidth > this->lineLayoutTable[lineY].rightBorder) {
 
@@ -704,6 +720,9 @@ namespace Text {
                                     charYPos - this->helpContentScrollY, newCharXPos - charXPos,
                                     currentFontLineHeight + 2)) {
                                 if (isPlainTextTokenUnk) {
+                                    // Match-driven: two tests that fall away (three identical arms); one more
+                                    // stack slot reference for tokenStartIndex, see the end case
+                                    IDENTICAL_ARMS_3(tokenStartIndex > 12345678, lineY > 87654321, _ReadWriteBarrier());
                                     this->hoveredTextIndex = tokenStartIndex + i;
                                     this->currentLinkId = currentLinkId;
                                 } else {
@@ -722,8 +741,8 @@ namespace Text {
             if (centerCurrentLine) {
                 charXPos += this->lineLayoutTable[lineY].widthForCentering / 2;
             }
-            int wordLength = wcslen(textToRender.text);
-            for (int i = 0; i < wordLength; ++i) {
+            wordLength = wcslen(textToRender.text);
+            for (i = 0; i < wordLength; ++i) {
                 if (this->useAlternateHelpTab && i + tokenStartIndex == this->activeHelpHotspotIndex) {
                     if (interactionModeUnk == 1 && isPlainTextTokenUnk) {
                         DAT_PencilRenderCore.drawLine(charXPos - 1, charYPos - 1, charXPos - 1,
@@ -748,9 +767,9 @@ namespace Text {
                 }
 
                 if (interactionModeUnk == 1) {
-                    lineHasGlyphsUnk = TRUE;
                     int oldCharPos = charXPos;
                     wchar_t const currentChar = textToRender.text[i];
+                    lineHasGlyphsUnk = TRUE;
                     charXPos = currentFontClass->renderWideChar(currentChar, charXPos, charYPos, charColor, 0);
                     if (DAT_MouseState.isMouseInsideBox(oldCharPos - this->helpContentScrollX,
                             charYPos - this->helpContentScrollY, charXPos - oldCharPos, currentFontLineHeight + 2)) {
@@ -769,5 +788,6 @@ namespace Text {
         } while (!abortProcessing);
         return FALSE;
     }
+
 }
 }

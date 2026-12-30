@@ -9,11 +9,15 @@ exp_lower = set(p.lower() for p in expected)
 ALLOW = set(
     p.lower()
     for p in [
+        'src/OpenSHC/IO/LowLevelMemory/copyData_fixedSize.cpp',
         'src/OpenSHC/IO/LowLevelMemory/fillMemory.cpp',
-        'src/OpenSHC/IO/ResourceManager/mapNames.cpp',
+        'src/OpenSHC/IO/LowLevelMemory/fillMemory_setMemoryToValue.cpp',
         'src/OpenSHC/IO/ResourceManager/paths.cpp',
         'src/OpenSHC/OS/OS.cpp',
+        'src/OpenSHC/OS/OSAfterWrite.cpp',
+        'src/OpenSHC/OS/UnusedImports.cpp',
         'src/OpenSHC/Text/TextEditorState/helpToken.cpp',
+        'src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp',
     ]
 )
 

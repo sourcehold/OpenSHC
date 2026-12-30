@@ -12,7 +12,7 @@
 #include "OpenSHC/Map/Units/EuroRecruitableState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ClickedMercUnitType.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -59,7 +59,7 @@ namespace UI {
                         && now - TIME_MercPostAudio > 30000) {
                         if (DAT_GameCore.genieVoiceActive) {
                             // "Genie_27.wav": "Your army is approaching its maximum size"
-                            DAT_SFXState.playWAVSFX(s_Genie_27_wav_005a599c);
+                            DAT_SFXState.playWAVSFX(S_GENIE_27_WAV_005A599C);
                         }
                         unitType = DAT_ClickedMercUnitType;
                         TIME_ClickedMercUnitTypeMoment = now;
@@ -82,13 +82,13 @@ namespace UI {
                 if (permission == OpenSHC::Map::Units::ERS_UNABLE_BECAUSE_MAX_ARMY) {
                     if (DAT_GameCore.genieVoiceActive) {
                         // "Genie_26.wav": "Your army is at its maximum size"
-                        DAT_SFXState.playSpeechSFXFile((char*)s_Genie_26_wav_005a598c);
+                        DAT_SFXState.playSpeechSFXFile((char*)S_GENIE_26_WAV_005A598C);
                     }
                     return;
                 }
                 if (permission == OpenSHC::Map::Units::ERS_UNABLE_MISSING_PEASANTS) {
                     // "other_warning5.wav": "Recruits needed sire"
-                    DAT_SFXState.playWAVSFX(s_other_warning5_wav_005a58c4);
+                    DAT_SFXState.playWAVSFX(S_OTHER_WARNING5_WAV_005A58C4);
                     return;
                 }
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -99,7 +99,7 @@ namespace UI {
                 }
                 if (permission == OpenSHC::Map::Units::ERS_CAN_NOT_RECRUIT) {
                     // "other_warning5.wav": "Recruits needed sire"
-                    DAT_SFXState.playWAVSFX(s_other_warning5_wav_005a58c4);
+                    DAT_SFXState.playWAVSFX(S_OTHER_WARNING5_WAV_005A58C4);
                 }
                 return;
             }
@@ -110,7 +110,7 @@ namespace UI {
             }
             if (DAT_UnitsState.euroUnitAcquisitionFailReason == 3) {
                 // "other_warning5.wav": "Recruits needed sire"
-                DAT_SFXState.playWAVSFX(s_other_warning5_wav_005a58c4);
+                DAT_SFXState.playWAVSFX(S_OTHER_WARNING5_WAV_005A58C4);
             }
         }
 

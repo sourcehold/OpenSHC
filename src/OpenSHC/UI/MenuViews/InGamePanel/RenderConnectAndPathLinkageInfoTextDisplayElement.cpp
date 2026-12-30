@@ -3,7 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
@@ -16,11 +16,11 @@ namespace UI {
         {
             if (tileType == 1) {
                 // "Connect"
-                DAT_TextManagerObject.renderInGameTextWithShadow(s_Connect_005a25e8, posX, posY,
+                DAT_TextManagerObject.renderInGameTextWithShadow(S_CONNECT_005A25E8, posX, posY,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0080FF, 0, 17, FALSE, 0);
             } else if (tileType == 2) {
                 // "Path linkage"
-                DAT_TextManagerObject.renderInGameTextWithShadow(s_Path_linkage_005a25d8, posX, posY,
+                DAT_TextManagerObject.renderInGameTextWithShadow(S_PATH_LINKAGE_005A25D8, posX, posY,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0080FF, 0, 17, FALSE, 0);
             }
         }

@@ -6,7 +6,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::Entities::EntityDefinedData DAT_EntityDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Map::Entities::EntityDefinedData DAT_EntityDefinedData = {
     { -50, -35, -17, -5, 5, 20, 35, 50, 90 }, // field_0x0
     { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Entities::UpdateArrowEntity,
         &OpenSHC::Map::Entities::UpdateCatapultProjectileEntity,

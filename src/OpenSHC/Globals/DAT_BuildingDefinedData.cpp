@@ -6,7 +6,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::Buildings::BuildingDefinedData DAT_BuildingDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Map::Buildings::BuildingDefinedData DAT_BuildingDefinedData = {
     "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$", // FletchersWorkshopAnimationFrames1
     { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Buildings::UpdateHovel, &OpenSHC::Global::DoNothing,
         &OpenSHC::Map::Buildings::UpdateWoodcuttersHut, &OpenSHC::Map::Buildings::UpdateOxTether,

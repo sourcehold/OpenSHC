@@ -3,7 +3,7 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_SkirmishTrailRelated1.hpp"
@@ -26,15 +26,15 @@ namespace UI {
                 if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "shcx_map.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_shcx_map_tgx_005aafcc);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_SHCX_MAP_TGX_005AAFCC);
                 } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "skirmish_trail2.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_skirmish_trail2_tgx_005aafb8);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_SKIRMISH_TRAIL2_TGX_005AAFB8);
                 } else {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "skirmish_trail.tgx"
-                    DAT_TextureRenderCoreObject.loadGfxFile(s_skirmish_trail_tgx_005aafa4);
+                    DAT_TextureRenderCoreObject.loadGfxFile(S_SKIRMISH_TRAIL_TGX_005AAFA4);
                 }
                 OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
                 // each trail's progress stays within its 50, 30 and 20 missions

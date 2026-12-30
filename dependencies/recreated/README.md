@@ -11,20 +11,48 @@ The files may not contain a mapping for all functions available. The goal is to 
 
 ### Library Files
 
-It is possible to create import LIB-files using the DLLs. However, it is not easily possible to provide the needed files by hand.
-Instead, utilities are used:
+The import libraries are Microsoft short-format libraries, made with `make-import-lib.py` from an export list:
 
-* [gendef](https://www.mingw-w64.org/tools/gendef/) to generate the .def-file
-* [dlltool](https://sourceware.org/binutils/docs/binutils/dlltool.html) to create the .lib-file
+`python make-import-lib.py binkw32.exports binkw32.dll lib/binkw32.lib`  
+`python make-import-lib.py Mss32.exports mss32.dll lib/Mss32.lib`
 
-Both can for example be obtained via MinGW. **The x86 version needs to be present, since the 32bit version of libtool is required.**
+An export list has one line per export, `<hint> <name>`, with the name as the DLL exports it. The hint is the name's
+index in the DLL's export name table; the original's import table holds the same hints. `Mss32.exports` is the export
+name table of the game's Mss32.dll (`dumpbin /exports`). The binkw32.dll in a game folder with UCP installed is UCP's
+loader, so `binkw32.exports` lists the exports of the original binkw32.dll in name order.
 
-To create a lib from a dll, perform the following steps:
+The script runs the toolchain's lib.exe, so `MSVC1400-SP1` needs to be present.
 
-1.  Create the .def-file:  
-`gendef MyLib.dll`
-    - This will generate `MyLib.def`.
-2. Create the .lib-file:  
-`dlltool -m i386 -k -d binkw32.def -l binkw32.lib`  
-    - Make sure that the correct version of dlltool is used. If both the x86 and the x64 version are present, the PATH is most likely set to the x64 version. In this case, the path to the x86 version needs to be explicitly specified.
-    - `-k` is used based on the info in the generated .def.
+Earlier versions were made with MinGW's gendef and dlltool. dlltool writes long-format members, in which each import
+carries its jmp thunk and its address table entry in one object: the exe got a thunk for every import, and the
+linker's /OPT:REF dropped the address tables while the import descriptors stayed.
+
+### pklib
+
+The game links the PKWARE Data Compression Library 1.11 for Win32 (`crc32_pklib`, `implode`, `explode`). The
+original's copy was built with Visual C++ 2.0 (cl 9.00) and `/O2`:
+
+- Its three objects have no `@comp.id` symbol, which only objects from before Visual C++ 5.0 lack; the Rich header
+  counts them as three entries with id 0.
+- Of the compilers from Visual C++ 2.0 to 8.0, only 2.0 gives `crc32_pklib`, `explode`, `DecodeDist` and
+  `GenDecodeTabs` as the original has them (2.1 to 4.2 give another `explode` and `GenDecodeTabs`, 5.0 and later
+  differ throughout). `/O2` matches; `/Ox` differs by one instruction, `/O1` and `/G5` by more.
+- Each object has its functions 16-byte aligned and in definition order, the public function first, which is what
+  Visual C++ 2.0 gives: every function gets its own 16-byte aligned section.
+
+`dependencies/pklib` holds the sources, Ladislav Zezula's pklib (MIT license) rewritten so that Visual C++ 2.0 gives
+the original's code. Each object has its own tables and copyright string, as in the original's
+data; the tables are public, with the file's name in front (`implode_DistBits`), so that reccmp can pair them. The
+helper functions are public too, because the objects carry no debug information and reccmp pairs only public symbols.
+Visual C++ 2.0 chooses registers, operand order and the stack layout partly by how many symbols the file has declared
+before a function, so the files declare unused `padN_*` externs in front of some functions. The game
+includes the same `pklib.h`, which declares no tables.
+
+Every function has the original's machine code, size and offset.
+
+`lib/pklib.lib` is built with:
+
+`python make-pklib.py <Visual C++ 2.0 folder>`
+
+The folder is a Visual C++ 2.0 installation (the one holding `bin/cl.exe` and `bin/lib.exe`). The build of the game
+only links `lib/pklib.lib` and needs no old compiler.

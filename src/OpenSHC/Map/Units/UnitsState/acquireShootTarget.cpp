@@ -38,13 +38,13 @@ namespace Map {
             int _validTargetID = 0;
             int _bestScore = 100000;
             int _shotDistance = 0;
-            int _bestUntargetedScore = 100000;
             int _unitPlayerID = this->units[unitID].owner;
-            int _untargetedTargetID = 0;
-            int _untargetedShotDistance = 0;
             int _microXUnit = this->units[unitID].microXPosition;
             int _microYUnit = this->units[unitID].microYPosition;
             int _unitTotalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
+            int _bestUntargetedScore = 100000;
+            int _untargetedTargetID = 0;
+            int _untargetedShotDistance = 0;
             switch (this->units[unitID].unitType) {
             case OpenSHC::Map::Units::UT_E_XBOW:
                 _entityType = OpenSHC::Map::Entities::ET_CROSSBOWARROW;
@@ -129,14 +129,15 @@ namespace Map {
                             if (_shootDistanceScore > SHAE_LONG_SHOT_DISTANCE) {
                                 this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                             } else {
-                                int const _targetTotalHeight = this->units[_targetID].buildingHeight
-                                    + this->units[_targetID].terrainOrClimbHeight;
-                                int const _shooterTotalHeight
-                                    = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
+                                // the heights stay in the tests: locals for the sums swap their operands
                                 // 1 when shooting down at the target, 0 when level with it, -1 when shooting up
-                                if (_shooterTotalHeight > _targetTotalHeight + SHAE_HEIGHT_DIFFERENCE) {
+                                if (this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight
+                                    > this->units[_targetID].terrainOrClimbHeight
+                                        + this->units[_targetID].buildingHeight + SHAE_HEIGHT_DIFFERENCE) {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = 1;
-                                } else if (_shooterTotalHeight >= _targetTotalHeight - SHAE_HEIGHT_DIFFERENCE) {
+                                } else if (this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight
+                                    >= this->units[_targetID].terrainOrClimbHeight
+                                        + this->units[_targetID].buildingHeight - SHAE_HEIGHT_DIFFERENCE) {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                                 } else {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
@@ -182,8 +183,8 @@ namespace Map {
                             .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                     && (_brazierEntityID = DAT_EntityState.isBrazierNearby(DAT_UnitsState.units[unitID].x,
                             DAT_UnitsState.units[unitID].y,
-                            (DAT_UnitsState.units[unitID].buildingHeight
-                                + DAT_UnitsState.units[unitID].terrainOrClimbHeight)),
+                            DAT_UnitsState.units[unitID].terrainOrClimbHeight
+                                + DAT_UnitsState.units[unitID].buildingHeight),
                         _brazierEntityID != 0)) {
                     this->units[unitID].shootTargetMicroX = DAT_TileMapState.pitchDitches[_ditchID].x * 8 + 4;
                     this->units[unitID].shootTargetMicroY = DAT_TileMapState.pitchDitches[_ditchID].y * 8 + 4;
@@ -192,6 +193,8 @@ namespace Map {
                     this->units[unitID].shootTargetedUnit = -1;
                     return TRUE;
                 }
+                this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                return FALSE;
             } else if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_BUILDING) {
                 int _buildingID = this->units[unitID].targetID_OR_targetBuildingID;
                 if (DAT_BuildingsState.buildings[_buildingID].uid
@@ -201,18 +204,20 @@ namespace Map {
                         + ((int)(DAT_BuildingsState.buildings[_buildingID].widthOrHeight * 8) / 2);
                     this->units[unitID].shootTargetMicroY = DAT_BuildingsState.buildings[_buildingID].y * 8
                         + ((int)(DAT_BuildingsState.buildings[_buildingID].widthOrHeight * 8) / 2);
-                    this->units[unitID].shootTargetedUnit = -1;
                     this->units[unitID].shootTargetZ = DAT_BuildingsState.buildings[_buildingID].terrainHeight;
+                    this->units[unitID].shootTargetedUnit = -1;
                     return TRUE;
                 }
+                this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                return FALSE;
             } else if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_WALL) {
                 short _wallY = this->units[unitID].attackAtTileY;
                 short _wallX = this->units[unitID].attackAtTileX;
                 int _wallTile = DAT_ViewportRenderState.translationMatrix[_wallY].addXgetTile + _wallX;
-                BOOLEnum _tileIsValid = DAT_ViewportRenderState.xyAreValid(_wallX, (_wallY));
+                BOOLEnum _tileIsValid = DAT_ViewportRenderState.xyAreValid(_wallX, _wallY);
                 if (_tileIsValid && (DAT_TileMapState.LogicLayer[_wallTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
-                    this->units[unitID].shootTargetMicroX = this->units[unitID].attackAtTileX * 8;
-                    this->units[unitID].shootTargetMicroY = this->units[unitID].attackAtTileY * 8;
+                    this->units[unitID].shootTargetMicroX = _wallX * 8;
+                    this->units[unitID].shootTargetMicroY = _wallY * 8;
                     this->units[unitID].shootTargetZ = ((int)(DAT_TileMapState.HeightLayer[_wallTile]
                                                             - DAT_TileMapState.DefaultHeightLayer[_wallTile])
                                                            / 2)
@@ -220,6 +225,8 @@ namespace Map {
                     this->units[unitID].shootTargetedUnit = -1;
                     return TRUE;
                 }
+                this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                return FALSE;
             } else {
                 if ((this->units[unitID].targetingType != OpenSHC::Map::Units::UIT_ATTACK_LAND)
                     && (this->units[unitID].targetingType != OpenSHC::Map::Units::UIT_THROW_COW)) {
@@ -290,9 +297,12 @@ namespace Map {
                             }
                             break;
                         }
-                        int const _yTileDifference = _microYUnit / 8 - this->units[_targetID].microYPosition / 8;
-                        int const _xTileDifference = _microXUnit / 8 - this->units[_targetID].microXPosition / 8;
-                        if (_xTileDifference * _xTileDifference + _yTileDifference * _yTileDifference > _rangeSquared) {
+                        // written out twice: with the differences in locals the enemy's y is converted a second time
+                        if ((_microXUnit / 8 - this->units[_targetID].microXPosition / 8)
+                                    * (_microXUnit / 8 - this->units[_targetID].microXPosition / 8)
+                                + (_microYUnit / 8 - this->units[_targetID].microYPosition / 8)
+                                    * (_microYUnit / 8 - this->units[_targetID].microYPosition / 8)
+                            > _rangeSquared) {
                             continue;
                         }
                         int const _enemyMicroX = this->units[_targetID].microXPosition;
@@ -520,17 +530,17 @@ namespace Map {
                         this->units[_validTargetID].isShotTarget = 1;
                         return TRUE;
                     }
-                    int const _targetTotalHeight
-                        = this->units[_validTargetID].terrainOrClimbHeight + this->units[_validTargetID].buildingHeight;
-                    int const _shooterTotalHeight
-                        = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
-                    if (_shooterTotalHeight > _targetTotalHeight + SHAE_HEIGHT_DIFFERENCE) {
+                    if (this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight
+                        > this->units[_validTargetID].terrainOrClimbHeight + this->units[_validTargetID].buildingHeight
+                            + SHAE_HEIGHT_DIFFERENCE) {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = 1;
                         this->units[_validTargetID].isShotTarget = 1;
                         return TRUE;
                     }
                     // 0 when level with the target, -1 when shooting up at it
-                    if (_shooterTotalHeight >= _targetTotalHeight - SHAE_HEIGHT_DIFFERENCE) {
+                    if (this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight
+                        >= this->units[_validTargetID].terrainOrClimbHeight + this->units[_validTargetID].buildingHeight
+                            - SHAE_HEIGHT_DIFFERENCE) {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                     } else {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
@@ -541,7 +551,7 @@ namespace Map {
                 int _attackTileY = this->units[unitID].attackAtTileY;
                 int _attackTileX = this->units[unitID].attackAtTileX;
                 this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
-                BOOLEnum _tileIsValid = DAT_ViewportRenderState.xyAreValid(_attackTileX, (_attackTileY));
+                BOOLEnum _tileIsValid = DAT_ViewportRenderState.xyAreValid(_attackTileX, _attackTileY);
                 if (_tileIsValid) {
                     _attackTileX = this->units[unitID].attackAtTileX;
                     this->units[unitID].shootTargetMicroX = _attackTileX * 8;
@@ -553,9 +563,9 @@ namespace Map {
                                   + _attackTileX];
                     return TRUE;
                 }
+                this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                return FALSE;
             }
-            this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
-            return FALSE;
         }
 
     }

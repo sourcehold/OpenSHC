@@ -1,7 +1,7 @@
 #include "../WindowAndDirectDraw.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
 #include "OpenSHC/Globals/DAT_UIDragDropDefinedData.hpp"
@@ -68,7 +68,7 @@ namespace UI {
                 if (request == 1) {
                     // a debug text with the two surface pointers, built and never shown (the original keeps the call)
                     char debugText[2000];
-                    OpenSHC::OS::_sprintf(debugText, s_Vid__d__sys__d_005a6208,
+                    OpenSHC::OS::_sprintf(debugText, S_VID__D__SYS__D_005A6208,
                         this->directDrawBackbufferSurfacePointer, this->directDrawOffscreenSurfacePointer_screenMenu);
                 }
                 if (this->runGameAsExclusiveFullscreen) {
@@ -109,14 +109,14 @@ namespace UI {
                     this->menuBarBltCount_0xcc++;
                     int const resolutionY = DAT_WindowAndDirectDraw.resolutionY;
                     int const resolutionX = DAT_WindowAndDirectDraw.resolutionX;
+                    sourceRect.left = 0;
                     sourceRect.top = resolutionY - 128;
+                    sourceRect.right = resolutionX;
                     sourceRect.bottom = resolutionY;
                     destinationRect.left = this->clientOnScreenCoords.left;
-                    destinationRect.right = this->clientOnScreenCoords.left + resolutionX;
+                    destinationRect.top = resolutionY + this->clientOnScreenCoords.top - 128;
+                    destinationRect.right = sourceRect.right + this->clientOnScreenCoords.left;
                     destinationRect.bottom = resolutionY + this->clientOnScreenCoords.top;
-                    sourceRect.right = resolutionX;
-                    destinationRect.top = destinationRect.bottom - 128;
-                    sourceRect.left = 0;
                     this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
@@ -153,14 +153,14 @@ namespace UI {
                     this->menuBarBltCount_0xcc++;
                     int const resolutionY = DAT_WindowAndDirectDraw.resolutionY;
                     int const resolutionX = DAT_WindowAndDirectDraw.resolutionX;
+                    sourceRect.left = 0;
                     sourceRect.top = resolutionY - 128;
+                    sourceRect.right = resolutionX;
                     sourceRect.bottom = resolutionY;
                     destinationRect.left = this->clientOnScreenCoords.left;
-                    destinationRect.right = this->clientOnScreenCoords.left + resolutionX;
+                    destinationRect.top = resolutionY + this->clientOnScreenCoords.top - 128;
+                    destinationRect.right = sourceRect.right + this->clientOnScreenCoords.left;
                     destinationRect.bottom = resolutionY + this->clientOnScreenCoords.top;
-                    sourceRect.right = resolutionX;
-                    destinationRect.top = destinationRect.bottom - 128;
-                    sourceRect.left = 0;
                     this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);

@@ -14,7 +14,7 @@
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CounterFoodWarningInterval.hpp"
@@ -28,21 +28,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    /**
-     * The original walks a pointer to foodClockSpeed and reaches every other PlayerData field by its distance from it.
-     * This form matches 100% (proven with this file on /GL next to updateFoodTypesInStockForAllPlayers):
-     *
-     *   #define PLAYER_FIELD(type, field)
-     *       (*(type*)((char*)foodClockSpeed + offsetof(PlayerData, field) - offsetof(PlayerData, foodClockSpeed)))
-     *
-     *   int playerID = 1;
-     *   int* foodClockSpeed = &this->playerDataArray[1].foodClockSpeed;
-     *   for (; playerID < 9; ++playerID, foodClockSpeed += sizeof(PlayerData) / sizeof(int)) {
-     *       if (PLAYER_FIELD(int, buildingEntryInfos[Player::Enums::BEIE_KEEP].id) <= 0 ...
-     *
-     * The original developers are unlikely to have written that, so the function indexes playerDataArray[playerID]
-     * instead. MSVC then bases the loop on another field, which shifts every displacement and costs the match.
-     */
     // FUNCTION: STRONGHOLDCRUSADER 0x00458AD0
     void GameStateStructures::processFoodConsumption()
     {
@@ -67,7 +52,8 @@ namespace Game {
                 continue;
             }
             int clockSpeed = this->playerDataArray[playerID].currentPopulation * FDC_CLOCK_SPEED_PER_PEASANT;
-            this->playerDataArray[playerID].foodClockSpeed = clockSpeed;
+            // the loop walks foodClockSpeed, as in the original; without the extra uses it walks foodStorageLevel
+            KEEP_ALIVE(playerID, this->playerDataArray[playerID].foodClockSpeed = clockSpeed);
             if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY
                 && DAT_GameSynchronyState.isAIPlayer(playerID) != FALSE) {
                 // AI players eat slower
@@ -108,7 +94,7 @@ namespace Game {
                         if (DAT_CounterFoodWarningInterval == 0
                             && DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                             // "No food distributed this month"
-                            DAT_SFXState.playWAVSFX(s_food_warning4_wav_005a509c);
+                            DAT_SFXState.playWAVSFX(S_FOOD_WARNING4_WAV_005A509C);
                         }
                         ++DAT_CounterFoodWarningInterval;
                         if (DAT_CounterFoodWarningInterval > 2) {
@@ -119,11 +105,11 @@ namespace Game {
                         if (leftover == 1) {
                             if (DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                                 // "Granary stocks are very low sire"
-                                DAT_SFXState.playWAVSFX(s_food_warning2_wav_005a5088);
+                                DAT_SFXState.playWAVSFX(S_FOOD_WARNING2_WAV_005A5088);
                             }
                         } else if (DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                             // "We are almost out of food sire"
-                            DAT_SFXState.playWAVSFX(s_food_warning3_wav_005a5074);
+                            DAT_SFXState.playWAVSFX(S_FOOD_WARNING3_WAV_005A5074);
                         }
                     }
                 }

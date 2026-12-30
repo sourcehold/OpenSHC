@@ -3,7 +3,7 @@
 
 // Defines the Menu_HistoricCampaignIntroAndMissionPicture instance. Its dynamic initializer (0x0059ACA0) is generated
 // by the compiler from this definition.
-OpenSHC::UI::Menu OpenSHC::Menu_HistoricCampaignIntroAndMissionPicture(
+__declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_HistoricCampaignIntroAndMissionPicture(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_HistoricCampaignIntroAndMissionPicture);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ACA0

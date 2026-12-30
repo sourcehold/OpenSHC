@@ -18,7 +18,7 @@
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -74,11 +74,11 @@ namespace UI {
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                         + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset]));
             // ".map"
-            strcat(mapFileName, s__map_005a2294);
+            strcat(mapFileName, S__MAP_005A2294);
         } else {
             strcpy(mapFileName, DAT_GameCore.standaloneFilename);
             // ".map"
-            strcat(mapFileName, s__map_005a2294);
+            strcat(mapFileName, S__MAP_005A2294);
             // kept for behind the load, where it is written back to standaloneFilename
             strcpy(mapName, DAT_GameCore.standaloneFilename);
         }

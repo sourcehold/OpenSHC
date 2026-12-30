@@ -8,6 +8,19 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+// The towers and the gatehouses each end in their own getTotalHeightAtTile call in the original. MSVC merges the
+// two identical tails, so the gatehouses' call goes through another name for the function, which the linker
+// resolves to it.
+namespace MatchAlias {
+namespace getHeightAtTileIncludingOwnersBuildings {
+    struct TileMapState {
+        int getTotalHeightAtTile(int tile);
+    };
+}
+}
+#pragma comment(linker,                                                                                                \
+    "/alternatename:?getTotalHeightAtTile@TileMapState@getHeightAtTileIncludingOwnersBuildings@MatchAlias@@QAEHH@Z=?getTotalHeightAtTile@TileMapState@Map@OpenSHC@@QAEHH@Z")
+
 namespace OpenSHC {
 namespace Map {
 
@@ -18,12 +31,6 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_DECORATION_ENTITY;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
-
-    namespace {
-        struct GatehouseTotalHeight : TileMapState {
-            __declspec(noinline) int getTotalHeightAtTile(int tile) { return TileMapState::getTotalHeightAtTile(tile); }
-        };
-    }
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FFF10
     uint TileMapState::getHeightAtTileIncludingOwnersBuildings(int tile, int playerID)
@@ -90,7 +97,8 @@ namespace Map {
                 != building) {
                 return 0;
             }
-            return static_cast<GatehouseTotalHeight*>(this)->getTotalHeightAtTile(tile);
+            return reinterpret_cast<MatchAlias::getHeightAtTileIncludingOwnersBuildings::TileMapState*>(this)
+                ->getTotalHeightAtTile(tile);
         }
         default:
             return 0;

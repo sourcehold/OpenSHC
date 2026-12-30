@@ -46,7 +46,7 @@
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/UI/Menu.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -124,11 +124,11 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
         return -1;
     }
 
-    void* singleInstanceMutex = CreateMutexA(NULL, 0, s_Global_FireflyStrongholdCrusader_005abf6c);
+    void* singleInstanceMutex = CreateMutexA(NULL, 0, S_GLOBAL_FIREFLYSTRONGHOLDCRUSADER_005ABF6C);
     // Only go here if Crusader is already running
     if (singleInstanceMutex && (GetLastError() == 183)) {
         CloseHandle(singleInstanceMutex);
-        MessageBoxA(NULL, s_Stronghold_Crusader_is_already_r_005abf28, s_Stronghold_Crusader_Error_005abf50, 0);
+        MessageBoxA(NULL, S_STRONGHOLD_CRUSADER_IS_ALREADY_R_005ABF28, S_STRONGHOLD_CRUSADER_ERROR_005ABF50, 0);
         return -1;
     }
 
@@ -144,7 +144,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     }
     DAT_SettingsFileState.readUserConfig();
     OpenSHC::Game::Skirmish::ReadSkMasters2();
-    DAT_WindowAndDirectDraw.createCrusaderWindow(hInstance, s_Crusader_005a22b8, 101);
+    DAT_WindowAndDirectDraw.createCrusaderWindow(hInstance, S_CRUSADER_005A22B8, 101);
     DAT_MouseState.waitCursorToggle = 1;
     OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
     DAT_WindowAndDirectDraw.setDisplayModeAndReinitializeDirectDraw(
@@ -155,7 +155,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     DAT_MouseState.loadAndSetCursor(104, 105, 114, 0, 0, 0, 0, 0);
     DAT_GameCore.canBeginMainLoop = 0;
     DAT_MenuHandlerState.initializeUI(DAT_RenderingDefinedData.MenuViewIDMenuMapping,
-        (OpenSHC::UI::UC*)DAT_RenderingDefinedData.UCArray, (char*)s_stronghold_uc_005ab8e4);
+        (OpenSHC::UI::UC*)DAT_RenderingDefinedData.UCArray, (char*)S_STRONGHOLD_UC_005AB8E4);
     DAT_MenuHandlerState.setupBuildMenuState(17, 516);
     /*
       setup the load menu
@@ -163,7 +163,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
 
     DAT_MenuHandlerState.setupMenuForRendering(OpenSHC::UI::Enums::MVT_INTRO_LOGOS);
     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
-    DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_loading_tgx_005abf10);
+    DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_LOADING_TGX_005ABF10);
     /*
       processExtremeTrailCsv
      */
@@ -412,7 +412,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     DAT_WindowAndDirectDraw.finalizeDirectDrawShutdown();
     if (DAT_GameSynchronyState.openOnClose) {
         ShellExecuteA(
-            NULL, s_open_005abef4, DAT_GameSynchronyState.shellExecuteTarget, s__svc_strongholdce_005abefc, NULL, 1);
+            NULL, S_OPEN_005ABEF4, DAT_GameSynchronyState.shellExecuteTarget, S__SVC_STRONGHOLDCE_005ABEFC, NULL, 1);
     }
     // _exit is declared noreturn, so there is no stack cleanup and no epilogue after the call
     OpenSHC::OS::_exit(0);

@@ -1,6 +1,6 @@
 #include "../SinglePlayerMapChoice.func.hpp"
 
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 #include "OpenSHC/Globals/DAT_SiegeInformationArray.hpp"
 #include "OpenSHC/Globals/DAT_SiegeInformationArray_2.hpp"
 #include "OpenSHC/Globals/DAT_SiegeRemainingPoints.hpp"
@@ -15,8 +15,8 @@ namespace UI {
         {
             // 21 values from ARCHER (7 units by 3), then 4 slot percentages from field_0x548dc: the last value and the
             // first percentage are the same int, as in the original.
-            int* const unitValues = &DAT_RenderingDefinedData.ARCHER;
-            int* const slotPercentages = &DAT_RenderingDefinedData.siegeSlotBudgetPercentages;
+            int* const unitValues = &DAT_RenderingDefinedData2.ARCHER;
+            int* const slotPercentages = &DAT_RenderingDefinedData2.siegeSlotBudgetPercentages;
             // Slot 1's units: the total is summed from them, and the other slots are scaled from them below (the
             // pointer, read in both loops, gives the original's order of the products in each)
             int (*const baseUnits)[3] = DAT_SiegeInformationArray_2[1];

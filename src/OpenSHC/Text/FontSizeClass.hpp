@@ -40,13 +40,7 @@ namespace Text {
         int whiteSpaceWidth_0x1c; // 0x0000001C length: 4
         HGDIOBJ hgdiobj; // 0x00000020 length: 4
 
-    private:
-        FontSizeClass(FontSizeClass const&);
-        void operator=(FontSizeClass const&);
-
-    public:
-        FontSizeClass() {};
-        ~FontSizeClass() {};
+        // No constructor or destructor, as in the original
 
         void setupFontSizeClassObject(GmID fontGmID, int numberOfFontStartInGm, FontRenderType renderType,
             int baselineOffset, int lineHeight, int letterSpacing, int whiteSpaceWidth);

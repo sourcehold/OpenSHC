@@ -3,7 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
@@ -16,45 +16,45 @@ namespace Synchrony {
         int const left = x + 2;
         // "Splinter box "
         DAT_TextManagerObject.renderTextToScreen(
-            s_Splinter_box_005a725c, left, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
+            S_SPLINTER_BOX_005A725C, left, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         if (this->splinterType == 0) {
             // " - Chimps"
             DAT_TextManagerObject.renderTextToScreen(
-                s___Chimps_005a7250, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
+                S___CHIMPS_005A7250, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
         } else if (this->splinterType == 1) {
             // " - Structures"
             DAT_TextManagerObject.renderTextToScreen(
-                s___Structures_005a7240, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
+                S___STRUCTURES_005A7240, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
         } else if (this->splinterType == 2) {
             // " - Vegetation"
             DAT_TextManagerObject.renderTextToScreen(
-                s___Vegetation_005a7230, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
+                S___VEGETATION_005A7230, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
         } else if (this->splinterType == 3) {
             // " - Tribes"
             DAT_TextManagerObject.renderTextToScreen(
-                s___Tribes_005a7224, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
+                S___TRIBES_005A7224, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
         } else if (this->splinterType == 4) {
             // " - Players"
             DAT_TextManagerObject.renderTextToScreen(
-                s___Players_005a7218, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
+                S___PLAYERS_005A7218, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
         } else if (this->splinterType == 5) {
             // " - Game elements"
             DAT_TextManagerObject.renderTextToScreen(
-                s___Game_elements_005a7204, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
+                S___GAME_ELEMENTS_005A7204, left + 10, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, TRUE, 0);
         }
         // "Total split data items:  "
-        DAT_TextManagerObject.renderTextToScreen(s_Total_split_data_items__005a71e8, left, y + 28, Text::TTA_LEFT,
+        DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_DATA_ITEMS__005A71E8, left, y + 28, Text::TTA_LEFT,
             Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
         DAT_TextManagerObject.renderNumberToScreenWithBlend(
             this->totalSplitDataItems, left + 10, y + 28, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
         if (this->splinterType == 0) {
             // "Total split chimps:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_chimps__005a71d0, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_CHIMPS__005A71D0, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->totalSplitChimps, left + 10, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // "First split chimp:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_chimp__005a71b8, left + 200, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_CHIMP__005A71B8, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->firstSplitChimps, left + 210, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
@@ -76,122 +76,122 @@ namespace Synchrony {
             }
         } else if (this->splinterType == 1) {
             // "Total split structures:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_structures__005a719c, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_STRUCTURES__005A719C, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(this->totalSplitStructures, left + 10, y + 42,
                 Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // "First split structure:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_structure__005a7180, left + 200, y + 42,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_STRUCTURE__005A7180, left + 200, y + 42,
                 Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(this->firstSplitStructures, left + 210, y + 42,
                 Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
         } else if (this->splinterType == 2) {
             // "Total split veg:  "
             DAT_TextManagerObject.renderTextToScreen(
-                s_Total_split_veg__005a716c, left, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
+                S_TOTAL_SPLIT_VEG__005A716C, left, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->totalSplitVeg, left + 10, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // "First split veg:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_veg__005a7158, left + 200, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_VEG__005A7158, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->firstSplitVeg, left + 210, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
         } else if (this->splinterType == 3) {
             // "Total split tribes:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_tribes__005a7140, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_TRIBES__005A7140, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->totalSplitTribes, left + 10, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // "First split tribe:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_tribe__005a7128, left + 200, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_TRIBE__005A7128, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->firstSplitTribe, left + 210, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
         } else if (this->splinterType == 4) {
             // "Total split players:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_players__005a7110, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_PLAYERS__005A7110, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->totalSplitPlayers, left + 10, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
             // "First split player:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_player__005a70f8, left + 200, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_PLAYER__005A70F8, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->firstSplitPlayer, left + 210, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
         } else if (this->splinterType == 5) {
             // "Total split elements:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_elements__005a70e0, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_ELEMENTS__005A70E0, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->totalSplitElements, left + 10, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
             // "First split element:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_element__005a70c8, left + 200, y + 42,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_ELEMENT__005A70C8, left + 200, y + 42,
                 Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->firstSplitElement, left + 210, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
         } else if (this->splinterType == 6) {
             // "Total split layers:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_layers__005a70b0, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_LAYERS__005A70B0, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->totalSplitLayers, left + 10, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
             // "First split layer:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_layer__005a7098, left + 200, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_LAYER__005A7098, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->firstSplitLayer, left + 210, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
         } else if (this->splinterType == 7) {
             // "Total split flies:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_flies__005a7080, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_FLIES__005A7080, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->totalSplitFlies, left + 10, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
             // "First split fly:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_fly__005a706c, left + 200, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_FLY__005A706C, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->firstSplitFly, left + 210, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
         } else if (this->splinterType == 8) {
             // "Total split moats:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_moats__005a7054, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_MOATS__005A7054, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->totalSplitMoats, left + 10, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
             // "First split moat:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_moat__005a7040, left + 200, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_MOAT__005A7040, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->firstSplitMoat, left + 210, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
         } else if (this->splinterType == 9) {
             // "Total split teleports:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_teleports__005a7024, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_TELEPORTS__005A7024, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->totalSplitTeleports, left + 10, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
             // "First split teleport:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_teleport__005a700c, left + 200, y + 42,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_TELEPORT__005A700C, left + 200, y + 42,
                 Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->firstSplitTeleports, left + 210, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
         } else if (this->splinterType == 10) {
             // "Total split pitch ditchs:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_pitch_ditchs__005a6ff0, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_PITCH_DITCHS__005A6FF0, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->totalSplitPitchDitches, left + 10, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
             // "First split pitch ditch:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_pitch_ditch__005a6fd4, left + 200, y + 42,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_PITCH_DITCH__005A6FD4, left + 200, y + 42,
                 Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->firstSplitPitchDitch, left + 210, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
         } else if (this->splinterType == 11) {
             // "Total split zones:  "
-            DAT_TextManagerObject.renderTextToScreen(s_Total_split_zones__005a6fbc, left, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_TOTAL_SPLIT_ZONES__005A6FBC, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->totalSplitZones, left + 10, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);
             // "First split zone:  "
-            DAT_TextManagerObject.renderTextToScreen(s_First_split_zone__005a6fa8, left + 200, y + 42, Text::TTA_LEFT,
+            DAT_TextManagerObject.renderTextToScreen(S_FIRST_SPLIT_ZONE__005A6FA8, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                 this->firstSplitZone, left + 210, y + 42, Rendering::Colors::COL_0080FF, 18, TRUE);

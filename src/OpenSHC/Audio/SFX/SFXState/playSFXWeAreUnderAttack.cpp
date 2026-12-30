@@ -1,6 +1,6 @@
 #include "../SFXState.func.hpp"
 
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
@@ -17,7 +17,7 @@ namespace Audio {
                 return;
             }
             if (60000 <= timeGetTime() - DAT_SFX_Cooldown_WeAreUnderAttack) {
-                DAT_SFXState.playWAVSFX(s_General_Warning10_wav_005a4dd8);
+                DAT_SFXState.playWAVSFX(S_GENERAL_WARNING10_WAV_005A4DD8);
             }
             DAT_SFX_Cooldown_WeAreUnderAttack = timeGetTime();
         }

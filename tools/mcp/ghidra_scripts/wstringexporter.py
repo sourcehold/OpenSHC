@@ -17,7 +17,6 @@ roRange = getCurrentProgram().getMemory().getBlocks()[2].getAddressRange()
 pragma_once = """#pragma once
 
 """ 
-sdump = pragma_once + '#include "OpenSHC/wstring-macros.hpp"\n\n'
 mdump = pragma_once + """#define U__N L"\\n"
 
 #define U__R L"\\r"
@@ -54,8 +53,6 @@ while cur.getAddress() < roRange.getMaxAddress():
 			s_label = PATTERN.sub("_", cur.getLabel())
 			m_label = s_label.upper()
 			v = cur.getValue().replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "\\r").replace('"', '\\"')
-			sdump += "// 0x00" + hex(cur.getAddress().getOffset())[2:] + "\n"
-			sdump += "wchar_t const * const " + s_label + ' = ' + m_label + ';' + "\n\n"
 			mdump += "// STRING: STRONGHOLDCRUSADER 0x00" + hex(cur.getAddress().getOffset())[2:] + "\n"
 			mdump += "#define "+ m_label + ' L"' + v + '"' + "\n\n"
 	except Exception as e:
@@ -63,7 +60,5 @@ while cur.getAddress() < roRange.getMaxAddress():
 	cur = l.getCodeUnitAfter(cur.getAddress())
 
 dir = askDirectory("Select output dir", "Choose")
-with open(str(dir) + "/wstring-literals.hpp", "wb") as f:
-	f.write(sdump.encode('utf-8'))
 with open(str(dir) + "/wstring-macros.hpp", "wb") as f:
 	f.write(mdump.encode('utf-8'))

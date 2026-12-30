@@ -11,7 +11,7 @@
 #include "OpenSHC/Game/ScenarioEvents/InGameEventExtra.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed2794.hpp"
 #include "OpenSHC/Globals/DAT_00ed2798.hpp"
@@ -38,33 +38,33 @@ namespace UI {
             DAT_GameCore.isInGame = FALSE;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "briefing_screen_background.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_screen_background_tgx_005ab5b4);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_SCREEN_BACKGROUND_TGX_005AB5B4);
             // "briefing_back0.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back0_tgx_005ab5a0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK0_TGX_005AB5A0);
             // "briefing_back1.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back1_tgx_005ab58c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK1_TGX_005AB58C);
             // "briefing_back2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back2_tgx_005ab578);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK2_TGX_005AB578);
             // "briefing_back3.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back3_tgx_005ab564);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK3_TGX_005AB564);
             // "briefing_back4.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back4_tgx_005ab550);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK4_TGX_005AB550);
             // "briefing_back5.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back5_tgx_005ab53c);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK5_TGX_005AB53C);
             // "briefing_back6.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back6_tgx_005ab528);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK6_TGX_005AB528);
             // "briefing_back7.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back7_tgx_005ab514);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK7_TGX_005AB514);
             // "briefing_back8.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back8_tgx_005ab500);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK8_TGX_005AB500);
             // "briefing_back9.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back9_tgx_005ab4ec);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK9_TGX_005AB4EC);
             // "briefing_back10.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back10_tgx_005ab4d8);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK10_TGX_005AB4D8);
             // "briefing_back11.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back11_tgx_005ab4c4);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK11_TGX_005AB4C4);
             // "briefing_back12.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_back12_tgx_005ab4b0);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_BRIEFING_BACK12_TGX_005AB4B0);
             if (DAT_MenuView_TriggerPrepare != 2) {
                 if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
                     DAT_00ed2798 = UI::Enums::SDP_BRIEFING;

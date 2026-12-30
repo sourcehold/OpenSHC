@@ -3,7 +3,7 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 
 namespace OpenSHC {
 namespace UI {
@@ -59,21 +59,21 @@ namespace UI {
             case 1:
                 for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishIntensityRelatedArray); ++i) {
                     DAT_GameSynchronyState.skirmishIntensityRelatedArray[i]
-                        = DAT_RenderingDefinedData
+                        = DAT_RenderingDefinedData2
                               .SkirmishIntensityRelatedArray[0][DAT_GameSynchronyState.skirmishTechLevel][i];
                 }
                 break;
             case 2:
                 for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishIntensityRelatedArray); ++i) {
                     DAT_GameSynchronyState.skirmishIntensityRelatedArray[i]
-                        = DAT_RenderingDefinedData
+                        = DAT_RenderingDefinedData2
                               .SkirmishIntensityRelatedArray[1][DAT_GameSynchronyState.skirmishTechLevel][i];
                 }
                 break;
             case 3:
                 for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishIntensityRelatedArray); ++i) {
                     DAT_GameSynchronyState.skirmishIntensityRelatedArray[i]
-                        = DAT_RenderingDefinedData
+                        = DAT_RenderingDefinedData2
                               .SkirmishIntensityRelatedArray[2][DAT_GameSynchronyState.skirmishTechLevel][i];
                 }
                 break;
@@ -88,21 +88,21 @@ namespace UI {
             case 1:
                 for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishBalanceRelatedArrayUnk1); ++i) {
                     DAT_GameSynchronyState.skirmishBalanceRelatedArrayUnk1[i]
-                        = DAT_RenderingDefinedData
+                        = DAT_RenderingDefinedData2
                               .SkirmishIntensityRelatedArray2[DAT_GameSynchronyState.skirmishTechLevel][i];
                 }
                 break;
             case 2:
                 for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishBalanceRelatedArrayUnk1); ++i) {
                     DAT_GameSynchronyState.skirmishBalanceRelatedArrayUnk1[i]
-                        = DAT_RenderingDefinedData
+                        = DAT_RenderingDefinedData2
                               .SkirmishIntensityRelatedArray2[5 + DAT_GameSynchronyState.skirmishTechLevel][i];
                 }
                 break;
             case 3:
                 for (int i = 0; i < countof(DAT_GameSynchronyState.skirmishBalanceRelatedArrayUnk1); ++i) {
                     DAT_GameSynchronyState.skirmishBalanceRelatedArrayUnk1[i]
-                        = DAT_RenderingDefinedData
+                        = DAT_RenderingDefinedData2
                               .SkirmishIntensityRelatedArray2[10 + DAT_GameSynchronyState.skirmishTechLevel][i];
                 }
                 break;

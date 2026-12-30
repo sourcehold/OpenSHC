@@ -92,10 +92,15 @@ namespace UI {
                     DAT_MenuHandlerState.x + 25, DAT_MenuHandlerState.y + 467, OpenSHC::Text::TTA_LEFT, 0, 16, FALSE);
             }
         } else {
+            int const titleY = DAT_MenuHandlerState.y + 467;
+            int const titleX = DAT_MenuHandlerState.x + 25;
+            // the index reads the building's type again: computed from buildingType (or with the coordinates
+            // inline) it takes other registers than the original's
+            int const title
+                = (DAT_BuildingsState.buildings[buildingID].buildingType - OpenSHC::Map::Buildings::BT_MANORHOUSE) * 2;
             DAT_TextManagerObject.renderTextToScreen(
-                DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                    OpenSHC::DE::SHCDE::TEXT_IN_KEEP, (buildingType - OpenSHC::Map::Buildings::BT_MANORHOUSE) * 2),
-                DAT_MenuHandlerState.x + 25, DAT_MenuHandlerState.y + 467, OpenSHC::Text::TTA_LEFT, 0, 16, FALSE, 0);
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, title), titleX,
+                titleY, OpenSHC::Text::TTA_LEFT, 0, 16, FALSE, 0);
         }
         // the tax rate's name (TEXT_IN_KEEP 7 "Bribe level 2" to 18 "Tax level 9"), and population x tax per head =
         // income (a bribe below slider position 3)
@@ -146,20 +151,20 @@ namespace UI {
                 OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             int const bribeY = DAT_MenuHandlerState.y + 483;
             int const bribeX = DAT_MenuHandlerState.x + 330;
-            int const bribe = DAT_GameState.getNumberToDisplayBribeIncome(playerID,
+            int const bribe = -DAT_GameState.getNumberToDisplayBribeIncome(playerID,
                 DAT_GameState.playerDataArray[playerID].taxesSliderUI,
                 DAT_GameState.playerDataArray[playerID].currentPopulation);
             DAT_TextManagerObject.renderNumberToScreenWithBlend(
-                -bribe, bribeX, bribeY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+                bribe, bribeX, bribeY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 124,
                 DAT_TextManagerObject.currentXOffset + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
         }
         // the popularity effect, moved right when the rate's name is wider than 190 pixels
         int textFontSize = 18;
         int overhang = 0;
+        int const rate = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI;
         int const rateWidth = DAT_TextManagerObject.computeTextWidth(
-            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_KEEP,
-                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI + 7),
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, rate + 7),
             textFontSize);
         if (rateWidth > 190) {
             overhang = rateWidth - 190;

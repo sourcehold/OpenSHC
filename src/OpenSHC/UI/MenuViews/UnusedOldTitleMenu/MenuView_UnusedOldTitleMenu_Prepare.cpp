@@ -1,7 +1,7 @@
 #include "../UnusedOldTitleMenu.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
@@ -25,7 +25,7 @@ namespace UI {
             DAT_MenuHandlerState.x = borderWidth;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "gm_fly.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_gm_fly_tgx_005a2110);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_GM_FLY_TGX_005A2110);
         }
 
     }

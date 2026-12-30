@@ -7,9 +7,5 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00467F50 FOLDED
     TextManager::TextManager() {}
 
-    // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).
-    // FUNCTION: STRONGHOLDCRUSADER 0x00469F10 FOLDED
-    TextManager::~TextManager() {}
-
 }
 }

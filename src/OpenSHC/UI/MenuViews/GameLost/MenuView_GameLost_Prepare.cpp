@@ -14,7 +14,7 @@
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/BOOLEnum_00ed279c.hpp"
 #include "OpenSHC/Globals/CHAR_00eb0e44.hpp"
@@ -78,21 +78,21 @@ namespace UI {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                     if (DAT_GameCore.missionNumber1to20 >= 6 && DAT_GameCore.missionNumber1to20 <= 10) {
                         // "arabian_lose.bik"
-                        DAT_BinkControlState.playBINK(0, s_arabian_lose_bik_005aaf04, 0, 0, DAT_MenuHandlerState.x + 80,
+                        DAT_BinkControlState.playBINK(0, S_ARABIAN_LOSE_BIK_005AAF04, 0, 0, DAT_MenuHandlerState.x + 80,
                             DAT_MenuHandlerState.y + 60, 2);
                     } else {
                         // "crusader_lose.bik"
-                        DAT_BinkControlState.playBINK(0, s_crusader_lose_bik_005aaef0, 0, 0,
+                        DAT_BinkControlState.playBINK(0, S_CRUSADER_LOSE_BIK_005AAEF0, 0, 0,
                             DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                     }
                 } else if (DAT_GameSynchronyState.getLordTypeForPlayer(DAT_GameSynchronyState.currentPlayerSlotID)
                     == 1) {
                     // "arabian_lose.bik"
-                    DAT_BinkControlState.playBINK(0, s_arabian_lose_bik_005aaf04, 0, 0, DAT_MenuHandlerState.x + 80,
+                    DAT_BinkControlState.playBINK(0, S_ARABIAN_LOSE_BIK_005AAF04, 0, 0, DAT_MenuHandlerState.x + 80,
                         DAT_MenuHandlerState.y + 60, 2);
                 } else {
                     // "crusader_lose.bik"
-                    DAT_BinkControlState.playBINK(0, s_crusader_lose_bik_005aaef0, 0, 0, DAT_MenuHandlerState.x + 80,
+                    DAT_BinkControlState.playBINK(0, S_CRUSADER_LOSE_BIK_005AAEF0, 0, 0, DAT_MenuHandlerState.x + 80,
                         DAT_MenuHandlerState.y + 60, 2);
                 }
             }

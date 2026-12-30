@@ -32,8 +32,8 @@ namespace Map {
         }
         DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetY = 45
             - DAT_GMImageHeaders
-                    .imh[GMFirstPictureIndex[DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmID]
-                        + DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmPictureIndex - 1]
+                    .imh[GMFirstPictureIndex[(short)DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmID]
+                        + (short)DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmPictureIndex - 1]
                     .height
                 / 2;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValueOffsetX = 50;

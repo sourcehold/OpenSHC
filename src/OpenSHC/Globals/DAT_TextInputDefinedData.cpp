@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::UI::TextInputDefinedData DAT_TextInputDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::UI::TextInputDefinedData DAT_TextInputDefinedData = {
     { 5, 3, 2, 1, 1 }, // field_0x0
     { 6, 4, 3, 2, 1, 1 }, // field_0x14
     { 22, 19, 16, 14, 13, 11, 10, 9, 8, 7, 6, 5, 5, 4, 3, 3, 2, 2, 2, 1, 1, 1 }, // field_0x2c

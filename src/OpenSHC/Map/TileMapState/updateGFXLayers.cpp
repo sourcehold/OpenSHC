@@ -103,7 +103,7 @@ namespace Map {
                             macroMid = (this->MacroLayer[this->scanTile] & MLT_PART_MASK) >> 6;
                             macroTop = (this->MacroLayer[this->scanTile] & MLT_VARIANT_MASK) >> 12;
                             macroTop &= 3;
-                            this->PillarGFXLayer[this->scanTile] = *(int volatile*)&GMFirstPictureIndex[9];
+                            this->PillarGFXLayer[this->scanTile] = IN_MEMORY(int, GMFirstPictureIndex[9]);
 
                             if ((this->LogicLayer[this->scanTile] & L_MARSH) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(1, L_MARSH)

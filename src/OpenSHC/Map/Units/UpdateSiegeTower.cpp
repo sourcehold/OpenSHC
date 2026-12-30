@@ -46,10 +46,10 @@ namespace Map {
     void Units::UpdateSiegeTower()
     {
         // counted by the AI check only, as in UpdateBatteringRam
-        int engineersInPlace = 0;
         int owner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
-        DAT_GameState.playerDataArray[owner].armySize += 1;
-        DAT_GameState.playerDataArray[owner].currentSiegeWeaponCount += 1;
+        DAT_GameState.playerDataArray[owner].armySize++;
+        DAT_GameState.playerDataArray[owner].currentSiegeWeaponCount++;
+        int engineersInPlace = 0;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = 1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = 0;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].displayColorPlayerID = 0;
@@ -192,16 +192,26 @@ namespace Map {
             int crew[9][4];
             int i;
             for (i = 1; i < (int)DAT_UnitsState.maxUnitCount; ++i) {
-                if (DAT_UnitsState.units[i].logicalState != OpenSHC::Map::Units::ULS_NORMAL
-                    || DAT_UnitsState.units[i].unitType != OpenSHC::Map::Units::UT_E_ENGINEER
-                    || DAT_UnitsState.units[i].targetingType != OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT
-                    || DAT_UnitsState.units[i].dying != 0
-                    || DAT_UnitsState.units[i].targetedUnitID__OR__engineerMannedSiegeEngineRef != DAT_CurrentUnitSlotID
-                    || abs(DAT_UnitsState.units[i].buildingHeight
-                           - DAT_UnitsState.units[DAT_CurrentUnitSlotID].buildingHeight
-                           - DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight
-                           + DAT_UnitsState.units[i].terrainOrClimbHeight)
-                        > 16) {
+                if (DAT_UnitsState.units[i].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
+                    continue;
+                }
+                if (DAT_UnitsState.units[i].unitType != OpenSHC::Map::Units::UT_E_ENGINEER) {
+                    continue;
+                }
+                if (DAT_UnitsState.units[i].targetingType != OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT) {
+                    continue;
+                }
+                if (DAT_UnitsState.units[i].dying != 0) {
+                    continue;
+                }
+                if (DAT_UnitsState.units[i].targetedUnitID__OR__engineerMannedSiegeEngineRef != DAT_CurrentUnitSlotID) {
+                    continue;
+                }
+                if (abs(DAT_UnitsState.units[i].buildingHeight
+                        - DAT_UnitsState.units[DAT_CurrentUnitSlotID].buildingHeight
+                        - DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight
+                        + DAT_UnitsState.units[i].terrainOrClimbHeight)
+                    > 16) {
                     continue;
                 }
                 int dx = DAT_UnitsState.units[i].microXPosition
@@ -219,7 +229,7 @@ namespace Map {
                 if ((dx > dy ? dx : dy) < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE
                     && crewCount[DAT_UnitsState.units[i].owner] < 4) {
                     crew[DAT_UnitsState.units[i].owner][crewCount[DAT_UnitsState.units[i].owner]] = i;
-                    crewCount[DAT_UnitsState.units[i].owner] += 1;
+                    crewCount[DAT_UnitsState.units[i].owner]++;
                 }
             }
             int crewOwner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
@@ -455,7 +465,7 @@ namespace Map {
                     DAT_UnitsState.units[engineer].animationCycleNumber = 0;
                     DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                     DAT_UnitsState.units[engineer].disappearFadeAlphaCountdown = 32;
-                    DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = 254;
+                    DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = -2;
                     DAT_UnitsState.units[engineer].cachedState.generic
                         = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                     DAT_UnitsState.units[engineer].updateTickTracker = 0;
@@ -463,10 +473,10 @@ namespace Map {
                     DAT_UnitsState.units[engineer].totalSizeOfPathPlan = 0;
                     DAT_UnitsState.units[engineer].movementCooldown = 0;
                     int attempts = 0;
-                    int tile = 0;
+                    int tile;
                     int x;
                     int y;
-                    while (tile == 0) {
+                    do {
                         int tryX = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[offsetIndex][0]
                             + DAT_UnitsState.units[DAT_CurrentUnitSlotID].x;
                         int tryY = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[offsetIndex][1]
@@ -474,10 +484,7 @@ namespace Map {
                         offsetIndex = (offsetIndex + 1) % 16;
                         DAT_PathFindingState.findWalkableTileThatDoesNotContainUnit(
                             DAT_CurrentUnitSlotID, tryX, tryY, 1);
-                        tile = DAT_PathFindingState.ALG_ResultTile;
-                        y = DAT_PathFindingState.ALG_ResultY;
-                        x = DAT_PathFindingState.ALG_ResultX;
-                        if (tile == 0) {
+                        if (DAT_PathFindingState.ALG_ResultTile == 0) {
                             DAT_PathFindingState.findWalkableTileThatDoesNotContainUnit(DAT_CurrentUnitSlotID,
                                 DAT_PathFindingState.ALG_ResultX, DAT_PathFindingState.ALG_ResultY, 0);
                             x = DAT_PathFindingState.ALG_ResultX;
@@ -486,14 +493,19 @@ namespace Map {
                             if (tile != 0) {
                                 break;
                             }
-                            attempts += 1;
+                            attempts++;
                             if (attempts == 16) {
+                                // no free tile around the tower: leave the engineer on the tower's own tile
                                 tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile;
-                                y = DAT_UnitsState.units[DAT_CurrentUnitSlotID].y;
                                 x = DAT_UnitsState.units[DAT_CurrentUnitSlotID].x;
+                                y = DAT_UnitsState.units[DAT_CurrentUnitSlotID].y;
                             }
+                        } else {
+                            tile = DAT_PathFindingState.ALG_ResultTile;
+                            y = DAT_PathFindingState.ALG_ResultY;
+                            x = DAT_PathFindingState.ALG_ResultX;
                         }
-                    }
+                    } while (tile == 0);
                     DAT_UnitsState.units[engineer].terrainOrClimbHeight = DAT_TileMapState.HeightLayer[tile];
                     DAT_UnitsState.units[engineer].x = (short)x;
                     DAT_UnitsState.units[engineer].mimicCurrentXPosition = (short)x;
@@ -551,9 +563,9 @@ namespace Map {
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected / 2 + 81;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageID2YOffset_OR_trailImageID = -51;
             }
-            DAT_GameState.playerDataArray[owner].countEntities -= 1;
+            DAT_GameState.playerDataArray[owner].countEntities--;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = 0;
-            DAT_GameState.playerDataArray[owner].armySize -= 1;
+            DAT_GameState.playerDataArray[owner].armySize--;
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                 .currentHealth
                 = (short)(DAT_BuildingsState
@@ -584,14 +596,14 @@ namespace Map {
                     DAT_UnitsState.units[engineer].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
                     if (owner == DAT_GameSynchronyState.currentPlayerSlotID) {
                         DAT_GameState.mapAndTime.hitsDealtToPlayerArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID]
-                                .lastEncounteredEnemyPlayerID] += 1;
+                                .lastEncounteredEnemyPlayerID]++;
                     } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].lastEncounteredEnemyPlayerID
                         == DAT_GameSynchronyState.currentPlayerSlotID) {
-                        DAT_GameState.mapAndTime.emenyHitArray[owner] += 1;
+                        DAT_GameState.mapAndTime.emenyHitArray[owner]++;
                     }
                 }
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber += 1;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber <= 20) {
                 return;
             }

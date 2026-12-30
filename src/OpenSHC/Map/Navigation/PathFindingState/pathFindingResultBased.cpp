@@ -13,9 +13,14 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00497080
         dword PathFindingState::pathFindingResultBased(int modulo, int x, int y, int extraDistance)
         {
-            int const startGeneration = DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]];
-            for (int _index = DAT_TribesState.ALG_ResultTileIndex;;) {
-                int const _tile = this->searchQueue.tilesQueue[_index];
+            // _tile starts as the queue's first tile and the loop is tested at its top: the entry test compares the
+            // first tile's generation with itself and folds away, but it keeps the first tile a register candidate
+            // (eax), which gives the original's scratch registers for the generation and the distance limit.
+            int _tile = this->searchQueue.tilesQueue[0];
+            int const startGeneration = DAT_TileMapState.WalkLayer[_tile];
+            int _index = DAT_TribesState.ALG_ResultTileIndex;
+            while (DAT_TileMapState.WalkLayer[_tile] == startGeneration) {
+                _tile = this->searchQueue.tilesQueue[_index];
                 int const _y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
                 int const _distance = DAT_TileMapState.CertainPathLayer[_tile];
                 if ((DAT_TileMapState.LogicLayer[_tile]
@@ -38,10 +43,11 @@ namespace Map {
                     }
                 }
                 ++_index;
-                if (_index > 4000 || DAT_TileMapState.WalkLayer[_tile] != startGeneration) {
+                if (_index > 4000) {
                     return 0;
                 }
             }
+            return 0;
         }
 
     }

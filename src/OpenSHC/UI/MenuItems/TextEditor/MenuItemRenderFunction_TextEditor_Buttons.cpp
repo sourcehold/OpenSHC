@@ -8,7 +8,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/AlphaAndButtonSurfaceObj.hpp"
 #include "OpenSHC/Globals/COL_BLACK.hpp"
@@ -117,97 +117,97 @@ namespace UI {
                 case 1:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Symbols"
-                        (char*)s_Symbols_005a5608, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_SYMBOLS_005A5608, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 2:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "New Page"
-                        (char*)s_New_Page_005a55fc, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_NEW_PAGE_005A55FC, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 3:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Load"
-                        (char*)s_Load_005a55f4, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_LOAD_005A55F4, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 4:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Save"
-                        (char*)s_Save_005a55ec, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_SAVE_005A55EC, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 20:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "ScrSize"
-                        (char*)s_ScrSize_005a55e4, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_SCRSIZE_005A55E4, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 5:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Pic"
-                        (char*)s_Pic_005a55e0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_PIC_005A55E0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 6:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Link"
-                        (char*)s_Link_005a55d8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_LINK_005A55D8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 7:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "\\Link"
-                        (char*)s__Link_005a55d0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S__LINK_005A55D0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 8:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Font"
-                        (char*)s_Font_005a55c8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_FONT_005A55C8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 9:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Centre"
-                        (char*)s_Centre_005a55c0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_CENTRE_005A55C0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 10:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "\\Centre"
-                        (char*)s__Centre_005a55b8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S__CENTRE_005A55B8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 11:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Colour"
-                        (char*)s_Colour_005a55b0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_COLOUR_005A55B0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 12:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "LinkClr"
-                        (char*)s_LinkClr_005a55a8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_LINKCLR_005A55A8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 13:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Sound"
-                        (char*)s_Sound_005a55a0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_SOUND_005A55A0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 14:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "String"
-                        (char*)s_String_005a5598, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_STRING_005A5598, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 15:
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Include"
-                        (char*)s_Include_005a5590, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_INCLUDE_005A5590, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 }
@@ -219,67 +219,67 @@ namespace UI {
                 case 1:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "PIC"
-                        s_PIC_005a558c, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_PIC_005A558C, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 2:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "FONT"
-                        s_FONT_005a5584, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_FONT_005A5584, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 3:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "COLOUR"
-                        s_COLOUR_005a557c, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_COLOUR_005A557C, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 10:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "LINKCLR"
-                        s_LINKCLR_005a5574, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_LINKCLR_005A5574, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 4:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "LINK"
-                        s_LINK_005a556c, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_LINK_005A556C, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 5:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "\\LINK"
-                        s__LINK_005a5564, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S__LINK_005A5564, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 7:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "CENTRE"
-                        s_CENTRE_005a555c, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_CENTRE_005A555C, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 8:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "\\CENTRE"
-                        s__CENTRE_005a5554, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S__CENTRE_005A5554, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 11:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "SOUND"
-                        s_SOUND_005a554c, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_SOUND_005A554C, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 12:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "STRING"
-                        s_STRING_005a5544, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_STRING_005A5544, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
                 case 14:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "INCLUDE"
-                        s_INCLUDE_005a553c, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_INCLUDE_005A553C, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                 }
                 break;
@@ -366,7 +366,7 @@ namespace UI {
                     }
                     DAT_TextManagerObject.renderTextToScreen(
                         // "Left"
-                        s_Left_005a5534, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_LEFT_005A5534, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         DAT_TextManagerObject.textColor, 19, FALSE, 0);
                     return;
                 case 2:
@@ -384,7 +384,7 @@ namespace UI {
                         DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "PREV"
-                        (char*)s_PREV_005a552c, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_PREV_005A552C, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                 }
                 break;
@@ -400,7 +400,7 @@ namespace UI {
                     }
                     DAT_TextManagerObject.renderTextToScreen(
                         // "Centre"
-                        s_Centre_005a55c0, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_CENTRE_005A55C0, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         DAT_TextManagerObject.textColor, 19, FALSE, 0);
                     return;
                 case 2:
@@ -418,7 +418,7 @@ namespace UI {
                         DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
                     DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "NEXT"
-                        (char*)s_NEXT_005a5524, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
+                        (char*)S_NEXT_005A5524, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                 }
                 break;
@@ -434,7 +434,7 @@ namespace UI {
                     }
                     DAT_TextManagerObject.renderTextToScreen(
                         // "Right"
-                        s_Right_005a551c, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_RIGHT_005A551C, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         DAT_TextManagerObject.textColor, 19, FALSE, 0);
                 }
                 break;
@@ -450,7 +450,7 @@ namespace UI {
                     }
                     DAT_TextManagerObject.renderTextToScreen(
                         // "Here"
-                        s_Here_005a5514, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
+                        S_HERE_005A5514, DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         DAT_TextManagerObject.textColor, 19, FALSE, 0);
                 }
                 break;

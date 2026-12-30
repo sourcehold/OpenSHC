@@ -15,5 +15,5 @@
 
 namespace OpenSHC {
 
-extern _GUID GUID_APP;
+extern _GUID const GUID_APP;
 } // namespace OpenSHC

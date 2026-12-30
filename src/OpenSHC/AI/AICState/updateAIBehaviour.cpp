@@ -51,7 +51,7 @@ namespace AI {
 
                 // on the month tick the strength update happens below, with the nervousness handling enabled
                 if (DAT_GameState.mapAndTime.monthTicks != playerID)
-                    this->updateAIStrengthState(playerID, 0);
+                    this->updateAIStrengthState(playerID, false);
 
                 if (DAT_GameState.playerDataArray[playerID].aiRequestDelay != 0)
                     DAT_GameState.playerDataArray[playerID].aiRequestDelay--;
@@ -71,7 +71,7 @@ namespace AI {
                 DAT_TileMapState.countMoatsOwnedByEachPlayer();
                 this->commandSortieRangedTribe(playerID);
                 this->giveMoveCommandToSortieUnits(playerID);
-                this->updateAIStrengthState(playerID, 1);
+                this->updateAIStrengthState(playerID, true);
                 this->selectAttackTarget(playerID);
 
                 if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {

@@ -445,3 +445,56 @@ in *every* `/GS`-protected function in the project, and no amount of staring at
 The general rule: `delta 0` plus a percentage below 100 means the cause is outside the
 function - the build, the headers, a resolver, a calling convention. A tie across unrelated
 functions tells you how far outside.
+
+## A displacement that differs on the same global: the original reads through a label inside it
+
+Some differences sit in one operand of an otherwise identical stream: the same instruction,
+the same base global, a different displacement, and often a constant that the original keeps
+in a `lea` and ours does not. `drawMinimap` (0x004B66C0) was the example:
+
+```
+-lea eax, [edx + ecx*2 - 8]
+-movzx ecx, word ptr [eax*2 + OpenSHC::DAT_MiniMapDefinedData+508 (OFFSET)]
++lea eax, [edx + ecx*2]
++movzx ecx, word ptr [eax*2 + OpenSHC::DAT_MiniMapDefinedData+492 (OFFSET)]
+```
+
+Ours read `PlayerColorColors[colour][frame][rgb]` as a member of `DAT_MiniMapDefinedData`, and
+MSVC folds every constant part of the index into the displacement: the -8 that the original
+keeps becomes -16 bytes on the table address (+492 instead of +508). The original's +508 is
+0x00B39560, which is `PlayerColorColors[1]`, not the struct start - the original code read the
+table through a symbol of its own at that address, indexed with `colour - 1`. No index form gives
+this with one table (a row pointer to `&PlayerColorColors[1]`, `slot - 1 + 1`, a flat pointer with an
+explicit -8, a `[9][4][2]` global, a reference or constant pointer to its rows 1 to 8, a struct of
+row 0 and the other rows, and a union of that struct with the whole table were all tried, and all
+fold). The rows of the players are a global of their own, `DAT_MiniMapPlayerColors` (`ushort[8][4][2]`,
+0x00B39560), and row 0 is another, `DAT_MiniMapNeutralColors` (`ushort[4][2]`, 0x00B39550).
+
+The other reads show the start of row 0 as the table address, which looks like one table of nine rows.
+They are `DAT_MiniMapPlayerColors[colour - 1]` as well: where the frame index is a constant, the
+compiler does fold the `- 1`, and 0x00B39560 - 16 is 0x00B39550. Only the read of the siege engines,
+whose frame is a variable, keeps it.
+
+How to spot it:
+
+* In `reccmp_report.py diff`, an indexed operand `[reg*k + GLOBAL+N]` on the original side
+  whose `GLOBAL+N` appears nowhere on our side, paired with the same instruction on ours at
+  `GLOBAL+M`, `M - N` a small multiple of the element size. An original `lea` with a constant
+  next to it that ours lacks is the other half of the same signature.
+* Check the original's address `GLOBAL + N` against the struct layout: if it is the start of an
+  inner array or row (and not the start of the struct), and the index in the original is
+  adjusted by that row (`colour - 1` here), it is this. Ghidra's reference to the address only
+  repeats the displacement; the constant left in the original's `lea` is what shows that the
+  compiler had nothing to fold it into.
+* Not this: a swapped pair of fields (both offsets appear on both sides - scheduling); an
+  induction pointer anchored on a different field (`mov eax, OFFSET GLOBAL+2744` against
+  `+2746` with every `[eax + k]` shifted, e.g. renderMap's unit loop); a fold that lands
+  before the struct, which reccmp names relative to whatever lies there in each image
+  (`MenuItemActionHandler_NewEventCondition_Main`: `DAT_UnitsState+...` against
+  `DAT_TextEditorState+...` for the same `conditions[button - 5106]` - identical code, different
+  data layout); and this-relative offsets that happen to equal a code address, which reccmp
+  names as a function (resetAreaBasedOnLogicalLayer's `[esi + edi + 0x4631a0]`).
+
+A one-off scan over a reccmp run for the first signature (indexed operands only, same global,
+original offset absent on our side) found only `drawMinimap` among all functions below 100% on
+match/function-order (2026-12-21).

@@ -7,7 +7,7 @@
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EnoughGoldForRequestedUnit.hpp"
@@ -51,10 +51,10 @@ namespace UI {
                         // One call per voice: choosing the file first loads it into a register instead.
                         if (unitType == Map::Units::UT_E_LADDER) {
                             // "ladder_s1.wav": "Okay, sir"
-                            DAT_SFXState.playWAVSFX(s_ladder_s1_wav_005a4bb4);
+                            DAT_SFXState.playWAVSFX(S_LADDER_S1_WAV_005A4BB4);
                         } else {
                             // "engineer_s2.wav": "Your grace"
-                            DAT_SFXState.playWAVSFX(s_engineer_s2_wav_005a4a94);
+                            DAT_SFXState.playWAVSFX(S_ENGINEER_S2_WAV_005A4A94);
                         }
                         INT_00df3368 = unitType;
                         DWORD_00df3364 = timeGetTime();
@@ -68,7 +68,7 @@ namespace UI {
                             .currentResources[Game::Resources::RT_GOLD]
                         < 4) {
                         // "units_warning3.wav": "You do not have enough gold to train this unit"
-                        DAT_SFXState.playWAVSFX(s_units_warning3_wav_005a58d8);
+                        DAT_SFXState.playWAVSFX(S_UNITS_WARNING3_WAV_005A58D8);
                         return;
                     }
                 } else if (unitType == Map::Units::UT_E_ENGINEER) {
@@ -76,7 +76,7 @@ namespace UI {
                             .currentResources[Game::Resources::RT_GOLD]
                         < 30) {
                         // "units_warning3.wav": "You do not have enough gold to train this unit"
-                        DAT_SFXState.playWAVSFX(s_units_warning3_wav_005a58d8);
+                        DAT_SFXState.playWAVSFX(S_UNITS_WARNING3_WAV_005A58D8);
                         return;
                     }
                 } else if (unitType == Map::Units::UT_E_MONK) {
@@ -84,12 +84,12 @@ namespace UI {
                             .currentResources[Game::Resources::RT_GOLD]
                         < 10) {
                         // "units_warning3.wav": "You do not have enough gold to train this unit"
-                        DAT_SFXState.playWAVSFX(s_units_warning3_wav_005a58d8);
+                        DAT_SFXState.playWAVSFX(S_UNITS_WARNING3_WAV_005A58D8);
                         return;
                     }
                 }
                 // "other_warning5.wav": "Recruits needed sire"
-                DAT_SFXState.playWAVSFX(s_other_warning5_wav_005a58c4);
+                DAT_SFXState.playWAVSFX(S_OTHER_WARNING5_WAV_005A58C4);
             }
 
         }

@@ -21,17 +21,21 @@
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 
+// The barracks and the mercenary post each have their own RenderBuildingMenu_RecruitingBuilding call in the
+// original. MSVC merges two identical calls, so the mercenary post's goes through another name for the function,
+// which the linker resolves to it.
+namespace MatchAlias {
+namespace MenuView_BuildingAndStatusMenu_DoEveryFrame {
+    void RenderBuildingMenu_RecruitingBuilding();
+}
+}
+#pragma comment(linker,                                                                                                \
+    "/alternatename:?RenderBuildingMenu_RecruitingBuilding@MenuView_BuildingAndStatusMenu_DoEveryFrame@MatchAlias@@YAXXZ=?RenderBuildingMenu_RecruitingBuilding@BuildingMenus@UI@OpenSHC@@YAXXZ")
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
         namespace BuildingAndStatusMenu {
-
-            namespace {
-                __declspec(noinline) void RenderBuildingMenu_RecruitingBuilding_Mercpost()
-                {
-                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_RecruitingBuilding();
-                }
-            }
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004494E0
             void MenuView_BuildingAndStatusMenu_DoEveryFrame()
@@ -66,7 +70,7 @@ namespace UI {
                     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_RecruitingBuilding();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_MERCPOST:
-                    RenderBuildingMenu_RecruitingBuilding_Mercpost();
+                    MatchAlias::MenuView_BuildingAndStatusMenu_DoEveryFrame::RenderBuildingMenu_RecruitingBuilding();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_KEEP:
                     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Keep();

@@ -4,7 +4,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -40,7 +40,7 @@ namespace Synchrony {
                 char message[1000];
                 // "packet size:%d new size:%d type:%d"
                 OS::_sprintf(
-                    message, s_packet_size_d_new_size_d_type__005a72b4, uncompressedSize, size, (char)commandCategory);
+                    message, S_PACKET_SIZE_D_NEW_SIZE_D_TYPE__005A72B4, uncompressedSize, size, (char)commandCategory);
             }
         }
         this->DAT_CurrentTransmitCommandPacketSize = size;

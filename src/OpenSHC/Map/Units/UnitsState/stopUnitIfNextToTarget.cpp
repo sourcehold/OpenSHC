@@ -13,43 +13,40 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00534240
         int UnitsState::stopUnitIfNextToTarget(int unitID)
         {
-            uint _targetTile = this->units[unitID].targetedBuildingTile;
-            if (_targetTile == 0) {
+            BOOLEnum _found = FALSE;
+            if (this->units[unitID].targetedBuildingTile == 0) {
                 return 0;
             }
             if (this->units[unitID].isLargeUnit == 0) {
                 return 0;
             }
-            int _unitTile = this->units[unitID].tile;
             uint _tile;
-            bool _isAdjacent = false;
             for (int direction = 0; direction < 8; ++direction) {
-                _tile = DAT_TileMapState.directionTranslationMatrix[this->units[unitID].y][direction] + _unitTile;
-                if (_tile == _targetTile) {
-                    _isAdjacent = true;
+                _tile = DAT_TileMapState.directionTranslationMatrix[this->units[unitID].y][direction]
+                    + this->units[unitID].tile;
+                if (_tile == this->units[unitID].targetedBuildingTile) {
+                    _found = TRUE;
                     break;
                 }
             }
-            if (!_isAdjacent) {
-                // Read through a reference, so this search loads the unit's y again as the original does.
-                short const& _y = this->units[unitID].y;
-                BOOLEnum _isNear = FALSE;
+            if (!_found) {
                 /* The original does not leave this loop once it has found the target two tiles away, so the tile
                    tested below is always the one in the last direction. */
                 for (int direction = 0; direction < 8; ++direction) {
-                    _tile = DAT_TileMapState.directionTranslationMatrix[_y][direction] + _unitTile;
+                    _tile = DAT_TileMapState.directionTranslationMatrix[this->units[unitID].y][direction]
+                        + this->units[unitID].tile;
+                    int const _neighbourY
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
+                        + this->units[unitID].y;
                     for (int secondDirection = 0; secondDirection < 8; ++secondDirection) {
-                        if (DAT_TileMapState.directionTranslationMatrix
-                                    [DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
-                                        + _y][secondDirection]
-                                + _tile
-                            == _targetTile) {
-                            _isNear = TRUE;
+                        if (DAT_TileMapState.directionTranslationMatrix[_neighbourY][secondDirection] + _tile
+                            == this->units[unitID].targetedBuildingTile) {
+                            _found = TRUE;
                             break;
                         }
                     }
                 }
-                if (!_isNear) {
+                if (!_found) {
                     return 0;
                 }
             }

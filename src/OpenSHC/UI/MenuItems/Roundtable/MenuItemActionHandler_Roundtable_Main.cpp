@@ -7,7 +7,7 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00df423c.hpp"
 #include "OpenSHC/Globals/DAT_00df4240.hpp"
@@ -62,7 +62,7 @@ namespace UI {
                             && DAT_00df4240 == 0) {
                             if (DAT_GameCore.genieVoiceActive) {
                                 // "Genie_13.wav": "Not the rodent"
-                                DAT_SFXState.playWAVSFX(s_Genie_13_wav_005a7710);
+                                DAT_SFXState.playWAVSFX(S_GENIE_13_WAV_005A7710);
                             }
                             DAT_00df4240 = 1;
                         }
@@ -70,7 +70,7 @@ namespace UI {
                             && DAT_00df4298 == 0) {
                             if (DAT_GameCore.genieVoiceActive) {
                                 // "Genie_14.wav": "Oh no"
-                                DAT_SFXState.playWAVSFX(s_Genie_14_wav_005a7700);
+                                DAT_SFXState.playWAVSFX(S_GENIE_14_WAV_005A7700);
                             }
                             DAT_00df4298 = 1;
                         }
@@ -102,31 +102,31 @@ namespace UI {
                                 switch (SEC_RNG.currentNumber1 % 7) {
                                 case 0:
                                     // "genie_05.wav": "We will be invincible"
-                                    DAT_SFXState.playWAVSFX(s_genie_05_wav_005a76f0);
+                                    DAT_SFXState.playWAVSFX(S_GENIE_05_WAV_005A76F0);
                                     break;
                                 case 1:
                                     // "genie_06.wav": "A worthy ally"
-                                    DAT_SFXState.playWAVSFX(s_genie_06_wav_005a76e0);
+                                    DAT_SFXState.playWAVSFX(S_GENIE_06_WAV_005A76E0);
                                     break;
                                 case 2:
                                     // "genie_07.wav": "Watch my back"
-                                    DAT_SFXState.playWAVSFX(s_genie_07_wav_005a76d0);
+                                    DAT_SFXState.playWAVSFX(S_GENIE_07_WAV_005A76D0);
                                     break;
                                 case 3:
                                     // "genie_08.wav": "Yeeees"
-                                    DAT_SFXState.playWAVSFX(s_genie_08_wav_005a76c0);
+                                    DAT_SFXState.playWAVSFX(S_GENIE_08_WAV_005A76C0);
                                     break;
                                 case 4:
                                     // "genie_09.wav": "On my honour"
-                                    DAT_SFXState.playWAVSFX(s_genie_09_wav_005a76b0);
+                                    DAT_SFXState.playWAVSFX(S_GENIE_09_WAV_005A76B0);
                                     break;
                                 case 5:
                                     // "genie_10.wav": "We rule"
-                                    DAT_SFXState.playWAVSFX(s_genie_10_wav_005a76a0);
+                                    DAT_SFXState.playWAVSFX(S_GENIE_10_WAV_005A76A0);
                                     break;
                                 case 6:
                                     // "genie_04.wav": "I pledge allegiance"
-                                    DAT_SFXState.playWAVSFX(s_genie_04_wav_005a7690);
+                                    DAT_SFXState.playWAVSFX(S_GENIE_04_WAV_005A7690);
                                     break;
                                 }
                             }
@@ -167,7 +167,7 @@ namespace UI {
                 }
                 if (grouped != 0) {
                     // "Genie_02.wav": "The sides are drawn"
-                    DAT_SFXState.playWAVSFX(s_Genie_02_wav_005a7680);
+                    DAT_SFXState.playWAVSFX(S_GENIE_02_WAV_005A7680);
                 }
                 return;
             }

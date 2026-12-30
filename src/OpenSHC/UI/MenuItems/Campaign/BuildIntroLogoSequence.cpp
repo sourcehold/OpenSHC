@@ -2,7 +2,7 @@
 
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 
@@ -15,9 +15,9 @@ namespace UI {
         {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "logo1.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_logo1_tgx_005a1f74);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_LOGO1_TGX_005A1F74);
             // "logo2.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_logo2_tgx_005a1f68);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_LOGO2_TGX_005A1F68);
             UI::Credits::AppendCreditsSegmentEndCommand();
             UI::Credits::AppendCreditsSoundEntry(1, 0);
             UI::Credits::AppendCreditsListTerminator();

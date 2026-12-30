@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::UI::UIButtonDefinedData DAT_UIButtonDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::UI::UIButtonDefinedData DAT_UIButtonDefinedData = {
     1, // field_0x0
     2, // field_0x4
     3, // field_0x8

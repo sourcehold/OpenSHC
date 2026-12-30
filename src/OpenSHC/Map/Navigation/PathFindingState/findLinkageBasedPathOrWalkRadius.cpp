@@ -65,20 +65,21 @@ namespace Map {
                 int* _dirMatrix = &DAT_TileMapState.directionTranslationMatrix[0][0];
                 int _cY;
                 int _tile;
-                // both are set after the queue set-up below; initialising them here moves the stores and costs the
-                // match
+                // Where the two are set matters. The distance is cleared between the reads below, where no register is
+                // free for the zero: the original stores an immediate there. The result is cleared in front of the
+                // queue set-up: from there on the zero has a register (edx), which the set-up then cannot use.
                 int _cCardinalDistance;
                 BOOLEnum _result;
                 int _writeIndex = this->searchQueue.writeIndex;
                 int _readIndex = this->searchQueue.readIndex;
                 uint _curGen = (ushort)this->searchGeneration;
+                _cCardinalDistance = 0;
                 int _depth = this->searchQueue.depth;
                 int _target;
-                _cCardinalDistance = 0;
+                _result = FALSE;
                 this->searchQueue.yQueue[0] = (short)y;
                 this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
                 DAT_TileMapState.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
-                _result = FALSE;
                 DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
                 if (x2 == -1) {
                     _target = 0;

@@ -3,7 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MissionAestheticsDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
@@ -21,7 +21,7 @@ namespace Rendering {
             // zero-based from here on (the original decrements the parameter itself)
             --messageType;
             // "" (both text arguments)
-            this->prepareSFXandVFX((char*)s__005a5339, (char*)s__005a5339,
+            this->prepareSFXandVFX((char*)S__005A5339, (char*)S__005A5339,
                 DAT_MissionAestheticsDefinedData.aiMessageAnnouncementSounds[aiType], playerIndex);
             this->prepareSFXandVFX(DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                        DE::SHCDE::TEXT_HOT_KEYS, aiType * 34 + messageType - 33),

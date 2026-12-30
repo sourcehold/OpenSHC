@@ -8,7 +8,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/BOOL_RelatedToInitialGranaryAndKeepPlacement.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -42,13 +42,13 @@ namespace UI {
                 posX - textWidth, posY - textHeight, 580, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, 0);
             if (whichBuildingIsMissing == 1 && !BOOL_RelatedToInitialGranaryAndKeepPlacement) {
                 // "other_warning1.wav"
-                DAT_SFXState.playWAVSFX(s_other_warning1_wav_005a77c0);
+                DAT_SFXState.playWAVSFX(S_OTHER_WARNING1_WAV_005A77C0);
                 BOOL_RelatedToInitialGranaryAndKeepPlacement = TRUE;
             }
 
             if (whichBuildingIsMissing == 2 && !BOOL_RelatedToInitialGranaryAndKeepPlacement) {
                 // "other_warning2.wav"
-                DAT_SFXState.playWAVSFX(s_other_warning2_wav_005a77ac);
+                DAT_SFXState.playWAVSFX(S_OTHER_WARNING2_WAV_005A77AC);
                 BOOL_RelatedToInitialGranaryAndKeepPlacement = TRUE;
             }
         }

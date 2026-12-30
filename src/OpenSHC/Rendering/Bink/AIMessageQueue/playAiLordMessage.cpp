@@ -31,6 +31,19 @@ namespace Rendering {
 
         using Rendering::Colors::COL_CCFAFF;
 
+        // Mode 1 gives the text's height, 2 its width. Inlined, so the text is read before the constant arguments.
+        inline static int measureText(char* text, int mode)
+        {
+            return DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
+                text, 0, 0, 580, 0, 0, mode);
+        }
+
+        inline static int measureWideText(WCHAR* text, int mode)
+        {
+            return DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineWideText(
+                text, 0, 0, 580, 0, 0, mode);
+        }
+
         // FUNCTION: STRONGHOLDCRUSADER 0x004B7C90
         void AIMessageQueue::playAiLordMessage(int x, int y)
         {
@@ -54,21 +67,14 @@ namespace Rendering {
             }
             int textHeight;
             int textWidth;
-            // both arms measure the message with the same arguments; the original loads the text once for that
-            // shared first call and re-reads the member for the later ones
-            char* const message = this->currentMessageText_0x8;
             if (!this->isNarrowText_0x4) {
-                textHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineWideText(
-                    (WCHAR*)message, 0, 0, 580, 0, 0, 1);
-                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineWideText(
-                    (WCHAR*)this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
+                textHeight = measureWideText((WCHAR*)this->currentMessageText_0x8, 1);
+                textWidth = measureWideText((WCHAR*)this->currentMessageText_0x8, 2);
                 DAT_TextManagerObject.renderMultilineWideTextWithShadow((WCHAR*)this->currentMessageText_0x8,
                     x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
             } else {
-                textHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
-                    message, 0, 0, 580, 0, 0, 1);
-                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
-                    this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
+                textHeight = measureText(this->currentMessageText_0x8, 1);
+                textWidth = measureText(this->currentMessageText_0x8, 2);
                 DAT_TextManagerObject.renderMultilineTextWithShadow(
                     this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
             }
@@ -78,10 +84,9 @@ namespace Rendering {
                 // afterwards (one stack slot written here and read at the end of this block). A separate nameWidth
                 // local, and locals for the face position below, compile to other registers (74.5%).
                 int const savedTextWidth = textWidth;
-                int const nameHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
-                    DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], 0, 0, 580, 0, 0, 1);
-                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
-                    DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], 0, 0, 580, 0, 0, 2);
+                int const nameHeight
+                    = measureText(DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], 1);
+                textWidth = measureText(DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], 2);
                 DAT_TextManagerObject.renderMultilineTextWithShadow(
                     DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], x - textWidth,
                     yOffset - nameHeight + y, 580, COL_CCFAFF, 0, 18, 0);
