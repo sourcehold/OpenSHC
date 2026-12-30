@@ -14,8 +14,8 @@
 
 namespace OpenSHC {
 
-// 1000 bytes more in Extreme's CJK versions
-#if defined(OPENSHC_EXTREME) && defined(OPENSHC_CJK)
+// 1000 bytes more in the language versions
+#ifdef UNICODE
 extern byte UNK_UnusedTextLocation1[2004];
 #else
 extern byte UNK_UnusedTextLocation1[1004];
