@@ -8,6 +8,11 @@
 
 #include <direct.h>
 
+#ifdef UNICODE
+// the language versions take _write behind OS.cpp's _strlwr, and in front of _chdir
+#pragma comment(linker, "/include:__write")
+#endif
+
 // Certain: the original's linker took _chdir's object from the runtime library behind _write and in front of
 // _invalid_parameter_noinfo, so an unused function of the game called _chdir. What else the function did is unknown.
 int unusedChangeDirectory(char const* path) { return _chdir(path); }

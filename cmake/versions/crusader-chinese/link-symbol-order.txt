@@ -38,7 +38,6 @@ __Toupper
 __Mtxdst
 ?_Atexit@@YAXP6AXXZ@Z
 __fpmath
-__Num_FPE
 __fltused
 __isnan
 __HUGE
@@ -72,19 +71,17 @@ _fwrite
 _wcsncpy
 __wcsicmp
 __wtol
-??_V@YAXPAX@Z
 _memcpy_s
 _memmove_s
 ??_R3bad_cast@std@@8
 ??_R3type_info@@8
 ??3@YAXPAX@Z
+??_V@YAXPAX@Z
 ??_M@YGXPAXIHP6EX0@Z@Z
 __close
 __read
 ?_open@@YAHPBDHH@Z
 _rand
-__strlwr
-__write
 # behind _write
 __tell
 __lseek
@@ -207,6 +204,7 @@ _strtol
 __wopenfile
 ___rtc_iaa
 __FindPESection
+__XcptFilter
 _raise
 __initp_misc_rand_s
 ___pPurecall
