@@ -8,7 +8,7 @@ src/OpenSHC/Map/MapPropertiesState/spawnInvasionEventAttackWave.cpp 82
 src/OpenSHC/UI/Credits/AddCreditsImageOrBoxElement.cpp 50
 src/OpenSHC/Map/Buildings/BuildingsState/convertCommandBuildingTypeToBuildingType.cpp 4
 src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp 59
-src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp 11
+src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp 70
 src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 113
 src/OpenSHC/Map/Buildings/UpdateStockpile.cpp 16
 src/OpenSHC/Synchrony/GameSynchronyState/setDPlaySessionNameValue.cpp 56
@@ -25,7 +25,7 @@ src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 42
 src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 60
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 61
-src/OpenSHC/Map/Units/TroopValueState/updateInProgressAttackWave.cpp 16
+src/OpenSHC/Map/Units/TroopValueState/updateInProgressAttackWave.cpp 54
 src/OpenSHC/Map/Units/TribesState/createAnimal.cpp 30
 src/OpenSHC/Map/Navigation/PathFindingState/tracePathPlanToDestinationViaUnoccupiedTiles.cpp 20
 src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_NonBoxedButtons.cpp 35
