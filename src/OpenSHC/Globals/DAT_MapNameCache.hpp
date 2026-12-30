@@ -14,5 +14,9 @@
 
 namespace OpenSHC {
 
+#ifdef UNICODE
+extern TCHAR DAT_MapNameCache[1002]; // 2004 bytes in the language versions
+#else
 extern TCHAR DAT_MapNameCache[1004];
+#endif
 } // namespace OpenSHC
