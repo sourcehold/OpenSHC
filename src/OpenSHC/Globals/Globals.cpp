@@ -648,7 +648,11 @@ __declspec(selectany) __declspec(align(8)) pointer PTR_00b601b8 = (pointer) "bad
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum DAT_RenderMiniMapOrBinkFlag;
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_02427470;
 __declspec(selectany) DWORD DWORD_0242746c;
+#if defined(OPENSHC_EXTREME) && defined(OPENSHC_CJK)
+__declspec(selectany) __declspec(align(4)) byte UNK_UnusedTextLocation1[2004];
+#else
 __declspec(selectany) __declspec(align(4)) byte UNK_UnusedTextLocation1[1004];
+#endif
 __declspec(selectany) uint TIME_ReceivedMessage_2;
 __declspec(selectany) uint TIME_ReceivedMessage_1;
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum FLAG_JokeAIMessageArray[17];
