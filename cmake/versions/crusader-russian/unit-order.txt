@@ -139,8 +139,8 @@ unit without-pch
     src/OpenSHC/Text/FontSizeClass/renderText.cpp
     src/OpenSHC/Text/FontSizeClass/getWidthOfWideText.cpp
     src/OpenSHC/Text/FontSizeClass/getWideCharWidth.cpp
-    src/OpenSHC/Text/FontSizeClass/getWidthOfText.cpp
     src/OpenSHC/Text/FontSizeClass/getWordStartingFromPos.cpp
+    src/OpenSHC/Text/FontSizeClass/getWidthOfText.cpp
     src/OpenSHC/Text/FontSizeClass/getCharAdvanceWidth.cpp
     src/OpenSHC/Text/FontSizeClass/selectSurfaceDC.cpp
     src/OpenSHC/Text/FontSizeClass/releaseSurfaceDC.cpp
