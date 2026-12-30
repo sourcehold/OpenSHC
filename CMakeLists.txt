@@ -46,6 +46,15 @@ set(CRUSADER_DIR "${CMAKE_SOURCE_DIR}/_original")
 
 # Use static runtime
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+# The static runtime is that of the security update KB2538218 (MSVC1400-SP1/README.md), as Stronghold Crusader has it.
+# Some language versions were linked with SP1's own: OPENSHC_RUNTIME SP1 puts its folder first on the library path.
+set(OPENSHC_RUNTIME "" CACHE STRING "The static runtime: empty for KB2538218's, SP1 for SP1's own")
+set_property(CACHE OPENSHC_RUNTIME PROPERTY STRINGS "" SP1)
+if(OPENSHC_RUNTIME STREQUAL "SP1")
+    link_directories(BEFORE ${CMAKE_SOURCE_DIR}/MSVC1400-SP1/VC/lib/sp1)
+elseif(OPENSHC_RUNTIME)
+    message(FATAL_ERROR "OPENSHC_RUNTIME: ${OPENSHC_RUNTIME} is not a runtime of the toolchain")
+endif()
 
 set(CMAKE_CXX_FLAGS "/W3 /EHsc /D \"WIN32\" /D \"_WINDOWS\"")
 set(CMAKE_CXX_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")

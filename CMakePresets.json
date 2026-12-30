@@ -134,7 +134,8 @@
       "inherits": "Original",
       "description": "VS2005 NMake (Original: the Russian version, laid out like Stronghold Crusader - Russian.exe) x86",
       "cacheVariables": {
-        "OPENSHC_LANGUAGE": "RUSSIAN"
+        "OPENSHC_LANGUAGE": "RUSSIAN",
+        "OPENSHC_RUNTIME": "SP1"
       }
     },
     {
