@@ -21,7 +21,7 @@ namespace Text {
 
 #ifdef UNICODE
     // The language versions keep the text of cr.tex wide, as the file has it, and compare the name of its language
-    // converted to multibyte. The Chinese and Japanese ones write it with code page 932.
+    // converted to multibyte. The Chinese and Japanese ones write it with code page 932, the others with 1252.
     // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00473C60
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00473C60
     void TextManager::loadCRTex()
@@ -29,6 +29,8 @@ namespace Text {
 #ifdef OPENSHC_CJK
         this->codePage = (WindowsHelper::Enums::CodePage)932;
         setlocale(LC_ALL, ".932");
+#else
+        this->codePage = WindowsHelper::Enums::CP_WINDOWS_1252;
 #endif
         this->isGlyphBoxHidden = 1;
         this->helpTextLinkActive = FALSE;
