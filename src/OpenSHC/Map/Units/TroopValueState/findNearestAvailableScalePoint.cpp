@@ -13,7 +13,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051A1C0
         // FUNCTION: STRONGHOLDCRUSADER 0x00519E40
         int TroopValueState::findNearestAvailableScalePoint(int unitID)
         {

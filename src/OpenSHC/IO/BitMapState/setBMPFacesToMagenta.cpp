@@ -12,7 +12,6 @@ namespace IO {
 
     using OpenSHC::IO::Enums::BC_FACE_SIZE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472450
     // FUNCTION: STRONGHOLDCRUSADER 0x00472230
     void BitMapState::setBMPFacesToMagenta()
     {

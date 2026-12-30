@@ -20,7 +20,6 @@ namespace UI {
     namespace MenuItems {
         namespace Chat {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048F6A0
             // FUNCTION: STRONGHOLDCRUSADER 0x0048F590
             void MenuItemActionHandler_Chat_MostButtons(int buttonID)
             {

@@ -15,7 +15,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF9D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004AF860
     void DisplayElements::RenderDebugNumbersDisplayElement(int posX, int posY, DWORD elementState)
     {

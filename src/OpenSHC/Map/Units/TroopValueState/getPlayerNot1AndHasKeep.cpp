@@ -16,7 +16,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C160
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BDE0
         BOOLEnum TroopValueState::getPlayerNot1AndHasKeep(int playerID)
         {

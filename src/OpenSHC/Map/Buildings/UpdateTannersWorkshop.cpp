@@ -26,7 +26,6 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004140C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004140B0
     void Buildings::UpdateTannersWorkshop()
     {

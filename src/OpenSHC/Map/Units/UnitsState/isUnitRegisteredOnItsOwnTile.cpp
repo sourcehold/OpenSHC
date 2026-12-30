@@ -11,7 +11,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052F900
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F4E0
         BOOLEnum UnitsState::isUnitRegisteredOnItsOwnTile(int unitID)
         {

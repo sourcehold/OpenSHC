@@ -35,7 +35,6 @@ namespace Text {
         Enums::HelpTextPicturePositionToken picturePositionToken;
     };
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045FFC0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045FDC0
     int TextEditorState::processHelpRichTextTokens(int interactionModeUnk)
     {

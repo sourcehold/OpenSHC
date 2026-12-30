@@ -27,7 +27,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00427570
         // FUNCTION: STRONGHOLDCRUSADER 0x004274F0
         void LobbyMenu::InitSkirmishLobbyData()
         {

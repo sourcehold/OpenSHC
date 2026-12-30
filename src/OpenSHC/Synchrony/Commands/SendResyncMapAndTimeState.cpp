@@ -15,7 +15,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048A620
     // FUNCTION: STRONGHOLDCRUSADER 0x0048A510
     void Commands::SendResyncMapAndTimeState()
     {

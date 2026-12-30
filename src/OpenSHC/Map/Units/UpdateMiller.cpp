@@ -23,7 +23,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005550E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00554CC0
     void Units::UpdateMiller()
     {

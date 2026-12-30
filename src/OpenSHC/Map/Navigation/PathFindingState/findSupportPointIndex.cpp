@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049F440
         // FUNCTION: STRONGHOLDCRUSADER 0x0049F2D0
         int PathFindingState::findSupportPointIndex(int max, uint x, uint y, int tribeID)
         {

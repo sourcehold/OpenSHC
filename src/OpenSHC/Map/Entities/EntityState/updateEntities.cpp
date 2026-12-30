@@ -17,7 +17,6 @@ namespace Map {
 
         using Map::Entities::EntityType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004087D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004087C0
         void EntityState::updateEntities()
         {

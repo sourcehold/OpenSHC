@@ -7,7 +7,6 @@ namespace UI {
     namespace MenuItems {
         namespace ChooseNetworkServiceProvider {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D2B0
             // FUNCTION: STRONGHOLDCRUSADER 0x0047D0E0
             void MenuItemActionHandler_ChooseNetworkServiceProvider_ModemTableRows(int row)
             {

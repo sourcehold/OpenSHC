@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DAAE0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA750
         void Campaign::StoreStringInMenuStringArray(char* textToStore)
         {

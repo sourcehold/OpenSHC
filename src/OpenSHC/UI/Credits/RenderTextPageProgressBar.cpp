@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB340
     // FUNCTION: STRONGHOLDCRUSADER 0x004DAFB0
     void Credits::RenderTextPageProgressBar()
     {

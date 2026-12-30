@@ -14,7 +14,6 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E1BA0
         // FUNCTION: STRONGHOLDCRUSADER 0x004E1810
         void Campaign::WriteMissionToScoresFile(char* fileName, int score)
         {

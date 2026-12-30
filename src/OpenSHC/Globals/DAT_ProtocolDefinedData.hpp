@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Synchrony/ProtocolDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B38D0C
 // GLOBAL: STRONGHOLDCRUSADER 0x00B38B7C
 // OpenSHC::DAT_ProtocolDefinedData
 

@@ -12,6 +12,5 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::InGameStartingGoodsCo
     &OpenSHC::UI::MenuViews::InGamePanel::RenderStartingGoodDisplayElement,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)5);
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C850
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C420
 // OpenSHC::`dynamic initializer for 'InGameStartingGoodsCounterDisplayElement''

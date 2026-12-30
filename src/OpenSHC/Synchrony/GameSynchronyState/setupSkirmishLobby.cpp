@@ -16,7 +16,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00487760
     // FUNCTION: STRONGHOLDCRUSADER 0x00487650
     void GameSynchronyState::setupSkirmishLobby()
     {

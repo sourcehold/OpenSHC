@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049F1B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049F040
         int PathFindingState::findNearestFreeArcherPoint(int max, uint x, uint y, int tribeID)
         {

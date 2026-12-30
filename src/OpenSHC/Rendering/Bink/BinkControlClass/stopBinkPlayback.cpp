@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace Rendering {
     namespace Bink {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00408E40
         // FUNCTION: STRONGHOLDCRUSADER 0x00408E30
         void BinkControlClass::stopBinkPlayback(int binkObjIndex)
         {

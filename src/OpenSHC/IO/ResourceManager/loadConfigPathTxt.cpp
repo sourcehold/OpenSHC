@@ -9,7 +9,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C540
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C320
     void ResourceManager::loadConfigPathTxt()
     {

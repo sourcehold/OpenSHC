@@ -43,7 +43,6 @@ namespace Map {
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::Map::Units::States::UnitState;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00579720
         // FUNCTION: STRONGHOLDCRUSADER 0x00579300
         void UnitsState::updateUnits()
 

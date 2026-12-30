@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00404A80
     // FUNCTION: STRONGHOLDCRUSADER 0x00404A70
     void Entities::VersionUpgradeDeleteSeagull()
     {

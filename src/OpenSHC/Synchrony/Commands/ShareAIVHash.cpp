@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00486550
     // FUNCTION: STRONGHOLDCRUSADER 0x00486320
     void Commands::ShareAIVHash()
     {

@@ -24,7 +24,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005265C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005261B0
         void TribesState::respawnDeer()
         {

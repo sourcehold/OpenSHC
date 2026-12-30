@@ -14,7 +14,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045B160
     // FUNCTION: STRONGHOLDCRUSADER 0x0045AF30
     void GameStateStructures::computePopulationStatistics()
     {

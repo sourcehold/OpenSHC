@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458200
     // FUNCTION: STRONGHOLDCRUSADER 0x00457FD0
     void GameStateStructures::createStatsPopUpEntities()
     {

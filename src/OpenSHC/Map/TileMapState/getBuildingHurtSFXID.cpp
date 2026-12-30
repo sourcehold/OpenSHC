@@ -12,7 +12,6 @@ namespace Map {
     using OpenSHC::Map::Enums::HSM_WOOD;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8590
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8210
     OpenSHC::Map::Enums::HitSoundMaterialInt TileMapState::getBuildingHurtSFXID(int tile)
     {

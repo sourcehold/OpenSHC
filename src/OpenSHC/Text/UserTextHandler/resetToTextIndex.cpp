@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004699C0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469790
     void UserTextHandler::resetToTextIndex(int textIndex)
     {

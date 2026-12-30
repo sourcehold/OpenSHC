@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F6E70
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6AE0
     void TileMapState::markAllTilesAndSectionsChanged()
     {

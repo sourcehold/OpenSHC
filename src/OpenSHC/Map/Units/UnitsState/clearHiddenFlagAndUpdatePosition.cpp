@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053ECF0
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E8D0
         void UnitsState::clearHiddenFlagAndUpdatePosition(int unitID)
         {

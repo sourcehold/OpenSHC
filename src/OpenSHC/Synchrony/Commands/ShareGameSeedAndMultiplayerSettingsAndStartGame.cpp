@@ -17,7 +17,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00480B50
     // FUNCTION: STRONGHOLDCRUSADER 0x00480980
     void Commands::ShareGameSeedAndMultiplayerSettingsAndStartGame()
     {

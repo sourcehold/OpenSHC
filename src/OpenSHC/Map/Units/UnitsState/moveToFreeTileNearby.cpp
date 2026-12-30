@@ -16,7 +16,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0054CA30
         // FUNCTION: STRONGHOLDCRUSADER 0x0054C610
         BOOLEnum UnitsState::moveToFreeTileNearby(int unitID)
         {

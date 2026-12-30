@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045F330
     // FUNCTION: STRONGHOLDCRUSADER 0x0045F130
     TextEditorState::TextEditorState()
     {

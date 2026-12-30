@@ -17,7 +17,6 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043E030
     // FUNCTION: STRONGHOLDCRUSADER 0x0043DDF0
     void BuildingMenus::RenderBuildingMenu_Unused_Pond()
     {

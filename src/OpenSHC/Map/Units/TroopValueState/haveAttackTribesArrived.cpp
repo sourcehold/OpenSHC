@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00518F30
         // FUNCTION: STRONGHOLDCRUSADER 0x00518BB0
         BOOLEnum TroopValueState::haveAttackTribesArrived(int attackID, int minArrivedPercentage)
         {

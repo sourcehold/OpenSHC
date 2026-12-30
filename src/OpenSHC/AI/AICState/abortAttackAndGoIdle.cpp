@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D4990
     // FUNCTION: STRONGHOLDCRUSADER 0x004D45E0
     void AICState::abortAttackAndGoIdle(int playerID)
     {

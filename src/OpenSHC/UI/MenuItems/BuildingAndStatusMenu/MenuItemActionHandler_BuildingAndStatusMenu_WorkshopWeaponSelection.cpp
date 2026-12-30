@@ -15,7 +15,6 @@ namespace UI {
 
         using OpenSHC::Game::Resources::ResourceType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465410
         // FUNCTION: STRONGHOLDCRUSADER 0x00465200
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_WorkshopWeaponSelection(
             ResourceType weapon)

@@ -11,7 +11,6 @@ namespace Map {
 
         using OpenSHC::Map::Units::UnitInstructionType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537600
         // FUNCTION: STRONGHOLDCRUSADER 0x005371E0
         void UnitsState::relayTribeInstruction(
             int tribeID, UnitInstructionType instructionType, int targetID_1, int targetID_2, int instructionParamUnk)

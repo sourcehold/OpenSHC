@@ -15,7 +15,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00531340
     // FUNCTION: STRONGHOLDCRUSADER 0x00530F20
     void Units::PlayArmoryIsFullWarning()
     {

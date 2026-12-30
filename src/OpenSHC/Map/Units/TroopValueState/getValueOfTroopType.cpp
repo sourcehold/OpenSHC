@@ -11,7 +11,6 @@ namespace Map {
 
         using Map::Units::UnitType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C6E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C360
         int TroopValueState::getValueOfTroopType(UnitType unitType)
         {

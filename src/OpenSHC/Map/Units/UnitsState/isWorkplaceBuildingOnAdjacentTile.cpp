@@ -10,7 +10,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005347A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00534380
         BOOLEnum UnitsState::isWorkplaceBuildingOnAdjacentTile(int unitID)
         {

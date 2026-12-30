@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00482460
     // FUNCTION: STRONGHOLDCRUSADER 0x00482290
     void Commands::ClickSetBuildingProductionType()
     {

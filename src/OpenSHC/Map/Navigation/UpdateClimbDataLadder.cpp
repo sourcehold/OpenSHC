@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A4ED0
     // FUNCTION: STRONGHOLDCRUSADER 0x004A4D60
     void __cdecl Navigation::UpdateClimbDataLadder()
     {

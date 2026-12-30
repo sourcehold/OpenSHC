@@ -29,7 +29,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00428620
         // FUNCTION: STRONGHOLDCRUSADER 0x004285F0
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapDesc(int buttonID)
         {

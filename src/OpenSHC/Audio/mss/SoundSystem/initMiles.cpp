@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047C5D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047C400
         void SoundSystem::initMiles()
         {

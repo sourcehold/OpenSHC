@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CF930
     // FUNCTION: STRONGHOLDCRUSADER 0x004CF6E0
     void AICState::setTribe0xbToAggressiveAndAttack(int playerID)
     {

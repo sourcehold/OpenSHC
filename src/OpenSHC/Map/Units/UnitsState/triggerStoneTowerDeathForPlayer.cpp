@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530660
         // FUNCTION: STRONGHOLDCRUSADER 0x00530240
         void UnitsState::triggerStoneTowerDeathForPlayer(int playerID)
         {

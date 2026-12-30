@@ -8,7 +8,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005226E0
         // FUNCTION: STRONGHOLDCRUSADER 0x00522360
         BOOLEnum TribesState::tribeCorrespondsWithUID(int tribeID, uint tribeUID)
         {

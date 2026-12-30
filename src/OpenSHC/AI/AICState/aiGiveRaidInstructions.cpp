@@ -18,7 +18,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D2E20
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2A70
     void AICState::aiGiveRaidInstructions(int playerID)
     {

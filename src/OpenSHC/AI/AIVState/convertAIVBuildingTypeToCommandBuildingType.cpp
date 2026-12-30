@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED370
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECFE0
     MappersEnum AIVState::convertAIVBuildingTypeToCommandBuildingType(AIVBuildingType2 aivBuildingType)
     {

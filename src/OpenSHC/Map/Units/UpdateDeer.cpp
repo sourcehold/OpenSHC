@@ -21,7 +21,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00542200
     // FUNCTION: STRONGHOLDCRUSADER 0x00541DE0
     void Units::UpdateDeer()
     {

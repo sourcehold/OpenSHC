@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/Position.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x006180A0
 // GLOBAL: STRONGHOLDCRUSADER 0x00617F10
 // OpenSHC::DAT_StockpileIconsPositionNudges
 

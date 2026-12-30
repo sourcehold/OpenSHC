@@ -10,7 +10,6 @@ namespace UI {
     namespace MenuItems {
         namespace EditScenario {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B91E0
             // FUNCTION: STRONGHOLDCRUSADER 0x004B9020
             void MenuItemActionHandler_EditScenario_UpDownButtons(int action)
             {

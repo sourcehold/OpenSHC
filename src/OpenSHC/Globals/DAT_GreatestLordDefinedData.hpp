@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/GreatestLordDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B394CC
 // GLOBAL: STRONGHOLDCRUSADER 0x00B3933C
 // OpenSHC::DAT_GreatestLordDefinedData
 

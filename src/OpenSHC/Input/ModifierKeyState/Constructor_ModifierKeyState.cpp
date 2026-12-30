@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Input {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468C30
     // FUNCTION: STRONGHOLDCRUSADER 0x00468A10
     ModifierKeyState::ModifierKeyState()
     {

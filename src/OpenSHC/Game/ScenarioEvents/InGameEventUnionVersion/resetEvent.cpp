@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Game {
     namespace ScenarioEvents {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B78A0
         // FUNCTION: STRONGHOLDCRUSADER 0x004B7730
         BOOLEnum InGameEventUnionVersion::resetEvent()
         {

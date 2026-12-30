@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00455FC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00455D90
     void GameStateStructures::clearCurrentResourcesAndStrongWalls()
     {

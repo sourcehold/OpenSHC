@@ -13,7 +13,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00530120
         // FUNCTION: STRONGHOLDCRUSADER 0x0052FD00
         BOOLEnum UnitsState::setUnitFacingDirectionTowardsTarget(int unitID, int targetUnitID)
         {

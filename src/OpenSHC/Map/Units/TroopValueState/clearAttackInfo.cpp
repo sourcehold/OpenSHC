@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005184B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00518130
         void TroopValueState::clearAttackInfo()
         {

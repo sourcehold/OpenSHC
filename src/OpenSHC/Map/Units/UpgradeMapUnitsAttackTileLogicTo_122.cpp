@@ -9,7 +9,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053B910
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B4F0
     void Units::UpgradeMapUnitsAttackTileLogicTo_122()
     {

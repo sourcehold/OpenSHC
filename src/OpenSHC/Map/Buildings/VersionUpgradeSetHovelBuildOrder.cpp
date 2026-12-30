@@ -11,7 +11,6 @@ namespace Map {
 
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A350
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A340
     void Buildings::VersionUpgradeSetHovelBuildOrder()
     {

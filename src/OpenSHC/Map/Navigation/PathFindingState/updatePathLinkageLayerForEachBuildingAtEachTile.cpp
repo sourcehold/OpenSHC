@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A60D0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A5F60
         void PathFindingState::updatePathLinkageLayerForEachBuildingAtEachTile()
         {

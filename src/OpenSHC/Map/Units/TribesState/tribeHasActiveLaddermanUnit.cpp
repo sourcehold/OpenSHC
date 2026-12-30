@@ -13,7 +13,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00524550
         // FUNCTION: STRONGHOLDCRUSADER 0x00524140
         BOOLEnum TribesState::tribeHasActiveLaddermanUnit(int tribeID)
         {

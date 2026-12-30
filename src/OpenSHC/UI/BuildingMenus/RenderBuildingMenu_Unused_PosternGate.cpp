@@ -17,7 +17,6 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043D910
     // FUNCTION: STRONGHOLDCRUSADER 0x0043D6D0
     void BuildingMenus::RenderBuildingMenu_Unused_PosternGate()
     {

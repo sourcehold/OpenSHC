@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401400
         // FUNCTION: STRONGHOLDCRUSADER 0x00401400
         void EntityState::markEntityDestroyed(int entityID)
         {

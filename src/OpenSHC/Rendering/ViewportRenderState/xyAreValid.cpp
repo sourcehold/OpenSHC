@@ -8,7 +8,6 @@ namespace Rendering {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401000
     // FUNCTION: STRONGHOLDCRUSADER 0x00401000
     HEADER_INLINE BOOLEnum ViewportRenderState::xyAreValid(uint x, uint y)
     {

@@ -17,7 +17,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB460
     // FUNCTION: STRONGHOLDCRUSADER 0x004DB0D0
     void Credits::DisplayFullScreenTextPage(int stringIndex)
     {

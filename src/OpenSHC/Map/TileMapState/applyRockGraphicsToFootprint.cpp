@@ -14,7 +14,6 @@ namespace Map {
     using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FBAF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB770
     void TileMapState::applyRockGraphicsToFootprint(int rockID)
     {

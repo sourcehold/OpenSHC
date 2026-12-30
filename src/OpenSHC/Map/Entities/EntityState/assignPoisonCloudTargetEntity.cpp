@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401910
         // FUNCTION: STRONGHOLDCRUSADER 0x00401910
         void EntityState::assignPoisonCloudTargetEntity(int claimedCloudID)
         {

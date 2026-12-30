@@ -11,7 +11,6 @@ namespace Text {
     using OpenSHC::Text::Enums::TIC_AVAILABLE;
     using OpenSHC::Text::Enums::TIC_FULL;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472EE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00472CB0
     TextInputCapacity UserTextHandler::isTextInputAtCapacity()
     {

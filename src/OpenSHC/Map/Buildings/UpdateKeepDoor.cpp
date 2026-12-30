@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00418B30
     // FUNCTION: STRONGHOLDCRUSADER 0x00418B20
     void Buildings::UpdateKeepDoor()
     {

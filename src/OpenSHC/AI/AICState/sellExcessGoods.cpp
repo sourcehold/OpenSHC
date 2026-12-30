@@ -15,7 +15,6 @@ namespace AI {
     using OpenSHC::Game::Player::PlayerData;
     using OpenSHC::Game::Resources::ResourceType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D2110
     // FUNCTION: STRONGHOLDCRUSADER 0x004D1D60
     void AICState::sellExcessGoods(int playerID)
     {

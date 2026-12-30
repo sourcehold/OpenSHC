@@ -11,7 +11,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005245D0
         // FUNCTION: STRONGHOLDCRUSADER 0x005241C0
         BOOLEnum TribesState::tribeContainsUnitThatCanClimb(int tribeID)
         {

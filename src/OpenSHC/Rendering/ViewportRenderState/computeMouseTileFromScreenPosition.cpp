@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Rendering {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E6260
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5ED0
     void ViewportRenderState::computeMouseTileFromScreenPosition(int screenX, int screenY)
     {

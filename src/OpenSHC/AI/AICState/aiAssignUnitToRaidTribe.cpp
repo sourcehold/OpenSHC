@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D2B40
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2790
     void AICState::aiAssignUnitToRaidTribe(int unitID)
     {

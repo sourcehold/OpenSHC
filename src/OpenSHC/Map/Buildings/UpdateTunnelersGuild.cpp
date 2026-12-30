@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00415C00
     // FUNCTION: STRONGHOLDCRUSADER 0x00415BF0
     void Buildings::UpdateTunnelersGuild()
     {

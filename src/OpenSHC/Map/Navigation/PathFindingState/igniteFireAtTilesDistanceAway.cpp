@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A2F40
         // FUNCTION: STRONGHOLDCRUSADER 0x004A2DD0
         BOOLEnum PathFindingState::igniteFireAtTilesDistanceAway(int tileUnk, int maxDistance, int playerID)
         {

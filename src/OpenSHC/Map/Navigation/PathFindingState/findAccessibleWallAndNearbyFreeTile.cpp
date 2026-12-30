@@ -26,7 +26,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A3390
         // FUNCTION: STRONGHOLDCRUSADER 0x004A3220
         BOOLEnum PathFindingState::findAccessibleWallAndNearbyFreeTile(
             uint unitID, int tile, int* pFreeTile, int* pDefensesTile)

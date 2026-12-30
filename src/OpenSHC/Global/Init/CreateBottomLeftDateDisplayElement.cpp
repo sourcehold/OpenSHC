@@ -11,6 +11,5 @@ __declspec(selectany) OpenSHC::UI::DisplayElement OpenSHC::BottomLeftDateDisplay
     424, 0, &OpenSHC::UI::MenuViews::InGamePanel::RenderBottomLeftDateDisplayElement,
     (OpenSHC::UI::Enums::DisplayElementPositionModifier)6);
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C810
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C3E0
 // OpenSHC::`dynamic initializer for 'BottomLeftDateDisplayElement''

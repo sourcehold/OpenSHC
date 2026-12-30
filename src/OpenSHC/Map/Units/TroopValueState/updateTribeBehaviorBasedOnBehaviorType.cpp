@@ -35,7 +35,6 @@ namespace Map {
         using Map::Units::Instructions::UnitMatchSpeedEnum;
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051DB70
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D7F0
         void TroopValueState::updateTribeBehaviorBasedOnBehaviorType(int tribeID)
         {

@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00506E50
     // FUNCTION: STRONGHOLDCRUSADER 0x00506AD0
     void TileMapState::updatePathLinkagesForBuilding(int buildingID)
     {

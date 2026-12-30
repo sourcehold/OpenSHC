@@ -14,7 +14,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CFC60
     // FUNCTION: STRONGHOLDCRUSADER 0x004CFA10
     void AICState::addRallyPointForTribe(int tribeID)
     {

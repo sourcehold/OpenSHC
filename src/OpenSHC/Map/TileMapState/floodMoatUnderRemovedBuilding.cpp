@@ -12,7 +12,6 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_MOAT;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00508C90
     // FUNCTION: STRONGHOLDCRUSADER 0x00508910
     void TileMapState::floodMoatUnderRemovedBuilding(int buildingID)
     {

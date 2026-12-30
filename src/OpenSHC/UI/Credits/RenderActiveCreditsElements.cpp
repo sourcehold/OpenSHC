@@ -28,7 +28,6 @@ namespace UI {
 
     using OpenSHC::UI::Credits::CreditsRelatedStructure;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E1650
     // FUNCTION: STRONGHOLDCRUSADER 0x004E12C0
     void Credits::RenderActiveCreditsElements()
     {

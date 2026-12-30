@@ -19,7 +19,6 @@ namespace UI {
 
     using OpenSHC::UI::Enums::MenuModalType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493C20
     // FUNCTION: STRONGHOLDCRUSADER 0x00493AC0
     void MenuTextInputState::loadOrSaveMap(MenuModalType dialogType)
     {
@@ -28,10 +27,11 @@ namespace UI {
         OpenSHC::OS::_memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
         INT_00b95b64 = 1;
         DAT_ResourceManager.discoverMapFiles(
-            // "maps\\*.tmp"
 #ifdef OPENSHC_EXTREME
+            // Crusader Extreme lists the maps of its own folder
             S_MAPSEXTREME_TMP_005A75E0);
 #else
+            // "maps\\*.tmp"
             S_MAPS_TMP_005A75B0);
 #endif
         DAT_ResourceManager.mapNames_filterMapsIfMapLock();

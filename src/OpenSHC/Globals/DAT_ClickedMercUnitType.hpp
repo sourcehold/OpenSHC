@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF3520
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF3380
 // OpenSHC::DAT_ClickedMercUnitType
 

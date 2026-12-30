@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00487360
     // FUNCTION: STRONGHOLDCRUSADER 0x00487250
     void GameSynchronyState::invokeDirectPlayEnumConnections()
     {

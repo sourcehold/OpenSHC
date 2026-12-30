@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A170
     // FUNCTION: STRONGHOLDCRUSADER 0x00469F50
     void TextManager::trimText(char* text, int allowedWidth, int fontSize)
     {

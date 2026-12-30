@@ -36,7 +36,6 @@ namespace Map {
         using Map::Units::UnitType;
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051E680
         // FUNCTION: STRONGHOLDCRUSADER 0x0051E300
         void TroopValueState::recomputeAttackInfo(int playerID, int attackedPlayerID)
         {

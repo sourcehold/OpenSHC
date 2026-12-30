@@ -33,7 +33,6 @@ namespace Map {
             && DAT_GameSynchronyState.currentAIArray[playerID] != 0;
     }
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00415120
     // FUNCTION: STRONGHOLDCRUSADER 0x00415110
     void Buildings::UpdateGranary()
     {

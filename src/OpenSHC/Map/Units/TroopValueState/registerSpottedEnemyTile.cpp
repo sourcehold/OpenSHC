@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C1E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BE60
         void TroopValueState::registerSpottedEnemyTile(int enemyTile)
         {

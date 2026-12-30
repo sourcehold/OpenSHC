@@ -7,7 +7,6 @@ namespace OpenSHC {
 namespace Game {
     namespace Skirmish {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C6E40
         // FUNCTION: STRONGHOLDCRUSADER 0x004C6CD0
         void StoreLocalTime()
         {

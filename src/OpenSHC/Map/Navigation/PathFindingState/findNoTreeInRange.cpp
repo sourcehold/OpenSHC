@@ -30,7 +30,6 @@ namespace Map {
         using OpenSHC::Map::Trees::TT_TREE_OLIVE;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049C4E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0049C370
         BOOLEnum PathFindingState::findNoTreeInRange(int budget, uint x, uint y)
         {

@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A1830
         // FUNCTION: STRONGHOLDCRUSADER 0x004A16C0
         int PathFindingState::findReachableTileNextToFriendlyDefense(int playerID, uint x, uint y)
         {

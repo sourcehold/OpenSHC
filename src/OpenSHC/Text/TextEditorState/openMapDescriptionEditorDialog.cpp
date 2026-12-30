@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00462190
     // FUNCTION: STRONGHOLDCRUSADER 0x00461F90
     void TextEditorState::openMapDescriptionEditorDialog(int sectionId)
     {

@@ -10,7 +10,6 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004337A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00433560
         void InGameMenu::StartScribeAnimationSequence(int taxesSettingUnk)
         {

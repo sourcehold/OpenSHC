@@ -27,7 +27,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00489F40
     // FUNCTION: STRONGHOLDCRUSADER 0x00489E30
     void Commands::SubmitMSVMapIndexAndProperties()
     {

@@ -25,7 +25,6 @@ namespace OpenSHC {
 
 using OpenSHC::Rendering::Enums::RC_MAP_ROW;
 
-// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00453830
 // FUNCTION: STRONGHOLDCRUSADER 0x00453600
 void Rendering::ApplyBlending(int blendLevel)
 {

@@ -13,7 +13,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00466300
         // FUNCTION: STRONGHOLDCRUSADER 0x004660F0
         void BuildingAndStatusMenu::ActionSetBuildingSleepState(int playerID, int buildingType)
         {

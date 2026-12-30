@@ -17,7 +17,6 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043C120
     // FUNCTION: STRONGHOLDCRUSADER 0x0043BEE0
     void BuildingMenus::RenderBuildingMenu_Ironmine()
     {

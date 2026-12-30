@@ -22,7 +22,6 @@ namespace Map {
         using namespace AI::Tribes;
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051FF10
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FB90
         void TroopValueState::recountAttackTroopValue(BOOLEnum recountNow)
         {

@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF47E0
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4748
 // OpenSHC::MenuModal_DisableArabTroops
 

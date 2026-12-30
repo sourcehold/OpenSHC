@@ -22,7 +22,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052B170
         // FUNCTION: STRONGHOLDCRUSADER 0x0052AD50
         void TribesState::processDeerMoving(int tribeID)
         {

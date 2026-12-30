@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A040
     // FUNCTION: STRONGHOLDCRUSADER 0x00469E10
     int FontSizeClass::getCharAdvanceWidth(byte charUnk)
     {

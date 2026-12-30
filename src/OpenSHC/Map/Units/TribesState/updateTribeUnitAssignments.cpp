@@ -13,7 +13,6 @@ namespace Map {
 
         using Map::Units::UnitLogicState;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00527750
         // FUNCTION: STRONGHOLDCRUSADER 0x00527330
         void TribesState::updateTribeUnitAssignments()
         {

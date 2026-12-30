@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A0340
         // FUNCTION: STRONGHOLDCRUSADER 0x004A01D0
         int PathFindingState::findBestAttackTileByPathCost(uint x, uint y, int playerID, uint cost)
         {

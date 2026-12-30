@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00515DA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00515A20
     void TileMapState::clearBuildingFromTerrain(int buildingID)
     {

@@ -22,7 +22,6 @@ namespace Map {
 
     using OpenSHC::Map::Units::States::UnitState;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0056BD90
     // FUNCTION: STRONGHOLDCRUSADER 0x0056B970
     void Units::UpdateHunterDog()
     {

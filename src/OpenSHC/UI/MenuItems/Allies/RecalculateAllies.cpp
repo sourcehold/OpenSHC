@@ -14,7 +14,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AC6E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AC570
         void Allies::RecalculateAllies()
         {

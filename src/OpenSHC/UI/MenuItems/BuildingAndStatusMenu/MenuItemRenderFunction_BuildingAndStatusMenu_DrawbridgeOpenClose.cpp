@@ -19,7 +19,6 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004654E0
             // FUNCTION: STRONGHOLDCRUSADER 0x004652D0
             void MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose(int openOrClose)
             {

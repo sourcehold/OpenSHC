@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005338C0
         // FUNCTION: STRONGHOLDCRUSADER 0x005334A0
         int UnitsState::getRemainingRequiredEngineers(int unitID)
         {

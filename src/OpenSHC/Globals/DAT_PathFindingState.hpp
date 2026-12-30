@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x013903B8
 // GLOBAL: STRONGHOLDCRUSADER 0x012BB8C8
 // OpenSHC::DAT_PathFindingState
 

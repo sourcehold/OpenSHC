@@ -10,7 +10,6 @@ namespace Map {
 
         using OpenSHC::Map::Location::Point4ShortXY;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005236F0
         // FUNCTION: STRONGHOLDCRUSADER 0x00523370
         void TribesState::storeLionXAndYInMapInfo(undefined4 x, undefined4 y)
         {

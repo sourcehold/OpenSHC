@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004971F0
         // FUNCTION: STRONGHOLDCRUSADER 0x00497080
         dword PathFindingState::pathFindingResultBased(int modulo, int x, int y, int extraDistance)
         {

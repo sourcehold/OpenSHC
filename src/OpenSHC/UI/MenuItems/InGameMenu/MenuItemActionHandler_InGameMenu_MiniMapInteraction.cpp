@@ -19,7 +19,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004344B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00434270
         void InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction(int mouseButtonUnk)
         {

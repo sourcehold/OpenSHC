@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521AA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00521720
         UnitType TribesState::getMajoritySelectedUnitType(int tribeID, int* maximumCount)
         {

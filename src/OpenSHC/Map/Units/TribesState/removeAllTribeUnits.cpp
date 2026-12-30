@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525880
         // FUNCTION: STRONGHOLDCRUSADER 0x00525470
         void TribesState::removeAllTribeUnits(int tribeID)
         {

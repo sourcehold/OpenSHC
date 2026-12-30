@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4FA0
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4F08
 // OpenSHC::MenuModal_NewEventCondition
 

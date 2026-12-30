@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472360
     // FUNCTION: STRONGHOLDCRUSADER 0x00472140
     BOOLEnum ResourceManager::showOpenSoundFileDialog()
     {

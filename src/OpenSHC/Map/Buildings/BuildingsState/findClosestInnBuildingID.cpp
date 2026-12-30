@@ -11,7 +11,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040B1B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B1A0
         int BuildingsState::findClosestInnBuildingID(int unitID)
         {

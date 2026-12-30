@@ -10,7 +10,6 @@ namespace UI {
         using OpenSHC::UI::DisplayElement;
         using OpenSHC::UI::Enums::DisplayElementID;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF7F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF680
         void ShowDisplayElementForDuration(DisplayElementID elementId, dword elementState, int displayDuration)
         {

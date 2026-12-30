@@ -23,7 +23,6 @@ namespace Map {
 
     using OpenSHC::Map::Entities::EntityType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00575C40
     // FUNCTION: STRONGHOLDCRUSADER 0x00575820
     void Units::UpdateHorseArcher_DoShooting(int unitID)
     {

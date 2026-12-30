@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522D40
         // FUNCTION: STRONGHOLDCRUSADER 0x005229C0
         void TribesState::addUnitsToTribeAndComputeMovementSpeed(int playerID, int tribeID)
         {

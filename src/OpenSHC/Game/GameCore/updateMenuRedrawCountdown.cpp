@@ -6,7 +6,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046BD40
     // FUNCTION: STRONGHOLDCRUSADER 0x0046BB20
     void GameCore::updateMenuRedrawCountdown()
     {

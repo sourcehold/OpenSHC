@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Rendering {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E2930
     // FUNCTION: STRONGHOLDCRUSADER 0x004E25A0
     void ViewportRenderState::tweakValidTilesToExcludeMapBorders()
     {

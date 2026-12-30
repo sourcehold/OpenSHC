@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004081F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004081E0
         void EntityState::updateProjectileHeightAndCollision(
             int entityID, int heightOffset, int angle, BOOLEnum skipCollision)

@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00478E30
     // FUNCTION: STRONGHOLDCRUSADER 0x00478C60
     void ResourceManager::mapNames_filterMapsIfMapLock()
     {

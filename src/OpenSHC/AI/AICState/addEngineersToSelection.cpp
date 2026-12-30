@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CC8D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC680
     int AICState::addEngineersToSelection(int playerID, int unitCount)
     {

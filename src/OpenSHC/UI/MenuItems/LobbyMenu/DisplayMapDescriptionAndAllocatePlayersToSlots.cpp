@@ -29,7 +29,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00441290
         // FUNCTION: STRONGHOLDCRUSADER 0x004410D0
         void LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots()
         {

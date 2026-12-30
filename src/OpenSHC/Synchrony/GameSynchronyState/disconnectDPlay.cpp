@@ -9,7 +9,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E410
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E240
     void GameSynchronyState::disconnectDPlay()
     {

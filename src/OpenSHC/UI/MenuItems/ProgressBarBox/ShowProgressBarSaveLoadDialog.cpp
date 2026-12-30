@@ -12,7 +12,6 @@ namespace UI {
 
         using OpenSHC::UI::Enums::MenuModalType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00495960
         // FUNCTION: STRONGHOLDCRUSADER 0x00495800
         void ProgressBarBox::ShowProgressBarSaveLoadDialog(int isSaving)
         {

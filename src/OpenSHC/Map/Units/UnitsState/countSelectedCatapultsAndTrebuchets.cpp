@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00536820
         // FUNCTION: STRONGHOLDCRUSADER 0x00536400
         undefined4 UnitsState::countSelectedCatapultsAndTrebuchets()
         {

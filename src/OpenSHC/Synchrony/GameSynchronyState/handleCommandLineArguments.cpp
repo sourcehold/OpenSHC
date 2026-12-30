@@ -29,7 +29,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004911A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00491040
     void GameSynchronyState::handleCommandLineArguments(char* arguments)
     {

@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00470260
         // FUNCTION: STRONGHOLDCRUSADER 0x00470040
         void WindowAndDirectDraw::renderBltAndFlip(int request)
         {

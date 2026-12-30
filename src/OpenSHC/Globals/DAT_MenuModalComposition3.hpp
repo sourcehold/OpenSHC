@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModalComposition.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x01F9AF40
 // GLOBAL: STRONGHOLDCRUSADER 0x01667EF8
 // OpenSHC::DAT_MenuModalComposition3
 

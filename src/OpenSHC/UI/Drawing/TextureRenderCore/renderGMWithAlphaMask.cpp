@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004559E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004557B0
         void TextureRenderCore::renderGMWithAlphaMask(
             GmID gmID, int imageID, int xPos, int yPos, GmID maskGmID, int alphaImageID, int blendStrength)

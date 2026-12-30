@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521E10
         // FUNCTION: STRONGHOLDCRUSADER 0x00521A90
         void TribesState::playUnitCombatSpeechForTarget(int selectionID, int unitID)
         {

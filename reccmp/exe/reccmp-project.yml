@@ -20,6 +20,7 @@ targets:
       sha256: 55648e6b05d67d37a5773fe699bbb17a2d6ad4de1bb9dbded9a21caef82bd7fb
     data_sources:
       - ../float-literals-extreme.csv
+      - ../functions-extreme.csv
     ghidra:
       ignore_types: []
       ignore_functions: []

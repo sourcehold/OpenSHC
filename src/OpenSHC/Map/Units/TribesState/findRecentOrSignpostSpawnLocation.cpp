@@ -13,7 +13,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523790
         // FUNCTION: STRONGHOLDCRUSADER 0x00523410
         BOOLEnum TribesState::findRecentOrSignpostSpawnLocation(uint* _outX, uint* _outY)
         {

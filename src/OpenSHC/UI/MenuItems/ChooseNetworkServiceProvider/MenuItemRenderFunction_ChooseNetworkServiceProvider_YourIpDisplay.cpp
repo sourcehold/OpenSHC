@@ -16,7 +16,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D120
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CF50
         void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_YourIpDisplay(int unused)
         {

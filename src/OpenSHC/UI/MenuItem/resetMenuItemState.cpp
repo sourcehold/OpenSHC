@@ -9,7 +9,6 @@ namespace UI {
     using OpenSHC::UI::Enums::MenuItemType;
     using OpenSHC::UI::Enums::MenuItemTypeInt;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F4FC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4C30
     void MenuItem::resetMenuItemState()
     {

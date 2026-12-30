@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467A40
         // FUNCTION: STRONGHOLDCRUSADER 0x00467810
         void SoundSystem::stopMusicPlayback()
         {

@@ -17,7 +17,6 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043BDB0
     // FUNCTION: STRONGHOLDCRUSADER 0x0043BB70
     void BuildingMenus::RenderBuildingMenu_Brewery()
     {

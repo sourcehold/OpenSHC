@@ -21,7 +21,6 @@ namespace Map {
     using OpenSHC::Game::GameMode;
     using OpenSHC::Game::GameMode2;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00508D80
     // FUNCTION: STRONGHOLDCRUSADER 0x00508A00
     void TileMapState::renderPreviewMapperWithBrush(uint x, uint y, MappersEnum mapper)
     {

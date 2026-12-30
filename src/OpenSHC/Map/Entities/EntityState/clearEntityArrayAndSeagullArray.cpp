@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004010E0
         // FUNCTION: STRONGHOLDCRUSADER 0x004010E0
         void EntityState::clearEntityArrayAndSeagullArray()
         {

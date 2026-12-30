@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004722A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00472080
     BOOLEnum ResourceManager::showOpenGfxFileDialog()
     {

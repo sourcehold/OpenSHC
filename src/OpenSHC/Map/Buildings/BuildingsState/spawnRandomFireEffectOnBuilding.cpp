@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00410810
         // FUNCTION: STRONGHOLDCRUSADER 0x00410800
         void BuildingsState::spawnRandomFireEffectOnBuilding(int buildingID, undefined4 playerID)
         {

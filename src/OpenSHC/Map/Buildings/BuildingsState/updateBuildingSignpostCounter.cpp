@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040F370
         // FUNCTION: STRONGHOLDCRUSADER 0x0040F360
         int BuildingsState::updateBuildingSignpostCounter(int buildingID, int animation)
         {

@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047DCE0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047DB10
     int GameSynchronyState::initializeDirectPlayAndCreateOrJoinSession(BOOLEnum join)
     {

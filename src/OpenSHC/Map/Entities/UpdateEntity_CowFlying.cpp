@@ -9,7 +9,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402120
     // FUNCTION: STRONGHOLDCRUSADER 0x00402180
     void Entities::UpdateEntity_CowFlying()
     {

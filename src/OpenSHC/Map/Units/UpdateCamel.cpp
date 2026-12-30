@@ -18,7 +18,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053C220
     // FUNCTION: STRONGHOLDCRUSADER 0x0053BE00
     void Units::UpdateCamel()
     {

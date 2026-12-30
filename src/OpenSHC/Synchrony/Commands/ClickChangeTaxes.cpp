@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00482530
     // FUNCTION: STRONGHOLDCRUSADER 0x00482360
     void Commands::ClickChangeTaxes()
     {

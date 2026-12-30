@@ -14,7 +14,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A690
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A460
         void SFXState::playWAVSFX(char const* wav_filename)
         {

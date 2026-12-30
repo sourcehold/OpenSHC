@@ -11,7 +11,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB5A0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB210
         void Campaign::PrepareHistoryBook()
         {

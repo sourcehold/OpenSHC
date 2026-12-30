@@ -18,7 +18,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D2D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047D100
         void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_ModemTableRows(int row)
         {

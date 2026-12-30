@@ -16,7 +16,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ED7A0
     // FUNCTION: STRONGHOLDCRUSADER 0x004ED410
     BOOLEnum AIVState::aiPlaceAIVBuilding(int playerID, int step, int isPausing)
     {

@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB860
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB610
     BOOLEnum AICState::shouldWaitWithBuildingNegativeFearFactor(int playerID, Map::MappersEnum mapper)
     {

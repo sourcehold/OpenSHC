@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Util/WideCharMultiByteState.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00EE1519
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE1099
 // OpenSHC::DAT_WideCharMultiByteState
 

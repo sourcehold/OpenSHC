@@ -19,7 +19,6 @@ namespace AI {
 
     using OpenSHC::Map::Units::UnitInstructionType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CF3D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CF180
     void AICState::useAITribe_0xe_toPlaceTunnels(int playerID)
     {

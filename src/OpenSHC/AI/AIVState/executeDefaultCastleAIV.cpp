@@ -21,7 +21,6 @@ namespace OpenSHC {
 namespace AI {
 
     // builds a generic castle for AIs without an AIV, the number of each building depends on the AI character
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F03F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F0060
     BOOLEnum AIVState::executeDefaultCastleAIV(int playerID, int isPausing)
     {

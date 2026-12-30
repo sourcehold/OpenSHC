@@ -31,7 +31,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042D170
         // FUNCTION: STRONGHOLDCRUSADER 0x0042D140
         void SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_ButtonsAndHands(int button)
         {

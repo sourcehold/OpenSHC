@@ -7,7 +7,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A7B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A5E0
         void SoundSystem::playDarMehqOrGlory()
         {

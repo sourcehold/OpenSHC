@@ -30,7 +30,6 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_TREE_VARIATION;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00516120
     // FUNCTION: STRONGHOLDCRUSADER 0x00515DA0
     void TileMapState::placeTree(uint x, uint y, MappersEnumShort treeType)
     {

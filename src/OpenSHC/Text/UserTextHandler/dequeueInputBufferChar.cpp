@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469C10
     // FUNCTION: STRONGHOLDCRUSADER 0x004699E0
     int UserTextHandler::dequeueInputBufferChar()
     {

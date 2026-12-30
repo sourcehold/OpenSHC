@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459800
     // FUNCTION: STRONGHOLDCRUSADER 0x004595D0
     int GameStateStructures::singlePlayerHasKeepAndGranaryCheck()
     {

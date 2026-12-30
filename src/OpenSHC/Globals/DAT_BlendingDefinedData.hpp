@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Rendering/BlendingDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00AB58AC
 // GLOBAL: STRONGHOLDCRUSADER 0x00AB571C
 // OpenSHC::DAT_BlendingDefinedData
 

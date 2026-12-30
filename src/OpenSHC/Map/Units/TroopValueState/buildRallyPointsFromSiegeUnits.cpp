@@ -17,7 +17,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00519A10
         // FUNCTION: STRONGHOLDCRUSADER 0x00519690
         void TroopValueState::buildRallyPointsFromSiegeUnits(int tribeID)
         {

@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/Units/TroopValueState.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x0219A3B8
 // GLOBAL: STRONGHOLDCRUSADER 0x01763348
 // OpenSHC::DAT_TroopValueState
 

@@ -13,7 +13,6 @@ namespace Map {
 
         using OpenSHC::Map::Units::UnitType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522490
         // FUNCTION: STRONGHOLDCRUSADER 0x00522110
         void TribesState::playPatrolCommandSpeech(undefined4 selectionID)
         {

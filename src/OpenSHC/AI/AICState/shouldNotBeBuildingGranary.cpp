@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ECDC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECA30
     BOOLEnum AICState::shouldNotBeBuildingGranary(int playerID, Map::MappersEnum commandBuildingType)
     {

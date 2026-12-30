@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473CA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00473A70
     void TextManager::renderMultilineText(
         char* text, int xPos, int yPos, int maxWidth, uint color, int fontSize, int blendStrength)

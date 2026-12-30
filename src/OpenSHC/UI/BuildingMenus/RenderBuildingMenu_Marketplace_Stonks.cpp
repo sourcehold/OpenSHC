@@ -31,7 +31,6 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043D070
     // FUNCTION: STRONGHOLDCRUSADER 0x0043CE30
     void BuildingMenus::RenderBuildingMenu_Marketplace_Stonks()
     {

@@ -26,7 +26,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052BC80
         // FUNCTION: STRONGHOLDCRUSADER 0x0052B860
         void TribesState::updateTribes()
         {

@@ -48,7 +48,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A13A0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A1230
         void PathFindingState::aggressiveStanceTargetBuildingAtRange(int unitID, int maxDistance)
         {

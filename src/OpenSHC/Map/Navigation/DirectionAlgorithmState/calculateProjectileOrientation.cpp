@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046CCC0
         // FUNCTION: STRONGHOLDCRUSADER 0x0046CAA0
         void DirectionAlgorithmState::calculateProjectileOrientation(int x, int y, int targetX, int targetY)
         {

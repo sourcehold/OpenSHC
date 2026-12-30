@@ -16,7 +16,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00456600
     // FUNCTION: STRONGHOLDCRUSADER 0x004563D0
     void GameStateStructures::processUnitLossStatistic(int playerID, int unitID)
     {

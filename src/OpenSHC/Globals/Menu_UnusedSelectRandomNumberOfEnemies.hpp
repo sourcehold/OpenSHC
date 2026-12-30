@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/Menu.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B96610
 // GLOBAL: STRONGHOLDCRUSADER 0x00B96470
 // OpenSHC::Menu_UnusedSelectRandomNumberOfEnemies
 

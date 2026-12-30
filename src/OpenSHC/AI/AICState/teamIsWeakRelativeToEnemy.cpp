@@ -9,7 +9,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D03E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0190
     BOOLEnum AICState::teamIsWeakRelativeToEnemy(int playerID, BOOLEnum alreadyNervous)
     {

@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D0DC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0B70
     void AICState::playGoodsNotSentBikFromPlayer(int playerID)
     {

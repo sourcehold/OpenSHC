@@ -19,7 +19,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00518FD0
         // FUNCTION: STRONGHOLDCRUSADER 0x00518C50
         void TroopValueState::renderAttackInfoDebugOverlay(int x, int y, int width, int height)
         {

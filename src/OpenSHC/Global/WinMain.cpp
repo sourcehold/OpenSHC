@@ -106,7 +106,6 @@ inline static void renderCurrentMenu(Menu* menu)
     menu->renderConstructionMenu();
 }
 
-// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0057C230
 // FUNCTION: STRONGHOLDCRUSADER 0x0057BE10
 int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)
 {

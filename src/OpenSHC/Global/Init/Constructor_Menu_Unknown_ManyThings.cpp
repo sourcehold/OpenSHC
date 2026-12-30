@@ -6,6 +6,5 @@
 __declspec(selectany) OpenSHC::UI::Menu OpenSHC::Menu_Unknown_ManyThings(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Unknown_ManyThings);
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059AE90
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA60
 // OpenSHC::`dynamic initializer for 'Menu_Unknown_ManyThings''

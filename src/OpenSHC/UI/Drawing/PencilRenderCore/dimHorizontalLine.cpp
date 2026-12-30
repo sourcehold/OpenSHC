@@ -16,7 +16,6 @@ namespace UI {
             HALVING_MASK_RGB555 = 32767 & ~((1 << 10) | (1 << 5) | 1)
         };
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004690D0
         // FUNCTION: STRONGHOLDCRUSADER 0x00468EA0
         void PencilRenderCore::dimHorizontalLine()
         {

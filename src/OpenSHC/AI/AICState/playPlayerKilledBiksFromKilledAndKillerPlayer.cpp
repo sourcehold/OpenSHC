@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D0B00
     // FUNCTION: STRONGHOLDCRUSADER 0x004D08B0
     void AICState::playPlayerKilledBiksFromKilledAndKillerPlayer(int killerPlayerID, int killedPlayerID)
     {

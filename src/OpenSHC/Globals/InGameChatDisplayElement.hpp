@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF460C
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4574
 // OpenSHC::InGameChatDisplayElement
 

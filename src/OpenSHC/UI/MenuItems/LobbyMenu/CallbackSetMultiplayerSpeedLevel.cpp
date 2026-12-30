@@ -16,7 +16,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00429680
         // FUNCTION: STRONGHOLDCRUSADER 0x00429650
         void LobbyMenu::CallbackSetMultiplayerSpeedLevel()
         {

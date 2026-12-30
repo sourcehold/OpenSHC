@@ -8,7 +8,6 @@ namespace UI {
 
     using namespace OpenSHC::UI::Enums;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F4490
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4100
     Menu::Menu(MenuItem* menuItemArrayAddress)
     {

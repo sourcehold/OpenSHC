@@ -14,7 +14,6 @@ namespace AI {
 
     using OpenSHC::Game::Resources::ResourceTypeShort;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CC080
     // FUNCTION: STRONGHOLDCRUSADER 0x004CBE30
     void AICState::setupWorkshopProductionType(int playerID, int buildingID)
     {

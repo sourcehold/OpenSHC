@@ -15,7 +15,6 @@ namespace Game {
 
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004576F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004574C0
     BOOLEnum GameStateStructures::checkKeepEnclosed(int playerID)
     {

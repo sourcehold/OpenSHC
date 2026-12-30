@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F0120
     // FUNCTION: STRONGHOLDCRUSADER 0x004EFD90
     void AIVState::aiPlacePitchrig(int playerID)
     {

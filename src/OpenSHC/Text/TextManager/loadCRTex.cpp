@@ -15,7 +15,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473AA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00473870
     void TextManager::loadCRTex()
     {

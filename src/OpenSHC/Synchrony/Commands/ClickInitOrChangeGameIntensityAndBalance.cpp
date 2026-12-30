@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // also called in game start sequence!
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00483740
     // FUNCTION: STRONGHOLDCRUSADER 0x00483570
     void Commands::ClickInitOrChangeGameIntensityAndBalance()
     {

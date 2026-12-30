@@ -16,7 +16,6 @@ namespace AI {
 
     using OpenSHC::Map::AttackInfoSubElement;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CE360
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE110
     void AICState::recomputeAttackAIZone()
     {

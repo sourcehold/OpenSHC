@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BAA70
     // FUNCTION: STRONGHOLDCRUSADER 0x004BA8B0
     void MapPropertiesState::removeEventAtIndex(int index)
     {

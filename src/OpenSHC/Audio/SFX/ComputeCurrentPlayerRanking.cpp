@@ -6,7 +6,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044C630
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C400
         int ComputeCurrentPlayerRanking()
         {

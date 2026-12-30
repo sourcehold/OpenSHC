@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00455F70
     // FUNCTION: STRONGHOLDCRUSADER 0x00455D40
     void GameStateStructures::clearMapAndTimeAndPlayerData()
     {

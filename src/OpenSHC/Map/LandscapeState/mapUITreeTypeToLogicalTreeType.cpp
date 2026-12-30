@@ -9,7 +9,6 @@ namespace Map {
     using OpenSHC::Map::MappersEnum;
     using OpenSHC::Map::Trees::TreeType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F1DF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F1A60
     TreeType LandscapeState::mapUITreeTypeToLogicalTreeType(MappersEnum mapperType)
     {

@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BEC90
     // FUNCTION: STRONGHOLDCRUSADER 0x004BEB20
     void MapPropertiesState::updateEventYearsAndCommitBuildingAvailability()
     {

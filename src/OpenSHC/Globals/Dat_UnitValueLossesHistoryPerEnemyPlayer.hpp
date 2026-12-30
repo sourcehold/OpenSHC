@@ -8,7 +8,6 @@
 
 #pragma once
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B98628
 // GLOBAL: STRONGHOLDCRUSADER 0x00B98488
 // OpenSHC::Dat_UnitValueLossesHistoryPerEnemyPlayer
 

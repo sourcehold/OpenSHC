@@ -13,7 +13,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040A4F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040A4E0
         void BuildingsState::copyPlayerDataArrayValues(int fromPlayerID, int toPlayerID)
         {

@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C6D0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C4B0
     void ResourceManager::setSoundFileFilter()
 

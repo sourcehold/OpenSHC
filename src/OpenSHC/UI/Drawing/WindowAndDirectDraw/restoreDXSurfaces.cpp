@@ -8,7 +8,6 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004680F0
         // FUNCTION: STRONGHOLDCRUSADER 0x00467EC0
         BOOLEnum WindowAndDirectDraw::restoreDXSurfaces()
         {

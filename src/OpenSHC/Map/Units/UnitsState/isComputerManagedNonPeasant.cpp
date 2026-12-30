@@ -12,7 +12,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005304A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00530080
         BOOLEnum UnitsState::isComputerManagedNonPeasant(int unitID)
         {

@@ -19,7 +19,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C7F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C470
         void TroopValueState::queueOilThrowForIdleArchers()
         {

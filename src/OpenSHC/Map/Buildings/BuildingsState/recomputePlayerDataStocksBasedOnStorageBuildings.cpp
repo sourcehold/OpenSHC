@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040C4C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C4B0
         void BuildingsState::recomputePlayerDataStocksBasedOnStorageBuildings()
         {

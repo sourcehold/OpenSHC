@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459DE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00459BB0
     void GameStateStructures::clearTribeHotKey(int hotkeyID)
     {

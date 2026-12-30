@@ -6,7 +6,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471CC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00471AA0
     void GameCore::hideOrUnhideUI()
     {

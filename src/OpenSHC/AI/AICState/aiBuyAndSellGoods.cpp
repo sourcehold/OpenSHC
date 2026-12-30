@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D4CA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D48F0
     void AICState::aiBuyAndSellGoods(int playerID)
     {

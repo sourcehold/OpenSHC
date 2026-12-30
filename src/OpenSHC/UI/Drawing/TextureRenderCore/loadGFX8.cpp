@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454930
         // FUNCTION: STRONGHOLDCRUSADER 0x00454700
         int TextureRenderCore::loadGFX8(char* gfx8Filename)
         {

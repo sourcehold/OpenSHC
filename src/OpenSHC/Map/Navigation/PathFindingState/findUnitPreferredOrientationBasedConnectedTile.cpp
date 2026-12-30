@@ -14,7 +14,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A88F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8780
         int PathFindingState::findUnitPreferredOrientationBasedConnectedTile(int unitID, int tile)
         {

@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuView.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B96A8C
 // GLOBAL: STRONGHOLDCRUSADER 0x00B968EC
 // OpenSHC::MenuView_SingleplayerMapChoice
 

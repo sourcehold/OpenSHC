@@ -34,7 +34,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00443C60
         // FUNCTION: STRONGHOLDCRUSADER 0x00443A30
         void MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback()
         {

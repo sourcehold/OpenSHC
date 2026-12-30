@@ -43,7 +43,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0055DE70
     // FUNCTION: STRONGHOLDCRUSADER 0x0055DA50
     void Units::UpdateSpearman()
     {

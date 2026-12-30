@@ -19,7 +19,6 @@ namespace UI {
         using OpenSHC::Game::Resources::ResourceType;
         using OpenSHC::Game::Resources::ResourceTypeMin1;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AD930
         // FUNCTION: STRONGHOLDCRUSADER 0x004AD7C0
         void Allies::ProcessPlayerRequestsGoodsFromAlly(
             int askedPlayerID, ResourceTypeMin1 requestedResource, int amount, int askee)

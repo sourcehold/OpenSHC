@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00536950
         // FUNCTION: STRONGHOLDCRUSADER 0x00536530
         uint UnitsState::getTunnelerIDOnlyIfFirstSelected()
         {

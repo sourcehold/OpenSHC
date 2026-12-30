@@ -11,7 +11,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522AA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00522720
         int TribesState::getAvailableTribeID(int playerID)
         {

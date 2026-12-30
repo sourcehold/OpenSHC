@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A3E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A1B0
         void SFXState::playNextAmbientSoundOnSfxStream2(int ambientSoundIndexUnk)
         {

@@ -12,10 +12,8 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_FindingNetworkSe
     &OpenSHC::UI::MenuModals::FindingNetworkSessions::MenuModalRenderFunction_FindingNetworkSessions,
     &OpenSHC::Menu_FindingNetworkSessions);
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059BC50
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B820
 // OpenSHC::`dynamic initializer for 'MenuModal_FindingNetworkSessions''
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D620
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1F0
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_FindingNetworkSessions''

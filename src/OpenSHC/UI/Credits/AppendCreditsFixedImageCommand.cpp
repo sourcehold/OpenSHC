@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DAE90
         // FUNCTION: STRONGHOLDCRUSADER 0x004DAB00
         void AppendCreditsFixedImageCommand(int gfxIndex, int x, int y)
         {

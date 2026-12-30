@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A660
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A650
     void Buildings::VersionUpgradeKnightsAndStables()
     {

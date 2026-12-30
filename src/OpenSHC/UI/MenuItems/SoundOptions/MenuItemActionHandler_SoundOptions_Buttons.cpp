@@ -14,7 +14,6 @@ namespace UI {
 
         using OpenSHC::UI::Enums::SoundMenuClickType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00494210
         // FUNCTION: STRONGHOLDCRUSADER 0x004940B0
         void SoundOptions::MenuItemActionHandler_SoundOptions_Buttons(SoundMenuClickType clickType)
         {

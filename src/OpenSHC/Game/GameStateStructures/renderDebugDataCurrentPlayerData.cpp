@@ -21,7 +21,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045A290
     // FUNCTION: STRONGHOLDCRUSADER 0x0045A060
     void GameStateStructures::renderDebugDataCurrentPlayerData(int x, int y, int width, int height)
     {

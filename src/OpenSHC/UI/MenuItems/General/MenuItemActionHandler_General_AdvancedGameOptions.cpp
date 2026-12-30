@@ -31,7 +31,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00429A70
         // FUNCTION: STRONGHOLDCRUSADER 0x00429a40
         void __cdecl General::MenuItemActionHandler_General_AdvancedGameOptions(int param_1)
         {

@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7970
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7800
     void MapPropertiesState::importTradingCosts()
     {

@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00EE283C
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE23BC
 // OpenSHC::DAT_DirectionAlgorithmState
 

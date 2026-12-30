@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00405C10
     // FUNCTION: STRONGHOLDCRUSADER 0x00405C00
     void Entities::UpdateHeadsOnSpikesEntity()
     {

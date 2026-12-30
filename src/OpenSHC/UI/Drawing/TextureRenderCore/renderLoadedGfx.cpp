@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454B30
         // FUNCTION: STRONGHOLDCRUSADER 0x00454900
         void TextureRenderCore::renderLoadedGfx(int loadedGfxIndex, int xPos, int yPos)
         {

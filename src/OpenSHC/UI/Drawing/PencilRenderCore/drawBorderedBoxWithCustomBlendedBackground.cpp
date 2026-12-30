@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471660
         // FUNCTION: STRONGHOLDCRUSADER 0x00471440
         void PencilRenderCore::drawBorderedBoxWithCustomBlendedBackground(
             int xPos, int yPos, int width, int height, int blendStrength)

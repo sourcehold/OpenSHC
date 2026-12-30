@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043AB20
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A8E0
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight(
             int param_1)

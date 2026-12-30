@@ -22,7 +22,6 @@ namespace UI {
         using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnum;
         using OpenSHC::Map::Buildings::BuildingType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465FC0
         // FUNCTION: STRONGHOLDCRUSADER 0x00465DB0
         void BuildingAndStatusMenu::SetStorageMarketFailState(StorageMarketFailStateEnum state, ResourceType resource)
         {

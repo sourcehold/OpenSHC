@@ -16,7 +16,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D8DB0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8A20
         void CrusadeMissionIntro::ReadMapHeaderFromFile(char* mapName)
         {

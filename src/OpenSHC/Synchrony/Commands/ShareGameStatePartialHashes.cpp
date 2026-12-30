@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00485910
     // FUNCTION: STRONGHOLDCRUSADER 0x004856E0
     void Commands::ShareGameStatePartialHashes()
     {

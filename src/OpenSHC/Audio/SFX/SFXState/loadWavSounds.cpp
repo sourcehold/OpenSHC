@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00449D60
         // FUNCTION: STRONGHOLDCRUSADER 0x00449B30
         void SFXState::loadWavSounds(char* param_1)
         {

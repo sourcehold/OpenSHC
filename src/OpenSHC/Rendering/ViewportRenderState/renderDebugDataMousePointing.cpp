@@ -17,7 +17,6 @@ namespace Rendering {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E6860
     // FUNCTION: STRONGHOLDCRUSADER 0x004E64D0
     void ViewportRenderState::renderDebugDataMousePointing(int x, int y, int width, int height)
     {

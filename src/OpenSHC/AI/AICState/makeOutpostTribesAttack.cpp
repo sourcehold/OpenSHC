@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D3D10
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3960
     void AICState::makeOutpostTribesAttack()
     {

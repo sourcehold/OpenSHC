@@ -18,7 +18,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00440670
         // FUNCTION: STRONGHOLDCRUSADER 0x00440430
         HCURSOR General::SetCursorDependingOnProgramState()
         {

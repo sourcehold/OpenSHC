@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4378
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF42E0
 // OpenSHC::MenuModal_DeleteGameRecord
 

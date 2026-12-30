@@ -10,7 +10,6 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00507600
     // FUNCTION: STRONGHOLDCRUSADER 0x00507280
     void TileMapState::upgradeTowerLogicLayer(int buildingID)
     {

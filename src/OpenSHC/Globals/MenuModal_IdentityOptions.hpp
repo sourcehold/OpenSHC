@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF46C8
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4630
 // OpenSHC::MenuModal_IdentityOptions
 

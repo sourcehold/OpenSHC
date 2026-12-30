@@ -37,7 +37,6 @@ namespace UI {
     namespace MenuItems {
         namespace BuildMenu {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00438A10
             // FUNCTION: STRONGHOLDCRUSADER 0x004387D0
             void MenuItemActionHandler_BuildMenu_DeleteAction(int param_1)
             {

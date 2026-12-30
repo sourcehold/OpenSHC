@@ -6,7 +6,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040BE80
         // FUNCTION: STRONGHOLDCRUSADER 0x0040BE70
         BOOLEnum BuildingsState::buildingHasSpaceForResource(int buildingID, ResourceType resourceType)
         {

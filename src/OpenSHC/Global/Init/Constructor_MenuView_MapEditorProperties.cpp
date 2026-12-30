@@ -12,10 +12,8 @@ __declspec(selectany) OpenSHC::UI::MenuView OpenSHC::MenuView_MapEditorPropertie
     &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure,
     &OpenSHC::UI::MenuViews::MapEditorProperties::MenuView_MapEditorProperties_DoEveryFrame);
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059A8C0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A490
 // OpenSHC::`dynamic initializer for 'MenuView_MapEditorProperties''
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D270
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE40
 // OpenSHC::`dynamic atexit destructor for 'MenuView_MapEditorProperties''

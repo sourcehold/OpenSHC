@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Input {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004681A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00467F80
     void MouseState::makeSelectedCursorTypeCurrent()
     {

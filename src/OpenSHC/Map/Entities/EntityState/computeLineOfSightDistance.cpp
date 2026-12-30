@@ -13,7 +13,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402E30
         // FUNCTION: STRONGHOLDCRUSADER 0x00402E20
         uint EntityState::computeLineOfSightDistance(
             int x, int y, int height, int targetX, int targetY, int targetHeight, int param_7)

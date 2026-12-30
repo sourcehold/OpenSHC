@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00538180
         // FUNCTION: STRONGHOLDCRUSADER 0x00537D60
         BOOLEnum UnitsState::tryAttackUnitID(int unitID_1, int unitID_2)
         {

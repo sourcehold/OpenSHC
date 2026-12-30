@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00470A10
         // FUNCTION: STRONGHOLDCRUSADER 0x004707F0
         void WindowAndDirectDraw::bltScreenMenuSurfaceToScreen(
             int windowedX, int windowedY, int windowedWidth, int windowedHeigth)

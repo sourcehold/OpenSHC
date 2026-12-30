@@ -11,7 +11,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005186D0
         // FUNCTION: STRONGHOLDCRUSADER 0x00518350
         BOOLEnum TroopValueState::isAttackWaveComplete()
         {

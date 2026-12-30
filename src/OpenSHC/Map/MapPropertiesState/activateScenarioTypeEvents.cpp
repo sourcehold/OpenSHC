@@ -12,7 +12,6 @@ namespace Map {
     using Game::ScenarioEvents::Enums::SET_WIN;
     using Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7AA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7930
     void MapPropertiesState::activateScenarioTypeEvents()
     {

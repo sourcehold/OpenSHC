@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F40F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3D60
     void LandscapeState::updateTrees()
     {

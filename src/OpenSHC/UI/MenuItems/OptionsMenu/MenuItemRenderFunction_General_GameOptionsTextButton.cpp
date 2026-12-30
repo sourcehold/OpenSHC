@@ -18,7 +18,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493650
         // FUNCTION: STRONGHOLDCRUSADER 0x004934F0
         void OptionsMenu::MenuItemRenderFunction_General_GameOptionsTextButton(int textIndex)
         {

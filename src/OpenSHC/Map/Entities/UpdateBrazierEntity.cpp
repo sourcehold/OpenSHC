@@ -6,7 +6,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402AB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00402AB0
     void Entities::UpdateBrazierEntity()
     {
@@ -17,7 +16,7 @@ namespace Map {
 
     // The update function of entity type 16, which does nothing. The linker folds it with Global::DoNothing and the
     // empty destructors: the original keeps DoNothing's copy, Crusader Extreme this one (0x00402AE0).
-    void Entities::UpdateEntityType16() { }
+    void Entities::UpdateEntityType16() {}
 
 }
 }

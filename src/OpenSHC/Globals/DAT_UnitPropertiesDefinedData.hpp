@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/Units/UnitPropertiesDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B4E0DC
 // GLOBAL: STRONGHOLDCRUSADER 0x00B4DF4C
 // OpenSHC::DAT_UnitPropertiesDefinedData
 

@@ -6,7 +6,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004185B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00418500
     void Buildings::UpdateParadeGround4()
     {

@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Game/Resources/ResourceTypeInt.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00618060
 // GLOBAL: STRONGHOLDCRUSADER 0x00617ED0
 // OpenSHC::DAT_StockpileMenuResourceTypes
 

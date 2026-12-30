@@ -19,7 +19,6 @@ namespace UI {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00439970
         // FUNCTION: STRONGHOLDCRUSADER 0x00439730
         void BuildingAndStatusPanel::HandleBuildingSelectionSpeech(int buildingID)
         {

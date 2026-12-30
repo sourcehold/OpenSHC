@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuView.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B975E4
 // GLOBAL: STRONGHOLDCRUSADER 0x00B97444
 // OpenSHC::MenuView_UnusedHelpTextEditor
 

@@ -9,7 +9,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459D80
     // FUNCTION: STRONGHOLDCRUSADER 0x00459B50
     void GameStateStructures::playSFXNoSpaceInTheStockPile(int playerID)
     {

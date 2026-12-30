@@ -6,7 +6,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047EDE0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047EC10
     void GameSynchronyState::handleUnexpectedDPlayXResult()
     {

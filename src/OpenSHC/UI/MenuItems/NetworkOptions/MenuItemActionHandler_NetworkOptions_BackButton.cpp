@@ -9,7 +9,6 @@ namespace UI {
     namespace MenuItems {
         namespace NetworkOptions {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00494350
             // FUNCTION: STRONGHOLDCRUSADER 0x004941F0
             void MenuItemActionHandler_NetworkOptions_BackButton(int action)
             {

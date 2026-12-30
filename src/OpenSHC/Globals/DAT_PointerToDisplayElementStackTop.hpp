@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF434C
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF42B4
 // OpenSHC::DAT_PointerToDisplayElementStackTop
 

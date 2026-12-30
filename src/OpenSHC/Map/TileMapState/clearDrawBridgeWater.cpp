@@ -7,7 +7,6 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_MOAT;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00508BF0
     // FUNCTION: STRONGHOLDCRUSADER 0x00508870
     void TileMapState::clearDrawBridgeWater(int x, int y)
     {

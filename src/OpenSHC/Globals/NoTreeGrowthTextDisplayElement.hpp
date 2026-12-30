@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4BD4
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4B3C
 // OpenSHC::NoTreeGrowthTextDisplayElement
 

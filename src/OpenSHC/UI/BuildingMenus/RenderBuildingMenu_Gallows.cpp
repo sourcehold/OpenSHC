@@ -17,7 +17,6 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0043DA90
     // FUNCTION: STRONGHOLDCRUSADER 0x0043D850
     void BuildingMenus::RenderBuildingMenu_Gallows()
     {

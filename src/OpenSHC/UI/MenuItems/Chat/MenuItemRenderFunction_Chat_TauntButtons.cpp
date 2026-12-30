@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004801B0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047FFE0
         void Chat::MenuItemRenderFunction_Chat_TauntButtons(int taunt)
         {

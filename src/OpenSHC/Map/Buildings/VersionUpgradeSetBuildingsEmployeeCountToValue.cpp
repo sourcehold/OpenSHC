@@ -12,7 +12,6 @@ namespace Map {
     using OpenSHC::Map::Buildings::Building;
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A3A0
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A390
     void Buildings::VersionUpgradeSetBuildingsEmployeeCountToValue()
     {

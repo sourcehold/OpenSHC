@@ -21,7 +21,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00520310
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FF90
         void TroopValueState::initializeOrAdvanceAttackWave(int attackWave)
         {

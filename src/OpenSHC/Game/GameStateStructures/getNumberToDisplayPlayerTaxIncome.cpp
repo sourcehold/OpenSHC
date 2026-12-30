@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004593A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00459170
     int GameStateStructures::getNumberToDisplayPlayerTaxIncome(int playerIndex, int taxStep, int currentPopulation)
     {

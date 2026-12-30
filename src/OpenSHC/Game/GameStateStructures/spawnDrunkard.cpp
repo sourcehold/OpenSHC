@@ -16,7 +16,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004596C0
     // FUNCTION: STRONGHOLDCRUSADER 0x00459490
     void GameStateStructures::spawnDrunkard(int buildingID)
     {

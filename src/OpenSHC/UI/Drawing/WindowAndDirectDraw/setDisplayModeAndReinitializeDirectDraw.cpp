@@ -17,7 +17,6 @@ namespace UI {
         using OpenSHC::Rendering::ScreenResolutionEnum;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472BE0
         // FUNCTION: STRONGHOLDCRUSADER 0x004729B0
         void WindowAndDirectDraw::setDisplayModeAndReinitializeDirectDraw(
             BOOLEnum runAsExclusiveFullscreen, ScreenResolutionEnum resEnum)

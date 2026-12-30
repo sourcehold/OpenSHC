@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00519D10
         // FUNCTION: STRONGHOLDCRUSADER 0x00519990
         void TroopValueState::computeSiegeSpotScores(int attackedPlayerID, int attackingPlayerID)
         {

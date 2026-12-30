@@ -16,7 +16,6 @@ namespace AI {
     using OpenSHC::AI::AITypeInt;
     using OpenSHC::AI::AIUnitBehaviourType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CC2C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC070
     AIUnitBehaviourType AICState::randomlySelectAttackUnitTypeToRecruit(int playerID)
     {

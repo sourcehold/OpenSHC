@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4E90
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4DF8
 // OpenSHC::MenuModal_DebugDataMousePointing
 
