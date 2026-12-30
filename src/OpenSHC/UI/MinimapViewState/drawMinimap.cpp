@@ -131,9 +131,9 @@ namespace UI {
         this->height = height;
         this->widthFactor = widthFactor;
         this->heightFactor = heightFactor;
-#ifdef OPENSHC_EXTREME
-        // Match-driven: a third placement of vanishing tests (see the refresh progress above); in Crusader Extreme
-        // both pixel loops reload widthFactor before heightFactor
+#if defined(OPENSHC_EXTREME) || (defined(UNICODE) && !defined(OPENSHC_CJK))
+        // Match-driven: a third placement of vanishing tests (see the refresh progress above); in Crusader Extreme and
+        // the Russian and Ukrainian versions both pixel loops reload widthFactor before heightFactor
         if (xPos > 12345678) {
             this->x = xPos;
         } else if (xPos > 87654321) {
