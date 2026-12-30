@@ -137,7 +137,12 @@ namespace Text {
             _nextWordCutStartIndex += _wordStartIndex + wordLength;
             int _wordWidth = this->getWidthOfText(_wordReceiver, wordLength);
             if (_wordWidth > maxWidth) {
+#ifdef UNICODE
+                // the language versions measure and write the hyphen as multibyte text
+                int charWidth = this->getMultiByteCharWidth('-');
+#else
                 int charWidth = this->getCharAdvanceWidth('-');
+#endif
 
                 int renderedChars = 0;
                 do {
@@ -189,11 +194,7 @@ namespace Text {
 
                     if (modeUnk == 0) {
                         // "-"
-#ifdef UNICODE
-                        this->renderText(TEXT(S___005A2280), 1, _runXPos, _runYPos, color, blendStrength);
-#else
                         this->renderText(s___005a2280, sizeof(char), _runXPos, _runYPos, color, blendStrength);
-#endif
                     }
 
                     for (int i = 0; i < (int)TCHAR_COUNT(sizeof(_wordReceiver)); ++i) {
