@@ -101,9 +101,15 @@ namespace Map {
             this->buildings[buildingID].owner = playerID;
             this->buildings[buildingID].logicalState = BLS_INITIAL;
             this->buildings[buildingID].widthOrHeight = width;
+#if defined(UNICODE) && !defined(OPENSHC_CJK) && !defined(OPENSHC_EXTREME)
+            // x before y: the Russian and Ukrainian versions keep the field addresses for the cesspit case from here
+            this->buildings[buildingID].x = x;
+            this->buildings[buildingID].y = y;
+#else
             // y before x: the other order makes MSVC keep the field addresses for the cesspit case from here
             this->buildings[buildingID].y = y;
             this->buildings[buildingID].x = x;
+#endif
             this->buildings[buildingID].buildingType = buildingType;
             this->buildings[buildingID].currentTilePositionAdjusted
                 = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
