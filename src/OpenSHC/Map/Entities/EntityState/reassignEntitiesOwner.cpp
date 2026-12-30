@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401AE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00401AE0
         void EntityState::reassignEntitiesOwner(int fromPlayerID, undefined4 toPlayerID)
         {

@@ -12,7 +12,6 @@ namespace UI {
 
             using OpenSHC::UI::Enums::MenuViewType;
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00465B30
             // FUNCTION: STRONGHOLDCRUSADER 0x00465920
             void MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons(int tabType)
             {

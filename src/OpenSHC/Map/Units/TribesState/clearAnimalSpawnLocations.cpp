@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00523660
         // FUNCTION: STRONGHOLDCRUSADER 0x005232E0
         void TribesState::clearAnimalSpawnLocations()
         {

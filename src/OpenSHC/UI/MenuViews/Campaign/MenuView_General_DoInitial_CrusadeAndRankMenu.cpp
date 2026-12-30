@@ -13,7 +13,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DDAE0
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD750
         void Campaign::MenuView_General_DoInitial_CrusadeAndRankMenu()
         {

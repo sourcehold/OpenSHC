@@ -12,7 +12,6 @@ namespace Map {
 
         using Map::Entities::EntityType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00405DB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00405DA0
         void EntityState::spawnProjectileImpactDebris(int param_1)
         {

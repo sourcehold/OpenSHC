@@ -7,7 +7,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040B7C0
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B7B0
         BOOLEnum BuildingsState::hasBuildingExitFlagForOrientation(int buildingID)
         {

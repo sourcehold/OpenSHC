@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005368E0
         // FUNCTION: STRONGHOLDCRUSADER 0x005364C0
         uint UnitsState::returnFirstSelectedEngineer()
         {

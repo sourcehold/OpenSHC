@@ -3186,7 +3186,8 @@ _real@3fe0000000000000
 ?DAT_ShortcutDefinedData@OpenSHC@@3UShortcutDefinedData@UI@1@A
 ?PTR_00b39360@OpenSHC@@3PAXA
 ?DAT_MiniMapDefinedData@OpenSHC@@3UMiniMapDefinedData@MiniMap@UI@1@A
-?DAT_MiniMapPlayerColorColorsFrom1@OpenSHC@@3PAY131GA
+?DAT_MiniMapNeutralColors@OpenSHC@@3PAY01GA
+?DAT_MiniMapPlayerColors@OpenSHC@@3PAY131GA
 ?DAT_MiniMapColorByLogicBit@OpenSHC@@3PAUMapColorRelatedStructure1@Map@1@A
 ?INT_MiniMapCachedKeepEnclosed@OpenSHC@@3HA
 ?INT_MiniMapCachedMapOrientation@OpenSHC@@3HA

@@ -18,7 +18,7 @@
 #include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -53,7 +53,6 @@ namespace Map {
     using OpenSHC::Map::Entities::EntityType;
     using OpenSHC::Map::Units::States::UnitState;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00517B10
     // FUNCTION: STRONGHOLDCRUSADER 0x00517790
     void TileMapState::processEntityDamageToBuildingCollateral(
         int tile, uint x, int y, int damage, int playerID, undefined4 unused, int unitID)
@@ -338,11 +337,11 @@ namespace Map {
                     && DAT_GameCore.genieVoiceActive != FALSE) {
                     if (destroyedType == OpenSHC::Map::Buildings::BT_GRANARY
                         || destroyedType == OpenSHC::Map::Buildings::BT_ARMORY) {
-                        DAT_SFXState.playWAVSFX(s_Genie_23_wav_005ab91c);
+                        DAT_SFXState.playWAVSFX(S_GENIE_23_WAV_005AB91C);
                     }
                     if (destroyedType == OpenSHC::Map::Buildings::BT_MERCENARYPOST
                         || destroyedType == OpenSHC::Map::Buildings::BT_BARRACKS) {
-                        DAT_SFXState.playWAVSFX(s_Genie_24_wav_005ab90c);
+                        DAT_SFXState.playWAVSFX(S_GENIE_24_WAV_005AB90C);
                     }
                 }
             }

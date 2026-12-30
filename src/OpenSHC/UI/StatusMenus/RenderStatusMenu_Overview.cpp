@@ -27,7 +27,6 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00447FF0
     // FUNCTION: STRONGHOLDCRUSADER 0x00447DC0
     void StatusMenus::RenderStatusMenu_Overview()
     {

@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00457D70
     // FUNCTION: STRONGHOLDCRUSADER 0x00457B40
     void GameStateStructures::destroyPlayerCompletely(int playerID)
     {

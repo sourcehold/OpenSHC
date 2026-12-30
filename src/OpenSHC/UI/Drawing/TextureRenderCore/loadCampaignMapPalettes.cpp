@@ -2,7 +2,7 @@
 
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Rendering/ColorMode.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -15,7 +15,6 @@ namespace UI {
         // magenta as RGB555 with the top bit set, and as RGB565
         enum { MAGENTA_555 = 1 << 15 | 31 << 10 | 31, MAGENTA_565 = 31 << 11 | 31 };
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00454EE0
         // FUNCTION: STRONGHOLDCRUSADER 0x00454CB0
         void TextureRenderCore::loadCampaignMapPalettes()
         {
@@ -26,7 +25,7 @@ namespace UI {
                 byte palette[256][3];
                 // "act"
                 DAT_ResourceManager.readFirstPartOfCurrentResourceIntoMemory(
-                    palette, sizeof(palette), (char*)s_act_005a5064);
+                    palette, sizeof(palette), (char*)S_ACT_005A5064);
                 for (int i = 0; i < countof(palette); ++i) {
                     // green read first (red first: quick_diff 0.9797 -> 0.8716)
                     ushort const green = palette[i][1];

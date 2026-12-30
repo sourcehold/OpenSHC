@@ -13,7 +13,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/CHAR_00eb0e44.hpp"
 #include "OpenSHC/Globals/COL_WHITE.hpp"
@@ -53,7 +53,6 @@ namespace UI {
                 x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
         }
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D5BA0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D5810
         void Campaign::RenderGreatestLordScreen()
         {
@@ -402,7 +401,7 @@ namespace UI {
                     }
                     if (DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] != 0) {
                         // "("
-                        DAT_TextManagerObject.renderTextToScreen(s_brace_close_005a2778, iconX + 8, y - 18,
+                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_CLOSE_005A2778, iconX + 8, y - 18,
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, iconX + 14, y - 23);
@@ -425,7 +424,7 @@ namespace UI {
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
 #endif
                         // ")"
-                        DAT_TextManagerObject.renderTextToScreen(s_brace_open_005a2774, iconX, y - 18,
+                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774, iconX, y - 18,
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -535,7 +534,7 @@ namespace UI {
 #ifdef UNICODE
                     Global::PrintToDestination(dateText, TEXT(S__S__D____S__D_005AAF3C),
 #else
-                    OpenSHC::OS::_sprintf(dateText, s__s__d____s__d_005aaf3c,
+                    OpenSHC::OS::_sprintf(dateText, S__S__D____S__D_005AAF3C,
 #endif
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthStart),
@@ -584,7 +583,7 @@ namespace UI {
 #ifdef UNICODE
             Global::PrintToDestination(scoreText, TEXT(S____D_005AAF2C),
 #else
-            OpenSHC::OS::_sprintf(scoreText, s____d_005aaf2c,
+            OpenSHC::OS::_sprintf(scoreText, S____D_005AAF2C,
 #endif
                 OpenSHC::UI::MenuItems::RankingGames::ComputeSkMasterScore(DAT_GameSynchronyState.currentPlayerSlotID));
             TCHAR saveText[100];
@@ -594,7 +593,7 @@ namespace UI {
                 saveText, TEXT(S____M_D_D_SAV_005AAF18), DAT_GameCore.extremeTrailProgress + 1, DAT_00ed3118);
 #else
             OpenSHC::OS::_sprintf(
-                saveText, s____M_d_d_sav_005aaf18, DAT_GameCore.extremeTrailProgress + 1, DAT_00ed3118);
+                saveText, S____M_D_D_SAV_005AAF18, DAT_GameCore.extremeTrailProgress + 1, DAT_00ed3118);
 #endif
             int boxRight;
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {

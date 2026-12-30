@@ -6,7 +6,6 @@
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
@@ -18,7 +17,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00493AE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00493980
     void MenuTextInputState::activateLoadOrSaveMapUI(MenuModalType loadOrSaveMap)
     {
@@ -35,7 +33,7 @@ namespace UI {
             TEXT(S_MAPS_MAP_005A64B0));
 #else
             // "maps\\*.map"
-            s_maps_map_005a64b0);
+            S_MAPS_MAP_005A64B0);
 #endif
         DAT_ResourceManager.mapNames_filterMapsIfMapLock();
         this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;

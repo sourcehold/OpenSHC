@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00485560
     // FUNCTION: STRONGHOLDCRUSADER 0x00485330
     void Commands::CloseModalDialogForEveryone()
     {

@@ -22,7 +22,6 @@ namespace Map {
     /*
       WARNING (jumptable): Heritage AFTER dead removal. Revisit: 0x01667ebc
      */
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C1560
     // FUNCTION: STRONGHOLDCRUSADER 0x004C13F0
     void MapPropertiesState::spawnInvasionEventAttackWave()
     {

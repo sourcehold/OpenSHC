@@ -25,7 +25,6 @@ namespace OpenSHC {
 // a row of the processed image is 15 dwords
 enum { MAP_IMAGE_ROW_BYTES = 15 * 4 };
 
-// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004542B0
 // FUNCTION: STRONGHOLDCRUSADER 0x00454080
 void Rendering::BlitMapImageWithVerticalClipAndYOffset()
 {

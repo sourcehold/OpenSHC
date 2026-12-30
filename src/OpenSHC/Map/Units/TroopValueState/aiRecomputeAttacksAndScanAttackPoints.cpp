@@ -21,7 +21,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00520420
         // FUNCTION: STRONGHOLDCRUSADER 0x005200A0
         void TroopValueState::aiRecomputeAttacksAndScanAttackPoints(BOOLEnum scanTentPoints, int attackID)
         {

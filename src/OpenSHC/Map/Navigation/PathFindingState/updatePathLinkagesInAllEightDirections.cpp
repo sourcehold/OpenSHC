@@ -14,7 +14,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A6100
         // FUNCTION: STRONGHOLDCRUSADER 0x004A5F90
         void PathFindingState::updatePathLinkagesInAllEightDirections(int y, int tile)
         {

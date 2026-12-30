@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/Menu.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B964C0
 // GLOBAL: STRONGHOLDCRUSADER 0x00B96320
 // OpenSHC::Menu_MissionFinishedTransition
 

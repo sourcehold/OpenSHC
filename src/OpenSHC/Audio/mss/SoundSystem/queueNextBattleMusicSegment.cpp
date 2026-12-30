@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047C0F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0047BF20
         void SoundSystem::queueNextBattleMusicSegment()
         {

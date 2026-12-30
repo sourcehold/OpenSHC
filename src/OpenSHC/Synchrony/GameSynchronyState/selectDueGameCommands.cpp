@@ -12,7 +12,6 @@ namespace Synchrony {
 
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00480610
     // FUNCTION: STRONGHOLDCRUSADER 0x00480440
     BOOLEnum GameSynchronyState::selectDueGameCommands()
     {

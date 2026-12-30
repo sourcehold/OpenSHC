@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CDD70
     // FUNCTION: STRONGHOLDCRUSADER 0x004CDB20
     int AICState::chooseRandomBuildingIDFromPlayersArrayOfBuildings(int playerID)
     {

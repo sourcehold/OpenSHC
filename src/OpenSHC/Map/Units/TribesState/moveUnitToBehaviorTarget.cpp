@@ -16,7 +16,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521600
         // FUNCTION: STRONGHOLDCRUSADER 0x00521280
         BOOLEnum TribesState::moveUnitToBehaviorTarget(int unitID, int behaviorType)
         {

@@ -16,7 +16,6 @@ namespace Map {
         using OpenSHC::Map::Enums::CD_UNSPECIFIED;
         using OpenSHC::Map::Enums::CD_WEST;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046CC00
         // FUNCTION: STRONGHOLDCRUSADER 0x0046C9E0
         void DirectionAlgorithmState::calculatePreferredRelativeOrientation(int fromX, int fromY, int toX, int toY)
         {

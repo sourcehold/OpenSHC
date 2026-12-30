@@ -10,7 +10,6 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00ED3624
 // GLOBAL: STRONGHOLDCRUSADER 0x00ED31A4
 // OpenSHC::DAT_MenuView_TriggerPrepare
 

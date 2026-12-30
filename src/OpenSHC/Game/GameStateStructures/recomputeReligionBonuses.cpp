@@ -11,7 +11,6 @@ namespace Game {
 
     using Map::Buildings::BuildingLogicalState;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004591A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00458F70
     void GameStateStructures::recomputeReligionBonuses()
     {

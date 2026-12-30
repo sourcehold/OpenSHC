@@ -40,7 +40,6 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MLT_SIZE_MASK;
     using OpenSHC::Map::LogicHelpers::MLT_VARIANT_MASK;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FCD60
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC9E0
     void TileMapState::updateGFXLayers()
     {
@@ -104,7 +103,7 @@ namespace Map {
                             macroMid = (this->MacroLayer[this->scanTile] & MLT_PART_MASK) >> 6;
                             macroTop = (this->MacroLayer[this->scanTile] & MLT_VARIANT_MASK) >> 12;
                             macroTop &= 3;
-                            this->PillarGFXLayer[this->scanTile] = *(int volatile*)&GMFirstPictureIndex[9];
+                            this->PillarGFXLayer[this->scanTile] = IN_MEMORY(int, GMFirstPictureIndex[9]);
 
                             if ((this->LogicLayer[this->scanTile] & L_MARSH) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(1, L_MARSH)

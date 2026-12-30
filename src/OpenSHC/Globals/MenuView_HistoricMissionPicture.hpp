@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuView.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B97F44
 // GLOBAL: STRONGHOLDCRUSADER 0x00B97DA4
 // OpenSHC::MenuView_HistoricMissionPicture
 

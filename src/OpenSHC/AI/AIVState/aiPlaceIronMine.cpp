@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F01C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004EFE30
     void AIVState::aiPlaceIronMine(int playerID)
     {

@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402AF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00402AE0
         void EntityState::updateEntityMicroMovement(int entityID)
         {

@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F5280
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4EF0
     void BottomLeftTextDisplayState::updateDisplayedTextTimers()
     {

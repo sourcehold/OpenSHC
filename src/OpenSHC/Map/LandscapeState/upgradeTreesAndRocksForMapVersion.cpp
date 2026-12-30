@@ -9,7 +9,6 @@ namespace Map {
 
     using OpenSHC::IO::PackagedFileMagicNum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F40C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3D30
     void LandscapeState::upgradeTreesAndRocksForMapVersion(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)

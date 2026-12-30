@@ -7,7 +7,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -26,7 +26,6 @@ namespace UI {
 
         using namespace OpenSHC::Game::Resources;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ADF40
         // FUNCTION: STRONGHOLDCRUSADER 0x004ADDD0
         void Allies::ProcessPlayerSendGoodsToAlly(
             int receiverPlayerID, ResourceType requestedResource, int amount, int senderPlayerID)
@@ -80,11 +79,10 @@ namespace UI {
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
 #ifdef UNICODE
                     OpenSHC::Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage,
-                        TEXT(S__D__S___005A7674),
-                        amount,
+                        TEXT(S__D__S___005A7674), amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
 #else
-                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__d__s___005a7674, amount,
+                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S___005A7674, amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
 #endif
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, receiverPlayerID);
@@ -95,11 +93,10 @@ namespace UI {
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
 #ifdef UNICODE
                     OpenSHC::Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage,
-                        TEXT(S__D__S_005A766C),
-                        amount,
+                        TEXT(S__D__S_005A766C), amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
 #else
-                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__d__s_005a766c, amount,
+                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S_005A766C, amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
 #endif
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);

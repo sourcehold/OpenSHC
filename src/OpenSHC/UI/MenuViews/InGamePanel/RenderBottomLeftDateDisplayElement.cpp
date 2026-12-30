@@ -20,7 +20,6 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00433F40
         // FUNCTION: STRONGHOLDCRUSADER 0x00433D00
         void InGamePanel::RenderBottomLeftDateDisplayElement(int posX, int posY, DWORD elementState)
         {

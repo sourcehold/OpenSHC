@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047F080
     // FUNCTION: STRONGHOLDCRUSADER 0x0047EEB0
     int GameSynchronyState::computeUnitsHash()
     {

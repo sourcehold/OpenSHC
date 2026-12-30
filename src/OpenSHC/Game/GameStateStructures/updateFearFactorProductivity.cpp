@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004590F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00458EC0
     void GameStateStructures::updateFearFactorProductivity()
     {

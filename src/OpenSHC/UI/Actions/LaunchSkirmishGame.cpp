@@ -36,7 +36,7 @@
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_00b960f8.hpp"
@@ -77,7 +77,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00441430
     // FUNCTION: STRONGHOLDCRUSADER 0x00441270
     void Actions::LaunchSkirmishGame(int* whichCastle)
     {
@@ -103,7 +102,7 @@ namespace UI {
 #ifdef UNICODE
         _tcscat(mapFileName, TEXT(S__MAP_005A2294));
 #else
-        strcat(mapFileName, s__map_005a2294);
+        strcat(mapFileName, S__MAP_005A2294);
 #endif
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, mapFileName);
         DAT_TileMapState.setupAllMapSections();

@@ -21,7 +21,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004847E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004845B0
     void Commands::CommandSpawnEntity()
     {

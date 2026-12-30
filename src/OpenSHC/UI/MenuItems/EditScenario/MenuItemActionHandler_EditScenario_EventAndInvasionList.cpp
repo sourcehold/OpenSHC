@@ -4,7 +4,7 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
 #include "OpenSHC/Globals/DAT_MenuModalComposition1.hpp"
@@ -20,7 +20,6 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004B9240
         // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004B9240
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B8CD0
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8B10
         void EditScenario::MenuItemActionHandler_EditScenario_EventAndInvasionList(int row)
         {
@@ -43,7 +42,7 @@ namespace UI {
             OpenSHC::Global::PrintToDestination(yearText, TEXT(S__D_005AA7F0),
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
 #else
-            OpenSHC::OS::_sprintf(yearText, s__d_005aa7f0,
+            OpenSHC::OS::_sprintf(yearText, S__D_005AA7F0,
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
 #endif
             DAT_UserTextHandlerState.copyIntoTextArray(yearText);

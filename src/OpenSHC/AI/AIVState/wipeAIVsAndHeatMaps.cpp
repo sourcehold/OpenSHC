@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004EF420
     // FUNCTION: STRONGHOLDCRUSADER 0x004EF090
     void AIVState::wipeAIVsAndHeatMaps()
     {

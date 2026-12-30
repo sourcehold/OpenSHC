@@ -12,7 +12,6 @@ namespace UI {
 
             using OpenSHC::Synchrony::GameCommandType;
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048F960
             // FUNCTION: STRONGHOLDCRUSADER 0x0048F850
             void MenuItemActionHandler_Chat_TauntButtons(int tauntOrMessage)
             {

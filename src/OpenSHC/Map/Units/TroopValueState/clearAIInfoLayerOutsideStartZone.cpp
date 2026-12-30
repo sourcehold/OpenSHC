@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051BA00
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B680
         void TroopValueState::clearAIInfoLayerOutsideStartZone()
         {

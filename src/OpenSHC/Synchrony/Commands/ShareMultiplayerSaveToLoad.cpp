@@ -29,7 +29,6 @@ namespace Synchrony {
     using OpenSHC::IO::Enums::BC_FACE_SIZE;
     using OpenSHC::IO::Enums::BC_FACE_WIDTH;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00489BD0
     // FUNCTION: STRONGHOLDCRUSADER 0x00489AC0
     void Commands::ShareMultiplayerSaveToLoad()
     {

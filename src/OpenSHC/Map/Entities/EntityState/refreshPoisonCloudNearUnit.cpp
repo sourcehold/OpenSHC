@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00401880
         // FUNCTION: STRONGHOLDCRUSADER 0x00401880
         void EntityState::refreshPoisonCloudNearUnit(int unitID)
         {

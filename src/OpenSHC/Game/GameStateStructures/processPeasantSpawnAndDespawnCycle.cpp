@@ -27,7 +27,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045B6D0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B4A0
     void GameStateStructures::processPeasantSpawnAndDespawnCycle()
     {

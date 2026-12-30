@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005006F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00500370
     BOOLEnum TileMapState::findTileInSameAreaAndNoTooHeightDifference(int area, int tile, int yUnk)
     {

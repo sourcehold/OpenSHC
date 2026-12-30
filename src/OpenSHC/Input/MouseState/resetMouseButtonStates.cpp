@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Input {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468BF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004689D0
     void MouseState::resetMouseButtonStates()
     {

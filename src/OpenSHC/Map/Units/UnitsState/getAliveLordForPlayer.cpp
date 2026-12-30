@@ -7,7 +7,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537C10
         // FUNCTION: STRONGHOLDCRUSADER 0x005377F0
         int UnitsState::getAliveLordForPlayer(int playerID)
         {

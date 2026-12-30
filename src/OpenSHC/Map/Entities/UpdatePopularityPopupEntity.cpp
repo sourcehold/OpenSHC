@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402730
     // FUNCTION: STRONGHOLDCRUSADER 0x00402730
     void Entities::UpdatePopularityPopupEntity()
     {

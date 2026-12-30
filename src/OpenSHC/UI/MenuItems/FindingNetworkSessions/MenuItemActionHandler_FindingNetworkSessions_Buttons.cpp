@@ -25,7 +25,6 @@ namespace UI {
     namespace MenuItems {
         namespace FindingNetworkSessions {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00490EF0
             // FUNCTION: STRONGHOLDCRUSADER 0x00490D90
             void __cdecl MenuItemActionHandler_FindingNetworkSessions_Buttons(
                 FindingNetworkSessions_ButtonParameters param_1)

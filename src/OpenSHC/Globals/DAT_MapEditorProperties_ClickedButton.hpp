@@ -8,7 +8,6 @@
 
 #pragma once
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B95C64
 // GLOBAL: STRONGHOLDCRUSADER 0x00B95AC4
 // OpenSHC::DAT_MapEditorProperties_ClickedButton
 

@@ -58,7 +58,6 @@ namespace Rendering {
         }
 #endif
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7E00
         // FUNCTION: STRONGHOLDCRUSADER 0x004B7C90
         void AIMessageQueue::playAiLordMessage(int x, int y)
         {

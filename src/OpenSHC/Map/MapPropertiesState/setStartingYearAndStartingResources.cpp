@@ -2,7 +2,7 @@
 
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
@@ -15,7 +15,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BE700
     // FUNCTION: STRONGHOLDCRUSADER 0x004BE590
     void MapPropertiesState::setStartingYearAndStartingResources()
     {
@@ -44,7 +43,7 @@ namespace Map {
 #ifdef UNICODE
         Global::PrintToDestination(yearText, TEXT(S__D_005AA7F0), DAT_MapPropertiesState.SEC_StartingYear);
 #else
-        OS::_sprintf(yearText, s__d_005aa7f0, DAT_MapPropertiesState.SEC_StartingYear);
+        OS::_sprintf(yearText, S__D_005AA7F0, DAT_MapPropertiesState.SEC_StartingYear);
 #endif
         DAT_UserTextHandlerState.copyIntoTextArray(yearText);
         DAT_MapPropertiesState.eventListSelection = -1;

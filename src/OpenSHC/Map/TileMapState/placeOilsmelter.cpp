@@ -17,7 +17,6 @@ namespace Map {
     using OpenSHC::Map::Enums::MO_NONE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005083B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00508030
     void TileMapState::placeOilsmelter(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int orientation, int averageHeight)
@@ -62,13 +61,7 @@ namespace Map {
         // store above is computed in a copy (mov edx, edi; imul edx) as in the original. The three identical
         // arms and both tests are removed by the late flow passes.
         int campIndex;
-        if (smelterID == 1234567) {
-            campIndex = 0;
-        } else if (smelterID == 7654321) {
-            campIndex = 0;
-        } else {
-            campIndex = 0;
-        }
+        KEEP_ALIVE(smelterID, campIndex = 0);
         do {
             this->getBuildingSizeIndexMappingData(campIndex, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
             int const tile

@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Rendering {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E8FE0
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8C50
     void ViewportRenderState::saveFocusTileAndCenterPreview()
     {

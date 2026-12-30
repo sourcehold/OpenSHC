@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004696D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004694A0
     UserTextHandler::UserTextHandler()
     {

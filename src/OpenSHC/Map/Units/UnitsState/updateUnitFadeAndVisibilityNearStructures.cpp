@@ -15,7 +15,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534170
         // FUNCTION: STRONGHOLDCRUSADER 0x00533D50
         void UnitsState::updateUnitFadeAndVisibilityNearStructures(int unitID)
         {

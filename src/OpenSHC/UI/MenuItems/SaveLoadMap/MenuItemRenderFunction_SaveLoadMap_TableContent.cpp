@@ -7,7 +7,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
 #include "OpenSHC/Globals/DAT_ButtonX.hpp"
@@ -24,7 +24,6 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00493240
         // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00493240
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00492DF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00492C90
         void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableContent(int row)
         {
@@ -62,10 +61,10 @@ namespace UI {
             // "%02d/%02d/%02d %02d:%02d"
 #ifdef OPENSHC_CJK
             // the CJK versions write the year first
-            OpenSHC::OS::_sprintf(dateText, s__02d_02d_02d__02d_02d_005a229c, (fileTime >> 25) - 20,
+            OpenSHC::OS::_sprintf(dateText, S__02D_02D_02D__02D_02D_005A229C, (fileTime >> 25) - 20,
                 (fileTime >> 21) & 15, (fileTime >> 16) & 31, (fileTime >> 11) & 31, (fileTime >> 5) & 63);
 #else
-            OpenSHC::OS::_sprintf(dateText, s__02d_02d_02d__02d_02d_005a229c, (fileTime >> 16) & 31,
+            OpenSHC::OS::_sprintf(dateText, S__02D_02D_02D__02D_02D_005A229C, (fileTime >> 16) & 31,
                 (fileTime >> 21) & 15, (fileTime >> 25) - 20, (fileTime >> 11) & 31, (fileTime >> 5) & 63);
 #endif
             DAT_TextManagerObject.renderTextToScreen(

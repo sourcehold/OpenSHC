@@ -31,7 +31,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BEDB0
         // FUNCTION: STRONGHOLDCRUSADER 0x004BEC40
         void EditScenario::MenuItemRenderFunction_EditScenario_BaseMenuButtons(int button)
         {

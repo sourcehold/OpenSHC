@@ -11,7 +11,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00419A40
         // FUNCTION: STRONGHOLDCRUSADER 0x00419A30
         void BuildingsState::initializeGatePathfindingForOwner(int param_1)
         {

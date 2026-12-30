@@ -13,7 +13,6 @@ namespace Synchrony {
 
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004905E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00490480
     void GameSynchronyState::checkMultiplayerLaggingPlayers()
     {

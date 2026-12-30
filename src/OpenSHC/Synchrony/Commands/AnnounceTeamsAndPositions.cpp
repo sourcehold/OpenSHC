@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00480DB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00480BE0
     void Commands::AnnounceTeamsAndPositions()
     {

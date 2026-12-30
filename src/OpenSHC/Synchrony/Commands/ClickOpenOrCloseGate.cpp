@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00482D80
     // FUNCTION: STRONGHOLDCRUSADER 0x00482BB0
     void Commands::ClickOpenOrCloseGate()
     {

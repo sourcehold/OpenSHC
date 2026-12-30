@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Game/MissionAestheticsDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B397BC
 // GLOBAL: STRONGHOLDCRUSADER 0x00B3962C
 // OpenSHC::DAT_MissionAestheticsDefinedData
 

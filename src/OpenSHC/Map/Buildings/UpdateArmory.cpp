@@ -23,7 +23,6 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00412740
     // FUNCTION: STRONGHOLDCRUSADER 0x00412730
     void Buildings::UpdateArmory()
     {
@@ -62,14 +61,7 @@ namespace Map {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CROSSBOW]
                     += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
-                // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-                if (owner > 12345678) {
-                    resourceGiven = TRUE;
-                } else if (owner > 87654321) {
-                    resourceGiven = TRUE;
-                } else {
-                    resourceGiven = TRUE;
-                }
+                KEEP_ALIVE(owner, resourceGiven = TRUE);
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SPEAR] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(

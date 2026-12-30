@@ -15,7 +15,6 @@ namespace AI {
 
     using OpenSHC::Map::Units::UnitType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CD8E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD690
     void AICState::aiRecruitSortieMeleeUnits(int playerID)
     {

@@ -13,7 +13,7 @@ namespace UI {
     namespace MiniMap {
 
 #pragma pack(push, 1)
-        // SIZE: 0x000001FC
+        // SIZE: 0x000001EC
         typedef struct MiniMapDefinedData {
 
             int LuminescenceBrightnessPercent[8]; // 0x00000000 length: 32
@@ -37,22 +37,11 @@ namespace UI {
             ushort ScrubMinimapColors[8]; // 0x00000164 length: 16
             ushort ThickScrubMinimapColors[8]; // 0x00000174 length: 16
             ushort OasisGrassMinimapColors[52]; // 0x00000184 length: 104
-            // The table of the neutral colour (0) and those of the eight player colours. In the original the players'
-            // tables, DAT_MiniMapPlayerColorColorsFrom1, are a global of their own right behind this one, which code
-            // reads through this member as well; cmake/data-order.txt places them so. Builds that do not order the
-            // data have to hold all nine here.
-#ifdef OPENSHC_ORIGINAL_DATA_ORDER
-            ushort PlayerColorColors[1][4][2]; // 0x000001EC length: 16
-#else
-            ushort PlayerColorColors[9][4][2]; // 0x000001EC length: 144
-#endif
 
         } MiniMapDefinedData;
 #pragma pack(pop)
 
-#ifdef OPENSHC_ORIGINAL_DATA_ORDER
-        static_assert_cpp98_obj(sizeof(MiniMapDefinedData) == 508, MiniMapDefinedData);
-#endif
+        static_assert_cpp98_obj(sizeof(MiniMapDefinedData) == 492, MiniMapDefinedData);
     } // namespace MiniMap
 } // namespace UI
 } // namespace OpenSHC

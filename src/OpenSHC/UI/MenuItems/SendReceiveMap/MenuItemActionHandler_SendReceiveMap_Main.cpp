@@ -21,7 +21,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B1240
         // FUNCTION: STRONGHOLDCRUSADER 0x004B10D0
         void SendReceiveMap::MenuItemActionHandler_SendReceiveMap_Main(int action)
         {

@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ECDF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECA60
     BOOLEnum AICState::shouldNotBeBuildingArmoury(int playerID, Map::MappersEnum commandBuildingType)
     {

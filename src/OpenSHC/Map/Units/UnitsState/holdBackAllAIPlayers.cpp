@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00538300
         // FUNCTION: STRONGHOLDCRUSADER 0x00537EE0
         void UnitsState::holdBackAllAIPlayers()
         {

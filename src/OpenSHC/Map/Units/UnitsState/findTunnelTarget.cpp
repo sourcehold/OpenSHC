@@ -13,7 +13,6 @@ namespace Map {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537B20
         // FUNCTION: STRONGHOLDCRUSADER 0x00537700
         BOOLEnum UnitsState::findTunnelTarget(int originBuildingID, int targetPlayer)
         {

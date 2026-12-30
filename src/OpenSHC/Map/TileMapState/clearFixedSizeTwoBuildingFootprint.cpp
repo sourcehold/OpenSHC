@@ -17,7 +17,6 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_RUBBLE_INNER;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FB1D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAE50
     void TileMapState::clearFixedSizeTwoBuildingFootprint(int x, int y)
     {

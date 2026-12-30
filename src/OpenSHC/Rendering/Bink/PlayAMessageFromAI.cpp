@@ -16,7 +16,6 @@ namespace Rendering {
        renamed by: Claude Sonnet 4.6
      */
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B80D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7F60
     void Bink::PlayAMessageFromAI(uint messageIndex, int speakerIndex)
     {

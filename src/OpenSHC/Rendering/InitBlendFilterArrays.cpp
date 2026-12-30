@@ -7,7 +7,6 @@
 
 namespace OpenSHC {
 
-// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044E740
 // FUNCTION: STRONGHOLDCRUSADER 0x0044E510
 void Rendering::InitBlendFilterArrays()
 {

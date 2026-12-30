@@ -7,7 +7,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00533F50
         // FUNCTION: STRONGHOLDCRUSADER 0x00533B30
         void UnitsState::changeDestinationByAmount(int unitID, int leftover)
         {

@@ -7,7 +7,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005307B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00530390
         void UnitsState::killUnits(int playerID)
         {

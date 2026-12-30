@@ -16,7 +16,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CAF00
     // FUNCTION: STRONGHOLDCRUSADER 0x004CACB0
     void AICState::setTargetForTribeBasedOnTargetChoiceLogic(int owner, int tribe)
     {

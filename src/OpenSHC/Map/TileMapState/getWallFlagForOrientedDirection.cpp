@@ -8,7 +8,6 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8D40
     // FUNCTION: STRONGHOLDCRUSADER 0x004F89C0
     BOOLEnum TileMapState::getWallFlagForOrientedDirection(int tileUnk, int y, int screenDirection)
     {

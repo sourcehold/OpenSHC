@@ -40,7 +40,6 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DCD70
             // FUNCTION: STRONGHOLDCRUSADER 0x004DC9E0
             void MenuView_GameLost_DoEveryFrame()
             {

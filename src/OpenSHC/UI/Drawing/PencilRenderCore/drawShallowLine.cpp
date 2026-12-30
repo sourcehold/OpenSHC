@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004714A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00471280
         void PencilRenderCore::drawShallowLine()
         {

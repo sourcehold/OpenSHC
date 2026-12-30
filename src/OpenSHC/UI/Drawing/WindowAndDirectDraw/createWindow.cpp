@@ -1,11 +1,11 @@
 #include "../WindowAndDirectDraw.func.hpp"
 
 #include "OpenSHC/Global.func.hpp"
-#include "OpenSHC/string-literals.hpp"
 #ifdef UNICODE
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+#endif
 #include "OpenSHC/string-macros.hpp"
-
+#ifdef UNICODE
 #include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
 #endif
 
@@ -15,7 +15,6 @@ namespace UI {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00467CC0
         // FUNCTION: STRONGHOLDCRUSADER 0x00467A90
         BOOLEnum WindowAndDirectDraw::createWindow(LPCSTR windowName, uint iconResource)
         {
@@ -34,7 +33,7 @@ namespace UI {
             wndClass.lpszClassName = TEXT(S_FFWINCLASS_005A59C8);
 #else
             // "FFwinClass"
-            wndClass.lpszClassName = s_FFwinClass_005a59c8;
+            wndClass.lpszClassName = S_FFWINCLASS_005A59C8;
 #endif
             if (!RegisterClass(&wndClass)) {
                 return FALSE;
@@ -42,12 +41,12 @@ namespace UI {
 #ifdef UNICODE
             WCHAR wideWindowName[200];
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideWindowName, windowName, strlen(windowName));
-            this->windowHandle = CreateWindowEx(0, TEXT(S_FFWINCLASS_005A59C8), wideWindowName,
-                WS_POPUP | WS_VISIBLE, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), NULL, NULL,
-                this->hInstance_0xa8, NULL);
+            this->windowHandle = CreateWindowEx(0, TEXT(S_FFWINCLASS_005A59C8), wideWindowName, WS_POPUP | WS_VISIBLE,
+                0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), NULL, NULL, this->hInstance_0xa8,
+                NULL);
 #else
             // "FFwinClass"
-            this->windowHandle = CreateWindowEx(0, s_FFwinClass_005a59c8, windowName, WS_POPUP | WS_VISIBLE, 0, 0,
+            this->windowHandle = CreateWindowEx(0, S_FFWINCLASS_005A59C8, windowName, WS_POPUP | WS_VISIBLE, 0, 0,
                 GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), NULL, NULL, this->hInstance_0xa8, NULL);
 #endif
             return this->windowHandle != NULL;

@@ -7,6 +7,7 @@
 
 #ifdef UNICODE
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
+
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 #endif
 
@@ -26,7 +27,6 @@ namespace Text {
         return size.cx;
     }
 #else
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469CA0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469A70
     int FontSizeClass::getWidthOfText(TCHAR const* text, int length)
     {

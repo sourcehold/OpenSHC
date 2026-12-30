@@ -10,7 +10,6 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x02F64834
 // GLOBAL: STRONGHOLDCRUSADER 0x02427474
 // OpenSHC::DAT_RenderMiniMapOrBinkFlag
 

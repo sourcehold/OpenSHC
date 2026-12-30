@@ -7,7 +7,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/AlphaAndButtonSurfaceObj.hpp"
 #include "OpenSHC/Globals/COL_DARK_LIME.hpp"
@@ -25,7 +25,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BA580
         // FUNCTION: STRONGHOLDCRUSADER 0x004BA3C0
         void EditScenario::MenuItemRenderFunction_General_EventSlider(
             int slider, int thumbYPos, int value, int thumbHeight, BOOL isDragged)
@@ -79,7 +78,7 @@ namespace UI {
             }
             if (slider == -2 && value == 10) {
                 // "-"
-                DAT_TextManagerObject.renderInGameTextWithShadow(s___005a2280, DAT_ButtonX + DAT_ButtonW + 12,
+                DAT_TextManagerObject.renderInGameTextWithShadow(S___005A2280, DAT_ButtonX + DAT_ButtonW + 12,
                     DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE,
                     0);
                 return;

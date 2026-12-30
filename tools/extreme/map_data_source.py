@@ -15,7 +15,20 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from address_map import ROOT, Image  # noqa: E402
-from add_markers import read_map  # noqa: E402
+
+UNMAPPED = {"missing", "uncertain"}
+
+
+def read_map(path):
+    """{address in the original: address in Extreme} of address-map.tsv, without the missing and uncertain rows"""
+    mapping = {}
+    for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            continue
+        what, original, extreme, kind = line.split("	")[:4]
+        if extreme != "-" and kind not in UNMAPPED:
+            mapping[int(original, 16)] = int(extreme, 16)
+    return mapping
 
 
 def main():

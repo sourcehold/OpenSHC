@@ -21,7 +21,6 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0047D600
         // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0047D600
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047CD00
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CB30
         void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_ProviderTableRows(
             int row)
@@ -49,8 +48,7 @@ namespace UI {
             DAT_TextManagerObject.isSingleLineMode = 1;
             DAT_TextManagerObject.renderMultilineText(
                 (WCHAR*)DAT_GameSynchronyState.providerNames[DAT_GameSynchronyState.scrollBarItemOffset + row],
-                DAT_ButtonX + 8,
-                DAT_ButtonY + 4, 384, color, 18, 0);
+                DAT_ButtonX + 8, DAT_ButtonY + 4, 384, color, 18, 0);
 #else
             char providerName[1000];
             DAT_WideCharMultiByteState.wideCharToMultiByteComplete(

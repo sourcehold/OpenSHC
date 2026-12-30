@@ -11,7 +11,6 @@ namespace UI {
     namespace MenuViews {
         namespace UnusedDemoBuyItScreen {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00426750
             // FUNCTION: STRONGHOLDCRUSADER 0x004266A0
             void MenuView_UnusedDemoBuyItScreen_DoEveryFrame()
             {

@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042EE20
         // FUNCTION: STRONGHOLDCRUSADER 0x0042EDF0
         void MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MapDescriptionBox(int unused)
         {

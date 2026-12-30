@@ -10,7 +10,6 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00ED3654
 // GLOBAL: STRONGHOLDCRUSADER 0x00ED31D4
 // OpenSHC::BOOL_CurrentMenuClickState
 

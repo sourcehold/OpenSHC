@@ -8,7 +8,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -21,7 +21,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D0820
     // FUNCTION: STRONGHOLDCRUSADER 0x004D05D0
     void AICState::shareGoldAmongTeamMembers(int playerID, int gold)
     {
@@ -62,7 +61,7 @@ namespace AI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         DE::SHCDE::TEXT_GOODS, Game::Resources::RT_GOLD));
 #else
-                OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__d__s___005a7674, goldPerPlayer,
+                OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S___005A7674, goldPerPlayer,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         DE::SHCDE::TEXT_GOODS, Game::Resources::RT_GOLD));
 #endif

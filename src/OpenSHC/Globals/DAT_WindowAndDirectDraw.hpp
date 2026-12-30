@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00F987B8
 // GLOBAL: STRONGHOLDCRUSADER 0x00F98338
 // OpenSHC::DAT_WindowAndDirectDraw
 

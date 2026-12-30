@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/BottomLeftTextDisplayState.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00EE14EC
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE106C
 // OpenSHC::DAT_BottomLeftTextDisplayState
 

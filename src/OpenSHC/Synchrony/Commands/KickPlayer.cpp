@@ -12,7 +12,7 @@
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MenuTextInputState.hpp"
@@ -22,7 +22,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00485160
     // FUNCTION: STRONGHOLDCRUSADER 0x00484F30
     void Commands::KickPlayer()
     {
@@ -42,7 +41,7 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_GameCommandParam0 == DAT_GameSynchronyState.currentPlayerSlotID) {
             // the kicked player hears an insult and leaves the game
             // "insult1.wav"
-            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_GFX_SPEECH, s_insult1_wav_005a6e14);
+            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_GFX_SPEECH, S_INSULT1_WAV_005A6E14);
             DAT_SoundSystemState.playSoundOnSpeechStream1(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
                 OpenSHC::Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | OpenSHC::Audio::MSS::FLAG_SOUND_INTERRUPT_CURRENT
                     | OpenSHC::Audio::MSS::FLAG_SOUND_LOWER_MUSIC_VOLUME | 1);

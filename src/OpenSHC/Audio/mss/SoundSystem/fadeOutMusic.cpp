@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047A470
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A2A0
         void SoundSystem::fadeOutMusic()
         {

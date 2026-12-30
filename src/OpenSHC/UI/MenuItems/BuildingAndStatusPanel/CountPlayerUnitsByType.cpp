@@ -15,7 +15,6 @@ namespace UI {
 
         using Map::Units::Unit;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004405A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00440360
         void BuildingAndStatusPanel::CountPlayerUnitsByType()
         {

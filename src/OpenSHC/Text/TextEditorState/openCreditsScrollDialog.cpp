@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00462050
     // FUNCTION: STRONGHOLDCRUSADER 0x00461E50
     void TextEditorState::openCreditsScrollDialog(int sectionId)
     {

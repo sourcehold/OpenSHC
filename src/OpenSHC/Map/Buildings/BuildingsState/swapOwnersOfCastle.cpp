@@ -19,7 +19,6 @@ namespace Map {
         using OpenSHC::Game::GameMode;
         using OpenSHC::Map::Buildings::BuildingLogicalState;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A8E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0041A8D0
         void BuildingsState::swapOwnersOfCastle(int param_1, int param_2)
         {

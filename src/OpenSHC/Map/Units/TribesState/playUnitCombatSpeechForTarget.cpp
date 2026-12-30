@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521E10
         // FUNCTION: STRONGHOLDCRUSADER 0x00521A90
         void TribesState::playUnitCombatSpeechForTarget(int selectionID, int unitID)
         {
@@ -80,7 +79,7 @@ namespace Map {
             }
             case Map::Units::UT_E_KNIGHT: {
                 // volatile: a plain copy costs an extra move
-                int const count = *(int volatile*)&selectedCount;
+                int const count = IN_MEMORY(int, selectedCount);
                 if (count == 1) {
                     DAT_SFXState.playSFXAtLocationFullVolume(DAT_UnitsState.units[otherUnitID].x,
                         DAT_UnitsState.units[otherUnitID].y, DE::SHCDE::FX_HORSES_1);

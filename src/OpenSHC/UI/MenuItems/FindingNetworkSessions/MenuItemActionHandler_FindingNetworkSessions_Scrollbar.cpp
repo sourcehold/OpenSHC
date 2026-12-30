@@ -7,7 +7,6 @@ namespace UI {
     namespace MenuItems {
         namespace FindingNetworkSessions {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047D500
             // FUNCTION: STRONGHOLDCRUSADER 0x0047D330
             void MenuItemActionHandler_FindingNetworkSessions_Scrollbar(
                 int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)

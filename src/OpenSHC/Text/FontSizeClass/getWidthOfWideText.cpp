@@ -9,7 +9,6 @@ namespace Text {
 
     // The language versions have wide text and no copy of this (FontSizeClass.hpp)
 #ifndef UNICODE
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471830
     // FUNCTION: STRONGHOLDCRUSADER 0x00471610
     int FontSizeClass::getWidthOfWideText(LPWSTR wideText, int numberOfChars)
     {

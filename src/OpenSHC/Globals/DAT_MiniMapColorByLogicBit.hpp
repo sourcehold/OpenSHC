@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/MapColorRelatedStructure1.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B39770
 // GLOBAL: STRONGHOLDCRUSADER 0x00B395E0
 // OpenSHC::DAT_MiniMapColorByLogicBit
 

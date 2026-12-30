@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ECE20
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECA90
     BOOLEnum AICState::shouldNotBuildKillingPits(int playerID, Map::MappersEnum commandBuildingType)
     {

@@ -13,7 +13,7 @@
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonX.hpp"
 #include "OpenSHC/Globals/DAT_ButtonY.hpp"
@@ -37,7 +37,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B8390
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8220
         void EditScenario::MenuItemActionHandler_EditScenario_BaseMenuButtons(int button)
         {
@@ -77,7 +76,7 @@ namespace UI {
                     OpenSHC::Global::PrintToDestination(text, TEXT(S__D_005AA7F0),
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]);
 #else
-                    OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
+                    OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]);
 #endif
                     DAT_UserTextHandlerState.copyIntoTextArray(text);
@@ -95,7 +94,7 @@ namespace UI {
                     DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
                             .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]);
 #else
-                OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
+                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
                     DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
                             .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]);
 #endif
@@ -153,7 +152,7 @@ namespace UI {
                 OpenSHC::Global::PrintToDestination(text, TEXT(S__D_005AA7F0),
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
 #else
-                OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
+                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
 #endif
                 DAT_UserTextHandlerState.copyIntoTextArray(text);
@@ -209,7 +208,7 @@ namespace UI {
                 OpenSHC::Global::PrintToDestination(text, TEXT(S__D_005AA7F0),
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
 #else
-                OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
+                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
 #endif
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NEW_EVENT, FALSE);

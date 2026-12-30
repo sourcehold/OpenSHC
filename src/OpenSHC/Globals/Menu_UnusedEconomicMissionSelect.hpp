@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/Menu.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B963E8
 // GLOBAL: STRONGHOLDCRUSADER 0x00B96248
 // OpenSHC::Menu_UnusedEconomicMissionSelect
 

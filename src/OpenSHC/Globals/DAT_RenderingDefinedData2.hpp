@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Game/RenderingDefinedData2.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x006167A8
 // GLOBAL: STRONGHOLDCRUSADER 0x00616618
 // OpenSHC::DAT_RenderingDefinedData2
 

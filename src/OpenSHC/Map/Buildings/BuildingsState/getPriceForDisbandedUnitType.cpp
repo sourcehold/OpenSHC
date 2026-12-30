@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040C810
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C800
         void BuildingsState::getPriceForDisbandedUnitType(UnitType unitType, int* outPrice)
         {

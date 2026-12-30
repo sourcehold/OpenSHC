@@ -5,7 +5,7 @@
 
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_LastSpeechSFXFilename.hpp"
@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044A5D0
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A3A0
         void SFXState::playSpeechSFX(SpeechEffectID speechID)
         {
@@ -29,7 +28,7 @@ namespace Audio {
             }
 
             char fullSoundPath[64];
-            OS::_sprintf(fullSoundPath, s_fx_speech_s_005a4d68, DAT_SpeechDefinedData.SpeechEffectFileArray[speechID]);
+            OS::_sprintf(fullSoundPath, S_FX_SPEECH_S_005A4D68, DAT_SpeechDefinedData.SpeechEffectFileArray[speechID]);
             if (!OS::__stricmp(fullSoundPath, DAT_LastSpeechSFXFilename)) {
                 if (DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SPEECH_1)
                     || DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SPEECH_2)) {

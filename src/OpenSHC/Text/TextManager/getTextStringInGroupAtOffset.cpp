@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046A270
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A050
     TCHAR* TextManager::getTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup)
     {

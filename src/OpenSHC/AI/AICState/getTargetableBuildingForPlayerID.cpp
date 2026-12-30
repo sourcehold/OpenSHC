@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CDE10
     // FUNCTION: STRONGHOLDCRUSADER 0x004CDBC0
     int AICState::getTargetableBuildingForPlayerID(int playerID, int patrolGroupIndex)
     {

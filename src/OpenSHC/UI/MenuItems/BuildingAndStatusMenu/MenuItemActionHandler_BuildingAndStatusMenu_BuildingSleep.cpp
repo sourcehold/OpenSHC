@@ -17,7 +17,6 @@ namespace UI {
             using OpenSHC::Game::GameMode2;
             using OpenSHC::Synchrony::GameCommandType;
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004662C0
             // FUNCTION: STRONGHOLDCRUSADER 0x004660B0
             void MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep()
             {

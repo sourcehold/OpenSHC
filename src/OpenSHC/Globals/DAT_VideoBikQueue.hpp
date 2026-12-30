@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00EE1520
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE10A0
 // OpenSHC::DAT_VideoBikQueue
 

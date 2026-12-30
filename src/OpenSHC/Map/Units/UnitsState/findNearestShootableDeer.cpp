@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00537CA0
         // FUNCTION: STRONGHOLDCRUSADER 0x00537880
         int UnitsState::findNearestShootableDeer(int unitID)
         {

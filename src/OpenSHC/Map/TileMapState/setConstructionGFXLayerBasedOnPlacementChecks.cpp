@@ -39,7 +39,6 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00505290
     // FUNCTION: STRONGHOLDCRUSADER 0x00504F10
     void TileMapState::setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnumShort command, int size)
     {

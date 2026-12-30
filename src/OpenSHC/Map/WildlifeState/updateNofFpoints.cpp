@@ -17,7 +17,6 @@ namespace Map {
 
     using Game::GameMode;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052E540
     // FUNCTION: STRONGHOLDCRUSADER 0x0052E120
     void WildlifeState::updateNofFpoints()
     {

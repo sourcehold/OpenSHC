@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/TextInputDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B37E4C
 // GLOBAL: STRONGHOLDCRUSADER 0x00B37CBC
 // OpenSHC::DAT_TextInputDefinedData
 

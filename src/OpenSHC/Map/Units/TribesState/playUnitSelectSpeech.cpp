@@ -13,7 +13,6 @@ namespace Map {
 
         using OpenSHC::Map::Units::UnitType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522230
         // FUNCTION: STRONGHOLDCRUSADER 0x00521EB0
         void TribesState::playUnitSelectSpeech(undefined4 selectionID)
         {
@@ -23,13 +22,7 @@ namespace Map {
             // after it has placed the restore of esi at the end of the block before the first test,
             // so `pop esi` sits between the two calls (range tests, an equality test would put the
             // tested constant in its arm)
-            if (unitType > 5) {
-                DAT_SFXState.playUnitSpeech(unitType, 11);
-            } else if (unitType > 2) {
-                DAT_SFXState.playUnitSpeech(unitType, 11);
-            } else {
-                DAT_SFXState.playUnitSpeech(unitType, 11);
-            }
+            IDENTICAL_ARMS_3(unitType > 5, unitType > 2, DAT_SFXState.playUnitSpeech(unitType, 11));
         }
 
     }

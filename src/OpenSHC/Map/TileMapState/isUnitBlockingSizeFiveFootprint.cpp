@@ -9,7 +9,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FB260
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAEE0
     BOOLEnum TileMapState::isUnitBlockingSizeFiveFootprint(int buildingID)
     {

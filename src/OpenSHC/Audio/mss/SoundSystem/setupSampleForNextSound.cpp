@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00479EC0
         // FUNCTION: STRONGHOLDCRUSADER 0x00479CF0
         void SoundSystem::setupSampleForNextSound(int soundIndex, int sampleVolumePercentage, int samplePan)
         {

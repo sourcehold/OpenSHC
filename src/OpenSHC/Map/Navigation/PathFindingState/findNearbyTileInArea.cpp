@@ -14,7 +14,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049B340
         // FUNCTION: STRONGHOLDCRUSADER 0x0049B1D0
         void PathFindingState::findNearbyTileInArea(int originArea, uint destinationX, uint destinationY)
         {

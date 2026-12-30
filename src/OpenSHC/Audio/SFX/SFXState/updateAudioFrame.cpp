@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044C970
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C740
         void SFXState::updateAudioFrame()
         {

@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045DBE0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D9E0
     char* TextEditorState::getHelpFontName(int param_1)
     {

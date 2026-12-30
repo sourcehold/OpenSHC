@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042C570
         // FUNCTION: STRONGHOLDCRUSADER 0x0042C540
         void SinglePlayerMapChoice::LoadSiegeArmyForDifficulty(int slot)
         {

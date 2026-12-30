@@ -15,7 +15,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00482890
     // FUNCTION: STRONGHOLDCRUSADER 0x004826C0
     void Commands::ClickDestroy()
     {

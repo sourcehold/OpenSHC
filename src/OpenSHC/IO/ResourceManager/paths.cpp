@@ -16,7 +16,6 @@ namespace IO {
     // call conventions in the game. Trying it does not make much sense also, since the strings interact with the
     // allocator of the game, causing memory issues if hooked anyway.
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004778F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00477710
     static bool string_prependUserPathToString(TSTRING& out, TCHAR const* path, int csidl)
     {
@@ -57,7 +56,6 @@ namespace IO {
         return true;
     }
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00477AC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004778E0
     TSTRING ResourceManager::paths_getDocumentsFolderString(bool param_2)
     {
@@ -73,7 +71,6 @@ namespace IO {
 
     // Return Value Optimization is not compatible with the resolver, therefore, the call needs to be direct.
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00477BD0
     // FUNCTION: STRONGHOLDCRUSADER 0x004779F0
     TSTRING ResourceManager::paths_getSavesPath(bool param_2)
     {
@@ -92,7 +89,6 @@ namespace IO {
         }
     }
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00477CE0
     // FUNCTION: STRONGHOLDCRUSADER 0x00477B00
     TSTRING ResourceManager::paths_getDocumentsMapsFolderString(bool prependUserPath)
     {

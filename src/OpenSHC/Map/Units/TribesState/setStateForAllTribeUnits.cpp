@@ -11,7 +11,6 @@ namespace Map {
 
         using Map::Units::States::UnitStateShort;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525710
         // FUNCTION: STRONGHOLDCRUSADER 0x00525300
         void TribesState::setStateForAllTribeUnits(int tribeID, UnitStateShort unitState)
         {

@@ -8,7 +8,6 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004658B0
             // FUNCTION: STRONGHOLDCRUSADER 0x004656A0
             void MenuItemActionHandler_BuildingAndStatusMenu_TaxArrowButtons(int action)
             {

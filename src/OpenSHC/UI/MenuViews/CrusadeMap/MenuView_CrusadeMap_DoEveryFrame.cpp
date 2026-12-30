@@ -46,7 +46,6 @@ namespace UI {
         using OpenSHC::Text::TextAlignment;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DE690
         // FUNCTION: STRONGHOLDCRUSADER 0x004DE300
         void CrusadeMap::MenuView_CrusadeMap_DoEveryFrame()
         {

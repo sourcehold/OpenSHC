@@ -15,7 +15,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051C650
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C2D0
         void TroopValueState::updateArcherBrazierProximityFlags()
         {

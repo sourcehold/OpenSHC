@@ -21,7 +21,6 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_EDGES;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005076D0
     // FUNCTION: STRONGHOLDCRUSADER 0x00507350
     void TileMapState::resetTileAndClearMoat(int tile)
     {

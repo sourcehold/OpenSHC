@@ -12,10 +12,8 @@ __declspec(selectany) OpenSHC::UI::MenuModal OpenSHC::MenuModal_SkirmishConnecti
     &OpenSHC::UI::MenuModals::SkirmishConnectionOptions::MenuModalRenderFunction_SkirmishConnectionOptions,
     &OpenSHC::Menu_SkirmishConnectionOptions);
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059C250
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BE20
 // OpenSHC::`dynamic initializer for 'MenuModal_SkirmishConnectionOptions''
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D7A0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D370
 // OpenSHC::`dynamic atexit destructor for 'MenuModal_SkirmishConnectionOptions''

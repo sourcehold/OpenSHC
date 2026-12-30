@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CD360
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD110
     void AICState::sendUnitsToCampfire(int tribeID, int playerID)
     {

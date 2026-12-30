@@ -4,7 +4,7 @@
 #include "../ResourceManager.func.hpp"
 
 #include "OpenSHC/IO/FilePackager.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00478E30
     // FUNCTION: STRONGHOLDCRUSADER 0x00478C60
     void ResourceManager::mapNames_filterMapsIfMapLock()
     {
@@ -28,7 +27,7 @@ namespace IO {
 #ifdef UNICODE
             _tcscat(mapFileName, TEXT(S__MAP_005A2294));
 #else
-            strcat(mapFileName, s__map_005a2294);
+            strcat(mapFileName, S__MAP_005A2294);
 #endif
             this->resolveResourceFileName(FRT_MAPS, mapFileName);
             FilePackagerObj.readMapHeader(FALSE);

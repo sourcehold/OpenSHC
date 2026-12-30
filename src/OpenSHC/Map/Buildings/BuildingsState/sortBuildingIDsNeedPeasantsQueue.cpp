@@ -6,7 +6,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041C700
         // FUNCTION: STRONGHOLDCRUSADER 0x0041C6F0
         void BuildingsState::sortBuildingIDsNeedPeasantsQueue(int playerID)
         {

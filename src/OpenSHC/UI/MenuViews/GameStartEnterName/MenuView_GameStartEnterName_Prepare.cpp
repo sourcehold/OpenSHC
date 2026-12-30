@@ -20,7 +20,7 @@
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -40,7 +40,6 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004407A0
         // FUNCTION: STRONGHOLDCRUSADER 0x00440560
         void GameStartEnterName::MenuView_GameStartEnterName_Prepare()
         {
@@ -81,7 +80,7 @@ namespace UI {
             // otherwise the name entry dialog, filled in with "Lord Crusader"
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_COMBAT3_TGX_005A2134);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             DAT_GameCore.isNameEntryActive = FALSE;
             DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_ZERO);

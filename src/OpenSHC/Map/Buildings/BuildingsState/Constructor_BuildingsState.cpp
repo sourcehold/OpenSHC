@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041A770
         // FUNCTION: STRONGHOLDCRUSADER 0x0041A760
         BuildingsState::BuildingsState()
         {

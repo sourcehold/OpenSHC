@@ -11,7 +11,6 @@ namespace Synchrony {
     using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048CC10
     // FUNCTION: STRONGHOLDCRUSADER 0x0048CB00
     void GameSynchronyState::checkGameSync()
     {

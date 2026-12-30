@@ -10,7 +10,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
@@ -26,7 +26,6 @@ namespace UI {
     namespace MenuViews {
         namespace NewMapMapsize {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042F4A0
             // FUNCTION: STRONGHOLDCRUSADER 0x0042F3F0
             void MenuView_NewMapMapsize_DoEveryFrame()
             {
@@ -56,7 +55,7 @@ namespace UI {
                 DAT_MinimapViewState.needsRedraw = TRUE;
                 char sizeText[20];
                 // "%dx%d"
-                OpenSHC::OS::_sprintf(sizeText, s__dx_d_005a22fc, mapSize, mapSize);
+                OpenSHC::OS::_sprintf(sizeText, S__DX_D_005A22FC, mapSize, mapSize);
                 // x and y move to the preview's top left corner
                 int previewSize;
                 switch (mapSize) {

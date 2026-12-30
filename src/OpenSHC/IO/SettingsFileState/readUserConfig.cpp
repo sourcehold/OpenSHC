@@ -8,7 +8,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -24,7 +24,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00495B90
     // FUNCTION: STRONGHOLDCRUSADER 0x00495A30
     void SettingsFileState::readUserConfig()
     {
@@ -88,12 +87,12 @@ namespace IO {
 #elif defined(UNICODE)
         _tcscat(configPath, TEXT(S_CRUSADER_CFG_005A75BC));
 #else
-        strcat(configPath, s_crusader_cfg_005a75bc);
+        strcat(configPath, S_CRUSADER_CFG_005A75BC);
 #endif
 #ifdef UNICODE
         FILE* _File = OS::_wfopen(configPath, TEXT(S_RB_005A4E18));
 #else
-        FILE* _File = OS::_fopen(configPath, s_rb_005a4e18);
+        FILE* _File = OS::_fopen(configPath, S_RB_005A4E18);
 #endif
 
         unsigned int configVersionUnk = 0xffffffff;

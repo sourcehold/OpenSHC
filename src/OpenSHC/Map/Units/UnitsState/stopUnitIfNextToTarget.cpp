@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534660
         // FUNCTION: STRONGHOLDCRUSADER 0x00534240
         int UnitsState::stopUnitIfNextToTarget(int unitID)
         {

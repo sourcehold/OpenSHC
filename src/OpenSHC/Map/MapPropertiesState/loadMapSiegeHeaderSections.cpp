@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C3280
     // FUNCTION: STRONGHOLDCRUSADER 0x004C3110
     void MapPropertiesState::loadMapSiegeHeaderSections(TCHAR* mapName)
     {

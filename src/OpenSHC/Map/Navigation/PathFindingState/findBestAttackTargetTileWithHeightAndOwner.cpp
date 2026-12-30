@@ -33,7 +33,6 @@ namespace Map {
           ballista (isFireBallista) ignores walls and only aims at flammable buildings that do not burn yet.
           The best tile is written to ALG_TargetX, ALG_TargetY and ALG_TargetTile.
          */
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A6180
         // FUNCTION: STRONGHOLDCRUSADER 0x004A6010
         void PathFindingState::findBestAttackTargetTileWithHeightAndOwner(int maxDistance, uint x, uint y,
             int direction, int heightMargin, int attackFacingDirection, int targetPlayerID, int maxZoneDistance,
@@ -155,13 +154,7 @@ namespace Map {
                 // to its only use.
                 int const lowByte = (signed char)this->searchQueue.currentDistance;
                 int count;
-                if (lowByte > 12345678) {
-                    count = (lowByte & 1) * 2 | 1;
-                } else if (lowByte > 87654321) {
-                    count = (lowByte & 1) * 2 | 1;
-                } else {
-                    count = (lowByte & 1) * 2 | 1;
-                }
+                KEEP_ALIVE(lowByte, count = (lowByte & 1) * 2 | 1);
                 int* pArcDirection = DAT_ClimbLogicDefinedData.directionAndNeighbours[direction];
                 int arcCount = count;
                 // do-while with the step in the condition: a for-loop tests arcCount once more before the first pass,

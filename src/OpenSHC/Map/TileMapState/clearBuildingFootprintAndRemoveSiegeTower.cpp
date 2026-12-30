@@ -18,7 +18,6 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FAFF0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAC70
     void TileMapState::clearBuildingFootprintAndRemoveSiegeTower(int x, int y, int size)
     {

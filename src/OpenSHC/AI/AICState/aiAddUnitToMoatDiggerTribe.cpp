@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CCA90
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC840
     void AICState::aiAddUnitToMoatDiggerTribe(int unitID)
     {

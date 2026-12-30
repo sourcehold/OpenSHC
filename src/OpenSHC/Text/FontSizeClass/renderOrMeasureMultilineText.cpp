@@ -1,6 +1,6 @@
 #include "../FontSizeClass.func.hpp"
 
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
@@ -85,7 +85,6 @@ namespace Text {
         return finalTextWidth;
     }
 #else
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473120
     // FUNCTION: STRONGHOLDCRUSADER 0x00472EF0
     int FontSizeClass::renderOrMeasureMultilineText(
         TCHAR* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
@@ -216,7 +215,7 @@ namespace Text {
 
                     if (modeUnk == 0) {
                         // "-"
-                        this->renderText(s___005a2280, sizeof(char), _runXPos, _runYPos, color, blendStrength);
+                        this->renderText(S___005A2280, sizeof(char), _runXPos, _runYPos, color, blendStrength);
                     }
 
                     for (int i = 0; i < (int)TCHAR_COUNT(sizeof(_wordReceiver)); ++i) {

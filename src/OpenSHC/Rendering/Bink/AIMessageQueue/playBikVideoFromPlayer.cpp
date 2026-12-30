@@ -3,7 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MissionAestheticsDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Rendering {
     namespace Bink {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BEC00
         // FUNCTION: STRONGHOLDCRUSADER 0x004BEA90
         void AIMessageQueue::playBikVideoFromPlayer(int playerIndex, int aiType, int messageType)
         {

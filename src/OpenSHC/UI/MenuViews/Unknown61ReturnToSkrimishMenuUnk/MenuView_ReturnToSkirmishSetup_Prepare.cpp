@@ -5,7 +5,7 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/SelectCrusade.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
@@ -16,13 +16,12 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00440B80
         // FUNCTION: STRONGHOLDCRUSADER 0x004409C0
         void Unknown61ReturnToSkrimishMenuUnk::MenuView_ReturnToSkirmishSetup_Prepare()
         {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_COMBAT3_TGX_005A2134);
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
             int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;

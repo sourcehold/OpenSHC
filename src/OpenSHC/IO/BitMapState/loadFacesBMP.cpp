@@ -2,18 +2,17 @@
 
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00478A70
     // FUNCTION: STRONGHOLDCRUSADER 0x004788A0
     void BitMapState::loadFacesBMP()
     {
-        DAT_ResourceManager.resolveResourceFileName(FRT_BMP, s_faces_bmp_005a6500);
+        DAT_ResourceManager.resolveResourceFileName(FRT_BMP, S_FACES_BMP_005A6500);
         this->loadBitmapHeader();
 
         unsigned char* surface = (unsigned char*)OS::_malloc(this->stride16bit * this->high);

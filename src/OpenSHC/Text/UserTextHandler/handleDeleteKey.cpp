@@ -7,7 +7,6 @@ namespace Text {
 
     using OpenSHC::Text::Enums::TIC_FULL;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00472F30
     // FUNCTION: STRONGHOLDCRUSADER 0x00472D00
     void UserTextHandler::handleDeleteKey()
     {

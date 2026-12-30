@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00535130
         // FUNCTION: STRONGHOLDCRUSADER 0x00534D10
         void UnitsState::selectUnitsInDragBoxForCurrentPlayer()
         {

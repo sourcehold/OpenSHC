@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4D78
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4CE0
 // OpenSHC::MenuModal_SkirmishConnectionOptions
 

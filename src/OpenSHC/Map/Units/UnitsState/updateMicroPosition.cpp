@@ -7,7 +7,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534450
         // FUNCTION: STRONGHOLDCRUSADER 0x00534030
         void UnitsState::updateMicroPosition(int unitID)
         {

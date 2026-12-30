@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0054C5E0
         // FUNCTION: STRONGHOLDCRUSADER 0x0054C1C0
         void UnitsState::unitClimbing(int unitID)
         {

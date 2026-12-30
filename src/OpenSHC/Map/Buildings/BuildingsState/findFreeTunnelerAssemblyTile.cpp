@@ -14,7 +14,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040E420
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E410
         BOOLEnum BuildingsState::findFreeTunnelerAssemblyTile(int playerID, int unitID)
         {

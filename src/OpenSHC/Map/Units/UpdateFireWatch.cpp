@@ -18,7 +18,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00543760
     // FUNCTION: STRONGHOLDCRUSADER 0x00543340
     void Units::UpdateFireWatch()
     {

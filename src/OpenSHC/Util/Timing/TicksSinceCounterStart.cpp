@@ -15,7 +15,6 @@ namespace Util {
 
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046D1B0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046CF90
     BOOLEnum Timing::TicksSinceCounterStart()
     {

@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Global/UnusedClass1.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x02DE10E0
 // GLOBAL: STRONGHOLDCRUSADER 0x0234DBE0
 // OpenSHC::UNK_UnusedClass1Location
 

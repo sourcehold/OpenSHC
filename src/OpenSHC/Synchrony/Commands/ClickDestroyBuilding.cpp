@@ -7,7 +7,7 @@
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -19,7 +19,6 @@ namespace Synchrony {
 
     using namespace OpenSHC::Map::Buildings;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00482110
     // FUNCTION: STRONGHOLDCRUSADER 0x00481F40
     void Commands::ClickDestroyBuilding()
     {
@@ -88,7 +87,7 @@ namespace Synchrony {
                         DAT_BuildingsState.buildings[buildingID].y, DE::SHCDE::FX_TOWER_SMASH);
                     break;
                 default:
-                    DAT_SFXState.playWAVSFX(s_buildingwreck_01_wav_005a4d78);
+                    DAT_SFXState.playWAVSFX(S_BUILDINGWRECK_01_WAV_005A4D78);
                     break;
                 }
             }

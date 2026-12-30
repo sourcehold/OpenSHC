@@ -4,7 +4,7 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -19,13 +19,12 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00426620
         // FUNCTION: STRONGHOLDCRUSADER 0x00426570
         void UnusedDemoBuyItScreen::MenuView_UnusedDemoBuyItScreen_Prepare()
         {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "demo buy it screen.tgx"
-            DAT_TextureRenderCoreObject.loadGfxFile(s_demo_buy_it_screen_tgx_005a20f8);
+            DAT_TextureRenderCoreObject.loadGfxFile(S_DEMO_BUY_IT_SCREEN_TGX_005A20F8);
             DAT_PencilRenderCore.drawColorBox(
                 0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
             INT_00b95b34 = timeGetTime();

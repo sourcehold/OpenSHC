@@ -22,8 +22,10 @@ run in link order, and later ones use what earlier ones set up (GameSynchronySta
 bitmaps that DAT_TextureRenderCoreObject's constructor allocates). The files under Global/Init that define them each
 carry the initializer's SYNTHETIC marker. docs/wiki/initialization-order.md has the details, also for other compilers.
 
-Stronghold Crusader Extreme has a list of its own, ordered by the STRONGHOLDCRUSADEREXTREME markers. A file whose
-markers are all Extreme ones has code only Extreme has, and is left out of the original's list.
+Stronghold Crusader Extreme has a list of its own, ordered by the addresses in Extreme: reccmp/functions-extreme.csv
+gives them for the original's markers (its original column), and what the CSV cannot name keeps a
+STRONGHOLDCRUSADEREXTREME marker. A file whose markers are all Extreme ones has code only Extreme has, and is left out
+of the original's list.
 
 The language versions of both games (docs/wiki/versions.md) take the list of their game, with the files of the code
 only they have (markers of their module only, as STRONGHOLDCRUSADER_CHINESE or STRONGHOLDCRUSADEREXTREME_CHINESE)
@@ -66,6 +68,19 @@ EXTREME_LINK_PLACE = {
 # Extreme marker of DoNothing and of every empty function folded into it. Their files still go where the original has
 # them, in the unit in front of TextManager::setTextClipRange (0x0046A140), where Extreme drops its copy.
 EXTREME_FOLDED_PLACE = {0x00402AE0: (0x0046A140, -1)}
+EXTREME_CSV = 'reccmp/functions-extreme.csv'
+_extreme_addresses = {}
+
+
+def extreme_addresses():
+    """{address in the original: address in Extreme} from EXTREME_CSV."""
+    if not _extreme_addresses:
+        lines = [l for l in read(EXTREME_CSV).splitlines() if l.strip() and not l.startswith('#')]
+        columns = lines[0].split('|')
+        for line in lines[1:]:
+            row = dict(zip(columns, line.split('|')))
+            _extreme_addresses[int(row['original'], 16)] = int(row['address'], 16)
+    return _extreme_addresses
 
 
 def read(source):
@@ -105,7 +120,11 @@ def address_key(source, extreme=False):
     places = EXTREME_LINK_PLACE if extreme else LINK_PLACE
     if source in places:
         return places[source] + (source,)
-    markers = (EXTREME_MARKER if extreme else MARKER).findall(read(source))
+    markers = MARKER.findall(read(source))
+    if extreme:
+        mapped = extreme_addresses()
+        markers = [('%x' % mapped[int(a, 16)], folded) for a, folded in markers if int(a, 16) in mapped]
+        markers += EXTREME_MARKER.findall(read(source))
     addresses = [int(a, 16) for a, folded in markers if not folded] or [int(a, 16) for a, folded in markers]
     if extreme and addresses and min(addresses) in EXTREME_FOLDED_PLACE:
         return EXTREME_FOLDED_PLACE[min(addresses)] + (source,)

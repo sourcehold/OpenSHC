@@ -5,7 +5,7 @@ Extreme preset does not have them.
 The initializers hold the original's values, one top-level member a line or a few, each ending in a comment with the
 member's name (tools/reimplementation-helper/batch/generate_initial_values.py writes them). This script compares each
 top-level member of the global in a build of the Extreme preset with Extreme's, at the global's
-STRONGHOLDCRUSADEREXTREME marker:
+address in Extreme (reccmp/functions-extreme.csv, or its STRONGHOLDCRUSADEREXTREME marker):
 
   - the bytes that are not pointers have to be the same: a value the source computes (a sizeof) is right already,
   - a pointer has to point at the same thing: the original's pointer and Extreme's are named the generator's way
@@ -54,6 +54,21 @@ def globals_of(pattern):
     for header in GLOBALS_DIR.glob("*.hpp"):
         for m in pattern.finditer(header.read_text(encoding="utf-8")):
             found[int(m.group(1), 16)] = m.group(2)
+    return found
+
+
+def extreme_globals_of():
+    """{address in Extreme: name}: the original's globals moved by reccmp/functions-extreme.csv, and those with a
+    STRONGHOLDCRUSADEREXTREME marker"""
+    lines = [l for l in (ROOT / "reccmp/functions-extreme.csv").read_text(encoding="utf-8").splitlines()
+             if l.strip() and not l.startswith("#")]
+    columns = lines[0].split("|")
+    moved = {}
+    for line in lines[1:]:
+        row = dict(zip(columns, line.split("|")))
+        moved[int(row["original"], 16)] = int(row["address"], 16)
+    found = {moved[a]: n for a, n in globals_of(ORIGINAL_MARKER).items() if a in moved}
+    found.update(globals_of(EXTREME_MARKER))
     return found
 
 
@@ -129,7 +144,7 @@ def main():
     built = giv.Image(args.build / "OpenSHC.exe")
     original = giv.Image(ROOT / "_original/Stronghold Crusader.exe")
     extreme = giv.Image(ROOT / "_original/Stronghold_Crusader_Extreme.exe")
-    original_globals, extreme_globals = globals_of(ORIGINAL_MARKER), globals_of(EXTREME_MARKER)
+    original_globals, extreme_globals = globals_of(ORIGINAL_MARKER), extreme_globals_of()
     original_functions = functions_of(args.original_report)
     original_functions.update(giv.FUNCTION_OVERRIDES)
     extreme_functions = functions_of(args.extreme_report)

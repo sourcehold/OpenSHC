@@ -12,7 +12,6 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingLogicalState;
         using OpenSHC::Map::Buildings::BuildingType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040C310
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C300
         void BuildingsState::countPlayerResources(int playerID)
         {

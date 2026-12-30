@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052F4F0
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F0D0
         void UnitsState::recomputeUnitStandingHeight(int unitID)
         {

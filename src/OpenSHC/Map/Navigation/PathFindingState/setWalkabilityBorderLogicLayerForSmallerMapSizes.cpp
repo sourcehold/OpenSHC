@@ -14,7 +14,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004A0FC0
         // FUNCTION: STRONGHOLDCRUSADER 0x004A0E50
         void PathFindingState::setWalkabilityBorderLogicLayerForSmallerMapSizes()
         {

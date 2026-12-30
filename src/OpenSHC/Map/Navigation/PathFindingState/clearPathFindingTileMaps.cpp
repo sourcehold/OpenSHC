@@ -9,7 +9,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00496FB0
         // FUNCTION: STRONGHOLDCRUSADER 0x00496E40
         void PathFindingState::clearPathFindingTileMaps()
         {

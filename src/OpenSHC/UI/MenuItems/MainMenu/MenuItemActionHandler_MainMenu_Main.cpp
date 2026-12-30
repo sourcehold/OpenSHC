@@ -18,7 +18,7 @@
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -38,7 +38,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00425250
         // FUNCTION: STRONGHOLDCRUSADER 0x004251A0
         void MainMenu::MenuItemActionHandler_MainMenu_Main(int button)
         {
@@ -121,11 +120,11 @@ namespace UI {
                 DAT_GameSynchronyState.currentPlayerSlotID = 1;
                 DAT_GameSynchronyState.currentPlayerFullIDArray[1] = 1;
                 DAT_MapPropertiesState.loadMap(
-                    // "Crusader_tutorial.map"
+                // "Crusader_tutorial.map"
 #ifdef UNICODE
                     TEXT(S_CRUSADER_TUTORIAL_MAP_005A1FF8));
 #else
-                    (char*)s_Crusader_tutorial_map_005a1ff8);
+                    (char*)S_CRUSADER_TUTORIAL_MAP_005A1FF8);
 #endif
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = OpenSHC::UI::Enums::BMTT_CASTLE;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);

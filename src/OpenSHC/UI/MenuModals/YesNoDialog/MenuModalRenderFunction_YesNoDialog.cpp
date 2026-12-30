@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004934F0
         // FUNCTION: STRONGHOLDCRUSADER 0x00493390
         void YesNoDialog::MenuModalRenderFunction_YesNoDialog(int x, int y, int width, int height)
         {

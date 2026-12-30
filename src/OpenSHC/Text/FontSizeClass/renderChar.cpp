@@ -12,6 +12,7 @@
 
 #ifdef UNICODE
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
+
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 #endif
 
@@ -51,7 +52,6 @@ namespace Text {
         return size.cx + xPos;
     }
 #else
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00473870
     // FUNCTION: STRONGHOLDCRUSADER 0x00473640
     int FontSizeClass::renderChar(TBYTE charId, int xPos, int yPosUnk, int bgr24, int blendStrengthUnk)
     {

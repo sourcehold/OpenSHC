@@ -25,7 +25,6 @@ namespace UI {
     using Synchrony::GameCommandType;
     using UI::Enums::MenuModalType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00496A10
     // FUNCTION: STRONGHOLDCRUSADER 0x004968A0
     void MenuTextInputState::loadOrSaveGame(int action)
     {

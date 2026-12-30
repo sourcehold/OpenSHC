@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/Buildings/BuildingSizeIndexMapping.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00ED3660
 // GLOBAL: STRONGHOLDCRUSADER 0x00ED31E0
 // OpenSHC::DAT_BuildingSizeIndexMapping
 

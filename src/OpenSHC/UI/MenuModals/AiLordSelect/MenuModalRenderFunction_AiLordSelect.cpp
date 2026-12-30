@@ -19,7 +19,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B1B50
         // FUNCTION: STRONGHOLDCRUSADER 0x004B19E0
         void AiLordSelect::MenuModalRenderFunction_AiLordSelect(int x, int y, int width, int height)
         {

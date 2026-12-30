@@ -10,7 +10,6 @@ namespace Map {
 
     using OpenSHC::Map::PitchDitch;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500B50
     // FUNCTION: STRONGHOLDCRUSADER 0x005007D0
     void TileMapState::resetPitchDitchArray()
     {

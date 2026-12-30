@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00500750
     // FUNCTION: STRONGHOLDCRUSADER 0x005003D0
     int TileMapState::setXYBasedOnMoatID(int moatID, int mode, uint x, uint y)
     {

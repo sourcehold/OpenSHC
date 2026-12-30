@@ -24,7 +24,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046B560
     // FUNCTION: STRONGHOLDCRUSADER 0x0046B340
     void GameCore::switchToMenuView(MenuViewType menuID, int delay)
     {

@@ -5,7 +5,6 @@
 
 #include "OpenSHC/IO/FilePackager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -18,7 +17,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00478CB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00478AE0
     void ResourceManager::loadMapHeaders(BOOLEnum drawLoadingBar)
     {
@@ -28,7 +26,7 @@ namespace IO {
 #ifdef UNICODE
         this->discoverMapFiles(TEXT(S_MAPS_MAP_005A64B0));
 #else
-        this->discoverMapFiles(s_maps_map_005a64b0);
+        this->discoverMapFiles(S_MAPS_MAP_005A64B0);
 #endif
 #endif
         this->loadedMapsCount = this->mapFileCounter;
@@ -42,7 +40,7 @@ namespace IO {
 #ifdef UNICODE
             _tcscat(resourceFileName, TEXT(S__MAP_005A2294));
 #else
-            strcat(resourceFileName, s__map_005a2294);
+            strcat(resourceFileName, S__MAP_005A2294);
 #endif
             DAT_ResourceManager.resolveResourceFileName(FRT_MAPS, resourceFileName);
             FilePackagerObj.readMapHeader(FALSE);

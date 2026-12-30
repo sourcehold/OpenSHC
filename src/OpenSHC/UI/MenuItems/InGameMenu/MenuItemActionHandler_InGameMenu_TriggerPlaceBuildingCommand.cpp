@@ -60,7 +60,6 @@ namespace UI {
 
         // No argument, as in the original: MSVC tail-calls a one-argument call by reusing the caller's own argument
         // slot, so with one the warning and scribe calls became jumps; the argument-free calls stay tail calls.
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004453F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004451C0
         void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand()
         {
@@ -362,13 +361,10 @@ namespace UI {
                     // The same two stores in both arms of an arbitrary test, merged again by MSVC after the
                     // stack slots are laid out: `first` needs one reference more than `second` to get the
                     // original's slot ([esp+0x10], with the never-assigned locals next to `second`).
-                    if (DAT_GameSynchronyState.syncStatus > 4) {
+                    IDENTICAL_ARMS_2(DAT_GameSynchronyState.syncStatus > 4, {
                         offsetX = 15;
                         first = 9;
-                    } else {
-                        offsetX = 15;
-                        first = 9;
-                    }
+                    });
                     offsetY = 7;
                     break;
                 case M_MAPPER_FLAG_TYPE1:
@@ -882,7 +878,7 @@ namespace UI {
             if (DAT_MouseState.leftClickStart) {
                 // volatile: the original stores its zero register here and reads the value back at its use; a plain
                 // store keeps the value in a register up to that use
-                *(int volatile*)&DAT_00b96110 = 0;
+                IN_MEMORY(int, DAT_00b96110) = 0;
             }
 
             BOOLEnum place = FALSE;

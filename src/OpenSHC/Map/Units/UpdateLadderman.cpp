@@ -30,7 +30,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00563D30
     // FUNCTION: STRONGHOLDCRUSADER 0x00563910
     void Units::UpdateLadderman()
     {

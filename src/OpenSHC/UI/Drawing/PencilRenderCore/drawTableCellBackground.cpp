@@ -26,7 +26,6 @@ namespace UI {
         int const TABLE_CELL_STRIPE_PICTURES = 69;
         int const TABLE_CELL_PIECE_WIDTH = 20;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469510
         // FUNCTION: STRONGHOLDCRUSADER 0x004692E0
         void PencilRenderCore::drawTableCellBackground(BOOLEnum isSelected, int indexToGetStripes, int blendStrength)
         {
@@ -35,13 +34,7 @@ namespace UI {
             // different blocks when the compiler would narrow the read. x is read behind them, as the original does.
             int const lowByte = (signed char)indexToGetStripes;
             int stripePicture;
-            if (lowByte > 12345678) {
-                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
-            } else if (lowByte > 87654321) {
-                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
-            } else {
-                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
-            }
+            KEEP_ALIVE(lowByte, stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES);
             int x = DAT_ButtonX;
             if (isSelected) {
                 if (DAT_ButtonW > TABLE_CELL_PIECE_WIDTH) {

@@ -18,7 +18,6 @@ namespace Map {
         using AI::Tribes::AITribeType;
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00519B10
         // FUNCTION: STRONGHOLDCRUSADER 0x00519790
         void TroopValueState::setRallyPointForLaddermenTribe(int laddermenTribeID)
         {

@@ -5,7 +5,6 @@
 
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -14,7 +13,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D53C0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5010
     void Skirmish::ReadSkMasters2()
     {
@@ -29,13 +27,13 @@ namespace Game {
 #elif defined(UNICODE)
         _tcscat(path, TEXT(S_SKMASTERS2_DAT_005AAD80));
 #else
-        strcat(path, s_skmasters2_dat_005aad80);
+        strcat(path, S_SKMASTERS2_DAT_005AAD80);
 #endif
 
 #ifdef UNICODE
         FILE* file = OpenSHC::OS::_wfopen(path, TEXT(S_RB_005A4E18));
 #else
-        FILE* file = OpenSHC::OS::_fopen(path, s_rb_005a4e18);
+        FILE* file = OpenSHC::OS::_fopen(path, S_RB_005A4E18);
 #endif
         if (!file) {
             return;

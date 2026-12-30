@@ -22,7 +22,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004582F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004580C0
     void GameStateStructures::spawnChicken()
     {

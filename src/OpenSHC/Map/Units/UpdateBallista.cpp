@@ -23,7 +23,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0056F0F0
     // FUNCTION: STRONGHOLDCRUSADER 0x0056ECD0
     void Units::UpdateBallista()
     {

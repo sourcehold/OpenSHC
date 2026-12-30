@@ -17,7 +17,6 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::Map::Units::UnitLogicState;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040B270
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B260
         void BuildingsState::recomputeAllFearFactors()
         {

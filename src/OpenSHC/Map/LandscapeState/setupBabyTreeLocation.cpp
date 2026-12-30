@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F3190
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2E00
     BOOLEnum LandscapeState::setupBabyTreeLocation(uint treeID, int treeType, uint x, uint y)
     {

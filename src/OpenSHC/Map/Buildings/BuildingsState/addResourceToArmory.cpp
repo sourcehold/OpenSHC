@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0041BCB0
         // FUNCTION: STRONGHOLDCRUSADER 0x0041BCA0
         void BuildingsState::addResourceToArmory(ResourceType resourceType, int playerID, int amount)
         {

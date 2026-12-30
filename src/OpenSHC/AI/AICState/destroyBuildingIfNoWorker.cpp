@@ -16,7 +16,6 @@ namespace AI {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CBB90
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB940
     BOOLEnum AICState::destroyBuildingIfNoWorker(int buildingID)
     {

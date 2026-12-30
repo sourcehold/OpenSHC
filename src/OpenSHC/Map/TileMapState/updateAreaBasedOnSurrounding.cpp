@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FADB0
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAA30
     void TileMapState::updateAreaBasedOnSurrounding(int x, int y, int buildingSize)
     {

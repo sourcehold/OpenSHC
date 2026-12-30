@@ -19,7 +19,6 @@ namespace AI {
 
     using namespace OpenSHC::Map::Units;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CFF20
     // FUNCTION: STRONGHOLDCRUSADER 0x004CFCD0
     void AICState::aiCommandSiegeEngineTribes(int playerID)
     {

@@ -19,7 +19,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00464200
         // FUNCTION: STRONGHOLDCRUSADER 0x00463FF0
         void
         ButtonRenderers::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface()

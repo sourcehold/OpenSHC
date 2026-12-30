@@ -12,7 +12,6 @@ namespace UI {
 
         using Game::TrailTypeInt;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D95C0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D9230
         void CrusadeEndscreen::MenuItemActionHandler_CrusadeEndscreen_Main(int button)
         {

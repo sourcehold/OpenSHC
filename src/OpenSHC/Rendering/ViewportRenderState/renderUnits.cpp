@@ -31,7 +31,6 @@ namespace Rendering {
     using OpenSHC::Map::Units::States::UnitState;
     using OpenSHC::Map::Units::States::UnitStateShort;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E7BA0
     // FUNCTION: STRONGHOLDCRUSADER 0x004E7810
     void ViewportRenderState::renderUnits()
     {

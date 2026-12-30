@@ -13,7 +13,6 @@ namespace AI {
 
     using OpenSHC::AI::AIVUnitType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D31B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2E00
     void AICState::sendTribeToAIVLocationSlot(int tribeID, AIVUnitType aivUnitType, int slotIndex)
     {

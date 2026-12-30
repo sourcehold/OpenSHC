@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045DB90
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D990
     int TextEditorState::getPrevHelpFontSize(int param_1)
     {

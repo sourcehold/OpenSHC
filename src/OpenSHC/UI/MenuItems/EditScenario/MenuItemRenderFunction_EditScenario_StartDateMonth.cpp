@@ -20,7 +20,6 @@ namespace UI {
     namespace MenuItems {
         namespace EditScenario {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BADE0
             // FUNCTION: STRONGHOLDCRUSADER 0x004BAC20
             void MenuItemRenderFunction_EditScenario_StartDateMonth(int param_1)
             {

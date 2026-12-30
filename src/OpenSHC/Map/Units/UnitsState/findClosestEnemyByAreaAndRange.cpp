@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00538030
         // FUNCTION: STRONGHOLDCRUSADER 0x00537C10
         int UnitsState::findClosestEnemyByAreaAndRange(int range, uint x, uint y, int playerID)
         {

@@ -6,7 +6,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C420
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C200
     void ResourceManager::loadMapMetaByID(dword id)
     {

@@ -15,7 +15,6 @@ namespace Map {
         using OpenSHC::Game::GameMode2;
         using OpenSHC::Map::MappersEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040CA00
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C9F0
         void BuildingsState::subtractPitchAndMoatFromStartingGoldInSiegeThatMode()
         {

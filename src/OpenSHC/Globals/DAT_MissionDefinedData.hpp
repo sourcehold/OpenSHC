@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Game/MissionDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B42CE4
 // GLOBAL: STRONGHOLDCRUSADER 0x00B42B54
 // OpenSHC::DAT_MissionDefinedData
 

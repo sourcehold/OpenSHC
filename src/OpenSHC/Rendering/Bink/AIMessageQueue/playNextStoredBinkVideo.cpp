@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Rendering {
     namespace Bink {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004C6410
         // FUNCTION: STRONGHOLDCRUSADER 0x004C62A0
         void AIMessageQueue::playNextStoredBinkVideo()
         {

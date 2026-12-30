@@ -23,7 +23,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B9490
         // FUNCTION: STRONGHOLDCRUSADER 0x004B92D0
         void NewInvasion::MenuItemRenderFunction_NewInvasion_UnitButtons(int unitType)
         {

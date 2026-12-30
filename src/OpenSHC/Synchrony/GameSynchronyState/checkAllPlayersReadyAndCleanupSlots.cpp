@@ -7,7 +7,6 @@ namespace Synchrony {
 
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047EFB0
     // FUNCTION: STRONGHOLDCRUSADER 0x0047EDE0
     BOOLEnum GameSynchronyState::checkAllPlayersReadyAndCleanupSlots()
     {

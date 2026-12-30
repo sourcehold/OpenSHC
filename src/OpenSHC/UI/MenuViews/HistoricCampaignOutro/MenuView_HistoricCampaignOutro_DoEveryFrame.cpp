@@ -8,7 +8,7 @@
 #include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00eb0b20.hpp"
 #include "OpenSHC/Globals/DAT_00ed2780.hpp"
@@ -27,7 +27,6 @@ namespace UI {
     namespace MenuViews {
         namespace HistoricCampaignOutro {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DC290
             // FUNCTION: STRONGHOLDCRUSADER 0x004DBF00
             void MenuView_HistoricCampaignOutro_DoEveryFrame()
             {

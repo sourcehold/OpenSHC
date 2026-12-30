@@ -19,7 +19,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00484D40
     // FUNCTION: STRONGHOLDCRUSADER 0x00484B10
     void Commands::RemoveTowerSiegeEngine()
     {

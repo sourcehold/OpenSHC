@@ -13,7 +13,6 @@ namespace Map {
 
     using OpenSHC::Map::Entities::EntityType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FC810
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC490
     void TileMapState::generateDustClouds()
     {

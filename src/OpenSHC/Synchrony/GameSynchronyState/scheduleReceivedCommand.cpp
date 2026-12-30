@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004803E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00480210
     void GameSynchronyState::scheduleReceivedCommand(
         char commandCategory, DWORD dxPlayerHandle, dword time, void* address)

@@ -13,7 +13,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00519BD0
         // FUNCTION: STRONGHOLDCRUSADER 0x00519850
         void TroopValueState::initializeAttackZoneSearch(int attackID)
         {

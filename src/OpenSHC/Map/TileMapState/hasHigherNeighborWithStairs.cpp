@@ -8,7 +8,6 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004F8DC0
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8A40
     BOOLEnum TileMapState::hasHigherNeighborWithStairs(int tileUnk, int y, int direction)
     {

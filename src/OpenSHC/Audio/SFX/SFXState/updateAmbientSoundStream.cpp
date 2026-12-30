@@ -25,7 +25,6 @@ namespace Audio {
             int ambientEventCounterRescaled;
         };
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0044BF10
         // FUNCTION: STRONGHOLDCRUSADER 0x0044BCE0
         void SFXState::updateAmbientSoundStream()
         {

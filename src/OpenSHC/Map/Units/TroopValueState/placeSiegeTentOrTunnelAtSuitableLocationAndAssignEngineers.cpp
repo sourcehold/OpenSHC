@@ -21,7 +21,6 @@ namespace Map {
 
         using WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051B7A0
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B420
         BOOLEnum TroopValueState::placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers(
             int tribeID, MappersEnum commandBuildingType, uint strategicDistance, UnitInstructionType instruction)

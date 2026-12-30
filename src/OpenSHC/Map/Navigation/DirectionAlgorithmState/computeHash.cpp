@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046CF50
         // FUNCTION: STRONGHOLDCRUSADER 0x0046CD30
         uint DirectionAlgorithmState::computeHash(int byteCount, int* address)
         {

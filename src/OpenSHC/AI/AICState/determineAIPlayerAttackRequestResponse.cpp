@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D3C70
     // FUNCTION: STRONGHOLDCRUSADER 0x004D38C0
     BOOLEnum AICState::determineAIPlayerAttackRequestResponse(
         int playerID, undefined4 targetPlayerID, int requestedByPlayerID)

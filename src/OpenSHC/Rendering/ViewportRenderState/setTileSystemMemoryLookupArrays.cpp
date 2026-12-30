@@ -10,7 +10,6 @@ namespace Rendering {
     // half the map width, the widest rows of the diamond
     enum { HALF_MAP = MC_MAP_XY_LIMIT / 2 };
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E23E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004E2050
     void ViewportRenderState::setTileSystemMemoryLookupArrays()
     {

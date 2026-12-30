@@ -5,18 +5,31 @@ linker about two hours later, with 10000 units instead of 2500 and some extra fe
 the same instructions in both; they differ in the addresses of the data and of the functions they call, and where an
 array grew, in its size. So the code in `src` is meant to build both, and reccmp measures both.
 
-## Markers
+## Markers and reccmp/functions-extreme.csv
 
-Each item that reccmp pairs carries a marker for each exe, the Extreme one above the original's:
+The sources carry the original's markers only. reccmp's `STRONGHOLDCRUSADEREXTREME` target pairs through
+`reccmp/functions-extreme.csv` (a `data_sources` entry in `reccmp/exe/reccmp-project.yml`): each row is an address in
+Extreme with the decorated name our build gives the item there, and in its `original` column the address in the
+original, which reccmp ignores and `cmake/generate-openshc-sources.py --extreme` orders the sources by.
 
-```cpp
-// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005162C0
-// FUNCTION: STRONGHOLDCRUSADER 0x00515F40
-TileMapState::TileMapState()
+`tools/extreme/make_reccmp_csv.py` writes it from the linker maps of two byte for byte builds, Original and
+ExtremeOriginal: each marker is named by the symbol the Original build has at its address, and that symbol's address
+in the ExtremeOriginal build is its address in Extreme. Run it again when markers are added:
+
+```sh
+python tools/extreme/make_reccmp_csv.py build-Original/EXE/OpenSHC.map build-ExtremeOriginal/EXE/OpenSHC.map \
+    > reccmp/functions-extreme.csv
 ```
 
-The original's marker stays next to what it marks, which the scripts in `cmake/` and `tools/` expect. An item without
-an Extreme marker has not been found in Extreme.
+What the CSV cannot name keeps a marker for Extreme (above the original's, where there is one):
+
+```cpp
+// FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D1BA0
+void AICState::loadExtremeTrailCsv()
+```
+
+That is code and data only Extreme has, and runtime data without a symbol in the map. `--check` lists the Extreme
+markers the CSV names otherwise, and `--redundant` those it names the same, which can go.
 
 ## Where the addresses come from
 
@@ -42,7 +55,8 @@ bytes-differ (placed, but the bytes are not the same).
 
 Then:
 
-- `tools/extreme/add_markers.py` writes the Extreme markers. It can run again after the map changes.
+- `tools/extreme/make_reccmp_csv.py` writes `reccmp/functions-extreme.csv` (above) once both presets build byte for
+  byte.
 - `tools/extreme/map_data_source.py reccmp/float-literals.csv reccmp/float-literals-extreme.csv` writes reccmp's
   constants of Extreme.
 - In Ghidra, `tools/extreme/ExportSymbols.java` exports the names of a program (the input of `address_map.py`), and

@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00534550
         // FUNCTION: STRONGHOLDCRUSADER 0x00534130
         void UnitsState::applyTunnelDamageAlongPathPlan(uint unitID)
         {

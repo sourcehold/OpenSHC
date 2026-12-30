@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CB370
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB120
     int AICState::getAIBuildInterval(int playerID)
     {

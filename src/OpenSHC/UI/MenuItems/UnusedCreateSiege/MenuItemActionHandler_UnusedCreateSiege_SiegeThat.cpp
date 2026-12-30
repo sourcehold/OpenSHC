@@ -19,7 +19,7 @@
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -41,7 +41,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00443A10
         // FUNCTION: STRONGHOLDCRUSADER 0x004437E0
         void UnusedCreateSiege::MenuItemActionHandler_UnusedCreateSiege_SiegeThat(int button)
         {
@@ -58,7 +57,7 @@ namespace UI {
                 DAT_TileMapState.setupAllMapSections();
                 DAT_ResourceManager.resolveResourceFileName(
                     // "mission22.map"
-                    OpenSHC::IO::FRT_MAPS, STR_Mission22Map);
+                    OpenSHC::IO::FRT_MAPS, STR_MISSION22MAP);
                 FilePackagerObj.readMapOrSavFile(DAT_MapDefinedData.MapSectionAddressArray);
                 DAT_GameCore.section1095 = 0;
                 DAT_TileMapState.prepareMap();

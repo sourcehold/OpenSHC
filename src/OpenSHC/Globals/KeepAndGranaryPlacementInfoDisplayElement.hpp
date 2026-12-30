@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4520
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4488
 // OpenSHC::KeepAndGranaryPlacementInfoDisplayElement
 

@@ -6,7 +6,7 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
@@ -20,7 +20,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00429680
         // FUNCTION: STRONGHOLDCRUSADER 0x00429650
         void LobbyMenu::CallbackSetMultiplayerSpeedLevel()
         {
@@ -33,7 +32,7 @@ namespace UI {
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 82),
                 DAT_GameSynchronyState.skirmishGameSpeedLevel);
 #else
-            OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__d_005a2284,
+            OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__D_005A2284,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 82),
                 DAT_GameSynchronyState.skirmishGameSpeedLevel);
 #endif

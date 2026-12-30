@@ -1,6 +1,6 @@
 #include "../MouseState.func.hpp"
 
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 
@@ -9,7 +9,6 @@ namespace Input {
 
     // TODO: We later also need to add the proper resources.
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00470C20
     // FUNCTION: STRONGHOLDCRUSADER 0x00470A00
     void MouseState::loadAndSetCursor(int notAniDefaultCursorRef, int notAniDeleteCursorRef,
         int notAniDeleteNotCursorRef, int unused1, int unused2, int unused3, int unused4, int notAniUnknownCursorRef)
@@ -31,12 +30,12 @@ namespace Input {
         this->notAniDefaultArabCursor_0x264
             = LoadCursor(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
 
-        this->swordCursor_0x224 = LoadCursorFromFileA(s_sword_ani_005a625c);
-        this->deleteCursor_0x228 = LoadCursorFromFileA(s_delete_ani_005a6250);
-        this->jesterCursor_0x230 = LoadCursorFromFileA(s_jester_ani_005a6244);
-        this->handCursor_0x234 = LoadCursorFromFileA(s_hand_ani_005a6238);
-        this->deleteNotCursor_0x238 = LoadCursorFromFileA(s_delete_not_ani_005a6228);
-        this->scimitarCursor_0x23c = LoadCursorFromFileA(s_scimitar_ani_005a6218);
+        this->swordCursor_0x224 = LoadCursorFromFileA(S_SWORD_ANI_005A625C);
+        this->deleteCursor_0x228 = LoadCursorFromFileA(S_DELETE_ANI_005A6250);
+        this->jesterCursor_0x230 = LoadCursorFromFileA(S_JESTER_ANI_005A6244);
+        this->handCursor_0x234 = LoadCursorFromFileA(S_HAND_ANI_005A6238);
+        this->deleteNotCursor_0x238 = LoadCursorFromFileA(S_DELETE_NOT_ANI_005A6228);
+        this->scimitarCursor_0x23c = LoadCursorFromFileA(S_SCIMITAR_ANI_005A6218);
 
         if (!this->cursorType) {
             if (DAT_WindowAndDirectDraw.not_DDCAPS2_CANBOBHARDWARE_0xe0) {

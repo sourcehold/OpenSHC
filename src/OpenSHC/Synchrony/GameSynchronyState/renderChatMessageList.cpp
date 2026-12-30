@@ -15,7 +15,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047FD20
     // FUNCTION: STRONGHOLDCRUSADER 0x0047FB50
     void GameSynchronyState::renderChatMessageList(int xPos, int yPos, int messagesBack)
     {

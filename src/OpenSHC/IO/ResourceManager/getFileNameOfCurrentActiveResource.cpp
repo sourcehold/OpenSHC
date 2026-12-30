@@ -27,12 +27,11 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046C5C0
     char* ResourceManager::getFileNameOfCurrentActiveResource()
     {
-        DAT_WideCharMultiByteState.wideCharToMultiByteComplete(DAT_MultiByteFileNameOfCurrentActiveResource,
-            this->resourceFileNameArray[this->currentActiveResourceType]);
+        DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
+            DAT_MultiByteFileNameOfCurrentActiveResource, this->resourceFileNameArray[this->currentActiveResourceType]);
         return DAT_MultiByteFileNameOfCurrentActiveResource;
     }
 #else
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046C520
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C300
     char* ResourceManager::getFileNameOfCurrentActiveResource()
     {

@@ -18,7 +18,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00550E70
     // FUNCTION: STRONGHOLDCRUSADER 0x00550A50
     void Units::UpdateQuarryMason()
     {

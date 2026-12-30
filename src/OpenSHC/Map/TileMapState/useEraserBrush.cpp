@@ -22,7 +22,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00501B40
     // FUNCTION: STRONGHOLDCRUSADER 0x005017C0
     void TileMapState::useEraserBrush(int x, int y, int brush)
     {

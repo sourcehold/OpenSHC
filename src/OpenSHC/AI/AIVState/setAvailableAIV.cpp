@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace AI {
 
     // hashes all AIV files and lists the AIs that have at least one AIV
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004ECE60
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECAD0
     void AIVState::setAvailableAIV()
     {

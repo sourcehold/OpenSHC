@@ -12,7 +12,6 @@
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
 #include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -22,7 +21,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00485EF0
     // FUNCTION: STRONGHOLDCRUSADER 0x00485CC0
     void Commands::StartReceivingMapFile()
     {
@@ -64,11 +62,11 @@ namespace Synchrony {
 #ifdef UNICODE
         // "wb"
         DAT_GameSynchronyState.FILEPTR_ReceivedMapFile
-            = OpenSHC::OS::_fopen(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), s_wb_005a5510);
+            = OpenSHC::OS::_fopen(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), S_WB_005A5510);
 #else
         char* const fileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         // "wb"
-        DAT_GameSynchronyState.FILEPTR_ReceivedMapFile = OpenSHC::OS::_fopen(fileName, s_wb_005a5510);
+        DAT_GameSynchronyState.FILEPTR_ReceivedMapFile = OpenSHC::OS::_fopen(fileName, S_WB_005A5510);
 #endif
         DAT_GameSynchronyState.DAT_MapFileReceivingState = 2;
         DAT_GameSynchronyState.mapSendingByteBufferAddress[0] = 0;

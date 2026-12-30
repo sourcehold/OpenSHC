@@ -12,7 +12,6 @@ namespace Synchrony {
     using Game::GameMode;
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004881F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004880E0
     void GameSynchronyState::sendPingPacket()
     {

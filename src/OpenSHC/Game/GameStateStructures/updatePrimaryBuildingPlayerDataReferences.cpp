@@ -9,7 +9,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00457B90
     // FUNCTION: STRONGHOLDCRUSADER 0x00457960
     void GameStateStructures::updatePrimaryBuildingPlayerDataReferences(uint buildingID)
     {

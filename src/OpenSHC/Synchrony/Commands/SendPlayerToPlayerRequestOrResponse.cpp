@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00486370
     // FUNCTION: STRONGHOLDCRUSADER 0x00486140
     void Commands::SendPlayerToPlayerRequestOrResponse()
     {

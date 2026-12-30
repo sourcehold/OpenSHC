@@ -1,7 +1,7 @@
 #include "../Unknown27CampaignUnk.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ARRAY_00ec0840.hpp"
 #include "OpenSHC/Globals/DAT_ARRAY_00ed26d0.hpp"
@@ -12,13 +12,12 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D72F0
         // FUNCTION: STRONGHOLDCRUSADER 0x004D6F60
         void Unknown27CampaignUnk::ParseCampaignMapHotspotBitmap()
         {
             // "gfx8\\campaign_map_england_hotspots.bmp", "rb"
             BOOL topDown = FALSE;
-            FILE* const file = OS::_fopen(s_gfx8_campaign_map_england_hotspo_005aaf4c, s_rb_005a4e18);
+            FILE* const file = OS::_fopen(S_GFX8_CAMPAIGN_MAP_ENGLAND_HOTSPO_005AAF4C, S_RB_005A4E18);
             INT_00ed3110 = 1;
             for (int line = 0; line < countof(DAT_ARRAY_00ec0840); ++line) {
                 DAT_ARRAY_00ec0840[line].count = 0;

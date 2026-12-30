@@ -8,7 +8,7 @@
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentBuildingID.hpp"
@@ -29,7 +29,6 @@ namespace Map {
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00422500
         // FUNCTION: STRONGHOLDCRUSADER 0x004224F0
         void BuildingsState::updateGateDrawBridgeOpenCloseLogic()
         {
@@ -161,7 +160,7 @@ namespace Map {
                     if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID != newController
                         && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner
                             == DAT_GameSynchronyState.currentPlayerSlotID) {
-                        DAT_SFXState.playWAVSFX(SFX_WeLostControlOfAGatehouse);
+                        DAT_SFXState.playWAVSFX(SFX_WELOSTCONTROLOFAGATEHOUSE);
                     }
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID = newController;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gateCommand

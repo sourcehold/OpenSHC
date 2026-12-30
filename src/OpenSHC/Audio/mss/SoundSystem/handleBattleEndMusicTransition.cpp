@@ -1,7 +1,7 @@
 #include "../SoundSystem.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -12,7 +12,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047B120
         // FUNCTION: STRONGHOLDCRUSADER 0x0047AF50
         void SoundSystem::handleBattleEndMusicTransition()
         {

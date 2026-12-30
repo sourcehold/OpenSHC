@@ -10,7 +10,6 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF34F8
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF3358
 // OpenSHC::DAT_EnoughGoldForRequestedUnit
 

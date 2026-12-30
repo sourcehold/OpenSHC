@@ -9,7 +9,6 @@ namespace Game {
 
     using Resources::ResourceType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458A50
     // FUNCTION: STRONGHOLDCRUSADER 0x00458820
     int GameStateStructures::getPreviousGoodsFilteringUnallowed(ResourceType resourceType)
     {

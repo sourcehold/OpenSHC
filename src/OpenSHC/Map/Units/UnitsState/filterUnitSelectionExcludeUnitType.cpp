@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x005355E0
         // FUNCTION: STRONGHOLDCRUSADER 0x005351C0
         void UnitsState::filterUnitSelectionExcludeUnitType(int unitType)
         {

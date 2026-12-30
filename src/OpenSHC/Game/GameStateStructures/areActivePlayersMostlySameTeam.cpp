@@ -6,7 +6,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00459A00
     // FUNCTION: STRONGHOLDCRUSADER 0x004597D0
     BOOLEnum GameStateStructures::areActivePlayersMostlySameTeam()
     {

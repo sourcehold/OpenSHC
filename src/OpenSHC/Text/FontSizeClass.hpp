@@ -46,10 +46,7 @@ namespace Text {
         HDC dc; // 0x00000028 length: 4
 #endif
 
-        // No constructor, and a destructor only in the language versions, which delete the font: TextManager holds
-        // an array of these, and its constructor and destructor are empty in the English original (folded into
-        // Constructor_Empty and DoNothing). Declaring one, even an empty inline one, makes MSVC build and destroy the
-        // array with the runtime's vector iterators, which the English original does not link.
+        // No constructor, as in the original, and a destructor only in the language versions, which delete the font
 
         void setupFontSizeClassObject(GmID fontGmID, int numberOfFontStartInGm, FontRenderType renderType,
             int baselineOffset, int lineHeight, int letterSpacing, int whiteSpaceWidth);

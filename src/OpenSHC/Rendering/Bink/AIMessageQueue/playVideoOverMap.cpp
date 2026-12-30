@@ -29,7 +29,6 @@ namespace Rendering {
 
         using UI::Enums::MenuViewType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B7C60
         // FUNCTION: STRONGHOLDCRUSADER 0x004B7AF0
         void AIMessageQueue::playVideoOverMap(char* binkFileName, char* sfxFileName)
         {

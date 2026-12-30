@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458820
     // FUNCTION: STRONGHOLDCRUSADER 0x004585F0
     int GameStateStructures::moveUnitAroundCampfire(int unitID, int availablePeasants)
     {

@@ -6,7 +6,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00458F80
     // FUNCTION: STRONGHOLDCRUSADER 0x00458D50
     void GameStateStructures::updateAleRate()
     {

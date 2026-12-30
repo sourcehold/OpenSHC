@@ -5,7 +5,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046B0E0
     // FUNCTION: STRONGHOLDCRUSADER 0x0046AEC0
     BOOLEnum LowLevelMemory::isLordNameCallable(char* playerLordNameUnk, char* callableLordName)
     {

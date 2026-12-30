@@ -31,7 +31,6 @@ namespace Map {
 
         using OpenSHC::Game::Resources::ResourceType;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00538380
         // FUNCTION: STRONGHOLDCRUSADER 0x00537F60
         int UnitsState::getUnitStateTextParameterAndResourceType(int unitIndex, ResourceType* pResourceType)
 

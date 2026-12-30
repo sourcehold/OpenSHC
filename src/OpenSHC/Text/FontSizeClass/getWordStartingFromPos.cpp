@@ -8,7 +8,6 @@ namespace Text {
     // The Chinese and Japanese versions have no copy of this (FontSizeClass.hpp); the Russian and Ukrainian ones cut
     // their wide text into words the same way
 #ifndef OPENSHC_CJK
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469DC0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469B90
     int FontSizeClass::getWordStartingFromPos(
         TCHAR* text, int startAndRunIndex, TCHAR* wordReceiver, int maxWordBufferSize, int* wordStartIndexOutPtr)

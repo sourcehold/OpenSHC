@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D0D60
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0B10
     void AICState::playNervous2BikFromPlayer(int playerID)
     {

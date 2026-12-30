@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/DisplayElement.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4B3C
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4AA4
 // OpenSHC::PeopleLeftToPlaceDisplayElement
 

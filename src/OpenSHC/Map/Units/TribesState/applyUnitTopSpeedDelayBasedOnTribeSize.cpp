@@ -16,7 +16,6 @@ namespace Map {
         // The pair slot advances for every member while the count only grows for living ones (0x524FCA), so
         // dead members leave zero holes and trailing living members are not re-indexed. The swap test is
         // signed (jge at 0x525009) and skipped entirely when skipDistanceSort is set.
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00525300
         // FUNCTION: STRONGHOLDCRUSADER 0x00524EF0
         void TribesState::applyUnitTopSpeedDelayBasedOnTribeSize(int tribeID, BOOLEnum skipDistanceSort)
         {
@@ -60,17 +59,12 @@ namespace Map {
                         // front of the test as in the original (with one, it is sunk into the swap as a 16-bit
                         // copy and the counter takes ebx). A test on a field leaves a dead cmp behind, one on
                         // a pair value changes the registers of the first loops.
-                        if (swapped > 5) {
+                        IDENTICAL_ARMS_2(swapped > 5, {
                             this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
                             this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
                             this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
                             this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
-                        } else {
-                            this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
-                            this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
-                            this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
-                            this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
-                        }
+                        });
                     }
                 }
             } while (swapped);

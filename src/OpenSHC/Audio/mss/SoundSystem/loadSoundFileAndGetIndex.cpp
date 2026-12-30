@@ -4,7 +4,6 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00479DF0
         // FUNCTION: STRONGHOLDCRUSADER 0x00479c20
         int SoundSystem::loadSoundFileAndGetIndex(char* fileName)
         {

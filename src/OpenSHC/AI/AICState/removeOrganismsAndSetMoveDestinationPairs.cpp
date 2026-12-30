@@ -17,7 +17,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CE680
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE430
     void AICState::removeOrganismsAndSetMoveDestinationPairs(int playerID)
     {

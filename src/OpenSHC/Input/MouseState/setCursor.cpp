@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Input {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00468590
     // FUNCTION: STRONGHOLDCRUSADER 0x00468370
     HCURSOR MouseState::setCursor(DWORD cursorType)
     {

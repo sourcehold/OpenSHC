@@ -3,7 +3,7 @@
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 
@@ -18,7 +18,6 @@ namespace IO {
 
     // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00478890
     // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00478890
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004780A0
     // FUNCTION: STRONGHOLDCRUSADER 0x00477EE0
     void ResourceManager::discoverMapFiles(TCHAR const* param_1)
     {
@@ -39,11 +38,11 @@ namespace IO {
         }
         if (!_tcsicmp(param_1, TEXT(S_MAPSEXTREME_MAP_005A649C))) {
 #else
-        if (!OS::__stricmp(param_1, s_maps_map_005a64b0)) {
+        if (!OS::__stricmp(param_1, S_MAPS_MAP_005A64B0)) {
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
-        if (!OS::__stricmp(param_1, s_mapsExtreme_map_005a649c)) {
+        if (!OS::__stricmp(param_1, S_MAPSEXTREME_MAP_005A649C)) {
 #endif
             _missionMaps = TRUE;
             _originalMaps = TRUE;
@@ -100,7 +99,7 @@ namespace IO {
 #elif defined(UNICODE)
             if (_missionMaps && !_wcsnicmp(this->loadedMapNames[this->mapFileCounter], TEXT(S_MISSION_005A6494), 7)
 #else
-            if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], s_mission_005a6494, 7)
+        if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], S_MISSION_005A6494, 7)
 #endif
                 && this->loadedMapNames[this->mapFileCounter][7] >= '0'
                 && this->loadedMapNames[this->mapFileCounter][7] <= '9') {
@@ -151,7 +150,7 @@ namespace IO {
 #ifdef UNICODE
             path += TEXT(S__MAP_005A648C);
 #else
-            path += s__map_005a648c;
+            path += S__MAP_005A648C;
 #endif
 
             // the first handle is overwritten without a FindClose: a leak in the original
@@ -203,8 +202,7 @@ namespace IO {
                         break;
                     }
 
-                    if (_tcsicmp(
-                            this->loadedMapNames[_currentMapIndex], this->loadedMapNames[_currentMapIndex + 1])
+                    if (_tcsicmp(this->loadedMapNames[_currentMapIndex], this->loadedMapNames[_currentMapIndex + 1])
                         > 0) {
                         this->swapMapDataWithNextMap(_currentMapIndex);
                         _hasSwapped = TRUE;

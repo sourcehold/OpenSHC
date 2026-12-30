@@ -11,7 +11,6 @@ namespace Game {
 
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004587E0
     // FUNCTION: STRONGHOLDCRUSADER 0x004585B0
     BOOLEnum GameStateStructures::playerHasACampground(int playerID)
     {

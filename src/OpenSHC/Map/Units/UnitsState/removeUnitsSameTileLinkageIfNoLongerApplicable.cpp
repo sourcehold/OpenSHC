@@ -7,7 +7,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052FB50
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F730
         void UnitsState::removeUnitsSameTileLinkageIfNoLongerApplicable()
         {

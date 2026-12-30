@@ -11,7 +11,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
@@ -26,7 +26,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00441010
         // FUNCTION: STRONGHOLDCRUSADER 0x00440E50
         void LobbyMenu::MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons(int buttonID)
         {
@@ -62,7 +61,7 @@ namespace UI {
                 }
                 if (DAT_GameCore.genieVoiceActive) {
                     // "Choose your adversary"
-                    DAT_SFXState.playWAVSFX(SFX_ChooseYourAdversary);
+                    DAT_SFXState.playWAVSFX(SFX_CHOOSEYOURADVERSARY);
                 }
                 return;
             }
@@ -83,7 +82,7 @@ namespace UI {
                 DAT_GameSynchronyState.reorderTeamsAndPositions();
                 if (DAT_GameCore.genieVoiceActive) {
                     // "The round table"
-                    DAT_SFXState.playWAVSFX(SFX_TheRoundTable);
+                    DAT_SFXState.playWAVSFX(SFX_THEROUNDTABLE);
                 }
                 return;
             }

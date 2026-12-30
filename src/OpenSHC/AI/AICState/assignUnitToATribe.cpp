@@ -10,7 +10,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D2A10
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2660
     void AICState::assignUnitToATribe(int unitID)
     {

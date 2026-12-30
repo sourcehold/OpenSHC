@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004CE3F0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE1A0
     void AICState::recomputeAIZonerLayer()
     {

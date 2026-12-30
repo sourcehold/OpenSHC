@@ -4,6 +4,5 @@
 // definition.
 __declspec(selectany) OpenSHC::UI::HoveredState OpenSHC::DAT_HoveredState;
 
-// SYNTHETIC: STRONGHOLDCRUSADEREXTREME 0x0059D0D0
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CCA0
 // OpenSHC::`dynamic initializer for 'DAT_HoveredState''

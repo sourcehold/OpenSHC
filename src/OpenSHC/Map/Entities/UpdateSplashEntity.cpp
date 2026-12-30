@@ -8,7 +8,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00402520
     // FUNCTION: STRONGHOLDCRUSADER 0x00402580
     void Entities::UpdateSplashEntity()
     {

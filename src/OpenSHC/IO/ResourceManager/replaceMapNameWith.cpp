@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00471EF0
     // FUNCTION: STRONGHOLDCRUSADER 0x00471CD0
     void ResourceManager::replaceMapNameWith(dword id1, dword id2)
     {

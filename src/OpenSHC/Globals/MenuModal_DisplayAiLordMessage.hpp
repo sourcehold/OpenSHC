@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4EB8
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4E20
 // OpenSHC::MenuModal_DisplayAiLordMessage
 

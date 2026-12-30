@@ -47,7 +47,6 @@ namespace Map {
     using OpenSHC::Map::Rocks::Enums::RT_4X4_D;
     using OpenSHC::Map::Rocks::Enums::RT_NONE;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004FB850
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB4D0
     void TileMapState::placeRock(uint x, uint y, ushort kind)
     {

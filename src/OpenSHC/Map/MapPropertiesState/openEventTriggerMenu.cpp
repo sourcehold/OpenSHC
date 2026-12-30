@@ -14,7 +14,6 @@ namespace Map {
     using OpenSHC::Game::ScenarioEvents::InGameEventUnionVersion;
     using OpenSHC::UI::Enums::MenuModalType;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004BBB60
     // FUNCTION: STRONGHOLDCRUSADER 0x004BB9F0
     void MapPropertiesState::openEventTriggerMenu(undefined4 eventType)
     {

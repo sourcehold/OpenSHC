@@ -7,7 +7,7 @@
 #ifdef UNICODE
 #include "OpenSHC/Global.func.hpp"
 #endif
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
@@ -66,7 +66,6 @@ namespace Text {
         DAT_TextManagerObject.wrappedLineCount = lineIndex + 1;
     }
 #else
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00469E70
     // FUNCTION: STRONGHOLDCRUSADER 0x00469C40
     void FontSizeClass::wrapTextIntoLines(TCHAR* text, int allowedWidth)
     {
@@ -123,7 +122,7 @@ namespace Text {
                     TEXT(S__S_005A5A08), _wordReceiver);
 #else
                 OpenSHC::OS::_sprintf(
-                    &DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine], s__s_005a5a08, _wordReceiver);
+                    &DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine], S__S_005A5A08, _wordReceiver);
 #endif
 
                 ++wordsInLine;

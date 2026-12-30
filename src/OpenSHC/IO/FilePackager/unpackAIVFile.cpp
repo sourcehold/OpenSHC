@@ -3,7 +3,7 @@
 #include "OpenSHC/IO/DecoderState.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_DecoderState.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace IO {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00475870
     // FUNCTION: STRONGHOLDCRUSADER 0x00475690
     int FilePackager::unpackAIVFile(AIVSectionAddress* array, char* fileName)
     {
@@ -68,7 +67,7 @@ namespace IO {
                         this->currentlyReadFileSectionMemory);
 
                     if (array->size < this->directory.uncompressedSize[this->currentlyReadFileSectionIndex]) {
-                        OS::_sprintf(errorMessage, s_Err_raw__d_005a633c, array->sectionId);
+                        OS::_sprintf(errorMessage, S_ERR_RAW__D_005A633C, array->sectionId);
                         result = FALSE;
                     }
                 } else {
@@ -78,7 +77,7 @@ namespace IO {
                         this->currentlyReadFileSectionMemory);
 
                     if (array->size < this->directory.uncompressedSize[this->currentlyReadFileSectionIndex]) {
-                        OS::_sprintf(errorMessage, s_Err_cmp__d_005a6348, array->sectionId);
+                        OS::_sprintf(errorMessage, S_ERR_CMP__D_005A6348, array->sectionId);
                         result = FALSE;
                     }
                 }

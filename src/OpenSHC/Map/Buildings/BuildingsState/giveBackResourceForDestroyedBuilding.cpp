@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00421D80
         // FUNCTION: STRONGHOLDCRUSADER 0x00421D70
         void BuildingsState::giveBackResourceForDestroyedBuilding(
             int buildingIDORIfNegResourceType, int playerID, int returnPercentage)
@@ -133,13 +132,10 @@ namespace Map {
                 int siegeStone;
                 int siegeGold;
                 // match-driven: identical arms of an arbitrary test, so that wood outranks stone for a register
-                if (wood == 0) {
+                IDENTICAL_ARMS_2(wood == 0, {
                     siegeStone = stone;
                     siegeGold = gold;
-                } else {
-                    siegeStone = stone;
-                    siegeGold = gold;
-                }
+                });
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                     this->resourceGainForKillingPitAndPitchDitch(
                         (BuildingType)this->buildings[buildingIDORIfNegResourceType].buildingType, &siegeStone,

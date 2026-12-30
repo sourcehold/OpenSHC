@@ -1,7 +1,7 @@
 #include "../TextureRenderCore.func.hpp"
 
 #include "OpenSHC/IO/Graphics/GmID.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_LoadingBarProgress.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
@@ -11,7 +11,6 @@ namespace OpenSHC {
 namespace UI {
     namespace Drawing {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00455E90
         // FUNCTION: STRONGHOLDCRUSADER 0x00455C60
         void TextureRenderCore::loadGmFiles(char* fileNameArray)
         {
@@ -22,7 +21,7 @@ namespace UI {
             for (char* fileName = fileNameArray; loadingBarSteps < 240; fileName += 1000) {
                 ++loadingBarSteps;
                 // "null" ends the list
-                if (!strcmp(fileName, s_null_005a506c)) {
+                if (!strcmp(fileName, S_NULL_005A506C)) {
                     found = TRUE;
                     break;
                 }
@@ -39,7 +38,7 @@ namespace UI {
             for (int i = 0; i < 240;) {
                 ++i;
                 // "null" ends the list
-                if (!strcmp(fileNameArray, s_null_005a506c)) {
+                if (!strcmp(fileNameArray, S_NULL_005A506C)) {
                     break;
                 }
                 GMFirstPictureIndex[this->gmFileID] = this->gmNumberOfProcessedPictures;

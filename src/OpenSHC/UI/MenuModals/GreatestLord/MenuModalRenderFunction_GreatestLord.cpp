@@ -28,7 +28,6 @@ namespace UI {
     namespace MenuModals {
         namespace GreatestLord {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AE260
             // FUNCTION: STRONGHOLDCRUSADER 0x004AE0F0
             void MenuModalRenderFunction_GreatestLord(int x, int y, int width, int height)
             {
@@ -209,16 +208,9 @@ namespace UI {
                         // vanishing tests: keep nameOffsetY alive behind the name call; the displayRank test adds one
                         // stack weight to displayRank, which then shares bestTieBreaker's slot as in the original
                         int gold;
-                        if (nameOffsetY == 1234567) {
+                        IDENTICAL_ARMS_3(nameOffsetY == 1234567, displayRank == 7654321,
                             gold = DAT_GameState.playerDataArray[player]
-                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                        } else if (displayRank == 7654321) {
-                            gold = DAT_GameState.playerDataArray[player]
-                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                        } else {
-                            gold = DAT_GameState.playerDataArray[player]
-                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                        }
+                                .currentResources[OpenSHC::Game::Resources::RT_GOLD]);
                         if (gold < 0) {
                             gold = 0;
                         }

@@ -13,7 +13,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0040E620
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E610
         BOOLEnum BuildingsState::findFreeCathedralAssemblyTile(int playerID, int unitID)
         {

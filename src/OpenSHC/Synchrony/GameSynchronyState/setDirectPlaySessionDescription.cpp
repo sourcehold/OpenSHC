@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0047E070
     // FUNCTION: STRONGHOLDCRUSADER 0x0047DEA0
     void GameSynchronyState::setDirectPlaySessionDescription()
     {

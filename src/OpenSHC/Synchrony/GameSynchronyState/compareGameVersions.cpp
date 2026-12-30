@@ -18,7 +18,6 @@ namespace Synchrony {
 
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0048BE50
     // FUNCTION: STRONGHOLDCRUSADER 0x0048BD40
     void GameSynchronyState::compareGameVersions()
     {

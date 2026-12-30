@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0051B440
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B0C0
         int TroopValueState::getSupportPointIndex(int tile)
         {

@@ -20,7 +20,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuModals {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004931B0
         // FUNCTION: STRONGHOLDCRUSADER 0x00493050
         void LoadMap::ReadSelectedFileHeaderForPreview()
         {

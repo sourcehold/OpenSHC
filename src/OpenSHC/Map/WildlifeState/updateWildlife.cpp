@@ -11,7 +11,6 @@ namespace Map {
 
     using Game::GameMode;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0052E350
     // FUNCTION: STRONGHOLDCRUSADER 0x0052DF30
     void WildlifeState::updateWildlife()
     {

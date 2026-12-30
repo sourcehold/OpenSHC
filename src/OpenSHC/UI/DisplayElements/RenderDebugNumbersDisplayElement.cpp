@@ -15,7 +15,6 @@
 namespace OpenSHC {
 namespace UI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004AF9D0
     // FUNCTION: STRONGHOLDCRUSADER 0x004AF860
     void DisplayElements::RenderDebugNumbersDisplayElement(int posX, int posY, DWORD elementState)
     {
@@ -41,13 +40,7 @@ namespace UI {
         // The maximum is never used, but the original computes it.
         int maxDuration;
         // match-driven: three identical arms, merged by MSVC only once it has kept the duration past the call above.
-        if (lastGameLoopDuration > 5) {
-            maxDuration = -1;
-        } else if (lastGameLoopDuration > 3) {
-            maxDuration = -1;
-        } else {
-            maxDuration = -1;
-        }
+        IDENTICAL_ARMS_3(lastGameLoopDuration > 5, lastGameLoopDuration > 3, maxDuration = -1);
         for (int i = 0; i < countof(DAT_GameLoopDurationBuffer); ++i) {
             if (DAT_GameLoopDurationBuffer[i] > maxDuration) {
                 maxDuration = DAT_GameLoopDurationBuffer[i];

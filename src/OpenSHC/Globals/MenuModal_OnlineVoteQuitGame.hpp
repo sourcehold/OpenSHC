@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF5064
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4FCC
 // OpenSHC::MenuModal_OnlineVoteQuitGame
 

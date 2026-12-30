@@ -12,13 +12,12 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00522410
         // FUNCTION: STRONGHOLDCRUSADER 0x00522090
         void TribesState::playAttackCommandFeedback(int tribeID)
         {
             DAT_UnitsState.selectionContainsCombatUnit(1);
             // volatile: a plain copy is read before the first call or costs an extra move
-            int const selectionTribeID = *(int volatile*)&tribeID;
+            int const selectionTribeID = IN_MEMORY(int, tribeID);
             UnitType unitType = this->getMajoritySelectedUnitType(selectionTribeID, &tribeID);
             if (unitType == Map::Units::UT_S_BATTERINGRAM || unitType == Map::Units::UT_S_CATAPULT
                 || unitType == Map::Units::UT_S_TREBUCHET || unitType == Map::Units::UT_S_MANGONEL

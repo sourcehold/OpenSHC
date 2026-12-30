@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0046BD80
     // FUNCTION: STRONGHOLDCRUSADER 0x0046BB60
     BOOLEnum GameCore::getAreWeInAInGameMenu()
     {

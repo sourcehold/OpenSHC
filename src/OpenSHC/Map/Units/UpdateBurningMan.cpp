@@ -12,7 +12,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0053C040
     // FUNCTION: STRONGHOLDCRUSADER 0x0053BC20
     void Units::UpdateBurningMan()
     {

@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/Buildings/BuildingDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x005B7974
 // GLOBAL: STRONGHOLDCRUSADER 0x005B7974
 // OpenSHC::DAT_BuildingDefinedData
 

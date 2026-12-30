@@ -18,7 +18,7 @@
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -45,7 +45,6 @@ namespace OpenSHC {
 namespace UI {
 
     // Starts a single-player game on the map picked in the map choice, or on the one standaloneFilename already names.
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0042C650
     // FUNCTION: STRONGHOLDCRUSADER 0x0042C620
     void Actions::LaunchSinglePlayerMapGame(int useStandaloneFilename)
     {
@@ -78,7 +77,7 @@ namespace UI {
 #ifdef UNICODE
             _tcscat(mapFileName, TEXT(S__MAP_005A2294));
 #else
-            strcat(mapFileName, s__map_005a2294);
+            strcat(mapFileName, S__MAP_005A2294);
 #endif
         } else {
             _tcscpy(mapFileName, DAT_GameCore.standaloneFilename);
@@ -86,7 +85,7 @@ namespace UI {
 #ifdef UNICODE
             _tcscat(mapFileName, TEXT(S__MAP_005A2294));
 #else
-            strcat(mapFileName, s__map_005a2294);
+            strcat(mapFileName, S__MAP_005A2294);
 #endif
             // kept for behind the load, where it is written back to standaloneFilename
             _tcscpy(mapName, DAT_GameCore.standaloneFilename);

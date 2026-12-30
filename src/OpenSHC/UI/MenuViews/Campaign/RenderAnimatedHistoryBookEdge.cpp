@@ -8,7 +8,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004DB820
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB490
         void Campaign::RenderAnimatedHistoryBookEdge()
         {

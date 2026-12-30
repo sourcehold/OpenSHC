@@ -17,7 +17,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -38,7 +38,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuViews {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D7A30
         // FUNCTION: STRONGHOLDCRUSADER 0x004D76A0
         int ScenarioDescription::RenderMissionObjectives()
         {
@@ -106,7 +105,7 @@ namespace UI {
                         }
                         numberWidth = DAT_TextManagerObject.computeNumberTextWidth(INT_ARRAY_00ed2fc8[objective], 18);
                         if (DAT_GameCore.gameSuspended == 1) {
-                            numberWidth += DAT_TextManagerObject.computeTextWidth(s___005aaf78, 18);
+                            numberWidth += DAT_TextManagerObject.computeTextWidth(S___005AAF78, 18);
                             switch (objective) {
                             case OpenSHC::Game::ScenarioEvents::Enums::SECI_POPULATION:
                                 value = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -154,7 +153,7 @@ namespace UI {
                                 + 6;
                         }
                         if (DAT_GameCore.gameSuspended == 1) {
-                            numberWidth += DAT_TextManagerObject.computeTextWidth(s___005aaf78, 18);
+                            numberWidth += DAT_TextManagerObject.computeTextWidth(S___005AAF78, 18);
                             int resource = INT_ARRAY_00eb1238[objective];
                             if (resource == Game::Resources::RT_PARTIALPITCH) {
                                 resource = Game::Resources::RT_PITCH;
@@ -225,7 +224,7 @@ namespace UI {
                             break;
                         }
                         // " ("
-                        DAT_TextManagerObject.renderTextToScreen(s___005aaf74,
+                        DAT_TextManagerObject.renderTextToScreen(S___005AAF74,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + column, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         switch (objective) {
@@ -257,7 +256,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + column, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         // ")"
-                        DAT_TextManagerObject.renderTextToScreen(s_brace_open_005a2774,
+                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + column, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         break;
@@ -282,7 +281,7 @@ namespace UI {
                         // " ("
                         // one local for column + 6 (written out, the three sums swap their operands)
                         int const stockColumn = column + 6;
-                        DAT_TextManagerObject.renderTextToScreen(s___005aaf74,
+                        DAT_TextManagerObject.renderTextToScreen(S___005AAF74,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + stockColumn, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         {
@@ -297,7 +296,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + stockColumn, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         // ")"
-                        DAT_TextManagerObject.renderTextToScreen(s_brace_open_005a2774,
+                        DAT_TextManagerObject.renderTextToScreen(S_BRACE_OPEN_005A2774,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + stockColumn, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         break;

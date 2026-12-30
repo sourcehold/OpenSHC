@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/MenuModal.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF4C20
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4B88
 // OpenSHC::MenuModal_TriggerEventOrInvasion
 

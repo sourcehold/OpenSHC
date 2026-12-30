@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Game/Skirmish/SkirmishDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B3ECC4
 // GLOBAL: STRONGHOLDCRUSADER 0x00B3EB34
 // OpenSHC::DAT_SkirmishDefinedData
 

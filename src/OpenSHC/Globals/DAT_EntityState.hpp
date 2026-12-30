@@ -10,7 +10,6 @@
 
 #include "OpenSHC/Map/Entities/EntityState.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x02DE3800
 // GLOBAL: STRONGHOLDCRUSADER 0x02350300
 // OpenSHC::DAT_EntityState
 

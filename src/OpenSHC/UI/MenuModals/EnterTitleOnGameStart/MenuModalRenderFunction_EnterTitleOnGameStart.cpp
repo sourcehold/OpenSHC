@@ -10,7 +10,6 @@ namespace UI {
     namespace MenuModals {
         namespace EnterTitleOnGameStart {
 
-            // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00491D50
             // FUNCTION: STRONGHOLDCRUSADER 0x00491BF0
             void MenuModalRenderFunction_EnterTitleOnGameStart(int x, int y, int width, int height)
             {

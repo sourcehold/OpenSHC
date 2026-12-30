@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Rendering {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004E5E20
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5A90
     void ViewportRenderState::updateWaterAnimationFrames()
     {

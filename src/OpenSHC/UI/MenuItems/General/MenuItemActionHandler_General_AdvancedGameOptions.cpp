@@ -11,7 +11,7 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonBackgroundBlendStrength.hpp"
 #include "OpenSHC/Globals/DAT_ButtonW.hpp"
@@ -35,7 +35,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00429A70
         // FUNCTION: STRONGHOLDCRUSADER 0x00429a40
         void __cdecl General::MenuItemActionHandler_General_AdvancedGameOptions(int param_1)
         {
@@ -128,7 +127,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #endif
@@ -140,7 +139,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 96));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 96));
 #endif
@@ -152,7 +151,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 97));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 97));
 #endif
@@ -164,7 +163,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 98));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 98));
 #endif
@@ -187,7 +186,7 @@ namespace UI {
                         ? DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13)
                         : DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #else
-                sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 99),
                     DAT_GameSynchronyState.skirmishStrongWalls != 0
                         ? DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13)
@@ -225,7 +224,7 @@ namespace UI {
                         ? DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13)
                         : DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #else
-                sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 5),
                     DAT_GameSynchronyState.skirmishNoCowThrowing != 0
                         ? DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13)
@@ -249,7 +248,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 6),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 6),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
 #endif
@@ -260,7 +259,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 6),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 6),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #endif
@@ -283,7 +282,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
 #endif
@@ -294,7 +293,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #endif
@@ -318,7 +317,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 14),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
 #endif
@@ -329,7 +328,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 14),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #endif
@@ -392,7 +391,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
 #endif
@@ -405,7 +404,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 96));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 96));
 #endif
@@ -418,7 +417,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 97));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 97));
 #endif
@@ -431,7 +430,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 98));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 98));
 #endif
@@ -444,7 +443,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 8));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 8));
 #endif
@@ -457,7 +456,7 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 9));
 #else
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__s_005a228c,
+                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 9));
 #endif

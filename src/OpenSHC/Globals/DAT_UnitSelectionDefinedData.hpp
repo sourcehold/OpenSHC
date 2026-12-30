@@ -10,7 +10,6 @@
 
 #include "OpenSHC/UI/UnitSelectionDefinedData.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00B4D2CC
 // GLOBAL: STRONGHOLDCRUSADER 0x00B4D13C
 // OpenSHC::DAT_UnitSelectionDefinedData
 

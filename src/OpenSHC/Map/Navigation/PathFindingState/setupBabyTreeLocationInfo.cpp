@@ -21,7 +21,6 @@ namespace Map {
 
         using OpenSHC::Map::Trees::TreeTypeShort;
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0049C190
         // FUNCTION: STRONGHOLDCRUSADER 0x0049C020
         BOOLEnum PathFindingState::setupBabyTreeLocationInfo(int param_1, int treeType, uint ySpace, uint y)
         {

@@ -7,7 +7,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004D01B0
     // FUNCTION: STRONGHOLDCRUSADER 0x004CFF60
     BOOLEnum AICState::yieldCowThrow(int playerID)
     {

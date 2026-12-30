@@ -13,7 +13,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x0045B3F0
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B1C0
     void GameStateStructures::resetGameStateForNewMap()
     {

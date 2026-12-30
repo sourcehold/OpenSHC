@@ -10,7 +10,6 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004B1B00
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1990
         void GreatestLord::MenuItemActionHandler_GreatestLord_Main(int button)
         {

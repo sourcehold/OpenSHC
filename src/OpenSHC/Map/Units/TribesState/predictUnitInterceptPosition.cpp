@@ -14,7 +14,6 @@ namespace Map {
         using OpenSHC::Map::Units::UnitType;
 
         // The path plan byte is read signed (movsx at 0x52169E) although pathPlanStart is declared byte.
-        // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00521880
         // FUNCTION: STRONGHOLDCRUSADER 0x00521500
         void TribesState::predictUnitInterceptPosition(
             int targetUnitID, int unitID, int* unitCurrentX, int* unitCurrentY)
@@ -30,13 +29,7 @@ namespace Map {
             // Match-driven: the factor is set in three identical arms (two tests that fall away), which serves the
             // target speed before the tribe ID at register colouring: the speed takes edx and the tribe ID esi
             int targetFactor;
-            if ((int)unitCurrentY > 12345678) {
-                targetFactor = targetSpeed > 1 ? targetSpeed : 1;
-            } else if ((int)unitCurrentY > 87654321) {
-                targetFactor = targetSpeed > 1 ? targetSpeed : 1;
-            } else {
-                targetFactor = targetSpeed > 1 ? targetSpeed : 1;
-            }
+            KEEP_ALIVE((int)unitCurrentY, targetFactor = targetSpeed > 1 ? targetSpeed : 1);
             targetFactor *= 4;
             short const unitSpeed = this->tribes[unitTribeID].minimumMovementSpeed;
             int unitStep = unitSpeed > 1 ? unitSpeed : 1;

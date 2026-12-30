@@ -16,7 +16,6 @@ namespace Synchrony {
     using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x004904E0
     // FUNCTION: STRONGHOLDCRUSADER 0x00490380
     void GameSynchronyState::removePlayerFromLobby(int playerID)
     {

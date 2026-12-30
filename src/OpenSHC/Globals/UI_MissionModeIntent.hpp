@@ -10,7 +10,6 @@
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
-// GLOBAL: STRONGHOLDCRUSADEREXTREME 0x00DF42C4
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF422C
 // OpenSHC::UI_MissionModeIntent
 

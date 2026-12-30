@@ -3,7 +3,6 @@
 namespace OpenSHC {
 namespace Text {
 
-    // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00424660
     // FUNCTION: STRONGHOLDCRUSADER 0x00424650
     void TextManager::renderLeftAlignedNumberToScreen(
         int number, int xParam, int yParam, uint color, int fontSize, BOOL keepOffsetX)
