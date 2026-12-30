@@ -102,17 +102,12 @@ include_directories(
 # Include precomp header
 set(PCH_FILE ${CMAKE_SOURCE_DIR}/src/precomp/pch.h)
 
-# Stronghold Crusader Extreme is the same build of the game with a higher unit limit and some extra features. The
-# Extreme preset builds it, and reccmp's STRONGHOLDCRUSADEREXTREME target measures it against
-# Stronghold_Crusader_Extreme.exe; code that differs between the two goes in #ifdef OPENSHC_EXTREME
-# (docs/wiki/extreme.md).
+# Stronghold Crusader Extreme (docs/wiki/extreme.md); code that differs is in #ifdef OPENSHC_EXTREME
 option(OPENSHC_EXTREME "Build Stronghold Crusader Extreme instead of Stronghold Crusader" OFF)
 if(OPENSHC_EXTREME)
     add_compile_definitions(OPENSHC_EXTREME)
 endif()
-# The files that lay the exe out like the original (cmake/data-order.txt, cmake/icf-order.txt and cmake/icf-padding.txt
-# below) have Extreme's versions in cmake/extreme, and the original executable is Stronghold_Crusader_Extreme.exe. The
-# ExtremeOriginal preset is Extreme's Original preset.
+# Extreme's layout files are in cmake/extreme; ExtremeOriginal is its Original preset
 if(OPENSHC_EXTREME)
     set(OPENSHC_LAYOUT_DIR "${CMAKE_SOURCE_DIR}/cmake/extreme")
     set(OPENSHC_LAYOUT_OPTION --extreme)
@@ -227,10 +222,7 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
     add_compile_definitions(OPENSHC_ORIGINAL_LAYOUT)
 endif()
 
-# The unit limit: the unit slots, 2500 in the original. src/precomp/CompileMacros.h derives the tribes, the enemies a
-# player notices and every other count and size that depends on it (docs/wiki/unit-limit.md); the tribes and the
-# enemies can be set on their own as well. A build with other values converts the original's maps and saves when it
-# reads them, writes files the original cannot read, and reccmp only compares a build with the original's.
+# The unit limit (docs/wiki/unit-limit.md); src/precomp/CompileMacros.h derives the other counts from it
 set(OPENSHC_MAX_UNITS 2500 CACHE STRING "Unit slots (at least 2500, at most 32767)")
 set(OPENSHC_MAX_TRIBES "" CACHE STRING "Tribes (at least 1250; empty for half the unit slots)")
 set(OPENSHC_MAX_NOTICED_ENEMIES "" CACHE STRING "Enemy units each player notices (at least 2500; empty for the unit slots)")
