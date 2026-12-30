@@ -23,7 +23,7 @@ namespace IO {
     void ResourceManager::loadMapHeaders(BOOLEnum drawLoadingBar)
     {
 #ifdef OPENSHC_EXTREME
-        this->discoverMapFiles(S_MAPSEXTREME_MAP_005A649C);
+        this->discoverMapFiles(TEXT(S_MAPSEXTREME_MAP_005A649C));
 #else
 #ifdef UNICODE
         this->discoverMapFiles(TEXT(S_MAPS_MAP_005A64B0));
