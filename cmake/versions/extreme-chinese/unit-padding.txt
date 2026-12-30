@@ -3,7 +3,7 @@
 # other symbol counts again, so a sweep against Stronghold_Crusader_Extreme - Chinese.exe may move them.
 src/OpenSHC/UI/MenuItems/InGameMenu/SetTribesPatrolButtonPressed.cpp 29
 src/OpenSHC/UI/BuildingMenus/RenderBuildingMenu_RenderTowerAndGateHealth.cpp 26
-src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp 67
+src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp 93
 src/OpenSHC/Map/MapPropertiesState/spawnInvasionEventAttackWave.cpp 82
 src/OpenSHC/UI/Credits/AddCreditsImageOrBoxElement.cpp 50
 src/OpenSHC/Map/Buildings/BuildingsState/convertCommandBuildingTypeToBuildingType.cpp 4
