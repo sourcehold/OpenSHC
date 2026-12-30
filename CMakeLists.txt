@@ -377,6 +377,10 @@ target_precompile_headers(mssauto PRIVATE ${PCH_FILE})
 # CMake adds its own standard libraries behind these. All of them are in the list, so they change nothing.
 target_link_libraries(OpenSHC.exe PRIVATE unicows shfolder wsock32 winmm ddraw dplayx pklib kernel32 user32 gdi32
     winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid binkw32 Mss32 mssauto)
+# The language versions' originals align the thunks' pointers to 16 bytes (src/OpenSHC/OS/UnicowsPointerAlignment.asm)
+if(OPENSHC_LANGUAGE)
+    target_sources(OpenSHC.exe PRIVATE src/OpenSHC/OS/UnicowsPointerAlignment.asm)
+endif()
 
 # The dynamic initializers of the globals must run in the original's order, which only the link order gives
 # (docs/wiki/initialization-order.md). The map file names the functions in the exe's initializer table, and
