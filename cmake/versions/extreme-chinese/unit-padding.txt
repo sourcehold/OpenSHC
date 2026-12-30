@@ -21,7 +21,7 @@ src/OpenSHC/AI/AICState/getCurrentDesiredAttackRaidUnitCount.cpp 31
 src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 152
 src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 16
 src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
-src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 42
+src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 47
 src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 60
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 61
@@ -32,3 +32,4 @@ src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_NonBoxedButt
 src/OpenSHC/UI/MenuItems/SinglePlayerMapChoice/MenuItemRenderFunction_SingleplayerMapChoice_ButtonsAndHands.cpp 40
 src/OpenSHC/UI/MenuItems/NewMapMaptype/MenuItemRenderFunction_NewMapMaptype_Buttons.cpp 31
 src/OpenSHC/UI/MenuItems/NewMapMaptype/MenuItemActionHandler_NewMapMaptype_Buttons.cpp 33
+src/OpenSHC/Map/TileMapState/noop1.cpp 28
