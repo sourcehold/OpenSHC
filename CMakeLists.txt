@@ -159,9 +159,9 @@ if(OPENSHC_LANGUAGE)
     string(SUBSTRING "${OPENSHC_VERSION_LANGUAGE}" 1 -1 OPENSHC_VERSION_REST)
     set(OPENSHC_VERSION_DIR "cmake/versions/${OPENSHC_VERSION_GAME}-${OPENSHC_VERSION_LANGUAGE}")
     list(PREPEND OPENSHC_LAYOUT_DIRS "${CMAKE_SOURCE_DIR}/${OPENSHC_VERSION_DIR}")
-    # The Japanese versions are laid out like the Chinese ones: the files their folder does not have are the Chinese
-    # folder's
-    if(OPENSHC_VERSION_LANGUAGE STREQUAL "japanese")
+    # The other language versions are laid out like the Chinese ones: the files their folder does not have are the
+    # Chinese folder's
+    if(NOT OPENSHC_VERSION_LANGUAGE STREQUAL "chinese")
         list(INSERT OPENSHC_LAYOUT_DIRS 1 "${CMAKE_SOURCE_DIR}/cmake/versions/${OPENSHC_VERSION_GAME}-chinese")
     endif()
     list(APPEND OPENSHC_LAYOUT_OPTION --layout "${OPENSHC_VERSION_DIR}")
