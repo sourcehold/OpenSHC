@@ -121,9 +121,9 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
             break;
         }
     }
-#if defined(OPENSHC_EXTREME) != defined(UNICODE)
-    // Crusader Extreme and Crusader's language versions run in the directory of the executable, which the original
-    // only works out; Extreme's language versions do not
+#if (defined(OPENSHC_EXTREME) || defined(UNICODE)) && !(defined(OPENSHC_EXTREME) && defined(OPENSHC_LANGUAGE_CHINESE))
+    // Crusader Extreme and the language versions run in the directory of the executable, which the original only works
+    // out; Extreme's Chinese version does not
     SetCurrentDirectory(executablePath);
 #endif
     DAT_ResourceManager.loadConfigPathTxt();
