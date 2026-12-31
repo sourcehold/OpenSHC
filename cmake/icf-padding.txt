@@ -1,4 +1,7 @@
-# The number of unreferenced functions linked into OpenSHC.exe so that the linker keeps the copies cmake/icf-order.txt
-# asks for in the Original preset (see CMakeLists.txt).
-# cmake/check-icf-order.py --search finds it and writes it here.
-4115
+# The numbers of unreferenced functions linked into OpenSHC.exe so that the linker keeps the copies
+# cmake/icf-order.txt asks for in the Original preset (see CMakeLists.txt), each in an object in front of the source
+# below it. A replay of the linker's sort found them (docs/wiki/versions.md).
+1164
+before src/OpenSHC/UI/MenuViews/IntroLogos/MenuView_IntroLogos_DoInitial.cpp
+1232
+before src/OpenSHC/Game/GameStateStructures/displayPlayerTradeVisualEffect.cpp

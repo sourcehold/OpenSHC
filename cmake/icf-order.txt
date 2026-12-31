@@ -48,3 +48,7 @@ _GodotFailLCMapStringW@24 after _GodotFailIsValidCodePage@4
 # __init_collate's, in front of strcat_s.
 ___init_collate after ___init_monetary
 ___init_collate before _strcat_s
+
+# pklib's copy function is in implode.obj (implode_memcpy) and in explode.obj (pk_memcpy); the English games keep
+# explode.obj's, at its end.
+_pk_memcpy after _GenAscTabs
