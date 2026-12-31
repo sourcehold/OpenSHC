@@ -905,8 +905,6 @@ src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp
 src/OpenSHC/Game/GameStateStructures/processSingleTimeTick.cpp
 src/OpenSHC/Game/GameStateStructures/processGameTick.cpp
 src/OpenSHC/Text/TextEditorState/setHelpWindowBounds.cpp
-src/OpenSHC/Text/TextEditorState/Destructor_TextEditorState.cpp
-src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/Destructor_AlphaAndButtonSurface.cpp
 src/OpenSHC/Text/TextEditorState/resetHelpStateFields.cpp
 src/OpenSHC/Text/TextEditorState/findHelpSectionIndexByName.cpp
 src/OpenSHC/Text/TextEditorState/findOrAddHelpSectionName.cpp
@@ -954,6 +952,8 @@ src/OpenSHC/Text/TextEditorState/popHelpDialogStack.cpp
 src/OpenSHC/Text/TextEditorState/openUnusedHelpTextEditorDialog.cpp
 src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_Buttons.cpp
 src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/Constructor_AlphaAndButtonSurface.cpp
+src/OpenSHC/Text/TextEditorState/Destructor_TextEditorState.cpp
+src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/Destructor_AlphaAndButtonSurface.cpp
 src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/prepareButtonAndAlphaSurface.cpp
 src/OpenSHC/UI/Drawing/ButtonGmData/getPictureNumberInGm.cpp
 src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/isMouseOnOpaqueButtonPixel.cpp

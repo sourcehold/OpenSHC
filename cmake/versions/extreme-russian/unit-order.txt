@@ -289,6 +289,7 @@ unit
     src/OpenSHC/UI/MenuItems/NetworkSessions/MenuItemRenderFunction_NetworkSessions_Buttons.cpp
     src/OpenSHC/UI/MenuModals/ChooseNetworkServiceProvider/MenuModalRenderFunction_ChooseNetworkServiceProvider.cpp
     src/OpenSHC/UI/MenuItems/ChooseNetworkServiceProvider/MenuItemActionHandler_ChooseNetworkServiceProvider_ProviderScrollbar.cpp
+    src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp
     src/OpenSHC/UI/MenuItems/ChooseNetworkServiceProvider/MenuItemRenderFunction_ChooseNetworkServiceProvider_ProviderTableRows.cpp
     src/OpenSHC/UI/MenuItems/TextInputDisplay/MenuItemActionHandler_General_TextInputDisplay.cpp
     src/OpenSHC/UI/MenuItems/TextInputDisplay/MenuItemRenderFunction_General_TextInputDisplay.cpp

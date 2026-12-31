@@ -23,3 +23,8 @@ OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
 # basic_streambuf::imbue that the original keeps lies right in front of markAllTilesAndSectionsChanged (0x004F7840)
 OpenSHC::Map::TileMapState::setupLogicalMapBorders
     - OpenSHC::Map::TileMapState::noop1
+
+# EditScenario's General_Scrollbar lies behind the network providers' scrollbar (0x0047D8A0), in the unit of the
+# game's synchrony; the other versions have it elsewhere
+OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
+    src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp
