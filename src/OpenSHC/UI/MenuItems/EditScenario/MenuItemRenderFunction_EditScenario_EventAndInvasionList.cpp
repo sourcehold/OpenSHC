@@ -107,6 +107,9 @@ namespace UI {
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 210,
                         DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                 } else {
+#ifdef OPENSHC_CJK
+                months:
+#endif
                     // "Months"
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 211,
                         DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
@@ -165,9 +168,14 @@ namespace UI {
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 210,
                         DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                 } else {
+#ifdef OPENSHC_CJK
+                    // Match-driven: one "Months" call for both cases, behind the invasion's code
+                    goto months;
+#else
                     // "Months"
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 211,
                         DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
+#endif
                 }
                 break;
             }
