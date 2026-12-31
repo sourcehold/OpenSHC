@@ -20,13 +20,7 @@ namespace Synchrony {
         }
         if ((DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_EXECUTE)
             && (DAT_GameSynchronyState.isHost)) {
-#if defined(UNICODE) && (defined(OPENSHC_EXTREME) || !defined(OPENSHC_CJK))
-            // The language versions of Crusader Extreme, and Crusader's Russian and Ukrainian ones, report an earlier
-            // stage
-            DAT_GameSynchronyState.resyncStagePerPlayer[DAT_GameSynchronyState.protocolInvokerPlayerID] = 1;
-#else
             DAT_GameSynchronyState.resyncStagePerPlayer[DAT_GameSynchronyState.protocolInvokerPlayerID] = 2;
-#endif
             DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
             DAT_GameSynchronyState.announcementReceivedBool = TRUE;
         }
