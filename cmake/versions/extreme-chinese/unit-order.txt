@@ -394,6 +394,7 @@ unit
     src/OpenSHC/Synchrony/GameSynchronyState/serializeOrDeserializeCommandParameter.cpp
     src/OpenSHC/Synchrony/Commands/InitialAnnounceReply.cpp
     src/OpenSHC/Synchrony/Commands/AnnounceGameVersion.cpp
+    src/OpenSHC/Synchrony/Commands/_REMOVED_COMMAND1_.cpp
     src/OpenSHC/Synchrony/Commands/AnnouncePlayerInformationSuchAsNameLordTypeAndAvailableAIVS.cpp
     src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp
     src/OpenSHC/Synchrony/Commands/CommandCheckSync.cpp
@@ -413,7 +414,6 @@ unit
     src/OpenSHC/Synchrony/Commands/ClickRaiseHillOrMountain.cpp
     src/OpenSHC/Synchrony/Commands/ClickPlaceBuilding.cpp
     src/OpenSHC/Synchrony/Commands/ClickDestroyBuilding.cpp
-    src/OpenSHC/Synchrony/Commands/_REMOVED_COMMAND1_.cpp
     src/OpenSHC/Synchrony/Commands/ClickRecruitUnit.cpp
     src/OpenSHC/Synchrony/Commands/ClickSetBuildingProductionType.cpp
     src/OpenSHC/Synchrony/Commands/ClickChangeTaxes.cpp

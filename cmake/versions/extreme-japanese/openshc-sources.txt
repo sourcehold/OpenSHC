@@ -269,8 +269,8 @@ src/OpenSHC/Map/Buildings/UpdateBadBuildingChoppingBlock.cpp
 src/OpenSHC/Map/Buildings/UpdateBadBuildingDunkingStool.cpp
 src/OpenSHC/Map/Buildings/UpdateGoodBuildingStatue.cpp
 src/OpenSHC/Map/Buildings/UpdateGoodBuildingShrine.cpp
-src/OpenSHC/Map/Buildings/UpdateCessPitBeehivePondOrBearCave.cpp
 src/OpenSHC/Map/Buildings/UpdateGoodBuildingDancingBear.cpp
+src/OpenSHC/Map/Buildings/UpdateCessPitBeehivePondOrBearCave.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/initBuildingCosts.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/updatePathLinkageLayerForAllBuildings.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/processDamageFromKillingPit.cpp
@@ -434,8 +434,8 @@ src/OpenSHC/UI/MenuViews/UnusedSomeMissionStartUnk/MenuView_UnusedStartMission_P
 src/OpenSHC/UI/MenuItems/UnusedSomeMissionStartUnk/MenuItemRenderFunction_UnusedStartMission_Buttons.cpp
 src/OpenSHC/UI/MenuItems/UnusedSomeMissionStartUnk/MenuItemActionHandler_UnusedStartMission_Buttons.cpp
 src/OpenSHC/UI/MenuViews/MpConnection/MenuView_MpConnection_Prepare.cpp
-src/OpenSHC/UI/MenuViews/General/MenuView_General_DoEveryFrame_FirstGfxCentered.cpp
 src/OpenSHC/UI/MenuViews/General/MainMenu_Unknown21_Prepare.cpp
+src/OpenSHC/UI/MenuViews/General/MenuView_General_DoEveryFrame_FirstGfxCentered.cpp
 src/OpenSHC/UI/MenuItems/LobbyMenu/AModalDialogIsActiveButIsNotQuitting.cpp
 src/OpenSHC/UI/MenuViews/Unknown61ReturnToSkrimishMenuUnk/MenuView_ReturnToSkirmishSetup_DoInitial.cpp
 src/OpenSHC/UI/MenuViews/Unknown61ReturnToSkrimishMenuUnk/MenuView_ReturnToSkirmishSetup_DoEveryFrame.cpp
@@ -466,9 +466,9 @@ src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemActionHandler_LobbyMenu_MapSelectTabl
 src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_MapSelectTable.cpp
 src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemActionHandler_LobbyMenu_MapSelectScrollbar.cpp
 src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_MapSelectScrollbar.cpp
-src/OpenSHC/UI/MenuViews/General/MenuView_General_Prepare_SwordShieldAndBorder.cpp
 src/OpenSHC/UI/MenuViews/UnusedSelectRandomNumberOfEnemies/MenuView_UnusedSelectRandomNumberOfEnemies_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuItems/UnusedSelectRandomNumberOfEnemies/MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main.cpp
+src/OpenSHC/UI/MenuViews/General/MenuView_General_Prepare_SwordShieldAndBorder.cpp
 src/OpenSHC/UI/MenuViews/SelectCrusade/MenuView_SelectCrusade_DoInitial.cpp
 src/OpenSHC/UI/MenuViews/SelectCrusade/MenuView_SelectCrusade_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuItems/SelectCrusade/MenuItemActionHandler_SelectCrusade_Main.cpp
@@ -1621,8 +1621,8 @@ src/OpenSHC/UI/MenuTextInputState/activateModalDialogAndClearText.cpp
 src/OpenSHC/UI/MenuTextInputState/clearPreviousModalDialogs.cpp
 src/OpenSHC/UI/MenuTextInputState/clearAnyOtherModalDialogs.cpp
 src/OpenSHC/UI/MenuTextInputState/closeAllModalDialogs.cpp
-src/OpenSHC/UI/MenuModals/OptionsMenu/MenuModalRenderFunction_OptionsMenu.cpp
 src/OpenSHC/UI/MenuItems/OptionsMenu/MenuItemRenderFunction_OptionsMenu_Buttons.cpp
+src/OpenSHC/UI/MenuModals/OptionsMenu/MenuModalRenderFunction_OptionsMenu.cpp
 src/OpenSHC/UI/MenuItems/OptionsMenu/MenuItemRenderFunction_OptionsMenu_SubOptionsButtons.cpp
 src/OpenSHC/UI/MenuModals/IdentityOptions/MenuModalRenderFunction_IdentityOptions.cpp
 src/OpenSHC/UI/MenuModals/EnterTitleOnGameStart/MenuModalRenderFunction_EnterTitleOnGameStart.cpp
@@ -1964,7 +1964,6 @@ src/OpenSHC/UI/MenuItems/EditScenario/RestoreScenarioGold.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_BaseMenuButtons.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_DateYearBox.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_Scrollbar.cpp
-src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_EventAndInvasionList.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_EditScenario_EventAndInvasionList.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_EditScenario_UpDownButtons.cpp
@@ -1988,6 +1987,7 @@ src/OpenSHC/UI/MenuItems/UnusedCreateMessageEvent/MenuItemRenderFunction_UnusedC
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_EditScenario_StartDateMonth.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_EditScenario_StartDate.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_General_MessageScrollbar.cpp
+src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_MessageScrollbarUpDown.cpp
 src/OpenSHC/Map/MapPropertiesState/commitBuildingAvailability.cpp
 src/OpenSHC/Map/MapPropertiesState/isMapperAvailable.cpp
@@ -2353,8 +2353,8 @@ src/OpenSHC/UI/MenuViews/ScenarioDescription/MenuView_ScenarioDescription_Prepar
 src/OpenSHC/UI/MenuViews/ScenarioDescription/MenuView_ScenarioDescription_DoInitial.cpp
 src/OpenSHC/UI/MenuViews/ScenarioDescription/MenuView_ScenarioDescription_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuViews/CrusadeMissionIntro/MenuView_CrusadeMissionIntro_DoEveryFrame.cpp
-src/OpenSHC/UI/MenuViews/CrusadeMap/MenuView_CrusadeMap_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuViews/Campaign/MenuView_General_DoInitial_CrusadeAndRankMenu.cpp
+src/OpenSHC/UI/MenuViews/CrusadeMap/MenuView_CrusadeMap_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuViews/CrusadeEndscreen/MenuView_CrusadeEndscreen_Prepare.cpp
 src/OpenSHC/UI/MenuViews/RankingGames/MenuView_RankingGames_DoEveryFrame.cpp
 src/OpenSHC/UI/Credits/ProcessCreditsScriptCommands.cpp

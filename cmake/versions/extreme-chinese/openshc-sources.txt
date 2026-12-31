@@ -1459,6 +1459,7 @@ src/OpenSHC/Synchrony/GameSynchronyState/getPendingGameCommandsCount.cpp
 src/OpenSHC/Synchrony/GameSynchronyState/serializeOrDeserializeCommandParameter.cpp
 src/OpenSHC/Synchrony/Commands/InitialAnnounceReply.cpp
 src/OpenSHC/Synchrony/Commands/AnnounceGameVersion.cpp
+src/OpenSHC/Synchrony/Commands/_REMOVED_COMMAND1_.cpp
 src/OpenSHC/Synchrony/Commands/AnnouncePlayerInformationSuchAsNameLordTypeAndAvailableAIVS.cpp
 src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp
 src/OpenSHC/Synchrony/Commands/CommandCheckSync.cpp
@@ -1478,7 +1479,6 @@ src/OpenSHC/Synchrony/Commands/ClickPlaceRockOrTree.cpp
 src/OpenSHC/Synchrony/Commands/ClickRaiseHillOrMountain.cpp
 src/OpenSHC/Synchrony/Commands/ClickPlaceBuilding.cpp
 src/OpenSHC/Synchrony/Commands/ClickDestroyBuilding.cpp
-src/OpenSHC/Synchrony/Commands/_REMOVED_COMMAND1_.cpp
 src/OpenSHC/Synchrony/Commands/ClickRecruitUnit.cpp
 src/OpenSHC/Synchrony/Commands/ClickSetBuildingProductionType.cpp
 src/OpenSHC/Synchrony/Commands/ClickChangeTaxes.cpp
@@ -1833,7 +1833,6 @@ src/OpenSHC/UI/MenuModals/UnusedChooseMessageBox/MenuModalRenderFunction_UnusedC
 src/OpenSHC/UI/MenuModals/TraderSettings/MenuModalRenderFunction_TraderSettings.cpp
 src/OpenSHC/UI/MenuModals/StartGoods/MenuModalRenderFunction_StartGoods.cpp
 src/OpenSHC/UI/MenuModals/UnusedSiegeAttackingForceUnk/MenuModalRenderFunction_UnusedSiegeAttackingForce.cpp
-src/OpenSHC/UI/MenuModals/CreateOrTriggerInvasion/MenuModalRenderFunction_CreateOrTriggerInvasion.cpp
 src/OpenSHC/UI/MenuModals/UnusedCreateTimedMessageEvent/MenuModalRenderFunction_UnusedCreateTimedMessageEvent.cpp
 src/OpenSHC/UI/MenuModals/UnusedCreateMessageEvent/MenuModalRenderFunction_UnusedCreateMessageEvent.cpp
 src/OpenSHC/UI/MenuModals/NewEvent/MenuModalRenderFunction_NewEvent.cpp
@@ -1848,6 +1847,7 @@ src/OpenSHC/UI/MenuModals/SkirmishConnectionOptions/MenuModalRenderFunction_Skir
 src/OpenSHC/UI/MenuModals/SkirmishPlayOptions/MenuModalRenderFunction_SkirmishPlayOptions.cpp
 src/OpenSHC/UI/MenuItems/EditorMapTypeQuickChange/MenuItemActionHandler_EditorMapTypeQuickChange_Main.cpp
 src/OpenSHC/UI/MenuItems/EditorMapTypeQuickChange/MenuItemRenderFunction_EditorMapTypeQuickChange_Main.cpp
+src/OpenSHC/UI/MenuModals/CreateOrTriggerInvasion/MenuModalRenderFunction_CreateOrTriggerInvasion.cpp
 src/OpenSHC/UI/MenuModals/TriggerEvent/MenuModalRenderFunction_TriggerEvent.cpp
 src/OpenSHC/UI/MenuModals/TriggerEventSlider/MenuModalRenderFunction_TriggerEventSlider.cpp
 src/OpenSHC/UI/MenuModals/SendMapTo/MenuModalRenderFunction_SendMapTo.cpp

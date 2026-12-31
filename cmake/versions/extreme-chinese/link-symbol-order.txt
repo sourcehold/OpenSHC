@@ -161,6 +161,7 @@ __iob
 __filbuf
 __NMSG_WRITE
 __callnewh
+__newmode
 __ioinit
 __openfile
 __getstream
@@ -216,6 +217,7 @@ __wincmdln
 __setenvp
 __setargv
 ___crtGetEnvironmentStringsA
+__outputformat
 ___security_init_cookie
 ___ansicp
 __calloc_impl
@@ -245,12 +247,13 @@ __fcloseall
 __atan_table
 ___lookuptable_s
 ___crtMessageBoxA
-?gName@UnDecorator@@0PBDB
+__commode
 __set_error_mode
 __mbsicmp
 __mbsnbcmp
 __NLG_Call
 ___crtLCMapStringW
+?gName@UnDecorator@@0PBDB
 __wchartodigit
 __chsize_nolock
 __get_fmode
@@ -269,6 +272,7 @@ __flswbuf
 __mbsnbicoll
 ___wtomb_environ
 ___crtGetStringTypeW
+__fmode
 ___ascii_strnicmp
 ___mtold12
 ___crtCompareStringA
