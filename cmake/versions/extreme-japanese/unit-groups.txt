@@ -10,3 +10,18 @@ OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
 # The wide overload of setCustomHelpText (0x004624D0) is in the help dialogs' unit, in front of the narrow one
 OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
     src/OpenSHC/Text/TextEditorState/setCustomHelpTextWide.cpp
+
+# The linker folds the empty destructors, and this version keeps one that lies in this unit, behind
+# makeUnitsDisappearThatCannotReachTheKeep (0x005313D0)
+OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
+    src/OpenSHC/Game/GameStateStructures/Destructor_GameStateStructures.cpp
+    src/OpenSHC/Map/Buildings/BuildingsState/Destructor_BuildingsState.cpp
+    src/OpenSHC/Map/LandscapeState/Destructor_LandscapeState.cpp
+    src/OpenSHC/Map/Navigation/DirectionAlgorithmState/Destructor_DirectionAlgorithmState.cpp
+    src/OpenSHC/Map/Navigation/PathFindingState/Destructor_PathFindingState.cpp
+    src/OpenSHC/Map/TileMapState/Destructor_TileMapState.cpp
+    src/OpenSHC/Map/Units/TribesState/Destructor_TribesState.cpp
+    src/OpenSHC/Map/Units/TroopValueState/Destructor_TroopValueState.cpp
+    src/OpenSHC/Map/Units/UnitsState/Destructor_UnitsState.cpp
+    src/OpenSHC/Rendering/ViewportRenderState/Destructor_ViewportRenderState.cpp
+    src/OpenSHC/Synchrony/GameSynchronyState/Destructor_GameSynchronyState.cpp

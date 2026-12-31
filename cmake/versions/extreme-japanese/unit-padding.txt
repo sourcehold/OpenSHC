@@ -22,7 +22,7 @@ src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 152
 src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 1
 src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
 src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 9
-src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 3
+src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 22
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 61
 src/OpenSHC/Map/Units/TroopValueState/updateInProgressAttackWave.cpp 54
@@ -41,5 +41,6 @@ src/OpenSHC/Rendering/ViewportRenderState/scheduleUnitForBatchedRendering.cpp 21
 src/OpenSHC/Map/Units/UnitsState/checkUnitHasPropertyBasedOnUnitType.cpp 5
 src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_ChatBox.cpp 38
 src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_MapSelectTable.cpp 31
-src/OpenSHC/UI/MenuItems/UnusedSelectRandomNumberOfEnemies/MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main.cpp 33
-src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick.cpp 30
+src/OpenSHC/UI/MenuItems/UnusedSelectRandomNumberOfEnemies/MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main.cpp 43
+src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick.cpp 11
+src/OpenSHC/UI/MenuViews/Unknown33/MenuView_WaitForPlayersAfterLoad_DoEveryFrame.cpp 54

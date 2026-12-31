@@ -146,16 +146,16 @@ unit without-pch
     src/OpenSHC/Text/FontSizeClass/releaseSurfaceDC.cpp
     src/OpenSHC/Text/FontSizeClass/getCharWidthInSurfaceDC.cpp
     src/OpenSHC/Text/FontSizeClass/renderChar.cpp
+    src/OpenSHC/Text/FontSizeClass/Destructor_FontSizeClass.cpp
+    src/OpenSHC/Global/UnusedClass1/UnusedClass1.cpp
     src/OpenSHC/Game/GameStateStructures/GameStateStructures.cpp
     src/OpenSHC/Global/UnknownClass1/UnknownClass1.cpp
-    src/OpenSHC/Global/UnusedClass1/UnusedClass1.cpp
     src/OpenSHC/IO/LowLevelMemory/LowLevelMemory.cpp
     src/OpenSHC/Map/MapPropertiesState/MapPropertiesState.cpp
     src/OpenSHC/Map/Navigation/DirectionAlgorithmState/DirectionAlgorithmState.cpp
     src/OpenSHC/Rendering/WindowInformation/WindowInformation.cpp
-    src/OpenSHC/UI/Drawing/PencilRenderCore/PencilRenderCore.cpp
     src/OpenSHC/Text/TextManager/TextManager.cpp
-    src/OpenSHC/Text/FontSizeClass/Destructor_FontSizeClass.cpp
+    src/OpenSHC/UI/Drawing/PencilRenderCore/PencilRenderCore.cpp
     src/OpenSHC/Text/TextManager/setupFontSizeClassObjects.cpp
     src/OpenSHC/Global/DoNothing.cpp
     src/OpenSHC/Text/TextManager/Destructor_TextManager.cpp

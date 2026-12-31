@@ -1,0 +1,7 @@
+# The numbers of unreferenced functions linked into OpenSHC.exe so that the linker keeps the copies icf-order.txt asks for
+# in the exe of Stronghold Crusader Extreme - Chinese (see CMakeLists.txt), each in an object in front of the source below it. A replay of the
+# linker's sort found them (docs/wiki/versions.md).
+28
+before src/OpenSHC/UI/MenuViews/Credits/MenuView_Credits_DoInitial.cpp
+889
+before src/OpenSHC/Text/TextEditorState/parseHLPPart.cpp
