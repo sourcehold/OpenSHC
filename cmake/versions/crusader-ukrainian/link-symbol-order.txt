@@ -222,7 +222,6 @@ ___init_monetary
 ___lc_time_c
 ___lconv_c
 ___mb_cur_max
-__matherr
 _strcat_s
 _strcspn
 _strncpy_s
@@ -233,6 +232,7 @@ _strpbrk
 _wcslen
 ?_ValidateRead@@YAHPBXI@Z
 _strrchr
+__matherr
 __atodbl_l
 __fptostr
 ___dtold

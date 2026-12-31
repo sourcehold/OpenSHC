@@ -24,7 +24,8 @@ namespace IO {
         }
 
 #ifdef UNICODE
-        int _fileDescriptor = OS::_ucrt_open(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+        int _fileDescriptor
+            = OS::_ucrt_wopen(DAT_ResourceManager.getWideFileNameOfCurrentActiveResource(), _O_BINARY, 0);
 #else
         char* _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
 

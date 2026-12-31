@@ -9,7 +9,7 @@ namespace IO {
     BOOLEnum ResourceManager::doesFileOfActiveResourceExist()
     {
 #ifdef UNICODE
-        int fileDescriptor = OpenSHC::OS::_ucrt_open(this->getFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+        int fileDescriptor = OpenSHC::OS::_ucrt_wopen(this->getWideFileNameOfCurrentActiveResource(), _O_BINARY, 0);
 #else
         char* _Filename = this->getFileNameOfCurrentActiveResource();
         int fileDescriptor = OpenSHC::OS::_ucrt_open(_Filename, _O_BINARY, 0);

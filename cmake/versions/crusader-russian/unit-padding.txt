@@ -30,3 +30,6 @@ src/OpenSHC/Map/Units/TroopValueState/updateInProgressAttackWave.cpp 12
 src/OpenSHC/Map/Units/UnitsState/checkUnitHasPropertyBasedOnUnitType.cpp 2
 src/OpenSHC/Audio/SFX/SFXState/notifyAmbientSoundEvent.cpp 1
 src/OpenSHC/Rendering/ViewportRenderState/renderAssassinClimbingOverlay.cpp 7
+src/OpenSHC/Map/Buildings/BuildingsState/getSpriteID.cpp 33
+src/OpenSHC/Map/Buildings/UpdateFireBallistaBuilding.cpp 25
+src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_ChatBox.cpp 49

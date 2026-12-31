@@ -9,3 +9,8 @@ OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
 # The wide overload of setCustomHelpText (0x004624D0) is in the help dialogs' unit, in front of the narrow one
 OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
     src/OpenSHC/Text/TextEditorState/setCustomHelpTextWide.cpp
+
+# General's DefaultMainMenuStructure lies behind NewMapMapsize's Prepare (0x0042F530), in the unit of LaunchSkirmishGame, as
+# in Crusader Extreme
+OpenSHC::UI::Actions::LaunchSkirmishGame
+    OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure

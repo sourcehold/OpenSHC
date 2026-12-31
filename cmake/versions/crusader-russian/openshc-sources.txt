@@ -1449,6 +1449,7 @@ src/OpenSHC/Synchrony/GameSynchronyState/getPendingGameCommandsCount.cpp
 src/OpenSHC/Synchrony/GameSynchronyState/serializeOrDeserializeCommandParameter.cpp
 src/OpenSHC/Synchrony/Commands/InitialAnnounceReply.cpp
 src/OpenSHC/Synchrony/Commands/AnnounceGameVersion.cpp
+src/OpenSHC/Synchrony/Commands/_REMOVED_COMMAND1_.cpp
 src/OpenSHC/Synchrony/Commands/AnnouncePlayerInformationSuchAsNameLordTypeAndAvailableAIVS.cpp
 src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp
 src/OpenSHC/Synchrony/Commands/CommandCheckSync.cpp
@@ -1469,7 +1470,6 @@ src/OpenSHC/Synchrony/Commands/ClickRaiseHillOrMountain.cpp
 src/OpenSHC/Synchrony/Commands/ClickPlaceBuilding.cpp
 src/OpenSHC/Synchrony/Commands/ClickDestroyBuilding.cpp
 src/OpenSHC/Synchrony/Commands/ClickRecruitUnit.cpp
-src/OpenSHC/Synchrony/Commands/_REMOVED_COMMAND1_.cpp
 src/OpenSHC/Synchrony/Commands/ClickChangeTaxes.cpp
 src/OpenSHC/Synchrony/Commands/ClickChangeRations.cpp
 src/OpenSHC/Synchrony/Commands/ClickGiveUnitsInstruction.cpp
@@ -1825,7 +1825,6 @@ src/OpenSHC/UI/MenuModals/TraderSettings/MenuModalRenderFunction_TraderSettings.
 src/OpenSHC/UI/MenuModals/StartGoods/MenuModalRenderFunction_StartGoods.cpp
 src/OpenSHC/UI/MenuModals/UnusedSiegeAttackingForceUnk/MenuModalRenderFunction_UnusedSiegeAttackingForce.cpp
 src/OpenSHC/UI/MenuModals/CreateOrTriggerInvasion/MenuModalRenderFunction_CreateOrTriggerInvasion.cpp
-src/OpenSHC/UI/MenuModals/TriggerEvent/MenuModalRenderFunction_TriggerEvent.cpp
 src/OpenSHC/UI/MenuModals/UnusedCreateTimedMessageEvent/MenuModalRenderFunction_UnusedCreateTimedMessageEvent.cpp
 src/OpenSHC/UI/MenuModals/UnusedCreateMessageEvent/MenuModalRenderFunction_UnusedCreateMessageEvent.cpp
 src/OpenSHC/UI/MenuModals/NewEvent/MenuModalRenderFunction_NewEvent.cpp
@@ -1840,6 +1839,7 @@ src/OpenSHC/UI/MenuModals/SkirmishConnectionOptions/MenuModalRenderFunction_Skir
 src/OpenSHC/UI/MenuModals/SkirmishPlayOptions/MenuModalRenderFunction_SkirmishPlayOptions.cpp
 src/OpenSHC/UI/MenuItems/EditorMapTypeQuickChange/MenuItemActionHandler_EditorMapTypeQuickChange_Main.cpp
 src/OpenSHC/UI/MenuItems/EditorMapTypeQuickChange/MenuItemRenderFunction_EditorMapTypeQuickChange_Main.cpp
+src/OpenSHC/UI/MenuModals/TriggerEvent/MenuModalRenderFunction_TriggerEvent.cpp
 src/OpenSHC/UI/MenuModals/TriggerEventSlider/MenuModalRenderFunction_TriggerEventSlider.cpp
 src/OpenSHC/UI/MenuModals/SendMapTo/MenuModalRenderFunction_SendMapTo.cpp
 src/OpenSHC/UI/MenuItems/SendReceiveMap/MenuItemRenderFunction_SendReceiveMap_Main.cpp
@@ -1980,6 +1980,7 @@ src/OpenSHC/UI/MenuItems/UnusedCreateMessageEvent/MenuItemRenderFunction_UnusedC
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_EditScenario_StartDateMonth.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_EditScenario_StartDate.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_General_MessageScrollbar.cpp
+src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp
 src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_MessageScrollbarUpDown.cpp
 src/OpenSHC/Map/MapPropertiesState/commitBuildingAvailability.cpp
 src/OpenSHC/Map/MapPropertiesState/isMapperAvailable.cpp
@@ -1989,7 +1990,6 @@ src/OpenSHC/UI/MenuItems/BuildingAvailability/MenuItemActionHandler_BuildingAvai
 src/OpenSHC/UI/MenuItems/BuildingAvailability/MenuItemRenderFunction_BuildingAvailability_TableRows.cpp
 src/OpenSHC/UI/MenuItems/General/MenuItemActionHandler_General_PassClickThrough.cpp
 src/OpenSHC/UI/MenuItems/BuildingAvailability/MenuItemActionHandler_BuildingAvailability_Scrollbar.cpp
-src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp
 src/OpenSHC/UI/MenuItems/DisableEuroTroops/MenuItemActionHandler_DisableEuroTroops_Main.cpp
 src/OpenSHC/UI/MenuItems/DisableEuroTroops/MenuItemRenderFunction_DisableEuroTroops_Main.cpp
 src/OpenSHC/UI/MenuItems/DisableArabTroops/MenuItemActionHandler_DisableArabTroops_Main.cpp
