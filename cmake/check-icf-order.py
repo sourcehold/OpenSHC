@@ -191,6 +191,8 @@ def main():
         LAYOUTS[:] = ['cmake/extreme', 'cmake']
     if '--layout' in sys.argv:
         i = sys.argv.index('--layout')
+        # a file that the version's folder lacks is the Chinese version's, as in CMakeLists.txt
+        LAYOUTS.insert(0, re.sub(r'-\w+$', '-chinese', sys.argv[i + 1]))
         LAYOUTS.insert(0, sys.argv[i + 1])
         del sys.argv[i:i + 2]
     if sys.argv[1] == '--write-source':
