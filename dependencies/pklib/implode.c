@@ -20,7 +20,7 @@ void OutputBits(TCmpStruct *pWork, unsigned int nbits, unsigned long bit_buff);
 void pk_memset(void *dest, unsigned char c, unsigned int count);
 void FlushBuf(TCmpStruct *pWork);
 void SortBuffer(TCmpStruct *pWork, unsigned char *buffer_begin, unsigned char *buffer_end);
-void pk_memcpy(void *dest, void *src, unsigned int count);
+void implode_memcpy(void *dest, void *src, unsigned int count);
 
 unsigned char implode_DistBits[0x40] =
 {
@@ -178,8 +178,8 @@ unsigned int PKEXPORT implode(
         }
     }
 
-    pk_memcpy(pWork->dist_codes, implode_DistCode, sizeof(implode_DistCode));
-    pk_memcpy(pWork->dist_bits, implode_DistBits, sizeof(implode_DistBits));
+    implode_memcpy(pWork->dist_codes, implode_DistCode, sizeof(implode_DistCode));
+    implode_memcpy(pWork->dist_bits, implode_DistBits, sizeof(implode_DistBits));
     WriteCmpData(pWork);
     return CMP_NO_ERROR;
 }
@@ -315,7 +315,7 @@ void WriteCmpData(TCmpStruct *pWork)
 
         if (input_data_ended == 0)
         {
-            pk_memcpy(pWork->work_buff, pWork->work_buff + 0x1000, pWork->dsize_bytes + 0x204);
+            implode_memcpy(pWork->work_buff, pWork->work_buff + 0x1000, pWork->dsize_bytes + 0x204);
             input_data -= 0x1000;
         }
     } while (input_data_ended == 0);
@@ -539,6 +539,33 @@ void OutputBits(TCmpStruct *pWork, unsigned int nbits, unsigned long bit_buff)
         FlushBuf(pWork);
 }
 
+extern int pad4_0, pad4_1, pad4_2, pad4_3, pad4_4, pad4_5, pad4_6, pad4_7, pad4_8, pad4_9, pad4_10, pad4_11, pad4_12,
+    pad4_13, pad4_14, pad4_15, pad4_16, pad4_17, pad4_18, pad4_19;
+
+/* explode.c has the same function: the game's link folds the two and keeps one of them */
+void implode_memcpy(void *dest, void *src, unsigned int count)
+{
+    unsigned long *s = (unsigned long *)src;
+    unsigned long *d = (unsigned long *)dest;
+    unsigned int n = count >> 2;
+
+    if (n)
+    {
+        do
+            *d++ = *s++;
+        while (--n);
+    }
+    count &= 3;
+    if (count)
+    {
+        unsigned char *sb = (unsigned char *)s;
+        unsigned char *db = (unsigned char *)d;
+        do
+            *db++ = *sb++;
+        while (--count);
+    }
+}
+
 void pk_memset(void *dest, unsigned char c, unsigned int count)
 {
     unsigned char *d = (unsigned char *)dest;
@@ -581,9 +608,6 @@ void FlushBuf(TCmpStruct *pWork)
     if (pWork->out_bits != 0)
         pWork->out_buff[pWork->out_bytes] = save_ch2;
 }
-
-extern int pad4_0, pad4_1, pad4_2, pad4_3, pad4_4, pad4_5, pad4_6, pad4_7, pad4_8, pad4_9, pad4_10, pad4_11, pad4_12,
-    pad4_13, pad4_14, pad4_15, pad4_16, pad4_17, pad4_18, pad4_19;
 
 void SortBuffer(TCmpStruct *pWork, unsigned char *buffer_begin, unsigned char *buffer_end)
 {

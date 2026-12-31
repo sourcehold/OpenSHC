@@ -59,8 +59,8 @@ namespace UI {
                             = DAT_MenuTextInputState
                                   .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                       + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected];
-                        DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_GameSynchronyState.mapSendingFileSize;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = player;
+                        DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_GameSynchronyState.mapSendingFileSize;
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_RECEIVING_MAP_FILE);
                     }
                 }

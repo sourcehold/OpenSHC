@@ -20,8 +20,8 @@ src/OpenSHC/Synchrony/Commands/CommandChangeMapSelection.cpp 7
 src/OpenSHC/AI/AICState/getCurrentDesiredAttackRaidUnitCount.cpp 31
 src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 40
 src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
-src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 75
-src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 10
+src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 10
+src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 1
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 57
 src/OpenSHC/UI/MenuItems/NetworkSessions/MenuItemRenderFunction_NetworkSessions_Buttons.cpp 16
@@ -33,3 +33,4 @@ src/OpenSHC/Rendering/ViewportRenderState/renderAssassinClimbingOverlay.cpp 7
 src/OpenSHC/Map/Buildings/BuildingsState/getSpriteID.cpp 33
 src/OpenSHC/Map/Buildings/UpdateFireBallistaBuilding.cpp 25
 src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_ChatBox.cpp 49
+src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_NonBoxedButtons.cpp 1
