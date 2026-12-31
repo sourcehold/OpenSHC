@@ -283,4 +283,3 @@ ___crtsetenv
 __strdup
 __mbschr
 _strchr
-__wcsnicmp

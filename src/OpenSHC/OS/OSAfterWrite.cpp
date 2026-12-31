@@ -72,8 +72,8 @@
 
 #pragma comment(linker, "/include:_atol")
 
-// not in Extreme's language versions
-#if !defined(OPENSHC_EXTREME) || !defined(UNICODE)
+// not in the language versions
+#ifndef UNICODE
 #pragma comment(linker, "/include:_strncpy")
 #endif
 

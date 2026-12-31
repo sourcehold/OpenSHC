@@ -46,10 +46,15 @@ namespace UI {
                     DAT_GameSynchronyState.mapSendingByteBufferAddress[player] = 0;
                     DAT_GameSynchronyState.mapTransferTicksPerPlayer[player] = 0;
                     if (DAT_GameSynchronyState.mapTransferStatePerPlayer[player] == 1) {
-                        char* const resourceFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                         // "rb"
+#ifdef UNICODE
+                        DAT_GameSynchronyState.mapSendingFileHandles[player] = OpenSHC::OS::_fopen(
+                            DAT_ResourceManager.getFileNameOfCurrentActiveResource(), S_RB_005A4E18);
+#else
+                        char* const resourceFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                         DAT_GameSynchronyState.mapSendingFileHandles[player]
                             = OpenSHC::OS::_fopen(resourceFileName, S_RB_005A4E18);
+#endif
                         DAT_GameSynchronyState.DAT_GameCommandParam0
                             = DAT_MenuTextInputState
                                   .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
