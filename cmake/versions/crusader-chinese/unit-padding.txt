@@ -39,3 +39,4 @@ src/OpenSHC/AI/AICState/planToBuyWhenLowOnResourceAndSnoozeBuildings.cpp 38
 src/OpenSHC/AI/AICState/aiRegisterTribeAndAssignTarget.cpp 5
 src/OpenSHC/Rendering/ViewportRenderState/scheduleUnitForBatchedRendering.cpp 7
 src/OpenSHC/Map/Units/UnitsState/checkUnitHasPropertyBasedOnUnitType.cpp 1
+src/OpenSHC/UI/MenuModals/LoadMap/ReadSelectedFileHeaderForPreview.cpp 52

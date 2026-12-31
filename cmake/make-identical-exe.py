@@ -15,9 +15,8 @@ So the header of OUT_EXE describes the original's build, not ours. The date and 
 computed, and nothing is copied from ORIGINAL_EXE. That is only compared with the result: when they differ, the script
 names the parts that do, writes no file and fails.
 
-The language versions (--layout, docs/wiki/versions.md) were linked on other days, and their Rich headers list other
-numbers of objects, which the script does not know. For them the header may differ: the file is written when every
-section is the original's.
+The language versions (--layout, docs/wiki/versions.md) were linked on other days from other numbers of objects. Seven of
+the eight have the same list of tools; Extreme Chinese has one import library less.
 """
 import os
 import struct
@@ -54,9 +53,12 @@ TOOLS = [
     (0x7c, 50727, 1),
     (0x78, 50727, 1),
 ]
+# The numbers of objects that the language versions have instead
+TOOLS_LOCALIZED = {0x7e: 2, 0x7d: 37, 0x6d: 171, 0x5d: 25, 0x01: 139, 0x69: 32, 0x5f: 35, 0x6e: 103}
+TOOLS_EXTREME_CHINESE = dict(TOOLS_LOCALIZED)
+TOOLS_EXTREME_CHINESE.update({0x69: 31, 0x5f: 34})
 
 DOS_SIZE = 0x80  # the DOS header and stub, in front of the Rich header
-NEW_PE_OFFSET = 0x118  # where the original's PE header starts, behind the Rich header and zeros
 PE_OFFSET_FIELD = 0x3c  # the DOS header's field with that offset
 # Offsets from the PE header
 SECTION_COUNT = 6
@@ -71,20 +73,28 @@ def rotate_left(value, count):
     return (value << count | value >> (32 - count)) & 0xffffffff
 
 
-def rich_header(dos):
-    """The Rich header that follows the DOS header `dos`."""
+def tools(version):
+    """The Rich header's entries of the exe of `version` (None: the English ones)."""
+    counts = {None: {}, 'extreme-chinese': TOOLS_EXTREME_CHINESE}.get(version, TOOLS_LOCALIZED)
+    return [(product, build, counts.get(product, count)) for product, build, count in TOOLS]
+
+
+def rich_header(dos, entries):
+    """The Rich header that follows the DOS header `dos`, and the zeros up to the PE header."""
     # The key is a checksum of the DOS header, without the PE header's offset, and of the entries.
     key = DOS_SIZE
     for i, byte in enumerate(dos):
         if not PE_OFFSET_FIELD <= i < PE_OFFSET_FIELD + 4:
             key += rotate_left(byte, i)
-    for product, build, count in TOOLS:
+    for product, build, count in entries:
         key += rotate_left(product << 16 | build, count)
     key &= 0xffffffff
     words = [struct.unpack('<I', b'DanS')[0], 0, 0, 0]
-    for product, build, count in TOOLS:
+    for product, build, count in entries:
         words += [product << 16 | build, count]
-    return struct.pack('<%dI' % len(words), *[word ^ key for word in words]) + b'Rich' + struct.pack('<I', key)
+    rich = struct.pack('<%dI' % len(words), *[word ^ key for word in words]) + b'Rich' + struct.pack('<I', key)
+    # the linker leaves 8 to 24 bytes free behind it, depending on the key
+    return rich.ljust(32 + 8 * (len(entries) + (key >> 5) % 3), b'\0')
 
 
 def checksum(data):
@@ -106,7 +116,7 @@ def parts(data):
     return [('header', 0, sections[0][1])] + sections
 
 
-def make_identical(data, build_date):
+def make_identical(data, build_date, entries):
     pe = struct.unpack_from('<I', data, PE_OFFSET_FIELD)[0]
     section_count = struct.unpack_from('<H', data, pe + SECTION_COUNT)[0]
     header_end = parts(data)[0][2]
@@ -114,10 +124,12 @@ def make_identical(data, build_date):
     struct.pack_into('<I', pe_header, DATE, build_date)
     struct.pack_into('<I', pe_header, CHECKSUM, 0)
     dos = bytearray(data[:DOS_SIZE])
-    struct.pack_into('<I', dos, PE_OFFSET_FIELD, NEW_PE_OFFSET)
-    header = (bytes(dos) + rich_header(dos)).ljust(NEW_PE_OFFSET, b'\0') + bytes(pe_header)
+    rich = rich_header(dos, entries)
+    new_pe = len(dos) + len(rich)
+    struct.pack_into('<I', dos, PE_OFFSET_FIELD, new_pe)
+    header = bytes(dos) + rich + bytes(pe_header)
     result = bytearray(header.ljust(header_end, b'\0') + data[header_end:])
-    struct.pack_into('<I', result, NEW_PE_OFFSET + CHECKSUM, checksum(result))
+    struct.pack_into('<I', result, new_pe + CHECKSUM, checksum(result))
     return bytes(result)
 
 
@@ -138,7 +150,7 @@ def main():
         os.remove(out_path)
     with open(exe_path, 'rb') as f:
         build_date = BUILD_DATE_EXTREME if extreme else BUILD_DATE
-        result = make_identical(f.read(), BUILD_DATES[version] if version else build_date)
+        result = make_identical(f.read(), BUILD_DATES[version] if version else build_date, tools(version))
     with open(original_path, 'rb') as f:
         original = f.read()
     if result != original:
@@ -149,12 +161,10 @@ def main():
             count = sum(a != b for a, b in zip(result[start:end], original[start:end]))
             if count:
                 differ.append((name, '%s: %d bytes differ' % (name, count)))
-        if not version or [name for name, text in differ] != ['header']:
-            print('make-identical-exe: the result is not identical to %s:' % original_path)
-            for name, text in differ:
-                print('  ' + text)
-            sys.exit(1)
-        print('make-identical-exe: every section is that of %s; the header differs' % original_path)
+        print('make-identical-exe: the result is not identical to %s:' % original_path)
+        for name, text in differ:
+            print('  ' + text)
+        sys.exit(1)
     with open(out_path, 'wb') as f:
         f.write(result)
     print('make-identical-exe: %s is byte for byte the original' % out_path)
