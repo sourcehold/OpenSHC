@@ -227,7 +227,6 @@ _realloc
 _wcslen
 ?_ValidateRead@@YAHPBXI@Z
 _strrchr
-__matherr
 __atodbl_l
 __fptostr
 ___dtold
@@ -235,6 +234,7 @@ __alldvrm
 __aullshr
 __fptrap
 __controlfp_s
+__matherr
 __get_sse2_info
 ___libm_error_support
 __87except
