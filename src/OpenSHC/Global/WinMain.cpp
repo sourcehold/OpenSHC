@@ -88,6 +88,13 @@
 #include "OpenSHC/Globals/TIME_ReceivedMessage_2.hpp"
 #include "OpenSHC/Globals/TIME_Sum_1.hpp"
 
+#ifdef OPENSHC_BENCHMARK
+#include "OpenSHC/Benchmark/Benchmark.hpp"
+#define BENCHMARK_NOTE(finished, next) OpenSHC::Benchmark::liveNote(finished, next)
+#else
+#define BENCHMARK_NOTE(finished, next)
+#endif
+
 namespace OpenSHC {
 
 using OpenSHC::DE::SHCDE::eMusicIDs;
@@ -224,6 +231,9 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     DAT_BuildingsState.initBuildingCosts();
     DAT_GameCore.canBeginMainLoop = 1;
     DAT_MouseState.waitCursorToggle = 0;
+#ifdef OPENSHC_BENCHMARK
+    OpenSHC::Benchmark::run();
+#endif
     if (!DAT_WindowAndDirectDraw.postWindowCloseMessage) {
         for (;;) {
             /*
@@ -259,6 +269,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                         DAT_GameSynchronyState.currentPlayerSlotID);
                     DAT_GameSynchronyState.queueSynchronizedAutosaveProtocol();
                     DAT_GameCore.updateMenuRedrawCountdown();
+                    BENCHMARK_NOTE(OpenSHC::Benchmark::PHASE_OTHER, OpenSHC::Benchmark::PHASE_TICK);
                     if (DAT_GameCore.gameTicksThisLoop) {
                         DAT_GameCore.timeBeforeRunningGameTicksThisLoop = timeGetTime();
                     }
@@ -283,6 +294,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                             = (timeGetTime() - DAT_GameCore.timeBeforeRunningGameTicksThisLoop)
                             / DAT_GameCore.gameTicksThisLoop;
                     }
+                    BENCHMARK_NOTE(OpenSHC::Benchmark::PHASE_TICK, OpenSHC::Benchmark::PHASE_MAP);
                     if (DAT_GameCore.getAreWeInAInGameMenu()) {
                         DAT_GameSynchronyState.checkMultiplayerLaggingPlayers();
                     }
@@ -311,6 +323,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                             }
                             DAT_GameCore.isInGame = TRUE;
                             DAT_ViewportRenderState.renderMap();
+                            BENCHMARK_NOTE(OpenSHC::Benchmark::PHASE_MAP, OpenSHC::Benchmark::PHASE_INTERFACE);
                             OpenSHC::UI::DisplayElements::RenderActiveDisplayElements();
                             DAT_ViewportRenderState.updateBuildingPreviewPosition(
                                 DAT_MouseState.screenSpaceX, ((DAT_MouseState.screenSpaceY)));
@@ -369,8 +382,11 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                         DAT_MenuModalComposition2.renderMenuModal();
                         DAT_BinkControlState.copyBinkToVideoBuffer(0);
                         DAT_TextureRenderCoreObject.moveOverlappingMenuPartsToMapSurface();
+                        BENCHMARK_NOTE(OpenSHC::Benchmark::PHASE_INTERFACE, OpenSHC::Benchmark::PHASE_OTHER);
                         DAT_SFXState.updateAudioFrame();
+                        BENCHMARK_NOTE(OpenSHC::Benchmark::PHASE_OTHER, OpenSHC::Benchmark::PHASE_SHOW);
                         DAT_WindowAndDirectDraw.renderBltAndFlip(0);
+                        BENCHMARK_NOTE(OpenSHC::Benchmark::PHASE_SHOW, OpenSHC::Benchmark::PHASE_OTHER);
                     }
                     DAT_GameLoopStopwatch.stop();
                     if (!DAT_GameCore.gamePausedLogical && !DAT_GameCore.isGameHaltingMenuOpen()
