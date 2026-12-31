@@ -287,24 +287,39 @@ if(NOT OPENSHC_MAX_NOTICED_ENEMIES STREQUAL "")
 endif()
 
 # The unused functions of icf-padding.txt (see below at icf-order.txt) can go anywhere in the link: a `before SOURCE`
-# line puts them in front of that source, which moves the functions in the linker's sort as well.
+# line behind a number puts them in front of that source, which moves the functions in the linker's sort as well.
+# Several numbers give an object each.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 openshc_layout_file(ICF_PADDING_FILE icf-padding.txt)
 file_add_depends("${ICF_PADDING_FILE}")
-file(STRINGS "${ICF_PADDING_FILE}" ICF_PADDING REGEX "^[0-9]+$" LIMIT_COUNT 1)
-file(STRINGS "${ICF_PADDING_FILE}" ICF_PADDING_BEFORE REGEX "^before " LIMIT_COUNT 1)
-set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
-execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py" --write-source
-    "${ICF_PADDING_SOURCE}" "${ICF_PADDING}")
+file(STRINGS "${ICF_PADDING_FILE}" ICF_PADDING_LINES REGEX "^([0-9]+$|before )")
 set(OPENSHC_EXE_SOURCES ${OPENSHC_SOURCES})
-if(ICF_PADDING_BEFORE)
-    string(REGEX REPLACE "^before +" "" ICF_PADDING_BEFORE "${ICF_PADDING_BEFORE}")
-    list(FIND OPENSHC_EXE_SOURCES "${ICF_PADDING_BEFORE}" ICF_PADDING_INDEX)
-    if(ICF_PADDING_INDEX EQUAL -1)
-        message(FATAL_ERROR "icf-padding.txt: ${ICF_PADDING_BEFORE} is not a source of OpenSHC.exe of its own")
+set(ICF_PADDING_SOURCES)
+set(ICF_PADDING_LAST)
+set(ICF_PADDING_FIRST 0)
+foreach(ICF_PADDING_LINE IN LISTS ICF_PADDING_LINES)
+    if(ICF_PADDING_LINE MATCHES "^before +(.*)$")
+        set(ICF_PADDING_BEFORE "${CMAKE_MATCH_1}")
+        list(FIND OPENSHC_EXE_SOURCES "${ICF_PADDING_BEFORE}" ICF_PADDING_INDEX)
+        if(ICF_PADDING_INDEX EQUAL -1)
+            message(FATAL_ERROR "icf-padding.txt: ${ICF_PADDING_BEFORE} is not a source of OpenSHC.exe of its own")
+        endif()
+        list(INSERT OPENSHC_EXE_SOURCES ${ICF_PADDING_INDEX} "${ICF_PADDING_SOURCE}")
+        list(REMOVE_ITEM ICF_PADDING_LAST "${ICF_PADDING_SOURCE}")
+    else()
+        list(LENGTH ICF_PADDING_SOURCES ICF_PADDING_INDEX)
+        if(ICF_PADDING_INDEX EQUAL 0)
+            set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
+        else()
+            set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding-${ICF_PADDING_INDEX}.cpp")
+        endif()
+        execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py" --write-source
+            "${ICF_PADDING_SOURCE}" "${ICF_PADDING_LINE}" "${ICF_PADDING_FIRST}")
+        math(EXPR ICF_PADDING_FIRST "${ICF_PADDING_FIRST} + ${ICF_PADDING_LINE}")
+        list(APPEND ICF_PADDING_SOURCES "${ICF_PADDING_SOURCE}")
+        list(APPEND ICF_PADDING_LAST "${ICF_PADDING_SOURCE}")
     endif()
-    list(INSERT OPENSHC_EXE_SOURCES ${ICF_PADDING_INDEX} "${ICF_PADDING_SOURCE}")
-endif()
+endforeach()
 
 # Create the OpenSHC.exe target, should not require the game
 add_executable(OpenSHC.exe WIN32 src/entry.cpp ${OPENSHC_EXE_SOURCES})
@@ -387,10 +402,8 @@ endif()
 # unused ones to add that makes it keep the same ones as the original, in the Original preset; the check after the link
 # is cmake/check-icf-order.py. The padding is written before OpenSHC.exe is created (see there), and linked last unless
 # icf-padding.txt says where.
-if(NOT ICF_PADDING_BEFORE)
-    target_sources(OpenSHC.exe PRIVATE "${ICF_PADDING_SOURCE}")
-endif()
-set_source_files_properties("${ICF_PADDING_SOURCE}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+target_sources(OpenSHC.exe PRIVATE ${ICF_PADDING_LAST})
+set_source_files_properties(${ICF_PADDING_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 openshc_layout_file(ICF_ORDER_FILE icf-order.txt)
 set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS
     "${ICF_ORDER_FILE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py")

@@ -19,14 +19,23 @@ src/OpenSHC/UI/Actions/LaunchSinglePlayerMapGame.cpp 3
 src/OpenSHC/Synchrony/Commands/CommandChangeMapSelection.cpp 7
 src/OpenSHC/AI/AICState/getCurrentDesiredAttackRaidUnitCount.cpp 31
 src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 40
-src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 38
+src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 1
 src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
 src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 75
 src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 10
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 57
-src/OpenSHC/UI/MenuItems/NetworkSessions/MenuItemRenderFunction_NetworkSessions_Buttons.cpp 16
+src/OpenSHC/UI/MenuItems/NetworkSessions/MenuItemRenderFunction_NetworkSessions_Buttons.cpp 25
 src/OpenSHC/UI/MenuItems/Campaign/TrimStoredMenuString.cpp 40
 # placeDefensiveStructureTile (0x00503CF0) keeps the crenel arms apart only with 4 symbols fewer in front of it, which
 # the 0x800 wrap of the symbol numbers gives; the padding must come before this member, the last one where it works
 src/OpenSHC/Map/TileMapState/updateLogicAndMiscDisplayLayers.cpp 2044
+src/OpenSHC/Map/Buildings/BuildingsState/displayPopularityAndGoldPopups.cpp 17
+src/OpenSHC/UI/MenuItems/SinglePlayerMapChoice/MenuItemActionHandler_SingleplayerMapChoice_ButtonsAndHands.cpp 41
+src/OpenSHC/UI/MenuItems/ProgressBarBox/MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic.cpp 26
+src/OpenSHC/Map/Navigation/PathFindingState/tracePathPlanToDestinationViaUnoccupiedTiles.cpp 33
+src/OpenSHC/UI/DisplayElements/RenderInGameChatDisplayElement.cpp 13
+src/OpenSHC/AI/AICState/planToBuyWhenLowOnResourceAndSnoozeBuildings.cpp 38
+src/OpenSHC/AI/AICState/aiRegisterTribeAndAssignTarget.cpp 5
+src/OpenSHC/Rendering/ViewportRenderState/scheduleUnitForBatchedRendering.cpp 7
+src/OpenSHC/Map/Units/UnitsState/checkUnitHasPropertyBasedOnUnitType.cpp 1

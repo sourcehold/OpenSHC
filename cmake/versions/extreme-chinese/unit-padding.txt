@@ -19,10 +19,10 @@ src/OpenSHC/UI/Actions/LaunchSinglePlayerMapGame.cpp 53
 src/OpenSHC/Synchrony/Commands/CommandChangeMapSelection.cpp 7
 src/OpenSHC/AI/AICState/getCurrentDesiredAttackRaidUnitCount.cpp 31
 src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 152
-src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 16
+src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 1
 src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
-src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 47
-src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 60
+src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 9
+src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 33
 src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
 src/OpenSHC/OS/isEqualGUID.cpp 61
 src/OpenSHC/Map/Units/TroopValueState/updateInProgressAttackWave.cpp 54
@@ -33,3 +33,9 @@ src/OpenSHC/UI/MenuItems/SinglePlayerMapChoice/MenuItemRenderFunction_Singleplay
 src/OpenSHC/UI/MenuItems/NewMapMaptype/MenuItemRenderFunction_NewMapMaptype_Buttons.cpp 31
 src/OpenSHC/UI/MenuItems/NewMapMaptype/MenuItemActionHandler_NewMapMaptype_Buttons.cpp 33
 src/OpenSHC/Map/TileMapState/noop1.cpp 28
+src/OpenSHC/Map/Buildings/BuildingsState/displayPopularityAndGoldPopups.cpp 17
+src/OpenSHC/Audio/SFX/SFXState/notifyAmbientSoundEvent.cpp 1
+src/OpenSHC/UI/MenuItems/NetworkSessions/MenuItemRenderFunction_NetworkSessions_Buttons.cpp 9
+src/OpenSHC/AI/AICState/loadExtremeTrailCsv.cpp 5
+src/OpenSHC/Rendering/ViewportRenderState/scheduleUnitForBatchedRendering.cpp 21
+src/OpenSHC/Map/Units/UnitsState/checkUnitHasPropertyBasedOnUnitType.cpp 5
