@@ -92,10 +92,9 @@ for both.
 
 When the linker folds identical functions, it sorts every function of the link with an unstable sort and keeps the
 first copy of each (see `cmake/check-icf-order.py`). A number of unreferenced padding functions changes that order.
-For the original a number alone is enough, but no number gives every copy Extreme keeps while the padding object is
-linked last. Its object contributes no code, so it can go anywhere in the link, and its place changes the sort too:
-a `before SOURCE` line in `icf-padding.txt` puts it in front of that source. The place and the number were found by
-replaying the linker's sort for many places and numbers, and a link with them keeps every copy Extreme keeps.
+Their objects contribute no code, so they can go anywhere in the link, and their place changes the sort too:
+a `before SOURCE` line in `icf-padding.txt` puts an object in front of that source. The places and numbers were found by
+replaying the linker's sort (see [versions.md](versions.md)), and a link with them keeps every copy Extreme keeps.
 
 Both games were built from one code base, and it shows in the folds: an empty function that Extreme keeps at
 0x00402AE0 is the update function of entity type 16 (`Entities::UpdateEntityType16`), which the original has as well

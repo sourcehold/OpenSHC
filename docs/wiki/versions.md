@@ -1,8 +1,9 @@
-# Language versions: status and remaining work
+# Language versions
 
-Branch `feature/versions` (based on `feature/extreme`) builds the eight language versions of the game from the same
-source as the English ones. The goal: each build is byte-identical to its original in `OpenSHC/_original/`, except
-for the PE file header. This page records where that work stands and what is left, so it can be picked up again.
+The eight language versions of the game are built from the same source as the English ones. Each build is byte for byte
+its original: the target `OpenSHC.exe.identical` of a preset writes `EXE/OpenSHC.identical.exe`, which has the same
+SHA-256 as the exe in `OpenSHC/_original/` (`cmake/make-identical-exe.py` gives the header the original's date and tool
+list, as for the English versions).
 
 | preset | original | layout folder |
 | --- | --- | --- |
@@ -34,43 +35,54 @@ for the PE file header. This page records where that work stands and what is lef
 - Build one preset at a time:
   `OPENSHC_PRESET=<preset> python tools/reimplementation-helper/batch/build_parallel.py -j 14`.
 
-## Where it stands (2026-12-30)
+## What the versions share
 
-Functions that still differ, as the scoring tools pair them:
+The developers had one codebase for the localized editions. The code of 3,800 of the 4,611 functions is that of both
+English games in every version, and 4,262 have the code of at least one of them in every version. 277 differ from
+English in all eight, because of the wide characters. The Rich headers show the same: seven of the eight exes were made
+from the same numbers of objects, and Extreme Chinese has one import library less.
 
-| version | differing | what they are |
-| --- | --- | --- |
-| Extreme Russian | 5 | only `ReportResyncFinished` (1 byte) plus pairing artifacts (see below) |
-| Extreme Ukrainian | 5 | the same |
-| Extreme Japanese | 5 | the same |
-| Extreme Chinese | 13 | the 5 above, plus `renderMap` 12, `UpdateCatapultBuilding` 9, `drawMinimap` 8, `MenuView_HistoricMissionIntro_DoEveryFrame` 8, `UpdateFireBallista` 5, `DisplayMapDescriptionAndAllocatePlayersToSlots` 3, `LobbyscreenStartButtonClick` 2, `QueueCommandCallback` 1 (bytes) |
-| Crusader Ukrainian | 23 | see the list below |
-| Crusader Russian | 25 | the same list, plus `_ucrt_read` and `_ucrt_close` (addresses only) |
-| Crusader Chinese | 26 | see the list below |
-| Crusader Japanese | ? | never scored |
+| version | as both English games | as Crusader only | as Extreme only | other code |
+| --- | --- | --- | --- | --- |
+| Crusader Russian | 3826 | 419 | 37 | 329 |
+| Crusader Ukrainian | 3862 | 421 | 39 | 289 |
+| Crusader Chinese, Japanese | 3852 | 426 | 37 | 296 |
+| Extreme Russian | 3820 | 36 | 427 | 328 |
+| Extreme Ukrainian | 3856 | 38 | 429 | 288 |
+| Extreme Chinese | 3843 | 37 | 440 | 291 |
+| Extreme Japanese | 3849 | 37 | 434 | 291 |
 
-Not real differences:
+[versions-functions.csv](versions-functions.csv) lists the 811 functions that are not the same in both English games and
+all versions: per version the English game with the same code, or `differs`. It compares the exes' code with wildcards
+for addresses, so a function also counts as `differs` when only the size of a constant or buffer changed. Russian and
+Ukrainian differ in 40 runtime functions, because the Russian exes were linked in 2020 with another runtime.
 
-- `__tsopen_nolock`, `_write_char`, `_write_multi_char` and `_write_string` are in the map twice (`open.obj` and
-  `wopen.obj`, `output.obj` and `woutput.obj`), and the scoring pairs the wrong copies. Check them with a byte compare
-  of the whole section instead.
-- `_ucrt_read` and `_ucrt_close` differ only in addresses, from the layout shift before them.
+Chinese and Japanese Crusader use the same layout files; only the language's constants differ.
 
-Code still differing in the Crusader versions (bytes that differ, Russian):
+## How the exes were made identical
 
-- Large: `setupBuildingData` 1889, `ProgressBarBox_LoadAndSaveGameButtonLogic` 1227, `LaunchSkirmishGame` 1146,
-  `MenuView_LobbyMenu_DoEveryFrame` 558, `WinMain` 482, `renderInGameChat` 416, `placeDefensiveStructureTile` 385.
-- Small: `CommandChangeMapSelection` 21, `RenderGreatestLordScreen` 20, `SendReceiveMap_Main` 19,
-  `LaunchSinglePlayerMapGame` 18, `SaveLoadMap_Buttons` 16, `UpdateCatapultBuilding` 9, `renderMap` 5,
-  `UpdateFireBallista` 5, `drawMinimap` 4, `LobbyscreenStartButtonClick` 2, `QueueCommandCallback` 2,
-  `ReportResyncFinished` 1.
-- Chinese has most of these too, plus `EditScenario_EventAndInvasionList` 650, `renderOrMeasureMultilineText` 349,
-  `Unknown60_Buttons` 6, `SingleplayerMapChoice_MapTable` 6, `CrusadeMap_DoEveryFrame` 6,
-  `tracePathPlanToDestinationViaUnoccupiedTiles` 4, `planToBuyWhenLowOnResourceAndSnoozeBuildings` 4,
-  `ShareGameSeedAndMultiplayerSettingsAndStartGame` 2.
+- **References.** Two functions can have the same code and call or load other things. A comparison that ignores addresses
+  calls them equal. Compare every address as well.
+- **Units.** The original's translation units decide more than visibility: the compiler numbers the symbols of a unit,
+  and the numbers decide operand and load orders. `unit-padding.txt` adds unused typedefs in front of a member to get the
+  original's numbers. A function that no padding fixes has another source form; a function that is off in every version is
+  a source difference first of all.
+- **Runtime objects.** `link-symbol-order.txt` gives the order in which the linker meets the runtime's objects. It
+  decides code, `.data` and `.bss` at the same time.
+- **Folded functions.** The linker folds identical functions and keeps the copy its unstable sort puts first. The choice
+  depends on where unused functions lie in the link and on how many there are (`icf-padding.txt`). One object of them was
+  not enough for these versions, so the file can hold several, each with its own `before SOURCE` line. The linker's sort
+  keys change with the places, not with the numbers: dump one link with the objects in place, then try the numbers in a
+  replay of the sort.
+- **Empty functions.** The 40 empty destructors and nine empty constructors are one fold group each. All of a group lie
+  where the version's exe keeps its copy, so nearly any choice of the linker is right.
+- **pklib.** `implode.obj` and `explode.obj` each have the copy function. The Russian and Ukrainian exes keep
+  `implode.obj`'s, the others `explode.obj`'s.
+- **unicows thunks.** They follow the code before them without alignment, so no object in front of `unicows.lib` may have
+  an empty `.text` section that is aligned.
 
-Many byte counts in the large functions are a tail of address shifts behind a smaller real difference near their
-start. Look at the first differing block, not at the total.
+Any change of the code or of the list of sources can change the fold choice. `cmake/check-icf-order.py` reports it after
+the link, and the version then needs new numbers in its `icf-padding.txt`.
 
 ## reccmp
 
@@ -86,135 +98,19 @@ The language presets link without `/debug`, so there is no pdb. Before running r
 `python tools/versions/relink_pdb.py build-<preset>` links that build's objects again with `/debug /OPT:REF`, into
 `build-<preset>/reccmp/`, where `reccmp-build.yml` looks. Then `reccmp-reccmp --target <TARGET>` in `reccmp/exe`.
 
-Scores on 2026-12-30:
-
-| target | scored | at 100% | average | game functions with other instructions |
-| --- | --- | --- | --- | --- |
-| `STRONGHOLDCRUSADEREXTREME_RUSSIAN` | 3961 | 3703 | 98.91% | 3 |
-| `STRONGHOLDCRUSADEREXTREME_UKRAINIAN` | 3968 | 3548 | 98.89% | 2 |
-| `STRONGHOLDCRUSADEREXTREME_JAPANESE` | 3973 | 3498 | 98.85% | 6 |
-| `STRONGHOLDCRUSADEREXTREME_CHINESE` | 3986 | 3666 | 98.94% | 14 |
-| `STRONGHOLDCRUSADER_JAPANESE` | 3953 | 3782 | 99.10% | 5 |
-| `STRONGHOLDCRUSADER_CHINESE` | 3972 | 3610 | 99.06% | 22 |
-| `STRONGHOLDCRUSADER_RUSSIAN` | 3939 | 3548 | 98.89% | 19 |
-| `STRONGHOLDCRUSADER_UKRAINIAN` | 3965 | 1070 | 85.59% | 94 |
-
-Most functions below 100% differ only in references that reccmp cannot name on the original's side. Those are calls
-to copies of folded functions that the original keeps apart, calls through our `/alternatename` aliases, and data the
-CSV does not place. About 50 per version are runtime code or exception data that the pairing gets wrong. The
-Ukrainian Crusader build's `.bss` lies 0x20 bytes lower than the original's (`DAT_TroopValueState` and everything
-after it), so its CSV pairs most globals wrongly. That is a real layout difference: fix it, then regenerate the CSV.
-
-## What is left, in order
-
-### 1. Extreme Russian: which copy each fold group keeps
-
-The code matches. What is left is the identical-code folding (`/OPT:ICF`): for each group of identical functions the
-linker keeps one copy, and the original keeps a different copy than ours in some of the 25 groups. That moves code
-after them (22 functions are misplaced). The pieces done so far, all uncommitted before this page:
-
-- `cmake/versions/extreme-russian/icf-order.txt` (new): for each group, the functions right before and after the copy
-  the original keeps. The original addresses were checked by byte search, because the bytescore addresses of tiny
-  folded stubs are often wrong.
-- AIVState's destructor and GameStateStructures' constructor are out of the PCH-free unit (`unit-order.txt`).
-  `openshc-sources.txt` puts them, `noop1` and `returnFalseStub` where the original keeps their copies.
-- `unit-groups.txt` takes `TileMapState::noop1` out of the unit of `setupLogicalMapBorders`. Its copy of the
-  `basic_streambuf::imbue` group lies right before `markAllTilesAndSectionsChanged` (0x004F7840). This rebuilds with no
-  new differing function.
-
-Which copy the linker keeps depends on the padding object (`icf-padding.txt`: a number of unreferenced functions, and
-where their object goes in the link). Extreme Russian inherits Extreme's `25235 before
-.../MenuModalRenderFunction_CreditsScroll.cpp`, which does not fit it. Searching counts with real relinks
-(`cmake/check-icf-order.py --search`) is too slow: about 3600 counts in 30 minutes, the best leaving 4 rules broken.
-The simulator (tools below) replays link.exe's sort instead:
-
-- With the padding object where it is now, no count from 0 to 32000 keeps every wanted copy; the best leaves 3 groups
-  wrong (count 193).
-- At all 1152 positions with counts 0-6000, the best leaves 1 group wrong: position 91 with count 1778, positions 93
-  and 94 with 1811. Each leaves a different group wrong, so no group is impossible.
-- At all positions with counts 6000-32000 (stopped halfway), the best left 6 groups wrong.
-
-Next steps:
-
-1. Finish the position × count sweep, or widen it: more counts, or two padding objects. The near misses are at
-   positions 89-95 and 414-416.
-2. The sort keys change when the padding object moves. So for a hit, dump the link with the object at that position
-   (`expos.py P` with `BASE=exr1`, or `exverify.py ... P COUNT --extreme` with `DUMP=`), re-sweep counts around the
-   hit with those keys, and confirm with a real relink: `exverify.py` prints the icf-order lines that fail.
-3. Write the count and the `before <source>` line to `cmake/versions/extreme-russian/icf-padding.txt`, rebuild, and
-   compare the whole exe with the original (sections, then the full file except the PE header).
-4. `ReportResyncFinished` (1 byte): check it again once the layout is exact. It is probably the address of a folded
-   callee.
-5. Check `.rdata`: the unicows stubs push string addresses 0x30 lower than the original's (0x005ADE20 vs 0x005ADE50).
-   So some `.rdata` strings sit at different addresses, and that has to be fixed as well. `.data` is at +0 throughout
-   since the thunk pointer alignment (`UnicowsPointerAlignment.asm`), but its contents still differ (2868 bytes, mostly
-   code addresses).
-
-### 2. Extreme Ukrainian and Japanese: the same
-
-`icfgen.py` output is ready (`icf_exu.txt`: 13 groups in the wrong place, `icf_exj.txt`: 10). Verify each group's
-original address by byte search, write `icf-order.txt`, then do the sweep as for Russian. Move whole files the way
-Russian needed it (the empty-function unit, `noop1`), and check that the unit's code does not change.
-
-### 3. Extreme Chinese
-
-Eight code differences (table above), then its folding the same way.
-
-### 4. Crusader Russian, Ukrainian and Chinese
-
-The shared code differences listed above, then each version's folding. Findings so far:
-
-- `SaveLoadMap_Buttons`: registers swapped in the extension copy blocks. Extreme Chinese has the same problem.
-- `renderInGameChat`: the original keeps `width` in `yPos`'s stack slot and has a 0xc frame. A dead address-take of
-  `width` gives the right frame but makes it memory-only.
-- `setupBuildingData`: x is now stored before y for ru/uk. The original still keeps the computed field addresses (+0xec,
-  +0x1c) in locals.
-- `placeDefensiveStructureTile`: nested merlon tests for ru/uk give 630 bytes against the original's 632. The original
-  does `and ecx,1; test ecx,ecx` in x's register. `x &= 1` comes closer, but stores x back and changes behaviour, so it
-  was not taken.
-- `UpdateFireBallista`: unit padding 0-40 changes nothing (98.36 at every count). The constants 0x6d and 5 swap
-  registers.
-- `drawMinimap`: 4 bytes off in ru/uk with Extreme's vanishing tests.
-- Ukrainian: an extra 4-byte `.data` item before `__matherr`. Check it again now that the thunk pointers are aligned.
-
-### 5. Crusader Japanese
-
-Build `OriginalJapanese` and score it (no `score_ja.sh` yet; copy `score_cn.sh`). Its layout falls back to the Chinese
-one.
-
-### 6. Finish
-
-For each preset, compare the built exe with its original byte for byte, except the PE header, and document how
-(like `OpenSHC.exe.identical` for the English presets). Then ask before opening a PR of `feature/versions`.
-
 ## Tools
 
-The analysis scripts are not in the repository. They are in `OpenSHC-worktrees/versions-tools`
-(copied from the session scratchpad, with paths rewritten). They assume the build worktree
-`OpenSHC-worktrees/match105`.
+The search tools are not in the repository. They are in `OpenSHC-worktrees/versions-tools` and assume the
+build worktree `match105`. Each script's docstring says how to use it; `VER` is one of
+`ru uk cn ja exr exu exc exj en ex`.
 
-- `versions/all_reccmp.sh` (rebuild, pairing, `datarows.py`, `relink_pdb.py`, `reccmp_csv.py` for each version) and
-  `reccmp_all.py` (runs every reccmp target and sorts the functions below 100%) write the reccmp CSVs and scores.
-- `versions/score_<v>.sh` (`ru uk cn exr exu exc exj`): `align.py`, `bytescore.py` (writes `bytescore.<v>.tsv`:
-  differing bytes, our address, original address, size, name), `misplaced.py`, `seccmp.py`.
-- `versions/realdiff.sh VER BUILD NAME DELTA [N]`: instruction diff of one function. `trysrc.py`, `trysrc2.py`,
-  `v_*.py`: rebuild with a source variant and score it. `sweep2_cn.py --version V FILE 0-40`: unit padding sweep.
-- `versions/icfgen.py VER BUILD`: the fold groups of a build and the `after`/`before` rules from bytescore (verify the
-  addresses). `icfwhere.py VER BUILD ORIG ADDR...`: where the original keeps a group's code. `icfat.py LAYOUT BUILD
-  COUNT...`: relink at given counts and list the failing rules.
-- `imptoy/icf/`: the link.exe sort simulator.
-  - `exdump.py ROOT BUILD NAME [COUNT]` dumps a link under cdb (`cdbX86.exe`).
-  - `exnames.py NAME BUILD` names the members of each fold group. The dump's section index is the COFF section
-    number - 1. `LIBS` lists `libcmt.lib`, `libcpmt.lib` (SP1) and `unicows.lib`.
-  - `exwant.py NAME icf-order.txt` writes `NAME.k`/`NAME.pos` with the wanted copies; `WANTIDX=` overrides groups.
-  - `exgodot.py NAME BUILD ORIG failurestub.obj START` finds which unicows stub of each group the original keeps, by
-    aligning the stub bytes with relocation sites masked. Only referenced stubs are linked. Bytescore names of folded
-    stubs mean nothing.
-  - `sim4.exe NAME.k pad.txt POSITIONS N0 N1 [K J]` sweeps positions × counts; `sim4d.exe` lists the failing
-    groups.
-  - `expos.py`, `exverify.py` dump or relink with the padding object moved.
-  - The Extreme Russian state is in `exr1.*`; `exr1_pos*.out` holds the sweep results.
-- The relink tools need the preset's toolchain environment in the shell: `PATH` with `MSVC1400-SP1/Common7/IDE` and
-  `VC/bin`, `INCLUDE`, `LIB`. Without it the padding source does not compile, and `check-icf-order.py --search` stops
-  after printing a truncated `cl.exe` command line.
+- `versions/cycle.sh VER...` builds a version and checks it: `pair.py` (functions by code), `refs.py` (every address),
+  `order.py` (sources out of order), `rlay.py` (`.rdata`, `.data`). `same.sh VER...` compares the sections.
+- `versions/vt.py VER FUNC` compiles one unit and compares a function, with source variants (`-v`) or paddings (`-p`).
+- `versions/unitfit.py` and `versions/coords.py` find a unit's paddings. `coords.py` shows which symbol numbers each
+  function depends on, and `-pair` moves two of them at once.
+- `versions/solve.sh VER` finds the fold padding: rules from the original (`icfrules.py`), a dump of the linker's sort
+  (`imptoy/icf/exdump.py`), the search over two places and two numbers (`imptoy/icf/hunt.py`, `sim7.c`), the new
+  `icf-padding.txt` (`setpad.py`), a build and the comparison. It takes 5 to 30 minutes per version.
+- `versions/crossmatch.py` compares the original exes with each other.
 - The generated padding source overflows the object format at about 32640 functions (C1128).

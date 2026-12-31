@@ -218,10 +218,10 @@ unit without-pch
     src/OpenSHC/IO/ResourceManager/doesFileExist.cpp
     src/OpenSHC/IO/ResourceManager/readCurrentResourceIntoDestination.cpp
     src/OpenSHC/IO/ResourceManager/getCurrentResourceSize.cpp
-    src/OpenSHC/IO/ResourceManager/showOpenHelpFileDialog.cpp
     src/OpenSHC/IO/ResourceManager/showOpenGfxFileDialog.cpp
     src/OpenSHC/IO/ResourceManager/showSaveHelpFileDialog.cpp
     src/OpenSHC/IO/ResourceManager/showOpenSoundFileDialog.cpp
+    src/OpenSHC/IO/ResourceManager/showOpenHelpFileDialog.cpp
     src/OpenSHC/IO/ResourceManager/fileHashFunctionByteByByte.cpp
     src/OpenSHC/IO/ResourceManager/setGfxFileFilter.cpp
     src/OpenSHC/IO/ResourceManager/setHelpFileFilter.cpp

@@ -90,7 +90,6 @@ __invoke_watson
 ??2@YAPAXI@Z
 __CxxThrowException@8
 __strcats
-___init_collate
 __CreateFrameInfo
 __alldiv
 __allmul
@@ -190,6 +189,7 @@ ___init_monetary
 ___lc_time_c
 ___lconv_c
 ___mb_cur_max
+___init_collate
 _strcat_s
 _strcspn
 _strncpy_s
