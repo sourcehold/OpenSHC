@@ -100,8 +100,14 @@ namespace Map {
             this->buildings[buildingID].owner = playerID;
             this->buildings[buildingID].logicalState = BLS_INITIAL;
             this->buildings[buildingID].widthOrHeight = width;
+#if defined(UNICODE) && !defined(OPENSHC_CJK) && !defined(OPENSHC_EXTREME)
+            // x before y: the Russian and Ukrainian versions keep the field addresses for the later cases from here
+            this->buildings[buildingID].x = x;
+            this->buildings[buildingID].y = y;
+#else
             this->buildings[buildingID].y = y;
             this->buildings[buildingID].x = x;
+#endif
             this->buildings[buildingID].buildingType = buildingType;
             this->buildings[buildingID].currentTilePositionAdjusted
                 = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
@@ -139,8 +145,8 @@ namespace Map {
                 variation = variationIndex;
                 this->buildings[buildingID].ffBuildingVariation = 0;
             }
-            this->buildings[buildingID].renderColorPlayerID = playerID_dup;
             this->buildings[buildingID].buildingVariation = variation;
+            this->buildings[buildingID].renderColorPlayerID = playerID_dup;
             this->buildings[buildingID].oldVisualActiveState = -1;
             this->buildings[buildingID].randomSeed = SEC_RNG.currentNumber2;
             SEC_RNG.nextRandomNumber2();
