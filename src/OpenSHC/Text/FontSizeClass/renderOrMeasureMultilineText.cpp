@@ -16,14 +16,15 @@ namespace Text {
     {
         int const _textLength = _tcslen(text);
         int textWidth = this->getWidthOfText(text, _textLength);
-        int yLineOffset = (this->lineHeight_0x14 * 38) >> 5;
         int lineStart = 0;
+        int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
         int _runYPos = yPos;
+        int yLineOffset = singleLineHeight;
         int finalTextWidth = 0;
         BOOLEnum stopRenderingUnk = FALSE;
-        int singleLineHeight = yLineOffset;
         if (DAT_TextManagerObject.lineHeightOverride) {
-            singleLineHeight = DAT_TextManagerObject.lineHeightOverride;
+            // Match-driven: the extra uses put textWidth in the stack slot in front of lineStart, as in the original
+            KEEP_ALIVE(textWidth, singleLineHeight = DAT_TextManagerObject.lineHeightOverride);
         }
         DAT_TextManagerObject.lastMultilineTextHeight = 0;
         if (_textLength <= 0) {
@@ -44,9 +45,9 @@ namespace Text {
 
         do {
             TCHAR line[128];
+            this->selectSurfaceDC();
             int lineWidth = 0;
             int length = 0;
-            this->selectSurfaceDC();
             TCHAR* character = text + lineStart;
             do {
                 if (length + lineStart >= _textLength) {

@@ -70,11 +70,11 @@ namespace Synchrony {
                             || DAT_UnitsState.units[lordID].uid != DAT_GameState.playerDataArray[sender].lordUID
                             || DAT_UnitsState.units[lordID].logicalState != Map::Units::ULS_NORMAL)
                         && (int)(DAT_GameCore.mapTimeInTicks - DAT_GameCore.section1127) > 200) {
-                        xPos += 6;
                         DAT_TextManagerObject.renderInGameTextWithShadow(
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 44),
-                            xPos, yPos, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
+                            xPos + 6, yPos, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
+                        xPos += 6;
                     }
                     DAT_TextManagerObject.renderInGameTextWithShadow(
                         this->DAT_ChatMessageArray[this->chatMessageRenderIndex], xPos + 6, yPos, Text::TTA_LEFT,

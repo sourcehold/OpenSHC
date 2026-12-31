@@ -20,6 +20,15 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // A group text, fetched and drawn: inlined, its coordinates and index are values of their own, read last to
+        // first
+        inline static void renderGroupText(OpenSHC::DE::SHCDE::eTextSections section, int index, int x, int y,
+            int alignment, unsigned int color, int fontSize, BOOL keepOffsetX, int blendStrength)
+        {
+            DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(section, index),
+                x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
+        }
+
         // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004B9320
         // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004B9320
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8BF0
@@ -48,10 +57,8 @@ namespace UI {
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row].header.year,
                 DAT_ButtonX + 8, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                 FALSE, 0);
-            DAT_TextManagerObject.renderTextToScreen(
-                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS,
-                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
-                        .header.month),
+            renderGroupText(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row].header.month,
                 DAT_ButtonX + 54, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                 FALSE, 0);
             DAT_ButtonX += 25;

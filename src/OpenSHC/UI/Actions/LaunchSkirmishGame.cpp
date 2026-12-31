@@ -164,10 +164,10 @@ namespace UI {
 
         DAT_GameSynchronyState.finalResults = finalResults;
         memcpy(&SEC_SkirmishLobbySetupStructure, &lobbySetup, sizeof(lobbySetup));
-        DAT_GameSynchronyState.skirmishCurrentAdvantageBalance = advantageBalance;
         DAT_GameCore.mapTimeInTicks = 1;
         DAT_GameCore.section1127 = 1;
         DAT_GameCore.currentTrailType = trailType;
+        DAT_GameSynchronyState.skirmishCurrentAdvantageBalance = advantageBalance;
         DAT_GameCore.isVictoryPending = 0;
         DAT_GameSynchronyState.skirmishGameIntensityType = intensity;
         DAT_GameCore.isSkirmishTrail = isSkirmishTrail;

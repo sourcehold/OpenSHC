@@ -58,7 +58,7 @@
 #elif defined(OPENSHC_LANGUAGE_RUSSIAN)
 #define OPENSHC_FONT_CHARSET DEFAULT_CHARSET
 #else
-#define OPENSHC_FONT_CHARSET RUSSIAN_CHARSET
+#define OPENSHC_FONT_CHARSET OEM_CHARSET
 #endif
 
 // The Windows fonts the language versions write the font sizes 15 to 19 with (TextManager::fontSizeClassArray):
@@ -178,15 +178,6 @@
 #define OPENSHC_TOOLTIP_FONT_SIZE 18
 #else
 #define OPENSHC_TOOLTIP_FONT_SIZE 17
-#endif
-
-// The language versions end a file name's extension with a 16-bit store, which the compiler would merge into the call
-// that follows; their originals keep it in each arm. A barrier keeps it there and makes no code (the English versions'
-// byte store needs none). A file that uses it declares the intrinsic _ReadWriteBarrier under UNICODE
-#ifdef UNICODE
-#define OPENSHC_NAME_STORE_BARRIER() _ReadWriteBarrier()
-#else
-#define OPENSHC_NAME_STORE_BARRIER()
 #endif
 
 // The in-game chat: the box above and below a line's y, and the step between lines, taller in the language

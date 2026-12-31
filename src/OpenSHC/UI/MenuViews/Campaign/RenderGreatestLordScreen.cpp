@@ -518,8 +518,12 @@ namespace UI {
 
             if (CHAR_00eb0e44 == '\0') {
                 if (DAT_00eb9af8 == 0 && DAT_GameSynchronyState.finalResults.tail.tail1.yearStart != 0) {
+#ifdef UNICODE
+                    TCHAR dateText[500];
+#else
                     // the date text; 288 to 576 bytes put it in the statistic orders' slot, as in the original
                     TCHAR dateText[300];
+#endif
 #ifdef OPENSHC_CJK
                     // "%d %s - %d %s": the first year and month, then the last
                     Global::PrintToDestination(dateText, TEXT("%d %s - %d %s"),

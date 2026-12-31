@@ -55,11 +55,6 @@
 #include "OpenSHC/Globals/INT_00b95b64.hpp"
 #include "OpenSHC/Globals/INT_00b960e4.hpp"
 
-#ifdef UNICODE
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#endif
-
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
@@ -86,33 +81,31 @@ namespace UI {
                     // ".tmp"
                     _tcscat(fileName, TEXT(S__TMP_005A75A8));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
-                } else if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES
-                    || DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_UNUSED_CREATE_SIEGE) {
+                } else if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES
+                    && DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_UNUSED_CREATE_SIEGE) {
+                    if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
+                        && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                        // host and client save under the same name
+                        if (DAT_GameSynchronyState.isHost) {
+                            _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
+                            // ".msv"
+                            _tcscat(fileName, TEXT(S__MSV_005A7498));
+                        } else {
+                            _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
+                            // ".msv"
+                            _tcscat(fileName, TEXT(S__MSV_005A7498));
+                        }
+                    } else {
+                        _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
+                        // ".sav"
+                        _tcscat(fileName, TEXT(S__SAV_005A75A0));
+                    }
+                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
+                } else {
                     _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                     // ".map"
                     _tcscat(fileName, TEXT(S__MAP_005A2294));
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
-                } else if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
-                    || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                    _tcscpy(fileName, DAT_UserTextHandlerState.getCurrentText());
-                    // ".sav"
-                    _tcscat(fileName, TEXT(S__SAV_005A75A0));
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
-                } else if (DAT_GameSynchronyState.isHost) {
-                    // host and client save under the same name
-                    _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
-                    // ".msv"
-                    _tcscat(fileName, TEXT(S__MSV_005A7498));
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
-                } else {
-                    _tcscpy(fileName, DAT_GameSynchronyState.shortMapName);
-                    // ".msv"
-                    _tcscat(fileName, TEXT(S__MSV_005A7498));
-#ifdef UNICODE
-                    // the language versions keep the client's copy of the host's code apart
-                    _ReadWriteBarrier();
-#endif
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 }
                 DAT_UserTextHandlerState.allowUserTextInput = 0;
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);

@@ -362,9 +362,12 @@ namespace UI {
                 int const monthY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16;
                 int const monthX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 612;
                 int const month = (int)DAT_GameCore.warchestTrailYearReached % 12;
-                DAT_TextManagerObject.renderTextToScreen(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), monthX,
-                    monthY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
+                // Match-driven: three constants of their own, which number the loads of the icons' sums as in the
+                // original
+                IDENTICAL_ARMS_4(month > 12345678, month > 23456789, month > 34567890,
+                    DAT_TextManagerObject.renderTextToScreen(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
+                        monthX, monthY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, TRUE, 0));
 #else
                 // the year the mission starts in
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(

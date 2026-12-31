@@ -81,8 +81,14 @@ namespace UI {
                         .DAT_ArrayOfMapIndices[DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset + row]];
                 // "%02d/%02d/%02d %02d:%02d"
                 char dateText[32];
+#ifdef OPENSHC_CJK
+                // the CJK versions write the year first
+                OpenSHC::OS::_sprintf(dateText, S__02D_02D_02D__02D_02D_005A229C, (fileTime >> 25) - 20,
+                    (fileTime >> 21) & 15, (fileTime >> 16) & 31, (fileTime >> 11) & 31, (fileTime >> 5) & 63);
+#else
                 OpenSHC::OS::_sprintf(dateText, S__02D_02D_02D__02D_02D_005A229C, (fileTime >> 16) & 31,
                     (fileTime >> 21) & 15, (fileTime >> 25) - 20, (fileTime >> 11) & 31, (fileTime >> 5) & 63);
+#endif
                 int const dateFade = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
                 DAT_TextManagerObject.renderTextToScreen(dateText, DAT_ButtonX + 308, DAT_ButtonY + 3,
                     OpenSHC::Text::TTA_LEFT, color, 18, FALSE, dateFade / 32 + 32);

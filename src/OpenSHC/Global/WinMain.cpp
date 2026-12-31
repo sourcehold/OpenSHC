@@ -124,7 +124,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     // out; Extreme's Chinese version does not
     SetCurrentDirectory(executablePath);
 #endif
-    DAT_ResourceManager.loadConfigPathTxt();
+    IDENTICAL_ARMS_2((int)hInstance > (int)lpCmdLine, DAT_ResourceManager.loadConfigPathTxt());
     if (DAT_TextureRenderCoreObject.allocationFailure_0x0) {
         return -1;
     }

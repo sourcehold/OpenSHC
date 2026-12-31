@@ -315,10 +315,12 @@ namespace UI {
 
             // the box of the players' faces
             INT_00b95f6c = 0;
-            int const left = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 383;
-            int const top = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 350;
-            int const right = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 548;
-            int const bottom = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 425;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const left = borderWidth + 383;
+            int const top = borderHeight + 350;
+            int const right = borderWidth + 548;
+            int const bottom = borderHeight + 425;
             DAT_PencilRenderCore.drawBlendedBlackBox(
                 left, top, right, bottom, (DAT_ButtonBackgroundBlendStrength - 32) * 16 / 32 + 32);
             if (DAT_00b960dc == 0) {

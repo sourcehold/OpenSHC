@@ -32,17 +32,27 @@ namespace Synchrony {
                 + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&selectionIndex, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+#ifdef UNICODE
+            // One call per arm: the original tests the index behind the pushes of the last arguments
+            if (selectionIndex < 0) {
+                DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                    DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(0), 2000,
+                    OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            } else {
+                DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                    DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
+                        DAT_MenuTextInputState.DAT_ArrayOfMapIndices[selectionIndex]),
+                    2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            }
+#else
             int mapIndex;
             if (selectionIndex < 0) {
                 mapIndex = 0;
             } else {
                 mapIndex = DAT_MenuTextInputState.DAT_ArrayOfMapIndices[selectionIndex];
             }
-#ifdef UNICODE
-            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapIndex), 2000,
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-#else
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
                 wideMapName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapIndex), 1000);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMapName, 2000,
