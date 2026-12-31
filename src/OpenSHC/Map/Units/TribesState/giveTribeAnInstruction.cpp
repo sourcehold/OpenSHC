@@ -708,8 +708,9 @@ namespace Map {
                         _countdown = _maxPathHalf * 8;
                         if (_countdown <= 8) {
 #if defined(OPENSHC_EXTREME) || (defined(UNICODE) && !defined(OPENSHC_CJK))
-                            // Match-driven: the extra uses renumber the pieces of this and tribeID, so Crusader Extreme and the Russian
-                            // and Ukrainian versions reload this first in front of the first tribe loop (0x00528114)
+                            // Match-driven: the extra uses renumber the pieces of this and tribeID, so Crusader Extreme
+                            // and the Russian and Ukrainian versions reload this first in front of the first tribe loop
+                            // (0x00528114)
                             KEEP_ALIVE(tribeID, _countdown = 8);
 #else
                             _countdown = 8;

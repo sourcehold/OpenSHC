@@ -96,7 +96,7 @@ namespace IO {
             // the old name: OLDNAMES.lib takes it to _wcsnicmp, so the runtime's object comes behind the unicows thunks
             if (_missionMaps && !wcsnicmp(this->loadedMapNames[this->mapFileCounter], TEXT(S_MISSION_005A6494), 7)
 #else
-        if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], S_MISSION_005A6494, 7)
+            if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], S_MISSION_005A6494, 7)
 #endif
                 && this->loadedMapNames[this->mapFileCounter][7] >= '0'
                 && this->loadedMapNames[this->mapFileCounter][7] <= '9') {

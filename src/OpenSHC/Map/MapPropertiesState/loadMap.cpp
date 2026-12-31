@@ -39,6 +39,7 @@
 
 #ifdef UNICODE
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
 #include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
 #endif
 

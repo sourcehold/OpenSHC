@@ -97,7 +97,7 @@ namespace UI {
                                 sizeof(DAT_GameSynchronyState
                                         .recentIPAddresses[countof(DAT_GameSynchronyState.recentIPAddresses) - 1]));
                             _tcscpy(DAT_GameSynchronyState
-                                       .recentIPAddresses[countof(DAT_GameSynchronyState.recentIPAddresses) - 1],
+                                        .recentIPAddresses[countof(DAT_GameSynchronyState.recentIPAddresses) - 1],
                                 DAT_UserTextHandlerState.getTextArrayPointer(5));
                         }
                     }

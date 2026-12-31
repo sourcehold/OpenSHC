@@ -110,8 +110,8 @@ namespace UI {
                     blendStrengthOrPriceY = DAT_MenuHandlerState.y + xOrRowY + 485;
                     fontSizeOrPriceX = DAT_MenuHandlerState.x + yOrColumnX + 68;
                     price = DAT_GameState.getSalePriceOfGood(resourceType);
-                    DAT_TextManagerObject.renderNumberWithShadow(price, fontSizeOrPriceX, blendStrengthOrPriceY,
-                        OpenSHC::Text::TTA_LEFT, color, 0, 19, TRUE, 0);
+                    DAT_TextManagerObject.renderNumberWithShadow(
+                        price, fontSizeOrPriceX, blendStrengthOrPriceY, OpenSHC::Text::TTA_LEFT, color, 0, 19, TRUE, 0);
 #else
                     int price = DAT_GameState.getBuyPriceForOneUnit(resourceType);
                     DAT_TextManagerObject.renderNumberWithShadow(price, fontSizeOrPriceX, blendStrengthOrPriceY,

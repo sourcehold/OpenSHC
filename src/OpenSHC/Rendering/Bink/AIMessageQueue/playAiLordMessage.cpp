@@ -46,10 +46,7 @@ namespace Rendering {
                 text, 0, 0, 580, 0, 0, mode);
         }
 
-        inline static int measureText(WCHAR* text, int mode)
-        {
-            return measureWideText(text, mode);
-        }
+        inline static int measureText(WCHAR* text, int mode) { return measureWideText(text, mode); }
 #else
         inline static int measureWideText(WCHAR* text, int mode)
         {
@@ -85,8 +82,8 @@ namespace Rendering {
                 textHeight = measureWideText((WCHAR*)this->currentMessageText_0x8, 1);
                 textWidth = measureWideText((WCHAR*)this->currentMessageText_0x8, 2);
 #ifdef UNICODE
-                DAT_TextManagerObject.renderMultilineTextWithShadow((WCHAR*)this->currentMessageText_0x8,
-                    x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
+                DAT_TextManagerObject.renderMultilineTextWithShadow((WCHAR*)this->currentMessageText_0x8, x - textWidth,
+                    yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
 #else
                 DAT_TextManagerObject.renderMultilineWideTextWithShadow((WCHAR*)this->currentMessageText_0x8,
                     x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);

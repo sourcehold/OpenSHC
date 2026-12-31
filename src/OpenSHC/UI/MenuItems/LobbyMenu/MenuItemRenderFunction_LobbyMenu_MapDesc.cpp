@@ -112,8 +112,8 @@ namespace UI {
                     && DAT_GameCore.mapDescription[2] == 0x9b3f) {
                     goto done;
                 }
-                DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100,
-                    y - DAT_00b960f4 + 11, DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
+                DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100, y - DAT_00b960f4 + 11,
+                    DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
 #else
                 DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100, y - DAT_00b960f4 + 11,

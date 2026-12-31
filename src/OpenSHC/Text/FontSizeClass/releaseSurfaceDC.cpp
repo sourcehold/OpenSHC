@@ -1,6 +1,7 @@
 #include "../FontSizeClass.func.hpp"
 
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
+
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 

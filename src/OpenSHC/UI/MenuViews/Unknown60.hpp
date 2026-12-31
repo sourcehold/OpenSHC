@@ -19,7 +19,6 @@ namespace UI {
 
             void __cdecl MenuView_Unknown60_DoEveryFrame();
 
-
         } // namespace Unknown60
     } // namespace MenuViews
 } // namespace UI

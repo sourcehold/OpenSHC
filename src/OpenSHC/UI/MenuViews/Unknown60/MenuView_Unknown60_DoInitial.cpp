@@ -2,9 +2,9 @@
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 
+#include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
-#include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
 
 namespace OpenSHC {
 namespace UI {

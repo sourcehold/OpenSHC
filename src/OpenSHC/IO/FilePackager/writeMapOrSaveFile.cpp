@@ -54,62 +54,62 @@ namespace IO {
             DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
                 DAT_GameSynchronyState.finalResultsMultiByte.names[player],
                 DAT_GameSynchronyState.finalResults.names[player]);
-            DAT_GameSynchronyState.finalResultsMultiByte.active[player] =
-                DAT_GameSynchronyState.finalResults.active[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalGold[player] =
-                DAT_GameSynchronyState.finalResults.finalGold[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxPopulation[player] =
-                DAT_GameSynchronyState.finalResults.finalMaxPopulation[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxGoodThings[player] =
-                DAT_GameSynchronyState.finalResults.finalMaxGoodThings[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalTimeAlive[player] =
-                DAT_GameSynchronyState.finalResults.finalTimeAlive[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.active[player]
+                = DAT_GameSynchronyState.finalResults.active[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalGold[player]
+                = DAT_GameSynchronyState.finalResults.finalGold[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxPopulation[player]
+                = DAT_GameSynchronyState.finalResults.finalMaxPopulation[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxGoodThings[player]
+                = DAT_GameSynchronyState.finalResults.finalMaxGoodThings[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalTimeAlive[player]
+                = DAT_GameSynchronyState.finalResults.finalTimeAlive[player];
             for (int other = 0; other < 9; ++other) {
-                DAT_GameSynchronyState.finalResultsMultiByte.finalKillMatrix[player][other] =
-                    DAT_GameSynchronyState.finalResults.finalKillMatrix[player][other];
+                DAT_GameSynchronyState.finalResultsMultiByte.finalKillMatrix[player][other]
+                    = DAT_GameSynchronyState.finalResults.finalKillMatrix[player][other];
             }
-            DAT_GameSynchronyState.finalResultsMultiByte.finalBuildingsBurned[player] =
-                DAT_GameSynchronyState.finalResults.finalBuildingsBurned[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalFoodProduced[player] =
-                DAT_GameSynchronyState.finalResults.finalFoodProduced[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalIronProduced[player] =
-                DAT_GameSynchronyState.finalResults.finalIronProduced[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalStoneProduced[player] =
-                DAT_GameSynchronyState.finalResults.finalStoneProduced[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalWoodProduced[player] =
-                DAT_GameSynchronyState.finalResults.finalWoodProduced[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalPitchProduced[player] =
-                DAT_GameSynchronyState.finalResults.finalPitchProduced[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxBadThings[player] =
-                DAT_GameSynchronyState.finalResults.finalMaxBadThings[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalKilledLords[player] =
-                DAT_GameSynchronyState.finalResults.finalKilledLords[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalWeaponsProduced[player] =
-                DAT_GameSynchronyState.finalResults.finalWeaponsProduced[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalBuidingsDestroyed[player] =
-                DAT_GameSynchronyState.finalResults.finalBuidingsDestroyed[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalTroopsKilledWeighted[player] =
-                DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalBuildingsDestroyedWeighted[player] =
-                DAT_GameSynchronyState.finalResults.finalBuildingsDestroyedWeighted[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalTroopsProduced[player] =
-                DAT_GameSynchronyState.finalResults.finalTroopsProduced[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalGoodsRecieved[player] =
-                DAT_GameSynchronyState.finalResults.finalGoodsRecieved[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalGoodsSent[player] =
-                DAT_GameSynchronyState.finalResults.finalGoodsSent[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.unknownShortArray1[player] =
-                DAT_GameSynchronyState.finalResults.unknownShortArray1[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.unknownShortArray2[player] =
-                DAT_GameSynchronyState.finalResults.unknownShortArray2[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.finalDateOfDeathInMonths[player] =
-                DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x0[player] =
-                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x0[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x24[player] =
-                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x24[player];
-            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x48[player] =
-                DAT_GameSynchronyState.finalResults.tail.tail2.field_0x48[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalBuildingsBurned[player]
+                = DAT_GameSynchronyState.finalResults.finalBuildingsBurned[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalFoodProduced[player]
+                = DAT_GameSynchronyState.finalResults.finalFoodProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalIronProduced[player]
+                = DAT_GameSynchronyState.finalResults.finalIronProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalStoneProduced[player]
+                = DAT_GameSynchronyState.finalResults.finalStoneProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalWoodProduced[player]
+                = DAT_GameSynchronyState.finalResults.finalWoodProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalPitchProduced[player]
+                = DAT_GameSynchronyState.finalResults.finalPitchProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalMaxBadThings[player]
+                = DAT_GameSynchronyState.finalResults.finalMaxBadThings[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalKilledLords[player]
+                = DAT_GameSynchronyState.finalResults.finalKilledLords[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalWeaponsProduced[player]
+                = DAT_GameSynchronyState.finalResults.finalWeaponsProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalBuidingsDestroyed[player]
+                = DAT_GameSynchronyState.finalResults.finalBuidingsDestroyed[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalTroopsKilledWeighted[player]
+                = DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalBuildingsDestroyedWeighted[player]
+                = DAT_GameSynchronyState.finalResults.finalBuildingsDestroyedWeighted[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalTroopsProduced[player]
+                = DAT_GameSynchronyState.finalResults.finalTroopsProduced[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalGoodsRecieved[player]
+                = DAT_GameSynchronyState.finalResults.finalGoodsRecieved[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalGoodsSent[player]
+                = DAT_GameSynchronyState.finalResults.finalGoodsSent[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.unknownShortArray1[player]
+                = DAT_GameSynchronyState.finalResults.unknownShortArray1[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.unknownShortArray2[player]
+                = DAT_GameSynchronyState.finalResults.unknownShortArray2[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.finalDateOfDeathInMonths[player]
+                = DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x0[player]
+                = DAT_GameSynchronyState.finalResults.tail.tail2.field_0x0[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x24[player]
+                = DAT_GameSynchronyState.finalResults.tail.tail2.field_0x24[player];
+            DAT_GameSynchronyState.finalResultsMultiByte.tail.tail2.field_0x48[player]
+                = DAT_GameSynchronyState.finalResults.tail.tail2.field_0x48[player];
         }
 #endif
         MapSectionAddress* tempSectionAddress = mapSectionAddressArray;

@@ -39,8 +39,8 @@ namespace UI {
 #else
             DAT_TextEditorState.setCustomHelpText(DAT_GameCore.temporaryTextBufferOfSize1000, 999);
 #endif
-            OS::_memset(DAT_GameCore.temporaryTextBufferOfSize1000, 0,
-                sizeof(DAT_GameCore.temporaryTextBufferOfSize1000));
+            OS::_memset(
+                DAT_GameCore.temporaryTextBufferOfSize1000, 0, sizeof(DAT_GameCore.temporaryTextBufferOfSize1000));
             DAT_GameCore.descriptionUseStringTable = FALSE;
         }
 

@@ -17,7 +17,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00424C00
         void Unknown60::MenuModalRenderFunction_Unknown60(int x, int y, int width, int height)
         {
-            DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_SUBTEXT, 2, x, y, width, height);
+            DAT_PencilRenderCore.drawHeaderTextBanner(
+                OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_SUBTEXT, 2, x, y, width, height);
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_SUBTEXT, 1),
                 x + 250, y + 95, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);

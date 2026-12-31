@@ -24,7 +24,6 @@ namespace UI {
             // always FALSE: the notice stays until the player quits
             BOOLEnum __cdecl isUnknown60Done();
 
-
         } // namespace Unknown60
     } // namespace MenuItems
 } // namespace UI

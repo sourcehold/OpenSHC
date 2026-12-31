@@ -4,8 +4,8 @@
 #include "OpenSHC/UI/MenuItems/Unknown60.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
-#include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 #include "OpenSHC/Globals/DAT_Unknown60CheckTime.hpp"
+#include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 
 namespace OpenSHC {
 namespace UI {

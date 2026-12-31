@@ -15,7 +15,6 @@ namespace UI {
 
             void __cdecl MenuModalRenderFunction_Unknown60(int x, int y, int width, int height);
 
-
         } // namespace Unknown60
     } // namespace MenuModals
 } // namespace UI
