@@ -234,6 +234,14 @@ if(NOT OPENSHC_MAX_NOTICED_ENEMIES STREQUAL "")
     add_compile_definitions(OPENSHC_MAX_NOTICED_ENEMIES=${OPENSHC_MAX_NOTICED_ENEMIES})
 endif()
 
+# Changes that are not in the original and make the game faster without changing what happens in it, such as skipping
+# path searches that must fail (HopelessSearches.hpp). As with OPENSHC_COMPATIBILITY, the original stays in the #else
+# branch or behind the #ifdef. Off by default in every build type.
+option(OPENSHC_PERFORMANCE "Build the changes that make the game faster but keep its results" OFF)
+if(OPENSHC_PERFORMANCE)
+    add_compile_definitions(OPENSHC_PERFORMANCE)
+endif()
+
 # The unused functions of icf-padding.txt (see below at icf-order.txt) can go anywhere in the link: a `before SOURCE`
 # line puts them in front of that source, which moves the functions in the linker's sort as well.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
