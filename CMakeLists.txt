@@ -222,6 +222,12 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
     add_compile_definitions(OPENSHC_ORIGINAL_LAYOUT)
 endif()
 
+# Lets tools/benchmark/benchmark.py play and time matches in the exe
+option(OPENSHC_BENCHMARK "Build the benchmark into OpenSHC.exe" OFF)
+if(OPENSHC_BENCHMARK)
+    add_compile_definitions(OPENSHC_BENCHMARK)
+endif()
+
 # The unit limit (docs/wiki/unit-limit.md); src/precomp/CompileMacros.h derives the other counts from it
 set(OPENSHC_MAX_UNITS 2500 CACHE STRING "Unit slots (at least 2500, at most 32767)")
 set(OPENSHC_MAX_TRIBES "" CACHE STRING "Tribes (at least 1250; empty for half the unit slots)")

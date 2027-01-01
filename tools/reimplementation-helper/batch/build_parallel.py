@@ -215,6 +215,10 @@ def preset_environment():
     # the file is checked in with a UTF-8 BOM, which json.loads will not accept
     presets = json.loads(common.read_text("CMakePresets.json").lstrip("﻿"))
     by_name = {p["name"]: p for p in presets.get("buildPresets", [])}
+    # a developer's own, untracked presets (cmake reads them too), e.g. a build at another OPENSHC_MAP_SIZE
+    if Path("CMakeUserPresets.json").exists():
+        user = json.loads(common.read_text("CMakeUserPresets.json").lstrip("﻿"))
+        by_name.update((p["name"], p) for p in user.get("buildPresets", []))
     chain, name = [], PRESET
     while name:
         preset = by_name.get(name)
