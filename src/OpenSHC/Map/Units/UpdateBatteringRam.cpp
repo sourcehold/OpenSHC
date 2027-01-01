@@ -16,7 +16,7 @@
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -347,7 +347,7 @@ namespace Map {
                     || DAT_BuildingsState.buildings[building].buildingType == OpenSHC::Map::Buildings::BT_WOODGATE1)) {
                 DAT_SFXState.playWAVSFX(
                     // "General_Warning6.wav"
-                    s_General_Warning6_wav_005abe10);
+                    S_GENERAL_WARNING6_WAV_005ABE10);
                 DWORD_00ee1044 = timeGetTime();
             }
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(

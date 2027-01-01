@@ -10,6 +10,18 @@
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
 
+// Tribe types 17 and 18 each have their own markTribeAsAnimalTribe call in the original. MSVC merges two identical
+// calls, so the second goes through another name for the function, which the linker resolves to it.
+namespace MatchAlias {
+namespace updateTribes {
+    struct TribesState {
+        void markTribeAsAnimalTribe(int tribeID);
+    };
+}
+}
+#pragma comment(linker,                                                                                                \
+    "/alternatename:?markTribeAsAnimalTribe@TribesState@updateTribes@MatchAlias@@QAEXH@Z=?markTribeAsAnimalTribe@TribesState@Units@Map@OpenSHC@@QAEXH@Z")
+
 namespace OpenSHC {
 namespace Map {
     namespace Units {
@@ -90,8 +102,11 @@ namespace Map {
                             this->updateCamelTribeBehavior(OpenSHC::DAT_CurrentTribeID);
                             break;
                         case 17:
-                        case 18:
                             this->markTribeAsAnimalTribe(OpenSHC::DAT_CurrentTribeID);
+                            break;
+                        case 18:
+                            reinterpret_cast<MatchAlias::updateTribes::TribesState*>(this)->markTribeAsAnimalTribe(
+                                OpenSHC::DAT_CurrentTribeID);
                             break;
                         default:
                             this->updateTribeCombatStanceBehavior(OpenSHC::DAT_CurrentTribeID);

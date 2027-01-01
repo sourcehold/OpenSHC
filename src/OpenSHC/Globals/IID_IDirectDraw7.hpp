@@ -15,5 +15,5 @@
 
 namespace OpenSHC {
 
-extern _GUID IID_IDirectDraw7;
+extern _GUID const IID_IDirectDraw7;
 } // namespace OpenSHC

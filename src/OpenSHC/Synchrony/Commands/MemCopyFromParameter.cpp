@@ -2,7 +2,7 @@
 
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 
@@ -19,7 +19,7 @@ namespace Synchrony {
         for (int i = 0; i < (int)size; ++i) {
             if (received[i] != dest[i]) {
                 OpenSHC::OS::_sprintf(
-                    message, s_ID_d_OF_d_M_d_S_d_005a72d8, playerID, i, (int)received[i], (int)dest[i]);
+                    message, S_ID_D_OF_D_M_D_S_D_005A72D8, playerID, i, (int)received[i], (int)dest[i]);
             }
             dest[i] = received[i];
         }

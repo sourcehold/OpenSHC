@@ -16,7 +16,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         DAT_GameSynchronyState.DAT_CommandSize = 0;
         if (DAT_GameSynchronyState.sharedDesyncFlags[0] != 0) {
-            DAT_GameSynchronyState.DAT_CommandSize = 10000;
+            DAT_GameSynchronyState.DAT_CommandSize = sizeof(DAT_GameSynchronyState.HASH_Units[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[1] != 0) {
             DAT_GameSynchronyState.DAT_CommandSize += 8000;
@@ -25,19 +25,19 @@ namespace Synchrony {
             DAT_GameSynchronyState.DAT_CommandSize += 8000;
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[3] != 0) {
-            DAT_GameSynchronyState.DAT_CommandSize += 5000;
+            DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_Tribes[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[4] != 0) {
             DAT_GameSynchronyState.DAT_CommandSize += 36;
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[5] != 0) {
-            DAT_GameSynchronyState.DAT_CommandSize += 80;
+            DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_Section1023[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[6] != 0) {
             DAT_GameSynchronyState.DAT_CommandSize += 15360;
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[7] != 0) {
-            DAT_GameSynchronyState.DAT_CommandSize += 12000;
+            DAT_GameSynchronyState.DAT_CommandSize += sizeof(DAT_GameSynchronyState.HASH_Entities[0]);
         }
         if (DAT_GameSynchronyState.sharedDesyncFlags[8] != 0) {
             DAT_GameSynchronyState.DAT_CommandSize += 640;

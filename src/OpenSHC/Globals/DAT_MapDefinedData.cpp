@@ -25,7 +25,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
     { 0 }, // padding_0x0
     { "tile_null", "tile_land8", "tile_chevrons", "tile_null", "tile_sea8", "tile_buildings1", "tile_buildings2",
         "tile_workshops", "tile_cliffs", "tile_walls", "tile_null", "tile_land3", "tile_null", "tile_farmland",
@@ -89,16 +89,16 @@ OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
         { &OpenSHC::DAT_BuildingsState.buildings, 0, 1624000, 1, 1013 },
         { &OpenSHC::DAT_LandscapeState.trees, 0, 312000, 1, 1014 },
         { &OpenSHC::DAT_LandscapeState.rocks, 0, 128000, 1, 1038 },
-        { &OpenSHC::DAT_UnitsState.units, 0, 2920000, 1, 1015 },
-        { &OpenSHC::DAT_EntityState.entityArray, 0, 696000, 1, 1025 },
+        { &OpenSHC::DAT_UnitsState.units, 0, sizeof(OpenSHC::DAT_UnitsState.units), 1, 1015 },
+        { &OpenSHC::DAT_EntityState.entityArray, 0, sizeof(OpenSHC::DAT_EntityState.entityArray), 1, 1025 },
         { &OpenSHC::DAT_EntityState.seagullArray, 0, 10000, 1, 1077 },
-        { &OpenSHC::DAT_TribesState.tribes, 0, 1025000, 1, 1016 },
+        { &OpenSHC::DAT_TribesState.tribes, 0, sizeof(OpenSHC::DAT_TribesState.tribes), 1, 1016 },
         { &OpenSHC::DAT_LandscapeState.wind, 0, 28, 0, 1017 },
         { &OpenSHC::DAT_TroopValueState.attackInfo, 0, 1062748, 1, 1091 },
-        { &OpenSHC::DAT_GameState.playerDataArray, 0, 133524, 1, 1022 },
-        { &OpenSHC::DAT_GameState.mapAndTime, 0, 262608, 0, 1023 },
+        { &OpenSHC::DAT_GameState.playerDataArray, 0, sizeof(OpenSHC::DAT_GameState.playerDataArray), 1, 1022 },
+        { &OpenSHC::DAT_GameState.mapAndTime, 0, sizeof(OpenSHC::DAT_GameState.mapAndTime), 0, 1023 },
         { &OpenSHC::DAT_GameState.gameTicksLoadBalancer, 0, 4, 0, 1024 },
-        { &OpenSHC::DAT_GameState, 0, 200000, 1, 1099 },
+        { &OpenSHC::DAT_GameState, 0, sizeof(OpenSHC::DAT_GameState.hotkeyTribes), 1, 1099 },
         { &OpenSHC::DAT_ViewportRenderState.viewportState.viewportX, 0, 4, 0, 1018 },
         { &OpenSHC::DAT_ViewportRenderState.viewportState.viewportY, 0, 4, 0, 1019 },
         { &OpenSHC::DAT_TileMapState.mapOrientation, 0, 4, 0, 1044 },
@@ -168,7 +168,7 @@ OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
         { &OpenSHC::DAT_GameCore.selectedLordTypes, 0, 36, 0, 1121 },
         { &OpenSHC::DAT_GameCore.missionLordType, 0, 4, 0, 1122 },
         { &OpenSHC::DAT_GameCore.skirmishTrailStartDateMonths, 0, 4, 0, 1123 },
-        { &OpenSHC::SEC_SkirmishLobbySetupStructure, 0, 264, 0, 1124 },
+        { &OpenSHC::SEC_SkirmishLobbySetupStructure, 0, sizeof(OpenSHC::SEC_SkirmishLobbySetupStructure), 0, 1124 },
         { &OpenSHC::DAT_GameCore.gameDuration, 0, 4, 0, 1126 }, { &OpenSHC::DAT_GameCore.section1127, 0, 4, 0, 1127 },
         { &OpenSHC::DAT_GameCore.currentTrailType, 0, 4, 0, 1129 },
         { &OpenSHC::DAT_GameCore.warchestTrailProgress, 0, 4, 0, 1130 },

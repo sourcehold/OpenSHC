@@ -9,7 +9,7 @@
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
-#include "OpenSHC/Globals/DAT_MiniMapDefinedData.hpp"
+#include "OpenSHC/Globals/INT_MiniMapCachedKeepEnclosed.hpp"
 
 namespace OpenSHC {
 namespace UI {
@@ -21,10 +21,10 @@ namespace UI {
         void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol(int unused)
         {
             BOOLEnum const keepEnclosed = DAT_GameState.checkKeepEnclosed(DAT_GameSynchronyState.currentPlayerSlotID);
-            if (keepEnclosed != DAT_MiniMapDefinedData.cachedKeepEnclosed) {
+            if (keepEnclosed != INT_MiniMapCachedKeepEnclosed) {
                 DAT_GameCore.countdown = 2;
             }
-            DAT_MiniMapDefinedData.cachedKeepEnclosed = keepEnclosed;
+            INT_MiniMapCachedKeepEnclosed = keepEnclosed;
             if (!keepEnclosed) {
                 DAT_ButtonUnknownZero = TRUE;
                 return;

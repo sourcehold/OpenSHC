@@ -20,7 +20,7 @@ namespace Map {
             if (param_2 <= 0) {
                 param_2 = 2;
             }
-            for (int _tribeID = 1; _tribeID < 1250; ++_tribeID) {
+            for (int _tribeID = 1; _tribeID < OPENSHC_MAX_TRIBES; ++_tribeID) {
                 if (DAT_TribesState.tribes[_tribeID].owner == param_2) {
                     DAT_TribesState.tribes[_tribeID].tribeID = 0;
                 }
@@ -44,7 +44,7 @@ namespace Map {
                     = (short)DAT_TroopValueState.attackInfo.attackStageCounter;
                 DAT_TribesState.tribes[_tribeID].behaviorTickCounter = 0;
                 bool linked = false;
-                for (_supportTribeID = 1; _supportTribeID < 1250; ++_supportTribeID) {
+                for (_supportTribeID = 1; _supportTribeID < OPENSHC_MAX_TRIBES; ++_supportTribeID) {
                     if (DAT_TribesState.tribes[_supportTribeID].tribeState != 0
                         && DAT_TribesState.tribes[_supportTribeID].tribeState != 3
                         && DAT_TribesState.tribes[_supportTribeID].owner == DAT_TribesState.tribes[_tribeID].owner
@@ -56,7 +56,7 @@ namespace Map {
                     }
                 }
                 if (!linked) {
-                    for (_supportTribeID = 1; _supportTribeID < 1250; ++_supportTribeID) {
+                    for (_supportTribeID = 1; _supportTribeID < OPENSHC_MAX_TRIBES; ++_supportTribeID) {
                         if (DAT_TroopValueState.attackInfo.attackWaveStates[param_1]
                             == Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT) {
                             break;

@@ -17,7 +17,7 @@ namespace Map {
         if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
             return;
         }
-        for (int unitID = 1; unitID < 2500; ++unitID) {
+        for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
             if (DAT_UnitsState.units[unitID].unitType == Units::UT_LORD) {
                 int owner = DAT_UnitsState.units[unitID].owner;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[owner] == -1

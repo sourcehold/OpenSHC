@@ -1,74 +1,59 @@
 /*****************************************************************************/
-/* explode.c                              Copyright (c) Ladislav Zezula 2003 */
+/* explode.c                                                                 */
 /*---------------------------------------------------------------------------*/
-/* Implode function of PKWARE Data Compression library                       */
-/*---------------------------------------------------------------------------*/
-/*   Date    Ver   Who  Comment                                              */
-/* --------  ----  ---  -------                                              */
-/* 11.03.03  1.00  Lad  Splitted from Pkware.cpp                             */
-/* 08.04.03  1.01  Lad  Renamed to explode.c to be compatible with pklib     */
-/* 02.05.03  1.01  Lad  Stress test done                                     */
-/* 22.04.10  1.01  Lad  Documented                                           */
+/* PKWARE Data Compression Library 1.11 for Win32, as Stronghold Crusader    */
+/* links it, rewritten so that Visual C++ 2.0 (cl 9.00, /O2) gives the       */
+/* original's code (see dependencies/recreated/README.md).                   */
+/* Based on pklib, Copyright (c) Ladislav Zezula 2003 (MIT, LICENSE.txt).    */
 /*****************************************************************************/
-
-#include <assert.h>
-#include <string.h>
 
 #include "pklib.h"
 
-#define PKDCL_OK                    0
-#define PKDCL_STREAM_END            1   // All data from the input stream is read
-#define PKDCL_NEED_DICT             2   // Need more data (dictionary)
-#define PKDCL_CONTINUE             10   // Internal flag, not returned to user
-#define PKDCL_GET_INPUT            11   // Internal flag, not returned to user
+/* Visual C++ 2.0 picks registers, operand order and the stack layout partly */
+/* by how many symbols the file has declared before a function. The padN_*   */
+/* externs are never defined or used; they put each function at the count   */
+/* that gives the original's code.                                           */
 
-char CopyrightPkware[] = "PKWARE Data Compression Library for Win32\r\n"
-                         "Copyright 1989-1995 PKWARE Inc.  All Rights Reserved\r\n"
-                         "Patent No. 5,051,745\r\n"
-                         "PKWARE Data Compression Library Reg. U.S. Pat. and Tm. Off.\r\n"
-                         "Version 1.11\r\n";
+unsigned long Expand(TDcmpStruct *pWork);
+unsigned long DecodeLit(TDcmpStruct *pWork);
+unsigned long DecodeDist(TDcmpStruct *pWork, unsigned long dwLength);
+int WasteBits(TDcmpStruct *pWork, unsigned long nBits);
+void GenDecodeTabs(long count, unsigned char *bits, unsigned char *pCode, unsigned char *buffer2);
+void GenAscTabs(TDcmpStruct *pWork);
+void pk_memcpy(void *dest, void *src, unsigned int count);
 
-//-----------------------------------------------------------------------------
-// Tables
-
-const unsigned char DistBits[0x40] =
+unsigned char explode_DistBits[0x40] =
 {
     0x02, 0x04, 0x04, 0x05, 0x05, 0x05, 0x05, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06,
     0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07,
     0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07,
     0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08
 };
-
-const unsigned char DistCode[0x40] =
+unsigned char explode_DistCode[0x40] =
 {
     0x03, 0x0D, 0x05, 0x19, 0x09, 0x11, 0x01, 0x3E, 0x1E, 0x2E, 0x0E, 0x36, 0x16, 0x26, 0x06, 0x3A,
     0x1A, 0x2A, 0x0A, 0x32, 0x12, 0x22, 0x42, 0x02, 0x7C, 0x3C, 0x5C, 0x1C, 0x6C, 0x2C, 0x4C, 0x0C,
     0x74, 0x34, 0x54, 0x14, 0x64, 0x24, 0x44, 0x04, 0x78, 0x38, 0x58, 0x18, 0x68, 0x28, 0x48, 0x08,
     0xF0, 0x70, 0xB0, 0x30, 0xD0, 0x50, 0x90, 0x10, 0xE0, 0x60, 0xA0, 0x20, 0xC0, 0x40, 0x80, 0x00
 };
-
-const unsigned char ExLenBits[0x10] =
+unsigned char explode_ExLenBits[0x10] =
 {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08
 };
-
-const unsigned short LenBase[0x10] =
+unsigned short explode_LenBase[0x10] =
 {
     0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007,
     0x0008, 0x000A, 0x000E, 0x0016, 0x0026, 0x0046, 0x0086, 0x0106
 };
-
-const unsigned char LenBits[0x10] =
+unsigned char explode_LenBits[0x10] =
 {
     0x03, 0x02, 0x03, 0x03, 0x04, 0x04, 0x04, 0x05, 0x05, 0x05, 0x05, 0x06, 0x06, 0x06, 0x07, 0x07
 };
-
-const unsigned char LenCode[0x10] =
+unsigned char explode_LenCode[0x10] =
 {
     0x05, 0x03, 0x01, 0x06, 0x0A, 0x02, 0x0C, 0x14, 0x04, 0x18, 0x08, 0x30, 0x10, 0x20, 0x40, 0x00
 };
-
-const unsigned char ChBitsAsc[0x100] =
+unsigned char explode_ChBitsAsc[0x100] =
 {
     0x0B, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x08, 0x07, 0x0C, 0x0C, 0x07, 0x0C, 0x0C,
     0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0D, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C,
@@ -87,8 +72,7 @@ const unsigned char ChBitsAsc[0x100] =
     0x0D, 0x0C, 0x0D, 0x0D, 0x0D, 0x0C, 0x0D, 0x0D, 0x0D, 0x0C, 0x0D, 0x0D, 0x0D, 0x0D, 0x0C, 0x0D,
     0x0D, 0x0D, 0x0C, 0x0C, 0x0C, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D
 };
-
-const unsigned short ChCodeAsc[0x100] =
+unsigned short explode_ChCodeAsc[0x100] =
 {
     0x0490, 0x0FE0, 0x07E0, 0x0BE0, 0x03E0, 0x0DE0, 0x05E0, 0x09E0,
     0x01E0, 0x00B8, 0x0062, 0x0EE0, 0x06E0, 0x0022, 0x0AE0, 0x02E0,
@@ -123,399 +107,325 @@ const unsigned short ChCodeAsc[0x100] =
     0x0600, 0x1A00, 0x0E40, 0x0640, 0x0A40, 0x0A00, 0x1200, 0x0200,
     0x1C00, 0x0C00, 0x1400, 0x0400, 0x1800, 0x0800, 0x1000, 0x0000
 };
+static char Copyright[] = "PKWARE Data Compression Library for Win32\r\n"
+                         "Copyright 1989-1995 PKWARE Inc.  All Rights Reserved.\r\n"
+                         "Patent No. 5,051,745\r\n"
+                         "PKWARE Data Compression Library Reg. U.S. Pat. and Tm. Off.\r\n"
+                         "Version 1.11";
 
-//-----------------------------------------------------------------------------
-// Local functions
-
-static void GenDecodeTabs(
-    unsigned char * positions,           // [out] Table of positions
-    const unsigned char * start_indexes, // [in] Table of start indexes
-    const unsigned char * length_bits,   // [in] Table of lengths. Each length is stored as number of bits
-    size_t elements)                     // [in] Number of elements in start_indexes and length_bits
+unsigned int PKEXPORT explode(
+    unsigned int (*read_buf)(char *buf, unsigned int *size, void *param),
+    void (*write_buf)(char *buf, unsigned int *size, void *param),
+    char *work_buf,
+    void *param)
 {
-    unsigned int index;
-    unsigned int length;
-    size_t i;
+    TDcmpStruct *pWork = (TDcmpStruct *)work_buf;
 
-    for(i = 0; i < elements; i++)
+    pWork->read_buf = read_buf;
+    pWork->write_buf = write_buf;
+    pWork->param = param;
+    pWork->in_pos = 0x800;
+    pWork->in_bytes = pWork->read_buf((char *)pWork->in_buff, &pWork->in_pos, pWork->param);
+    if (pWork->in_bytes <= 4)
+        return CMP_BAD_DATA;
+
+    pWork->ctype = pWork->in_buff[0];
+    pWork->dsize_bits = pWork->in_buff[1];
+    pWork->bit_buff = pWork->in_buff[2];
+    pWork->extra_bits = 0;
+    pWork->in_pos = 3;
+
+    if (pWork->dsize_bits < 4 || pWork->dsize_bits > 6)
+        return CMP_INVALID_DICTSIZE;
+
+    pWork->dsize_mask = 0xFFFF >> (0x10 - pWork->dsize_bits);
+
+    if (pWork->ctype != CMP_BINARY)
     {
-        length = 1 << length_bits[i];   // Get the length in bytes
+        if (pWork->ctype != CMP_ASCII)
+            return CMP_INVALID_MODE;
 
-        for(index = start_indexes[i]; index < 0x100; index += length)
+        pk_memcpy(pWork->ChBitsAsc, explode_ChBitsAsc, sizeof(pWork->ChBitsAsc));
+        GenAscTabs(pWork);
+    }
+
+    pk_memcpy(pWork->LenBits, explode_LenBits, sizeof(pWork->LenBits));
+    GenDecodeTabs(0x10, pWork->LenBits, explode_LenCode, pWork->LengthCodes);
+    pk_memcpy(pWork->ExLenBits, explode_ExLenBits, sizeof(pWork->ExLenBits));
+    pk_memcpy(pWork->LenBase, explode_LenBase, sizeof(pWork->LenBase));
+    pk_memcpy(pWork->DistBits, explode_DistBits, sizeof(pWork->DistBits));
+    GenDecodeTabs(0x40, pWork->DistBits, explode_DistCode, pWork->DistPosCodes);
+    if (Expand(pWork) == 0x306)
+        return CMP_ABORT;
+    return CMP_NO_ERROR;
+}
+
+unsigned long Expand(TDcmpStruct *pWork)
+{
+    unsigned int copyBytes;
+    unsigned long oneByte;
+
+    pWork->outputPos = 0x1000;
+
+    while ((oneByte = DecodeLit(pWork)) < 0x305)
+    {
+        if (oneByte < 0x100)
+            pWork->out_buff[pWork->outputPos++] = (unsigned char)oneByte;
+        else
         {
-            positions[index] = (unsigned char)i;
+            unsigned char *source;
+            unsigned char *target;
+            unsigned long moveBack;
+
+            oneByte -= 0xFE;
+            if ((moveBack = DecodeDist(pWork, oneByte)) == 0)
+            {
+                oneByte = 0x306;
+                break;
+            }
+
+            target = &pWork->out_buff[pWork->outputPos];
+            source = target - moveBack;
+            pWork->outputPos += oneByte;
+            do
+                *target++ = *source++;
+            while (--oneByte);
         }
+
+        if (pWork->outputPos >= 0x2000)
+        {
+            oneByte = 0x1000;
+            pWork->write_buf((char *)&pWork->out_buff[0x1000], (unsigned int *)&oneByte, pWork->param);
+            pk_memcpy(pWork->out_buff, &pWork->out_buff[0x1000], pWork->outputPos - 0x1000);
+            pWork->outputPos -= 0x1000;
+        }
+    }
+
+    copyBytes = pWork->outputPos - 0x1000;
+    pWork->write_buf((char *)&pWork->out_buff[0x1000], &copyBytes, pWork->param);
+    return oneByte;
+}
+
+extern int pad0_0, pad0_1, pad0_2, pad0_3, pad0_4, pad0_5, pad0_6, pad0_7, pad0_8, pad0_9;
+
+unsigned long DecodeLit(TDcmpStruct *pWork)
+{
+    unsigned long value;
+    unsigned char nBits;
+
+    if (pWork->bit_buff & 1)
+    {
+        if (WasteBits(pWork, 1))
+            return 0x306;
+        value = pWork->LengthCodes[pWork->bit_buff & 0xFF];
+        if (WasteBits(pWork, pWork->LenBits[value]))
+            return 0x306;
+        if ((nBits = pWork->ExLenBits[value]) != 0)
+        {
+            unsigned long val2 = pWork->bit_buff & ((1 << nBits) - 1);
+            if (WasteBits(pWork, nBits))
+            {
+                if ((value + val2) != 0x10E)
+                    return 0x306;
+            }
+            value = pWork->LenBase[value] + val2;
+        }
+        value += 0x100;
+    }
+    else
+    {
+        if (WasteBits(pWork, 1))
+            return 0x306;
+        if (pWork->ctype == CMP_BINARY)
+        {
+            value = pWork->bit_buff & 0xFF;
+            if (WasteBits(pWork, 8))
+                return 0x306;
+        }
+        else
+        {
+            if (pWork->bit_buff & 0xFF)
+            {
+                value = pWork->offs2C34[pWork->bit_buff & 0xFF];
+                if (value == 0xFF)
+                {
+                    if (pWork->bit_buff & 0x3F)
+                    {
+                        if (WasteBits(pWork, 4))
+                            return 0x306;
+                        value = pWork->offs2D34[pWork->bit_buff & 0xFF];
+                    }
+                    else
+                    {
+                        if (WasteBits(pWork, 6))
+                            return 0x306;
+                        value = pWork->offs2E34[pWork->bit_buff & 0x7F];
+                    }
+                }
+            }
+            else
+            {
+                if (WasteBits(pWork, 8))
+                    return 0x306;
+                value = pWork->offs2EB4[pWork->bit_buff & 0xFF];
+            }
+            if (WasteBits(pWork, pWork->ChBitsAsc[value]))
+                return 0x306;
+        }
+    }
+    return value;
+}
+
+unsigned long DecodeDist(TDcmpStruct *pWork, unsigned long dwLength)
+{
+    int pos;
+    pos = pWork->DistPosCodes[pWork->bit_buff & 0xFF];
+    if (WasteBits(pWork, pWork->DistBits[pos]))
+        return 0;
+    if (dwLength == 2)
+    {
+        pos <<= 2;
+        pos |= pWork->bit_buff & 0x03;
+        if (WasteBits(pWork, 2))
+            return 0;
+    }
+    else
+    {
+        pos <<= pWork->dsize_bits;
+        pos |= pWork->bit_buff & pWork->dsize_mask;
+        if (WasteBits(pWork, pWork->dsize_bits))
+            return 0;
+    }
+    return pos + 1;
+}
+
+extern int pad1_0, pad1_1, pad1_2, pad1_3, pad1_4, pad1_5, pad1_6, pad1_7, pad1_8, pad1_9, pad1_10,
+    pad1_11, pad1_12, pad1_13, pad1_14, pad1_15, pad1_16, pad1_17;
+
+int WasteBits(TDcmpStruct *pWork, unsigned long nBits)
+{
+    if (nBits <= pWork->extra_bits)
+    {
+        pWork->bit_buff >>= nBits;
+        pWork->extra_bits -= nBits;
+        return 0;
+    }
+
+    pWork->bit_buff >>= pWork->extra_bits;
+    if (pWork->in_pos == pWork->in_bytes)
+    {
+        pWork->in_pos = sizeof(pWork->in_buff);
+        if ((pWork->in_bytes = pWork->read_buf((char *)pWork->in_buff, &pWork->in_pos, pWork->param)) == 0)
+            return 1;
+        pWork->in_pos = 0;
+    }
+
+    pWork->bit_buff |= (pWork->in_buff[pWork->in_pos++] << 8);
+    pWork->bit_buff >>= (nBits - pWork->extra_bits);
+    pWork->extra_bits = (pWork->extra_bits - nBits) + 8;
+    return 0;
+}
+
+void GenDecodeTabs(long count, unsigned char *bits, unsigned char *pCode, unsigned char *buffer2)
+{
+    long i;
+
+    for (i = count - 1; i >= 0; i--)
+    {
+        unsigned long idx2 = 1 << bits[i];
+        unsigned long idx1 = pCode[i];
+
+        do
+        {
+            buffer2[idx1] = (unsigned char)i;
+            idx1 += idx2;
+        } while (idx1 < 0x100);
     }
 }
 
-static void GenAscTabs(TDcmpStruct * pWork)
+extern int pad2_0, pad2_1, pad2_2, pad2_3, pad2_4, pad2_5, pad2_6;
+
+void GenAscTabs(TDcmpStruct *pWork)
 {
-    const unsigned short * pChCodeAsc = &ChCodeAsc[0xFF];
-    unsigned int  acc, add;
-    unsigned short count;
+    unsigned short *pChCodeAsc;
+    unsigned long acc, add;
+    unsigned long count;
 
-    for(count = 0x00FF; pChCodeAsc >= ChCodeAsc; pChCodeAsc--, count--)
+    for (count = 0xFF, pChCodeAsc = &explode_ChCodeAsc[0xFF]; pChCodeAsc >= explode_ChCodeAsc; pChCodeAsc--, count--)
     {
-        unsigned char * pChBitsAsc = pWork->ChBitsAsc + count;
-        unsigned char bits_asc = *pChBitsAsc;
+        unsigned char *pChBitsAsc = pWork->ChBitsAsc + count;
 
-        if(bits_asc <= 8)
+        if (*pChBitsAsc <= 8)
         {
-            add = (1 << bits_asc);
+            add = 1 << *pChBitsAsc;
             acc = *pChCodeAsc;
-
             do
             {
                 pWork->offs2C34[acc] = (unsigned char)count;
                 acc += add;
-            }
-            while(acc < 0x100);
+            } while (acc < 0x100);
         }
-        else if((acc = (*pChCodeAsc & 0xFF)) != 0)
+        else if (*pChCodeAsc & 0xFF)
         {
-            pWork->offs2C34[acc] = 0xFF;
-
-            if(*pChCodeAsc & 0x3F)
+            pWork->offs2C34[*pChCodeAsc & 0xFF] = 0xFF;
+            if (*pChCodeAsc & 0x3F)
             {
-                bits_asc -= 4;
-                *pChBitsAsc = bits_asc;
-
-                add = (1 << bits_asc);
+                *pChBitsAsc -= 4;
+                add = 1 << *pChBitsAsc;
                 acc = *pChCodeAsc >> 4;
                 do
                 {
                     pWork->offs2D34[acc] = (unsigned char)count;
                     acc += add;
-                }
-                while(acc < 0x100);
+                } while (acc < 0x100);
             }
             else
             {
-                bits_asc -= 6;
-                *pChBitsAsc = bits_asc;
-
-                add = (1 << bits_asc);
+                *pChBitsAsc -= 6;
+                add = 1 << *pChBitsAsc;
                 acc = *pChCodeAsc >> 6;
                 do
                 {
                     pWork->offs2E34[acc] = (unsigned char)count;
                     acc += add;
-                }
-                while(acc < 0x80);
+                } while (acc < 0x80);
             }
         }
         else
         {
-            bits_asc -= 8;
-            *pChBitsAsc = bits_asc;
-
-            add = (1 << bits_asc);
+            *pChBitsAsc -= 8;
+            add = 1 << *pChBitsAsc;
             acc = *pChCodeAsc >> 8;
             do
             {
                 pWork->offs2EB4[acc] = (unsigned char)count;
                 acc += add;
-            }
-            while(acc < 0x100);
+            } while (acc < 0x100);
         }
     }
 }
 
-//-----------------------------------------------------------------------------
-// Removes given number of bits in the bit buffer. New bits are reloaded from
-// the input buffer, if needed.
-// Returns: PKDCL_OK:         Operation was successful
-//          PKDCL_STREAM_END: There are no more bits in the input buffer
+extern int pad3_0, pad3_1, pad3_2, pad3_3;
 
-static int WasteBits(TDcmpStruct * pWork, unsigned int nBits)
+void pk_memcpy(void *dest, void *src, unsigned int count)
 {
-    // If number of bits required is less than number of (bits in the buffer) ?
-    if(nBits <= pWork->extra_bits)
+    unsigned long *s = (unsigned long *)src;
+    unsigned long *d = (unsigned long *)dest;
+    unsigned int n = count >> 2;
+
+    if (n)
     {
-        pWork->extra_bits -= nBits;
-        pWork->bit_buff  >>= nBits;
-        return PKDCL_OK;
+        do
+            *d++ = *s++;
+        while (--n);
     }
-
-    // Load input buffer if necessary
-    pWork->bit_buff >>= pWork->extra_bits;
-    if(pWork->in_pos == pWork->in_bytes)
+    count &= 3;
+    if (count)
     {
-        pWork->in_pos = sizeof(pWork->in_buff);
-        if((pWork->in_bytes = pWork->read_buf((char *)pWork->in_buff, &pWork->in_pos, pWork->param)) == 0)
-            return PKDCL_STREAM_END;
-        pWork->in_pos = 0;
+        unsigned char *sb = (unsigned char *)s;
+        unsigned char *db = (unsigned char *)d;
+        do
+            *db++ = *sb++;
+        while (--count);
     }
-
-    // Update bit buffer
-    pWork->bit_buff  |= (pWork->in_buff[pWork->in_pos++] << 8);
-    pWork->bit_buff >>= (nBits - pWork->extra_bits);
-    pWork->extra_bits = (pWork->extra_bits - nBits) + 8;
-    return PKDCL_OK;
-}
-
-//-----------------------------------------------------------------------------
-// Decodes next literal from the input (compressed) data.
-// Returns : 0x000: One byte 0x00
-//           0x001: One byte 0x01
-//           ...
-//           0x0FF: One byte 0xFF
-//           0x100: Repetition, length of 0x02 bytes
-//           0x101: Repetition, length of 0x03 bytes
-//           ...
-//           0x304: Repetition, length of 0x206 bytes
-//           0x305: End of stream
-//           0x306: Error
-
-static unsigned int DecodeLit(TDcmpStruct * pWork)
-{
-    unsigned int extra_length_bits;    // Number of bits of extra literal length
-    unsigned int length_code;          // Length code
-    unsigned int value;
-
-    // Test the current bit in byte buffer. If is not set, simply return the next 8 bits.
-    if(pWork->bit_buff & 1)
-    {
-        // Remove one bit from the input data
-        if(WasteBits(pWork, 1))
-            return 0x306;
-
-        // The next 8 bits hold the index to the length code table
-        length_code = pWork->LengthCodes[pWork->bit_buff & 0xFF];
-
-        // Remove the apropriate number of bits
-        if(WasteBits(pWork, pWork->LenBits[length_code]))
-            return 0x306;
-
-        // Are there some extra bits for the obtained length code ?
-        if((extra_length_bits = pWork->ExLenBits[length_code]) != 0)
-        {
-            unsigned int extra_length = pWork->bit_buff & ((1 << extra_length_bits) - 1);
-
-            if(WasteBits(pWork, extra_length_bits))
-            {
-                if((length_code + extra_length) != 0x10E)
-                    return 0x306;
-            }
-            length_code = pWork->LenBase[length_code] + extra_length;
-        }
-
-        // In order to distinguish uncompressed byte from repetition length,
-        // we have to add 0x100 to the length.
-        return length_code + 0x100;
-    }
-
-    // Remove one bit from the input data
-    if(WasteBits(pWork, 1))
-        return 0x306;
-
-    // If the binary compression type, read 8 bits and return them as one byte.
-    if(pWork->ctype == CMP_BINARY)
-    {
-        unsigned int uncompressed_byte = pWork->bit_buff & 0xFF;
-
-        if(WasteBits(pWork, 8))
-            return 0x306;
-        return uncompressed_byte;
-    }
-
-    // When ASCII compression ...
-    if(pWork->bit_buff & 0xFF)
-    {
-        value = pWork->offs2C34[pWork->bit_buff & 0xFF];
-
-        if(value == 0xFF)
-        {
-            if(pWork->bit_buff & 0x3F)
-            {
-                if(WasteBits(pWork, 4))
-                    return 0x306;
-
-                value = pWork->offs2D34[pWork->bit_buff & 0xFF];
-            }
-            else
-            {
-                if(WasteBits(pWork, 6))
-                    return 0x306;
-
-                value = pWork->offs2E34[pWork->bit_buff & 0x7F];
-            }
-        }
-    }
-    else
-    {
-        if(WasteBits(pWork, 8))
-            return 0x306;
-
-        value = pWork->offs2EB4[pWork->bit_buff & 0xFF];
-    }
-
-    return WasteBits(pWork, pWork->ChBitsAsc[value]) ? 0x306 : value;
-}
-
-//-----------------------------------------------------------------------------
-// Decodes the distance of the repetition, backwards relative to the
-// current output buffer position
-
-static unsigned int DecodeDist(TDcmpStruct * pWork, unsigned int rep_length)
-{
-    unsigned int dist_pos_code;            // Distance position code
-    unsigned int dist_pos_bits;            // Number of bits of distance position
-    unsigned int distance;                 // Distance position
-
-    // Next 2-8 bits in the input buffer is the distance position code
-    dist_pos_code = pWork->DistPosCodes[pWork->bit_buff & 0xFF];
-    dist_pos_bits = pWork->DistBits[dist_pos_code];
-    if(WasteBits(pWork, dist_pos_bits))
-        return 0;
-
-    if(rep_length == 2)
-    {
-        // If the repetition is only 2 bytes length,
-        // then take 2 bits from the stream in order to get the distance
-        distance = (dist_pos_code << 2) | (pWork->bit_buff & 0x03);
-        if(WasteBits(pWork, 2))
-            return 0;
-    }
-    else
-    {
-        // If the repetition is more than 2 bytes length,
-        // then take "dsize_bits" bits in order to get the distance
-        distance = (dist_pos_code << pWork->dsize_bits) | (pWork->bit_buff & pWork->dsize_mask);
-        if(WasteBits(pWork, pWork->dsize_bits))
-            return 0;
-    }
-    return distance + 1;
-}
-
-static unsigned int Expand(TDcmpStruct * pWork)
-{
-    unsigned int next_literal;         // Literal decoded from the compressed data
-    unsigned int result;               // Value to be returned
-    unsigned int copyBytes;             // Number of bytes to copy to the output buffer
-
-    pWork->outputPos = 0x1000;          // Initialize output buffer position
-
-    // Decode the next literal from the input data.
-    // The returned literal can either be an uncompressed byte (next_literal < 0x100)
-    // or an encoded length of the repeating byte sequence that
-    // is to be copied to the current buffer position
-    while((result = next_literal = DecodeLit(pWork)) < 0x305)
-    {
-        // If the literal is greater than 0x100, it holds length
-        // of repeating byte sequence
-        // literal of 0x100 means repeating sequence of 0x2 bytes
-        // literal of 0x101 means repeating sequence of 0x3 bytes
-        // ...
-        // literal of 0x305 means repeating sequence of 0x207 bytes
-        if(next_literal >= 0x100)
-        {
-            unsigned char * source;
-            unsigned char * target;
-            unsigned int rep_length;       // Length of the repetition, in bytes
-            unsigned int minus_dist;       // Backward distance to the repetition, relative to the current buffer position
-
-            // Get the length of the repeating sequence.
-            // Note that the repeating block may overlap the current output position,
-            // for example if there was a sequence of equal bytes
-            rep_length = next_literal - 0xFE;
-
-            // Get backward distance to the repetition
-            if((minus_dist = DecodeDist(pWork, rep_length)) == 0)
-            {
-                result = 0x306;
-                break;
-            }
-
-            // Target and source pointer
-            target = &pWork->out_buff[pWork->outputPos];
-            source = target - minus_dist;
-
-            // Update buffer output position
-            pWork->outputPos += rep_length;
-
-            // Copy the repeating sequence
-            while(rep_length-- > 0)
-                *target++ = *source++;
-        }
-        else
-        {
-            pWork->out_buff[pWork->outputPos++] = (unsigned char)next_literal;
-        }
-
-        // Flush the output buffer, if number of extracted bytes has reached the end
-        if(pWork->outputPos >= 0x2000)
-        {
-            // Copy decompressed data into user buffer
-            copyBytes = 0x1000;
-            pWork->write_buf((char *)&pWork->out_buff[0x1000], &copyBytes, pWork->param);
-
-            // Now copy the decompressed data to the first half of the buffer.
-            // This is needed because the decompression might reuse them as repetitions.
-            // Note that if the output buffer overflowed previously, the extra decompressed bytes
-            // are stored in "out_buff_overflow", and they will now be
-            // within decompressed part of the output buffer.
-            memmove(pWork->out_buff, &pWork->out_buff[0x1000], pWork->outputPos - 0x1000);
-            pWork->outputPos -= 0x1000;
-        }
-    }
-
-    // Flush any remaining decompressed bytes
-    copyBytes = pWork->outputPos - 0x1000;
-    pWork->write_buf((char *)&pWork->out_buff[0x1000], &copyBytes, pWork->param);
-    return result;
-}
-
-
-//-----------------------------------------------------------------------------
-// Main exploding function.
-
-unsigned int PKEXPORT explode(
-        unsigned int (*read_buf)(char *buf, unsigned  int *size, void *param),
-        void         (*write_buf)(char *buf, unsigned  int *size, void *param),
-        char         *work_buf,
-        void         *param)
-{
-    TDcmpStruct * pWork = (TDcmpStruct *)work_buf;
-
-    // Initialize work struct and load compressed data
-    pWork->read_buf   = read_buf;
-    pWork->write_buf  = write_buf;
-    pWork->param      = param;
-    pWork->in_pos     = sizeof(pWork->in_buff);
-    pWork->in_bytes   = pWork->read_buf((char *)pWork->in_buff, &pWork->in_pos, pWork->param);
-    if(pWork->in_bytes <= 4)
-        return CMP_BAD_DATA;
-
-    pWork->ctype      = pWork->in_buff[0]; // Get the compression type (CMP_BINARY or CMP_ASCII)
-    pWork->dsize_bits = pWork->in_buff[1]; // Get the dictionary size
-    pWork->bit_buff   = pWork->in_buff[2]; // Initialize 16-bit bit buffer
-    pWork->extra_bits = 0;                 // Extra (over 8) bits
-    pWork->in_pos     = 3;                 // Position in input buffer
-
-    // Test for the valid dictionary size
-    if(4 > pWork->dsize_bits || pWork->dsize_bits > 6)
-        return CMP_INVALID_DICTSIZE;
-
-    pWork->dsize_mask = 0xFFFF >> (0x10 - pWork->dsize_bits); // Shifted by 'sar' instruction
-
-    if(pWork->ctype != CMP_BINARY)
-    {
-        if(pWork->ctype != CMP_ASCII)
-            return CMP_INVALID_MODE;
-
-        memcpy(pWork->ChBitsAsc, ChBitsAsc, sizeof(pWork->ChBitsAsc));
-        GenAscTabs(pWork);
-    }
-
-    memcpy(pWork->LenBits, LenBits, sizeof(pWork->LenBits));
-    GenDecodeTabs(pWork->LengthCodes, LenCode, LenBits, sizeof(LenBits));
-    memcpy(pWork->ExLenBits, ExLenBits, sizeof(pWork->ExLenBits));
-    memcpy(pWork->LenBase, LenBase, sizeof(pWork->LenBase));
-    memcpy(pWork->DistBits, DistBits, sizeof(pWork->DistBits));
-    GenDecodeTabs(pWork->DistPosCodes, DistCode, DistBits, sizeof(DistBits));
-    if(Expand(pWork) != 0x306)
-        return CMP_NO_ERROR;
-
-    return CMP_ABORT;
 }

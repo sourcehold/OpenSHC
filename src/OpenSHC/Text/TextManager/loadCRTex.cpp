@@ -7,7 +7,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/GameLanguage.hpp"
 #include "OpenSHC/WindowsHelper/Enums/CodePage.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
@@ -23,7 +23,7 @@ namespace Text {
         this->helpTextLinkActive = FALSE;
         this->textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
         this->field_0x1348 = 0;
-        int file = OS::_ucrt_open(s_cr_tex_005a6334, _O_BINARY, 0);
+        int file = OS::_ucrt_open(S_CR_TEX_005A6334, _O_BINARY, 0);
         if (file == -1) {
             return;
         }
@@ -33,24 +33,24 @@ namespace Text {
         DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(this->textStart, wideText, 351000);
         this->isAlternativeCodePage = FALSE;
         this->gameLanguage = GL_ENGLISH;
-        if (OS::__stricmp(s_polish_005a632c, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0)) == 0) {
+        if (OS::__stricmp(S_POLISH_005A632C, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0)) == 0) {
             this->codePage = WindowsHelper::Enums::CP_WINDOWS_1250;
             this->isAlternativeCodePage = TRUE;
             DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(this->textStart, wideText, 351000);
             this->gameLanguage = GL_POLISH;
-        } else if (OS::__stricmp(s_english_005a6324, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(S_ENGLISH_005A6324, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_ENGLISH;
-        } else if (OS::__stricmp(s_american_005a6318, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(S_AMERICAN_005A6318, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_AMERICAN;
-        } else if (OS::__stricmp(s_german_005a6310, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(S_GERMAN_005A6310, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_GERMAN;
-        } else if (OS::__stricmp(s_french_005a6308, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(S_FRENCH_005A6308, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_FRENCH;
-        } else if (OS::__stricmp(s_italian_005a6300, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(S_ITALIAN_005A6300, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_ITALIAN;
         } else if (OS::__stricmp("SPANISH", this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0)) == 0) {

@@ -73,7 +73,7 @@ namespace Map {
             }
             int tribeID = 1;
             DAT_TroopValueState.attackInfo.tribeIDArraySize = 0;
-            for (; tribeID < 1250; tribeID++) {
+            for (; tribeID < OPENSHC_MAX_TRIBES; tribeID++) {
                 if (DAT_TribesState.tribes[tribeID].tribeState && DAT_TribesState.tribes[tribeID].owner == owner
                     && DAT_TribesState.tribes[tribeID].attackWave == param_1
                     && DAT_TribesState.tribes[tribeID].tribeType == AI::Tribes::AITT_ENGINEERS) {

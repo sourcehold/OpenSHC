@@ -39,7 +39,14 @@ namespace AI {
         AICSpecification aics[20]; // 0x00000000 length: 13520
         int aiBorderTilesIndex; // 0x000034D0 length: 4
         TileDistancePair aiBorderTiles[1000]; // 0x000034D4 length: 8000
+#ifdef OPENSHC_EXTREME
+        byte unused01[500]; // 0x00005414 length: 500
+        char* extremeTrailCsv; // 0x00005608 length: 4
+        int extremeTrailCsvSize; // 0x0000560C length: 4
+        int extremeTrailCsvPosition; // 0x00005610 length: 4
+#else
         byte unused01[512]; // 0x00005414 length: 512
+#endif
         short tribeIDArray[1000]; // 0x00005614 length: 2000
         int tribeUIDArray[1000]; // 0x00005DE4 length: 4000
         undefined4 aiTauntResponseTimeWindow; // 0x00006D84 length: 4
@@ -54,6 +61,14 @@ namespace AI {
 
         AICState();
 
+#ifdef OPENSHC_EXTREME
+        char* readExtremeTrailCsvField();
+
+        int readExtremeTrailCsvNumber();
+
+        int readExtremeTrailCsvAIType();
+
+#endif
         void wipeAICMemory();
 
         void setAICParametersRat(int aicID);
@@ -354,6 +369,10 @@ namespace AI {
 
         void setInitialAIC();
 
+#ifdef OPENSHC_EXTREME
+        void loadExtremeTrailCsv();
+#endif
+
         void aiRegisterTribeAndAssignTarget(int tribeID, int tribeUID);
 
         void decideOnTribeAttackLocation(uint tribeID_OR_moatWasHit);
@@ -390,7 +409,7 @@ namespace AI {
 
         BOOLEnum sendUnitsToAttackBreachedCastle(int attackingPlayerIndex);
 
-        void updateAIStrengthState(int playerID, BOOLEnum isMonthlyUpdate);
+        void updateAIStrengthState(int playerID, bool isMonthlyUpdate);
 
         void computeNervousness(int playerID);
 

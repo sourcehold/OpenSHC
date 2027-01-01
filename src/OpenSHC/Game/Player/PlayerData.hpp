@@ -39,7 +39,8 @@ namespace Game {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
 #pragma pack(push, 1)
-        // SIZE: 0x000039F4
+        // SIZE: 0x000039F4 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+        // limit's too
         typedef struct PlayerData {
 
             undefined1 padding_0x0[4]; // 0x00000000 length: 4
@@ -113,7 +114,7 @@ namespace Game {
             int tunnelersGuildParadegroundLocationsTotal; // 0x00000CF4 length: 4
             undefined1 padding_0xcf8[4]; // 0x00000CF8 length: 4
             undefined4 tunnelersGuildRallyCount; // 0x00000CFC length: 4
-            short enemyIDArray[2500]; // 0x00000D00 length: 5000
+            short enemyIDArray[OPENSHC_MAX_NOTICED_ENEMIES]; // 0x00000D00 length: 5000
             int enemies; // 0x00002088 length: 4
             int breadCount; // 0x0000208C length: 4
             int cheeseCount; // 0x00002090 length: 4
@@ -443,7 +444,7 @@ namespace Game {
         } PlayerData;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(PlayerData) == 14836, PlayerData);
+        static_assert_cpp98_obj(!OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(PlayerData) == 14836, PlayerData);
     } // namespace Player
 } // namespace Game
 } // namespace OpenSHC

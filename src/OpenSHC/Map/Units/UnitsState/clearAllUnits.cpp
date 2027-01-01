@@ -21,7 +21,7 @@ namespace Map {
             for (int unitID = 0; unitID < countof(this->units); ++unitID) {
                 DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Unit), 0, &this->units[unitID]);
             }
-            this->maxUnitCount = 2500;
+            this->maxUnitCount = OPENSHC_MAX_UNITS;
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TileMapState.UnitLayer), 0, DAT_TileMapState.UnitLayer);
         }
 

@@ -16,7 +16,7 @@
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed2794.hpp"
 #include "OpenSHC/Globals/DAT_00ed2798.hpp"
@@ -143,7 +143,7 @@ namespace UI {
                     DAT_00ed2798 = 3;
                     char helpSectionName[100];
                     // "mission%d.hlp"
-                    OpenSHC::OS::_sprintf(helpSectionName, s_mission_d_hlp_005aaf7c, DAT_GameCore.missionNumber1to20);
+                    OpenSHC::OS::_sprintf(helpSectionName, S_MISSION_D_HLP_005AAF7C, DAT_GameCore.missionNumber1to20);
                     DAT_TextEditorState.openScenarioHelpDialog(
                         DAT_TextEditorState.findOrAddHelpSectionName(helpSectionName));
                 }

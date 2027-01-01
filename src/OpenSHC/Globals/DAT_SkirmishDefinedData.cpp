@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Game::Skirmish::SkirmishDefinedData DAT_SkirmishDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Game::Skirmish::SkirmishDefinedData DAT_SkirmishDefinedData = {
     { 22, 23, 25, 27, 70, 76, 75 }, // RangedAndArmoredUnits
     { { 0, 100 }, { 10, 50 }, { 8, 70 }, { 0, 100 }, { 5, 200 }, { 4, 180 }, { 0, 100 }, { 6, 90 }, { 4, 180 },
         { 2, 140 }, { 7, 80 }, { 1, 120 }, { 0, 100 }, { 3, 160 }, { 1, 120 }, { 1, 120 },

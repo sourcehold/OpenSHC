@@ -8,16 +8,12 @@
 
 #pragma once
 
-#include "OpenSHC/Map/MapColorRelatedStructure1.hpp"
-
 namespace OpenSHC {
 namespace UI {
     namespace MiniMap {
 
-        using OpenSHC::Map::MapColorRelatedStructure1;
-
 #pragma pack(push, 1)
-        // SIZE: 0x000002C4
+        // SIZE: 0x000001EC
         typedef struct MiniMapDefinedData {
 
             int LuminescenceBrightnessPercent[8]; // 0x00000000 length: 32
@@ -41,15 +37,11 @@ namespace UI {
             ushort ScrubMinimapColors[8]; // 0x00000164 length: 16
             ushort ThickScrubMinimapColors[8]; // 0x00000174 length: 16
             ushort OasisGrassMinimapColors[52]; // 0x00000184 length: 104
-            ushort PlayerColorColors[9][4][2]; // 0x000001EC length: 144
-            MapColorRelatedStructure1 MinimapColorByLogicBit[8]; // 0x0000027C length: 64
-            int cachedKeepEnclosed; // 0x000002BC length: 4
-            int cachedMapOrientation; // 0x000002C0 length: 4
 
         } MiniMapDefinedData;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(MiniMapDefinedData) == 708, MiniMapDefinedData);
+        static_assert_cpp98_obj(sizeof(MiniMapDefinedData) == 492, MiniMapDefinedData);
     } // namespace MiniMap
 } // namespace UI
 } // namespace OpenSHC

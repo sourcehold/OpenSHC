@@ -91,10 +91,10 @@ namespace UI {
                     if (DAT_MapPropertiesState.indexStored < 20) {
                         DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
                                 .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]
-                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
+                            = atoi(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
                     } else if (DAT_MapPropertiesState.indexStored < 30) {
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]
-                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
+                            = atoi(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
                         int const unitPoints = DAT_MapPropertiesState.sumUnitPoints();
                         // the starting units may cost 500 points at most
                         if (unitPoints > 500) {
@@ -103,7 +103,7 @@ namespace UI {
                         }
                     } else if (DAT_MapPropertiesState.indexStored == 30) {
                         DAT_MapPropertiesState.SEC_StartingPopularity
-                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
+                            = atoi(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
                     }
                 }
                 int const textY = DAT_ButtonY + 6;
@@ -132,7 +132,7 @@ namespace UI {
                     // the typed value, in the condition's unit
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
-                        .value = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE))
+                        .value = atoi(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE))
                         / DAT_MissionAestheticsDefinedData
                               .EventConditionValueScale[DAT_MapPropertiesState.invasionTroopIndex];
                 }

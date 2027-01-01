@@ -54,27 +54,18 @@ namespace Game {
             DAT_GameSynchronyState.DAT_PlayerGroupArray[8] = this->playerGroupArray[8];
             DAT_GameSynchronyState.currentAIArray[8] = this->currentAIArray[8];
             DAT_GameSynchronyState.aiVariationArray[8] = this->aiVariationArray[8];
-            DAT_GameSynchronyState.playerPositionsArray[0] = this->slot1Position;
-            DAT_GameSynchronyState.playerPositionsArray[1] = this->slot2Position;
-            DAT_GameSynchronyState.playerPositionsArray[2] = this->slot3Position;
-            DAT_GameSynchronyState.playerPositionsArray[3] = this->slot4Position;
-            DAT_GameSynchronyState.playerPositionsArray[4] = this->slot5Position;
-            DAT_GameSynchronyState.playerPositionsArray[5] = this->slot6Position;
-            DAT_GameSynchronyState.playerPositionsArray[6] = this->slot7Position;
-            DAT_GameSynchronyState.playerPositionsArray[7] = this->slot8Position;
+            // Match-driven: the two loops (unrolled by the compiler) give the inlined strcpy's address temporary a
+            // symbol number that puts the source pointer first in its store address
+            for (int slot = 0; slot < countof(DAT_GameSynchronyState.playerPositionsArray); ++slot) {
+                DAT_GameSynchronyState.playerPositionsArray[slot] = (&this->slot1Position)[slot];
+            }
             DAT_GameSynchronyState.currentPlayerSlotID = this->currentPlayerSlotID;
             DAT_GameSynchronyState.skirmishCurrentAdvantageBalance = this->currentAdvantageBalance;
             DAT_GameSynchronyState.skirmishGameIntensityType = this->currentAdvantageGroup;
             DAT_GameSynchronyState.skirmishTechLevel = this->mbr_0x80;
-            DAT_GameCore.selectedLordTypes[0] = this->playerLordTypeArray[0];
-            DAT_GameCore.selectedLordTypes[1] = this->playerLordTypeArray[1];
-            DAT_GameCore.selectedLordTypes[2] = this->playerLordTypeArray[2];
-            DAT_GameCore.selectedLordTypes[3] = this->playerLordTypeArray[3];
-            DAT_GameCore.selectedLordTypes[4] = this->playerLordTypeArray[4];
-            DAT_GameCore.selectedLordTypes[5] = this->playerLordTypeArray[5];
-            DAT_GameCore.selectedLordTypes[6] = this->playerLordTypeArray[6];
-            DAT_GameCore.selectedLordTypes[7] = this->playerLordTypeArray[7];
-            DAT_GameCore.selectedLordTypes[8] = this->playerLordTypeArray[8];
+            for (int player = 0; player < countof(this->playerLordTypeArray); ++player) {
+                DAT_GameCore.selectedLordTypes[player] = this->playerLordTypeArray[player];
+            }
             DAT_GameCore.field_0x2340 = this->mbr_0xf0;
             DAT_GameCore.selectedLordType = this->selectedLordType;
             DAT_GameSynchronyState.skirmishDefaultPopularity = this->popularity;

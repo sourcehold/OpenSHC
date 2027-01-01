@@ -44,7 +44,7 @@ namespace Synchrony {
         // Add up the size of the resync command for every entry whose hash differs from an active player's.
         int resyncSize = 0;
         if (this->sharedDesyncFlags[0]) {
-            for (int index = 0; index < 2500; ++index) {
+            for (int index = 0; index < OPENSHC_MAX_UNITS; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
                         && this->HASH_Units[DAT_GameSynchronyState.currentPlayerSlotID][index]
@@ -83,7 +83,7 @@ namespace Synchrony {
             }
         }
         if (this->sharedDesyncFlags[3]) {
-            for (int index = 0; index < 1250; ++index) {
+            for (int index = 0; index < OPENSHC_MAX_TRIBES; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
                         && this->HASH_Tribes[DAT_GameSynchronyState.currentPlayerSlotID][index]
@@ -109,7 +109,7 @@ namespace Synchrony {
             }
         }
         if (this->sharedDesyncFlags[5]) {
-            for (int index = 0; index < 20; ++index) {
+            for (int index = 0; index < OPENSHC_MAP_AND_TIME_SYNC_PARTS + 2; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
                         && this->HASH_Section1023[DAT_GameSynchronyState.currentPlayerSlotID][index]
@@ -122,7 +122,7 @@ namespace Synchrony {
             }
         }
         if (this->sharedDesyncFlags[7]) {
-            for (int index = 0; index < 3000; ++index) {
+            for (int index = 0; index < OPENSHC_MAX_ENTITIES; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
                         && this->HASH_Entities[DAT_GameSynchronyState.currentPlayerSlotID][index]

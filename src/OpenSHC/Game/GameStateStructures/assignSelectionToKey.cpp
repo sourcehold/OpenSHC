@@ -34,14 +34,14 @@ namespace Game {
                 if (hotkeyID == number) {
                     continue;
                 }
-                for (int slot = 0; slot < 2500; ++slot) {
+                for (int slot = 0; slot < OPENSHC_MAX_UNITS; ++slot) {
                     if (this->hotkeyTribes[hotkeyID].units[slot].id == -1) {
                         break;
                     }
                     if (this->hotkeyTribes[hotkeyID].units[slot].id != unitID) {
                         continue;
                     }
-                    for (; slot < 2499; ++slot) {
+                    for (; slot < OPENSHC_MAX_UNITS - 1; ++slot) {
                         this->hotkeyTribes[hotkeyID].units[slot].id = this->hotkeyTribes[hotkeyID].units[slot + 1].id;
                         this->hotkeyTribes[hotkeyID].units[slot].uid = this->hotkeyTribes[hotkeyID].units[slot + 1].uid;
                         if (this->hotkeyTribes[hotkeyID].units[slot].id == -1) {

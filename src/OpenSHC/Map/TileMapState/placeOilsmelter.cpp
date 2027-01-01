@@ -57,7 +57,11 @@ namespace Map {
         DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uniqueID;
         DAT_BuildingsState.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         DAT_BuildingsState.buildings[smelterID].quarryStockpileID = tileBuildingID;
-        int campIndex = 0;
+        // Match-driven: the two tests keep smelterID alive behind its last real use, so the row offset of the
+        // store above is computed in a copy (mov edx, edi; imul edx) as in the original. The three identical
+        // arms and both tests are removed by the late flow passes.
+        int campIndex;
+        KEEP_ALIVE(smelterID, campIndex = 0);
         do {
             this->getBuildingSizeIndexMappingData(campIndex, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
             int const tile

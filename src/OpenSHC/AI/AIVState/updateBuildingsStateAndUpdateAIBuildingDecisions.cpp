@@ -5,7 +5,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
@@ -53,7 +53,7 @@ namespace AI {
                         != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                     && DAT_GameCore.genieVoiceActive) {
                     // "Once more unto the breach"
-                    DAT_SFXState.playWAVSFX(s_Genie_35_wav_005ab8b8);
+                    DAT_SFXState.playWAVSFX(S_GENIE_35_WAV_005AB8B8);
                 }
             }
         }

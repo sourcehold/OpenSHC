@@ -169,7 +169,7 @@ namespace Map {
                 == OpenSHC::Map::Units::States::USP_WALKING_TO_CAMPFIRE) {
                 DAT_GameState.playerDataArray[owner].unrecruitablePeasantCount++;
             }
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 // turning into a military unit
                 switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeToChangeInto) {
@@ -209,7 +209,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.peasant;
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk == 0) {
                     return;
                 }
@@ -218,7 +218,7 @@ namespace Map {
                     DAT_CurrentUnitSlotID, DAT_BuildingsState.DAT_TempXOffset, DAT_BuildingsState.DAT_TempYOffset, 0);
                 return;
             }
-            if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType <= 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType <= 0) {
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk == 0) {

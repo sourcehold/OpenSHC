@@ -13,7 +13,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B260
     void Units::UpgradeMapUnitsRefreshMeleeAndBaseHealth()
     {
-        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
+        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < OPENSHC_MAX_UNITS; ++DAT_CurrentUnitSlotID) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState == Units::ULS_NORMAL) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].canMelee
                     = (short)DAT_UnitPropertiesDefinedData

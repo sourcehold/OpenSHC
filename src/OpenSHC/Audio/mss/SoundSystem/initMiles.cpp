@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Audio/mss.func.hpp"
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
 #include "OpenSHC/Globals/DAT_SFXDefinedData.hpp"
@@ -18,7 +18,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047C400
         void SoundSystem::initMiles()
         {
-            AIL_set_redist_directory(s_miles_005a6cfc);
+            AIL_set_redist_directory(S_MILES_005A6CFC);
             MSS::RegisterMilesAILShutdown();
             AIL_startup();
             DAT_SoundEffectsHelperData1.SND_Waveformat.wFormatTag = WAVE_FORMAT_PCM;

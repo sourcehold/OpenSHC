@@ -483,15 +483,10 @@ They might be worth trying in very tricky cases, but they were usually seen as c
 
 ### String Literals
 
-String literals are not resolved. Instead we use tow big files, `string-macros.hpp` and `string-literals.hpp`.
-`string-macros.hpp` is the ground truth. However, when ever possible, using the pointers from `string-literals.hpp` is preferred.
+String literals are not resolved. Instead, `string-macros.hpp` and `wstring-macros.hpp` have a macro for each string of the original, named after its text and address.
+Always use the macro instead of writing the string out.
 
-There is one known case that requires using only the macros:
-Only literals can by split up into multiple parts and be moved into registers to copy a string, for example via "strcpy".
-In this case, use the macros for the strings and **DO NOT** include `string-literals.hpp`, since this might cause different behavior.
-Should a mixture of pointers and macros be required, because the macro to not produce the fitting structure, still only use the macros from `string-macros.hpp`. Create a string pointer in the cpp file and use this for the pointer.
-
-Make always sure to use a reference from this files instead of a direct string literal.
+Do not add a pointer variable for a string: the compiler can treat it differently from the string itself (for a `strcpy` of a short string it reads through the pointer, where the original stores the characters directly). The macros alone give the original exe.
 
 ### Blocks and Scopes
 

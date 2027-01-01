@@ -45,8 +45,6 @@ namespace UI {
             if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
                 return;
             }
-            // case 105's index, declared here: declared in its case, the two loads of case 4's sum swap
-            int mapIndex = 0;
             switch (action) {
             case -1:
                 // chat scroll up
@@ -128,27 +126,27 @@ namespace UI {
                         return;
                     }
                 }
-                if (DAT_GameSynchronyState.checkPlayerSetValid() >= 2
-                    && DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
-                            + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
-                        >= 0
-                    && DAT_GameSynchronyState.mapAvailabilityArray[DAT_MenuTextInputState
-                               .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
-                                   + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]]
-                        > 0) {
-                    SEC_RNG.setTimeBasedSeed();
-                    DAT_UserTextHandlerState.resetToTextIndex(9);
-                    DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
-                    DAT_GameSynchronyState.queueCommand(
-                        OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
-                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
-                    if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                        DAT_GameCore.isSkirmishTrail = FALSE;
-                        OpenSHC::UI::Actions::LaunchSkirmishGame(0);
-                    } else {
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_MULTIPLAYER_GAME);
+                if (DAT_GameSynchronyState.checkPlayerSetValid() >= 2) {
+                    int const mapIndex = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
+                        + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
+                    if (mapIndex >= 0
+                        && DAT_GameSynchronyState
+                                .mapAvailabilityArray[DAT_MenuTextInputState.DAT_ArrayOfMapIndices[mapIndex]]
+                            > 0) {
+                        SEC_RNG.setTimeBasedSeed();
+                        DAT_UserTextHandlerState.resetToTextIndex(9);
+                        DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
+                        DAT_GameSynchronyState.queueCommand(
+                            OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
+                        if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                            DAT_GameCore.isSkirmishTrail = FALSE;
+                            OpenSHC::UI::Actions::LaunchSkirmishGame(0);
+                        } else {
+                            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_MULTIPLAYER_GAME);
+                        }
+                        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     }
-                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 }
                 break;
             case -10:
@@ -239,12 +237,13 @@ namespace UI {
                 }
                 INT_00b95960 = -1;
                 break;
-            case 105:
-                mapIndex = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
+            case 105: {
+                int const mapIndex = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                     + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_MenuTextInputState.DAT_ArrayOfMapIndices[mapIndex];
                 DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_MAP_HASH_FOR_MAP_NAME);
                 break;
+            }
             case 413:
                 DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SKIRMISH_MASTER);
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);

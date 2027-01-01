@@ -83,10 +83,19 @@ namespace Map {
             != Buildings::SECR_PORTABLE_SHIELD) {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
-            for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+            // The address of i is taken in code that is never run. The compiler drops the call, but i keeps its
+            // home in memory and is reloaded after every call instead of holding a register across the loop:
+            // that register (ebx) then stays with the constant 0, as in the original.
+            int i;
+            if (false) {
+                void keepInMemory(int* value);
+                keepInMemory(&i);
+            }
+            for (i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+                // workerID before x: structurally closer to the original (kind 0.955 -> 0.963), raw lower for now
+                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const x = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][0]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x;
-                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const y = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][1]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
                 DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
@@ -95,17 +104,22 @@ namespace Map {
                 DAT_UnitsState.units[workerID].cachedState.generic = 0;
                 position = (position + 1) % 16;
                 DAT_PathFindingState.computeNextRallyPointDestination(-1, x, y);
-                DAT_UnitsState.units[workerID].tile = DAT_PathFindingState.ALG_ResultTile;
-                DAT_UnitsState.units[workerID].nextTile = DAT_PathFindingState.ALG_ResultTile;
+                // The three results are read first, and the tile stores come after the height store: the height's
+                // 16-bit temp then finds eax, ecx and edx taken and borrows ebx from the constant 0 (set again
+                // afterwards). That one busy spot also decides the rest: unitID gets ebp from the end of the loop
+                // body to the end of the function and the copy loop's counter goes to the stack.
                 int const ALG_ResultXValue = DAT_PathFindingState.ALG_ResultX;
+                int const ALG_ResultYValue = DAT_PathFindingState.ALG_ResultY;
+                int const tile = DAT_PathFindingState.ALG_ResultTile;
                 DAT_UnitsState.units[workerID].x = ALG_ResultXValue;
                 DAT_UnitsState.units[workerID].mimicCurrentXPosition = ALG_ResultXValue;
-                DAT_UnitsState.units[workerID].terrainOrClimbHeight
-                    = DAT_TileMapState.HeightLayer[DAT_PathFindingState.ALG_ResultTile];
-                DAT_UnitsState.units[workerID].y = DAT_PathFindingState.ALG_ResultY;
-                DAT_UnitsState.units[workerID].mimicCurrentYPosition = DAT_PathFindingState.ALG_ResultY;
+                DAT_UnitsState.units[workerID].terrainOrClimbHeight = DAT_TileMapState.HeightLayer[tile];
+                DAT_UnitsState.units[workerID].y = ALG_ResultYValue;
+                DAT_UnitsState.units[workerID].mimicCurrentYPosition = ALG_ResultYValue;
+                DAT_UnitsState.units[workerID].tile = tile;
+                DAT_UnitsState.units[workerID].nextTile = tile;
                 DAT_UnitsState.units[workerID].microXPosition = ALG_ResultXValue * 8 + 4;
-                DAT_UnitsState.units[workerID].microYPosition = DAT_PathFindingState.ALG_ResultY * 8 + 4;
+                DAT_UnitsState.units[workerID].microYPosition = ALG_ResultYValue * 8 + 4;
                 DAT_UnitsState.units[workerID].totalSizeOfPathPlan = 0;
                 DAT_UnitsState.units[workerID].movementCooldown = 0;
                 DAT_UnitsState.updateMicroPosition(workerID);

@@ -8,7 +8,7 @@
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00eb0b20.hpp"
 #include "OpenSHC/Globals/DAT_00ed2780.hpp"
@@ -30,7 +30,7 @@ namespace UI {
             // the picture of the mission's campaign, five missions each: missions 1 to 5 show m1pic.tgx
             char fileName[16];
             // "m%dpic.tgx"
-            OpenSHC::OS::_sprintf(fileName, s_m_dpic_tgx_005ab0a0, (DAT_GameCore.missionNumber1to20 - 1) / 5 + 1);
+            OpenSHC::OS::_sprintf(fileName, S_M_DPIC_TGX_005AB0A0, (DAT_GameCore.missionNumber1to20 - 1) / 5 + 1);
             OpenSHC::UI::MenuItems::Campaign::PrepareHistoryBook();
             DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(fileName);
             // the mission's story group: "Mission N" and its title

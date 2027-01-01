@@ -15,7 +15,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B3E0
     void Units::UpgradeMapUnitsRefreshTypeProperties()
     {
-        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
+        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < OPENSHC_MAX_UNITS; ++DAT_CurrentUnitSlotID) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState == Units::ULS_NORMAL) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType != Units::UT_CHILD) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteID

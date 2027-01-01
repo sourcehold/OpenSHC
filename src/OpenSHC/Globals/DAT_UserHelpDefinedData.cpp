@@ -3,7 +3,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::UI::UserHelpDefinedData DAT_UserHelpDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::UI::UserHelpDefinedData DAT_UserHelpDefinedData = {
     { 0 }, // padding_0x0
     { "help_main.hlp" }, // HelpSections
     { { "Stronghold 14 aa", 19 }, { "Stronghold 16 aa", 18 }, { "Stronghold 24 aa", 17 }, { "Stronghold 30 aa", 16 },

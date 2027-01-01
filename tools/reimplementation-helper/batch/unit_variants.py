@@ -35,7 +35,9 @@ if os.name != "nt":
     import build_parallel
 
 UNITS = common.BUILD_DIR / "function-visibility-units"
-MARKER_RE = re.compile(r"//\s*FUNCTION:\s*STRONGHOLDCRUSADER\s+0x[0-9A-Fa-f]+[^\n]*\n[^\n(]*\(")
+# the marker of the build's target and the definition after it; the other target's marker can stand between them
+MARKER_RE = re.compile(
+    r"//\s*FUNCTION:\s*%s\s+0x[0-9A-Fa-f]+[^\n]*\n(?:\s*// FUNCTION:[^\n]*\n)*[^\n(]*\(" % common.TARGET_NAME)
 RATIO_RE = re.compile(r"ratio ([0-9.]+)\s+orig (\d+) ours (\d+)")
 
 

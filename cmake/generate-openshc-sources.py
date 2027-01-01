@@ -4,15 +4,26 @@
     python cmake/generate-openshc-sources.py --check    exit 1 if the committed file differs from what would be
                                                         generated (nothing is written)
     options: --out FILE    write (or check) FILE instead of cmake/openshc-sources.txt
+             --extreme     the list of the Extreme preset, cmake/extreme/openshc-sources.txt, in the order of
+                           Stronghold_Crusader_Extreme.exe (docs/wiki/extreme.md)
 
 Lists every src/OpenSHC/**/*.cpp, one path per line relative to the repository root, in link order: the order of
 the lowest address among each file's markers (FUNCTION, SYNTHETIC, STUB, ...), so the linker lays the functions out
-in the original's order. Files without a marker, the definitions of globals, go last in path order.
+in the original's order. A FOLDED marker names the one address the original's linker kept for several identical
+functions (an empty destructor beside a constructor is folded into Global::DoNothing), which says nothing about where
+the rest of the file lies, so it only counts in a file that has no other marker. Files without a marker, the
+definitions of globals, go last in path order. LIBRARY_SOURCES are not listed: CMakeLists.txt builds them into
+libraries, as the original's code from a library comes after the game's.
 
 The order also keeps the dynamic initializers of the globals in the original's order, which matters: initializers
 run in link order, and later ones use what earlier ones set up (GameSynchronyState's constructor fills the face
 bitmaps that DAT_TextureRenderCoreObject's constructor allocates). The files under Global/Init that define them each
 carry the initializer's SYNTHETIC marker. docs/wiki/initialization-order.md has the details, also for other compilers.
+
+Stronghold Crusader Extreme has a list of its own, ordered by the addresses in Extreme: reccmp/functions-extreme.csv
+gives them for the original's markers (its original column), and what the CSV cannot name keeps a
+STRONGHOLDCRUSADEREXTREME marker. A file whose markers are all Extreme ones has code only Extreme has, and is left out
+of the original's list.
 
 The output depends only on the source tree, so running the script twice gives a byte-identical file.
 """
@@ -22,28 +33,87 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_DIR = 'src/OpenSHC'
-MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)', re.M)
+MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)( FOLDED)?', re.M)
+EXTREME_MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADEREXTREME 0x([0-9A-Fa-f]+)( FOLDED)?', re.M)
+# Miles' MSS_auto_cleanup and its atexit function, which the original takes from mss32.lib (CMakeLists.txt: mssauto)
+LIBRARY_SOURCES = {'src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp', 'src/OpenSHC/Audio/mss/AIL_shutdown_proxy.cpp'}
+# Files whose place the markers do not give: (address, rank), where files of the same address go by rank (0 for all
+# others). OS.cpp and OSAfterWrite.cpp have no code, only the runtime functions the game calls, each an /include: in the
+# original's address order. Listed at the original's first caller of one of them (MenuView_MainMenu_DoEveryFrame), the
+# runtime takes them in that order after the maths helpers the code before needs, as the original has them. By their
+# LIBRARY markers they would come after all the game's code, and the runtime would take them later and among the rest.
+# The files of unused functions (docs/wiki/import-order.md) go where the original's linker met their imports.
+LINK_PLACE = {
+    'src/OpenSHC/OS/OS.cpp': (0x00424DA0, -3),
+    'src/OpenSHC/OS/UnusedImports.cpp': (0x00424DA0, -2),
+    'src/OpenSHC/OS/OSAfterWrite.cpp': (0x00424DA0, -1),
+    'src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp': (0x00467B40, 1),
+}
+# The same places in Extreme
+EXTREME_LINK_PLACE = {
+    'src/OpenSHC/OS/OS.cpp': (0x00424DB0, -3),
+    'src/OpenSHC/OS/UnusedImports.cpp': (0x00424DB0, -2),
+    'src/OpenSHC/OS/OSAfterWrite.cpp': (0x00424DB0, -1),
+    'src/OpenSHC/UI/Drawing/UnusedUser32Call.cpp': (0x00467D70, 1),
+}
+# Extreme's linker keeps the copy of Global::DoNothing that the code of the entities emits (0x00402AE0), so that is the
+# Extreme marker of DoNothing and of every empty function folded into it. Their files still go where the original has
+# them, in the unit in front of TextManager::setTextClipRange (0x0046A140), where Extreme drops its copy.
+EXTREME_FOLDED_PLACE = {0x00402AE0: (0x0046A140, -1)}
+EXTREME_CSV = 'reccmp/functions-extreme.csv'
+_extreme_addresses = {}
 
 
-def find_sources():
+def extreme_addresses():
+    """{address in the original: address in Extreme} from EXTREME_CSV."""
+    if not _extreme_addresses:
+        lines = [l for l in read(EXTREME_CSV).splitlines() if l.strip() and not l.startswith('#')]
+        columns = lines[0].split('|')
+        for line in lines[1:]:
+            row = dict(zip(columns, line.split('|')))
+            _extreme_addresses[int(row['original'], 16)] = int(row['address'], 16)
+    return _extreme_addresses
+
+
+def read(source):
+    with open(os.path.join(ROOT, source), encoding='utf-8') as f:
+        return f.read()
+
+
+def find_sources(extreme=False):
     sources = []
     for directory, _, files in os.walk(os.path.join(ROOT, SOURCE_DIR)):
         for name in files:
             if name.endswith('.cpp'):
                 sources.append(os.path.relpath(os.path.join(directory, name), ROOT).replace(os.sep, '/'))
+    sources = [source for source in sources if source not in LIBRARY_SOURCES]
+    if not extreme:
+        sources = [source for source in sources
+                   if MARKER.search(read(source)) or not EXTREME_MARKER.search(read(source))]
     return sorted(sources)
 
 
-def address_key(source):
-    """The lowest marker address of the file, after every address when it has none; ties in path order."""
-    with open(os.path.join(ROOT, source), encoding='utf-8') as f:
-        addresses = [int(a, 16) for a in MARKER.findall(f.read())]
-    return (min(addresses) if addresses else 1 << 32, source)
+def address_key(source, extreme=False):
+    """The lowest marker address of the file (its LINK_PLACE if it has one), after every address when it has none;
+    ties in path order."""
+    places = EXTREME_LINK_PLACE if extreme else LINK_PLACE
+    if source in places:
+        return places[source] + (source,)
+    markers = MARKER.findall(read(source))
+    if extreme:
+        mapped = extreme_addresses()
+        markers = [('%x' % mapped[int(a, 16)], folded) for a, folded in markers if int(a, 16) in mapped]
+        markers += EXTREME_MARKER.findall(read(source))
+    addresses = [int(a, 16) for a, folded in markers if not folded] or [int(a, 16) for a, folded in markers]
+    if extreme and addresses and min(addresses) in EXTREME_FOLDED_PLACE:
+        return EXTREME_FOLDED_PLACE[min(addresses)] + (source,)
+    return (min(addresses) if addresses else 1 << 32, 0, source)
 
 
 def main(argv):
-    out = os.path.join(ROOT, 'cmake', 'openshc-sources.txt')
+    out = None
     check = False
+    extreme = False
     args = list(argv)
     while args:
         arg = args.pop(0)
@@ -51,11 +121,16 @@ def main(argv):
             check = True
         elif arg == '--out' and args:
             out = args.pop(0)
+        elif arg == '--extreme':
+            extreme = True
         else:
             print(__doc__)
             return 2
 
-    text = ''.join(source + '\n' for source in sorted(find_sources(), key=address_key))
+    if out is None:
+        out = os.path.join(ROOT, 'cmake', *(['extreme'] if extreme else []) + ['openshc-sources.txt'])
+    sources = sorted(find_sources(extreme), key=lambda source: address_key(source, extreme))
+    text = ''.join(source + '\n' for source in sources)
     if not check:
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)
@@ -78,7 +153,8 @@ def main(argv):
     if listed == found:
         print('the order differs')
     name = os.path.relpath(out, ROOT).replace(os.sep, '/')
-    print('%s is out of date; run python cmake/generate-openshc-sources.py' % name)
+    print('%s is out of date; run python cmake/generate-openshc-sources.py%s'
+          % (name, ' --extreme' if extreme else ''))
     return 1
 
 

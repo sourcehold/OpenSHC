@@ -41,6 +41,12 @@ namespace Map {
                         return;
                     }
                 }
+                // the unlink written out in each arm (merged again after allocation): the extra zero store gives
+                // the constant 0 enough benefit (3) to keep a register of its own, ebp, as in the original
+                this->entityArray[prevID].nextEntityOnThisTileByID
+                    = this->entityArray[entityID].nextEntityOnThisTileByID;
+                this->entityArray[entityID].nextEntityOnThisTileByID = 0;
+                return;
             } else {
                 prevID = DAT_TileMapState.EntityLayer[tile];
                 if (prevID == static_cast<int>(entityID)) {
@@ -62,9 +68,10 @@ namespace Map {
                         return;
                     }
                 }
+                this->entityArray[prevID].nextEntityOnThisTileByID
+                    = this->entityArray[entityID].nextEntityOnThisTileByID;
+                this->entityArray[entityID].nextEntityOnThisTileByID = 0;
             }
-            this->entityArray[prevID].nextEntityOnThisTileByID = this->entityArray[entityID].nextEntityOnThisTileByID;
-            this->entityArray[entityID].nextEntityOnThisTileByID = 0;
         }
 
     } // namespace Entities

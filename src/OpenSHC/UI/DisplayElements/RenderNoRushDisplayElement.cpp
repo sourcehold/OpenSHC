@@ -10,7 +10,7 @@
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_DARK_LIME.hpp"
@@ -29,7 +29,7 @@ namespace UI {
         {
             if (DAT_GameState.mapAndTime.skirmishNoRushTicks == 0) {
                 // Plays pa paam pa pa pa paam
-                DAT_SFXState.playWAVSFX(s_battlehorn_wav_005a77d8);
+                DAT_SFXState.playWAVSFX(S_BATTLEHORN_WAV_005A77D8);
                 OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                     OpenSHC::UI::Enums::DEID_NO_RUSH, 0);
                 return;

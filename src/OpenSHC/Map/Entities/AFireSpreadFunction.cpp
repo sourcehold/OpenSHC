@@ -29,7 +29,7 @@ namespace Map {
         if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
             return;
         }
-        int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX;
+        int const tile = DAT_ViewportRenderState.translateXYToTile(tileX, tileY);
         int const fireID = DAT_EntityState.getFireEntityIDAtTile(tile);
         if (fireID != 0) {
             DAT_EntityState.entityArray[fireID].firePhase_OR_flagState = 0;

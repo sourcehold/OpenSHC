@@ -6,7 +6,7 @@
 namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
-OpenSHC::Map::Entities::EntityDefinedData DAT_EntityDefinedData = {
+__declspec(selectany) __declspec(align(4)) OpenSHC::Map::Entities::EntityDefinedData DAT_EntityDefinedData = {
     { -50, -35, -17, -5, 5, 20, 35, 50, 90 }, // field_0x0
     { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Entities::UpdateArrowEntity,
         &OpenSHC::Map::Entities::UpdateCatapultProjectileEntity,
@@ -16,19 +16,19 @@ OpenSHC::Map::Entities::EntityDefinedData DAT_EntityDefinedData = {
         &OpenSHC::Map::Entities::UpdateFireEntity, &OpenSHC::Map::Entities::UpdateFlag_1_2_4_Entity,
         &OpenSHC::Map::Entities::UpdateFlag_1_2_4_Entity, &OpenSHC::Map::Entities::UpdateFlag_1_2_4_Entity,
         &OpenSHC::Map::Entities::UpdateFlag3Entity, &OpenSHC::Map::Entities::UpdateBrazierEntity,
-        &OpenSHC::Map::Entities::UpdateHeadsOnSpikesEntity, &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing,
-        &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing, &OpenSHC::Map::Entities::UpdateBallistaBoltEntity,
-        &OpenSHC::Map::Entities::UpdateDustCloudEntity, &OpenSHC::Map::Entities::UpdateEntity_PoisonCloud,
-        &OpenSHC::Map::Entities::UpdateEntity_CowFlying, &OpenSHC::Map::Entities::UpdateArrowEntity,
-        &OpenSHC::Map::Entities::UpdateCrossbowArrowEntity, &OpenSHC::Map::Entities::UpdateExplosionEntity,
-        &OpenSHC::Map::Entities::UpdateImpactDebrisEntity, &OpenSHC::Map::Entities::UpdateCrowEntity,
-        &OpenSHC::Map::Entities::UpdateSeagullEntity, &OpenSHC::Map::Entities::UpdateSmokePuffEntity,
-        &OpenSHC::Map::Entities::UpdateSplashEntity, &OpenSHC::Map::Entities::UpdateFireEmberEntity,
-        &OpenSHC::Map::Entities::UpdatePebbleEntity, &OpenSHC::Map::Entities::UpdateFirethrowEntity,
-        &OpenSHC::Map::Entities::UpdatePebbleEntity, &OpenSHC::Map::Entities::UpdateFirethrowEntity,
-        &OpenSHC::Map::Entities::UpdateBallistaBoltEntity, &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing,
-        &OpenSHC::Map::Entities::UpdateGoldPopupEntity, &OpenSHC::Map::Entities::UpdatePopularityPopupEntity,
-        &OpenSHC::Map::Entities::UpdateTradePopupEntity,
+        &OpenSHC::Map::Entities::UpdateHeadsOnSpikesEntity, &OpenSHC::Map::Entities::UpdateEntityType16,
+        &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing,
+        &OpenSHC::Map::Entities::UpdateBallistaBoltEntity, &OpenSHC::Map::Entities::UpdateDustCloudEntity,
+        &OpenSHC::Map::Entities::UpdateEntity_PoisonCloud, &OpenSHC::Map::Entities::UpdateEntity_CowFlying,
+        &OpenSHC::Map::Entities::UpdateArrowEntity, &OpenSHC::Map::Entities::UpdateCrossbowArrowEntity,
+        &OpenSHC::Map::Entities::UpdateExplosionEntity, &OpenSHC::Map::Entities::UpdateImpactDebrisEntity,
+        &OpenSHC::Map::Entities::UpdateCrowEntity, &OpenSHC::Map::Entities::UpdateSeagullEntity,
+        &OpenSHC::Map::Entities::UpdateSmokePuffEntity, &OpenSHC::Map::Entities::UpdateSplashEntity,
+        &OpenSHC::Map::Entities::UpdateFireEmberEntity, &OpenSHC::Map::Entities::UpdatePebbleEntity,
+        &OpenSHC::Map::Entities::UpdateFirethrowEntity, &OpenSHC::Map::Entities::UpdatePebbleEntity,
+        &OpenSHC::Map::Entities::UpdateFirethrowEntity, &OpenSHC::Map::Entities::UpdateBallistaBoltEntity,
+        &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing, &OpenSHC::Map::Entities::UpdateGoldPopupEntity,
+        &OpenSHC::Map::Entities::UpdatePopularityPopupEntity, &OpenSHC::Map::Entities::UpdateTradePopupEntity,
         &OpenSHC::Map::Entities::UpdateTradePopupEntity }, // EntityCallbacks
     { 34, 34, 34, 34, 34, 34, 34, 34, 116, 118, 76, 76, 76, 201, 138, 187, 76, 76, 76, 76, 122, 125, 134, 135, 34, 34,
         141, 158, 168, 167, 169, 170, 158, 158, 158, 158, 158, 122, 0, 0, 202, 202, 202, 202,

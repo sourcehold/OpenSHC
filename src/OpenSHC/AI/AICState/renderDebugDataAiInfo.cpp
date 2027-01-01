@@ -10,7 +10,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -53,7 +53,7 @@ namespace AI {
                 playerID, x + 6, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
             // "-"
             DAT_TextManagerObject.renderTextToScreen(
-                s___005a2280, x + 16, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                S___005A2280, x + 16, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
             DAT_TextManagerObject.renderInGameTextWithShadow(DAT_GameSynchronyState.DAT_PlayerNames[playerID], x + 26,
                 y + 1, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
 
@@ -61,27 +61,27 @@ namespace AI {
             if (DAT_GameState.playerDataArray[playerID].aiStrengthFeeling == OpenSHC::AI::AIST_WEAK) {
                 // "Weak"
                 DAT_TextManagerObject.renderInGameTextWithShadow(
-                    s_Weak_005aad78, x + 202, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
+                    S_WEAK_005AAD78, x + 202, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
             } else if (DAT_GameState.playerDataArray[playerID].aiStrengthFeeling == OpenSHC::AI::AIST_DEFAULT) {
                 // "Normal"
                 DAT_TextManagerObject.renderInGameTextWithShadow(
-                    s_Normal_005aad70, x + 202, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
+                    S_NORMAL_005AAD70, x + 202, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
             } else {
                 // "Strong"
                 DAT_TextManagerObject.renderInGameTextWithShadow(
-                    s_Strong_005aad68, x + 202, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
+                    S_STRONG_005AAD68, x + 202, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
             }
 
             // Current AIV pause
             // "P:"
             DAT_TextManagerObject.renderInGameTextWithShadow(
-                s_P__005aad64, x + 262, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
+                S_P__005AAD64, x + 262, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
             DAT_TextManagerObject.renderNumberWithShadow(DAT_GameState.playerDataArray[playerID].aivCurrentPause,
                 x + 264, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, TRUE, 0);
 
             // Attack target and coordination level
             // "Atk:%d W:%d"
-            OpenSHC::OS::_sprintf(text, s_Atk_d_W_d_005aad58, DAT_GameState.playerDataArray[playerID].attackedPlayerID,
+            OpenSHC::OS::_sprintf(text, S_ATK_D_W_D_005AAD58, DAT_GameState.playerDataArray[playerID].attackedPlayerID,
                 DAT_GameState.playerDataArray[playerID].aiAttackCoordinationLevel);
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, x + 302, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
@@ -90,17 +90,17 @@ namespace AI {
             int aivID = DAT_GameState.playerDataArray[playerID].aivID;
             if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL) {
                 // "AIV:n/a"
-                OpenSHC::OS::_sprintf(text, s_AIV_n_a_005aad50, DAT_AIVState.aivs[aivID].castleID + 1);
+                OpenSHC::OS::_sprintf(text, S_AIV_N_A_005AAD50, DAT_AIVState.aivs[aivID].castleID + 1);
             } else {
                 // "AIV: %d"
-                OpenSHC::OS::_sprintf(text, s_AIV___d_005aad48, DAT_AIVState.aivs[aivID].castleID + 1);
+                OpenSHC::OS::_sprintf(text, S_AIV___D_005AAD48, DAT_AIVState.aivs[aivID].castleID + 1);
             }
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, x + 382, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
 
             // Engineers
             // "E:%d/%d"
-            OpenSHC::OS::_sprintf(text, s_E_d_d_005aad40,
+            OpenSHC::OS::_sprintf(text, S_E_D_D_005AAD40,
                 DAT_GameState.playerDataArray[playerID].totalSortieRangedTroops,
                 DAT_GameState.playerDataArray[playerID].enemyEncounterCounter
                     + this->aics[aiIndex].SortieUnitRangedMin);
@@ -111,7 +111,7 @@ namespace AI {
             // otherwise the attack force target
             if (DAT_GameState.playerDataArray[playerID].aiPlayerState != 0) {
                 // "%d/%d"
-                OpenSHC::OS::_sprintf(text, s_perc_d_slash_perc_d_005a2780,
+                OpenSHC::OS::_sprintf(text, S_PERC_D_SLASH_PERC_D_005A2780,
                     DAT_GameState.playerDataArray[playerID].totalAttackTroops
                         - DAT_GameState.playerDataArray[playerID].totalAttackingEngineerTroops,
                     DAT_GameState.playerDataArray[playerID].attackTicker);
@@ -119,7 +119,7 @@ namespace AI {
                     text, x + 512, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_FFFFFF, 0, 18, FALSE, 0);
             } else {
                 // "Sg:%d/%d"
-                OpenSHC::OS::_sprintf(text, s_Sg_d_d_005aad34,
+                OpenSHC::OS::_sprintf(text, S_SG_D_D_005AAD34,
                     DAT_GameState.playerDataArray[playerID].totalAttackTroops
                         - DAT_GameState.playerDataArray[playerID].totalAttackingEngineerTroops,
                     DAT_GameState.playerDataArray[playerID].currentWaveRandomAttackingStrength
@@ -130,14 +130,14 @@ namespace AI {
 
             // Raiding/harassing troops
             // "Hr:%d/%d"
-            OpenSHC::OS::_sprintf(text, s_Hr_d_d_005aad28, DAT_GameState.playerDataArray[playerID].totalRaidingTroops,
+            OpenSHC::OS::_sprintf(text, S_HR_D_D_005AAD28, DAT_GameState.playerDataArray[playerID].totalRaidingTroops,
                 this->getCurrentDesiredAttackRaidUnitCount(aiIndex, playerID));
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, x + 592, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
 
             // Defensive troops
             // "Df:%d/%d"
-            OpenSHC::OS::_sprintf(text, s_Df_d_d_005aad1c, DAT_GameState.playerDataArray[playerID].totalDefensiveTroops,
+            OpenSHC::OS::_sprintf(text, S_DF_D_D_005AAD1C, DAT_GameState.playerDataArray[playerID].totalDefensiveTroops,
                 this->aics[aiIndex].DefWalls);
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, x + 657, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);

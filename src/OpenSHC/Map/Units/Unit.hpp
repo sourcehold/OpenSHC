@@ -195,7 +195,7 @@ namespace Map {
             byte isStalked; // 0x0000032C length: 1
             char hopMovementType; // 0x0000032D length: 1
             char disappearFadeAlphaCountdown; // 0x0000032E length: 1
-            byte engineerManningSiegeStateRef_checkType; // 0x0000032F length: 1
+            char engineerManningSiegeStateRef_checkType; // 0x0000032F length: 1
             int lastInteractionPickTick; // 0x00000330 length: 4
             undefined1 padding_0x334[2]; // 0x00000334 length: 2
             short targetID_OR_targetBuildingID; // 0x00000336 length: 2

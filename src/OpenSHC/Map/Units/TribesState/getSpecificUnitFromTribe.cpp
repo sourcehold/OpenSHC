@@ -24,7 +24,7 @@ namespace Map {
             } else {
                 wordIndex = DAT_Tribe_HighestID;
             }
-            for (; wordIndex < 200; wordIndex++) {
+            for (; wordIndex < OPENSHC_UNIT_BITMASK_WORDS; wordIndex++) {
                 short const bits = this->tribes[tribeID].unitSelectionBitMasked[wordIndex];
                 if (bits != 0) {
                     for (int bitIndex = DAT_00ee0fb4; bitIndex < 16; bitIndex++) {

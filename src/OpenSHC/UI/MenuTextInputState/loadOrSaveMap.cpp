@@ -6,7 +6,7 @@
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
 #include "OpenSHC/Globals/DAT_MouseState.hpp"
@@ -27,8 +27,13 @@ namespace UI {
         OpenSHC::OS::_memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
         INT_00b95b64 = 1;
         DAT_ResourceManager.discoverMapFiles(
+#ifdef OPENSHC_EXTREME
+            // Crusader Extreme lists the maps of its own folder
+            S_MAPSEXTREME_TMP_005A75E0);
+#else
             // "maps\\*.tmp"
-            s_maps_tmp_005a75b0);
+            S_MAPS_TMP_005A75B0);
+#endif
         DAT_ResourceManager.mapNames_filterMapsIfMapLock();
         this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;
         int i = 0;

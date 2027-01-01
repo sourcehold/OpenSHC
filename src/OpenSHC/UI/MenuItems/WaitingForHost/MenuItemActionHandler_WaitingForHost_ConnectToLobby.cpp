@@ -10,7 +10,7 @@
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/wstring-literals.hpp"
+#include "OpenSHC/wstring-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -42,7 +42,7 @@ namespace UI {
                 DAT_GameSynchronyState.restartDPlaySessionEnumeration(TRUE);
                 for (int i = 0; i < DAT_GameSynchronyState.DPLAY_SessionsCount; ++i) {
                     // The wide string literal is the session name "Crusader"
-                    if (OpenSHC::OS::__wcsicmp(u_Crusader_005a6f40, DAT_GameSynchronyState.DPLAY_SessionNames[i])
+                    if (OpenSHC::OS::__wcsicmp(U_CRUSADER_005A6F40, DAT_GameSynchronyState.DPLAY_SessionNames[i])
                         != 0) {
                         continue;
                     }

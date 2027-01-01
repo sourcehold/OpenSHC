@@ -11,7 +11,7 @@
 #include "OpenSHC/Rendering/Enums/GmDataIndex.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
 #include "OpenSHC/Globals/DAT_ButtonW.hpp"
@@ -82,7 +82,7 @@ namespace UI {
             }
             char sizeText[20];
             // "%dx%d"
-            OpenSHC::OS::_sprintf(sizeText, s__dx_d_005a22fc, mapSize, mapSize);
+            OpenSHC::OS::_sprintf(sizeText, S__DX_D_005A22FC, mapSize, mapSize);
             DAT_TextManagerObject.renderInGameTextWithShadow(sizeText, DAT_ButtonX, DAT_ButtonY + 19,
                 (OpenSHC::Text::TextAlignment)DAT_ButtonW, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
         }

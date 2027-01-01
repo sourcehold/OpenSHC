@@ -42,7 +42,8 @@ namespace Map {
 
 #pragma pack(push, 1)
 
-        // SIZE: 0x000FB3D0
+        // SIZE: 0x000FB3D0 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+        // limit's too
         class TribesState {
         public:
             undefined4 DAT_CurrentTribeID; // 0x00000000 length: 4
@@ -55,7 +56,7 @@ namespace Map {
             BOOLEnum patrolButtonPressed; // 0x0000001C length: 4
             undefined4 rallyCount; // 0x00000020 length: 4
             undefined4 field_0x24; // 0x00000024 length: 4
-            Tribe tribes[1250]; // 0x00000028 length: 1025000
+            Tribe tribes[OPENSHC_MAX_TRIBES]; // 0x00000028 length: 1025000
             UnitIDMovementDistancePair unitsByMovementDistance[1001]; // 0x000FA410 length: 4004
             int unitsByMovementDistanceCount; // 0x000FB3B4 length: 4
             int fcn_mtribe; // 0x000FB3B8 length: 4
@@ -310,7 +311,7 @@ namespace Map {
             void updateTribes();
         };
 
-        static_assert_cpp98_obj(sizeof(TribesState) == 1029072, TribesState);
+        static_assert_cpp98_obj(!OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(TribesState) == 1029072, TribesState);
 
 #pragma pack(pop)
 

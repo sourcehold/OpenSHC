@@ -9,7 +9,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_ButtonBackgroundBlendStrength.hpp"
@@ -65,10 +65,10 @@ namespace UI {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             if ((int)DAT_MapMissionType < 2) {
                 // "frontend_economics2.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_economics2_tgx_005a203c);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_ECONOMICS2_TGX_005A203C);
             } else {
                 // "frontend_combat2.tgx"
-                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat2_tgx_005a2010);
+                DAT_TextureRenderCoreObject.loadGfxFile(S_FRONTEND_COMBAT2_TGX_005A2010);
             }
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;

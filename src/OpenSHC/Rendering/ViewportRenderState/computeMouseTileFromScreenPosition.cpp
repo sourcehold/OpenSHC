@@ -28,29 +28,8 @@ namespace Rendering {
             return;
         }
 
-        // Structurally closer (kind 0.995 -> 0.997, delta 1 -> 0, 306 instructions as the original) but only 95.6%
-        // instead of 96.1%: no zoomedOut local, every test reads this->viewportState.isZoomedOut directly:
-        //
-        //   if (this->viewportState.isZoomedOut == 0) { quadrantX = ...; } else { quadrantX = ...; }
-        //   ...
-        //   do {
-        //       ...
-        //       if (this->viewportState.isZoomedOut == 0) { ... } else { ... }
-        //       ...
-        //       if (this->viewportState.isZoomedOut != 0) {
-        //           tileHeightOffset = tileHeightOffset / 2;
-        //       }
-        //       ...
-        //   } while (probeOffset < 255);
-        //
-        // The field is then reloaded into ecx right before the loop (mov ecx, [esi+0x90]) as in the original, instead
-        // of the first read being spilled to the stack, and the extra mov goes away. What still differs there is
-        // register naming from the first loop block on, and in the zoomed-out arm `(probeDoubledY - windowY) +
-        // viewportY` starts from viewportY in edi instead of from the probeDoubledY stack slot (every spelling of that
-        // sum compiles the same).
-        int zoomedOut = this->viewportState.isZoomedOut;
         int quadrantX;
-        if (zoomedOut == 0) {
+        if (this->viewportState.isZoomedOut == 0) {
             quadrantX = ((this->viewportState.viewportX % 32 - this->windowX) + screenX) >> 1 & 0xf;
         } else {
             quadrantX = ((this->viewportState.viewportX % 32 + screenX * 2) - this->windowX) >> 1 & 0xf;
@@ -65,8 +44,7 @@ namespace Rendering {
         } else if (DAT_TileMapState.mapOrientation == 2) {
             orientationBase = 241208;
         }
-        int probeOffset = probeScreenY - screenY;
-        int probeDoubledY = probeScreenY * 2 + 8;
+        int probeOffset = -8;
 
         // a do-while on purpose: the same loop as a for adds an entry test the original does not have (0.88 -> 0.59)
         do {
@@ -77,15 +55,15 @@ namespace Rendering {
 
             int lookupIndex;
             int tileRowY;
-            if (zoomedOut == 0) {
+            if (this->viewportState.isZoomedOut == 0) {
                 int unclampedY = (this->viewportState.viewportY - this->windowY) + 8 + probeScreenY;
                 tileRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeScreenY - 8) & 0xf;
                 int unclampedX = (screenX - this->windowX) + this->viewportState.viewportX;
                 lookupIndex = (unclampedX / 32) + (unclampedY / 16) * 401 + orientationBase;
             } else {
                 int unclampedX = ((screenX * 2 + 160) - this->windowX) + this->viewportState.viewportX;
-                tileRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeDoubledY) & 0xf;
-                int unclampedY = (probeDoubledY - this->windowY) + this->viewportState.viewportY;
+                tileRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeScreenY * 2 + 8) & 0xf;
+                int unclampedY = (this->viewportState.viewportY - this->windowY) + 8 + probeScreenY * 2;
                 lookupIndex = (unclampedY / 16) * 401 + (unclampedX / 32) + orientationBase;
             }
 
@@ -106,11 +84,10 @@ namespace Rendering {
 
             int tileHeightOffset = DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[tile]];
             if ((DAT_TileMapState.LogicLayer[tile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE) != 0) {
-                tileHeightOffset
-                    += DAT_BuildingsState.getBuildingHeightForBuildingID(DAT_TileMapState.BuildingLayer[tile]);
+                int const buildingID = DAT_TileMapState.BuildingLayer[tile];
+                tileHeightOffset += DAT_BuildingsState.getBuildingHeightForBuildingID(buildingID);
             }
-            zoomedOut = this->viewportState.isZoomedOut;
-            if (zoomedOut != 0) {
+            if (this->viewportState.isZoomedOut != 0) {
                 tileHeightOffset /= 2;
             }
 
@@ -120,7 +97,6 @@ namespace Rendering {
             }
 
             probeScreenY++;
-            probeDoubledY += 2;
             probeOffset++;
         } while (probeOffset < 255);
 

@@ -1,7 +1,7 @@
 #include "../WindowAndDirectDraw.func.hpp"
 
 #include "OpenSHC/Global.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 namespace OpenSHC {
 namespace UI {
@@ -23,12 +23,12 @@ namespace UI {
             wndClass.hbrBackground = NULL;
             wndClass.lpszMenuName = NULL;
             // "FFwinClass"
-            wndClass.lpszClassName = s_FFwinClass_005a59c8;
+            wndClass.lpszClassName = S_FFWINCLASS_005A59C8;
             if (!RegisterClassA(&wndClass)) {
                 return FALSE;
             }
             // "FFwinClass"
-            this->windowHandle = CreateWindowExA(0, s_FFwinClass_005a59c8, windowName, WS_POPUP | WS_VISIBLE, 0, 0,
+            this->windowHandle = CreateWindowExA(0, S_FFWINCLASS_005A59C8, windowName, WS_POPUP | WS_VISIBLE, 0, 0,
                 GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), NULL, NULL, this->hInstance_0xa8, NULL);
             return this->windowHandle != NULL;
         }

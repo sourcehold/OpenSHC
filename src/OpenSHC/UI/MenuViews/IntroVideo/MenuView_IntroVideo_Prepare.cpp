@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
@@ -28,8 +28,13 @@ namespace UI {
             DAT_PencilRenderCore.drawColorBox(
                 0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
             // "intro.bik"
+#ifdef OPENSHC_EXTREME
             DAT_BinkControlState.playBINK(
-                0, s_intro_bik_005a1f80, 0, 0, DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 0);
+                0, S_SHCX_INTRO3_BIK_005A1F80, 0, 0, DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 0);
+#else
+            DAT_BinkControlState.playBINK(
+                0, S_INTRO_BIK_005A1F80, 0, 0, DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 0);
+#endif
             TIME_IntroVideo_Prepare = timeGetTime();
         }
 

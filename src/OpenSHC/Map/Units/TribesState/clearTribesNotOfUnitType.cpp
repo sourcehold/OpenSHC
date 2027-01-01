@@ -12,7 +12,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00525970
         void TribesState::clearTribesNotOfUnitType(int playerID, int unitType)
         {
-            char clearedTribes[1250];
+            char clearedTribes[OPENSHC_MAX_TRIBES];
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(clearedTribes), '\0', clearedTribes);
             for (int unitID = 1; unitID < (int)DAT_UnitsState.maxUnitCount; ++unitID) {
                 if (DAT_UnitsState.units[unitID].owner == playerID

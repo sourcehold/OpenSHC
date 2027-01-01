@@ -32,7 +32,7 @@ namespace Map {
             }
             }
         }
-        for (int i = 1; i < 2500; ++i) {
+        for (int i = 1; i < OPENSHC_MAX_UNITS; ++i) {
             if (DAT_UnitsState.units[i].logicalState != 0 && DAT_UnitsState.units[i].owner > 1) {
                 hasAttackers = TRUE;
                 break;

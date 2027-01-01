@@ -4,7 +4,10 @@ namespace OpenSHC {
 namespace Rendering {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00401040
-    int ViewportRenderState::translateXYToTile(int x, int y) { return this->translationMatrix[y].addXgetTile + x; }
+    HEADER_INLINE int ViewportRenderState::translateXYToTile(int x, int y)
+    {
+        return this->translationMatrix[y].addXgetTile + x;
+    }
 
 }
 }

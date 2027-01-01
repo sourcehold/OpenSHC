@@ -7,7 +7,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -29,9 +29,14 @@ namespace IO {
         char configPath[1000];
         // NOTE: Requires direct, non-resolved call due to copy elision.
         strcpy(configPath, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
-        strcat(configPath, s_crusader_cfg_005a75bc);
+#ifdef OPENSHC_EXTREME
+        // Crusader Extreme keeps its settings apart from the original's
+        strcat(configPath, S_CRUSADEREXTREME_CFG_005A75F4);
+#else
+        strcat(configPath, S_CRUSADER_CFG_005A75BC);
+#endif
 
-        FILE* _File = OS::_fopen(configPath, s_wb_005a5510);
+        FILE* _File = OS::_fopen(configPath, S_WB_005A5510);
         if (!_File) {
             return;
         }

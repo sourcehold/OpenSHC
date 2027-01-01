@@ -3,6 +3,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
 #include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
@@ -68,26 +69,29 @@ namespace Map {
                           .currentResources[this->objectiveGoodsType[index]]
                     - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[6].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
-                case 2:
-                case 10:
-                case 11:
-                case 12:
-                case 13:
+                case Game::Resources::RT_WOOD:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
                     break;
-                case 17:
-                case 18:
-                case 19:
-                case 20:
-                case 21:
-                case 22:
-                case 23:
-                case 24:
+                case Game::Resources::RT_BOW:
+                case Game::Resources::RT_CROSSBOW:
+                case Game::Resources::RT_SPEAR:
+                case Game::Resources::RT_PIKE:
+                case Game::Resources::RT_MACE:
+                case Game::Resources::RT_SWORD:
+                case Game::Resources::RT_LEATHERARMOR:
+                case Game::Resources::RT_IRONARMOR:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WEAPON_OR_ARMOUR;
                     break;
-                case 6:
+                case Game::Resources::RT_BREAD:
+                case Game::Resources::RT_CHEESE:
+                case Game::Resources::RT_MEAT:
+                case Game::Resources::RT_APPLE:
+                    this->objectiveGoodsScore[this->objectiveGoodsCount]
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
+                    break;
+                case Game::Resources::RT_IRON:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_IRON;
                     break;
@@ -109,26 +113,29 @@ namespace Map {
                           .currentResources[this->objectiveGoodsType[index]]
                     - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[17].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
-                case 2:
-                case 10:
-                case 11:
-                case 12:
-                case 13:
+                case Game::Resources::RT_WOOD:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
                     break;
-                case 17:
-                case 18:
-                case 19:
-                case 20:
-                case 21:
-                case 22:
-                case 23:
-                case 24:
+                case Game::Resources::RT_BOW:
+                case Game::Resources::RT_CROSSBOW:
+                case Game::Resources::RT_SPEAR:
+                case Game::Resources::RT_PIKE:
+                case Game::Resources::RT_MACE:
+                case Game::Resources::RT_SWORD:
+                case Game::Resources::RT_LEATHERARMOR:
+                case Game::Resources::RT_IRONARMOR:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WEAPON_OR_ARMOUR;
                     break;
-                case 6:
+                case Game::Resources::RT_BREAD:
+                case Game::Resources::RT_CHEESE:
+                case Game::Resources::RT_MEAT:
+                case Game::Resources::RT_APPLE:
+                    this->objectiveGoodsScore[this->objectiveGoodsCount]
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
+                    break;
+                case Game::Resources::RT_IRON:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_IRON;
                     break;
@@ -150,26 +157,29 @@ namespace Map {
                           .currentResources[this->objectiveGoodsType[index]]
                     - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[5].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
-                case 2:
-                case 10:
-                case 11:
-                case 12:
-                case 13:
+                case Game::Resources::RT_WOOD:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
                     break;
-                case 17:
-                case 18:
-                case 19:
-                case 20:
-                case 21:
-                case 22:
-                case 23:
-                case 24:
+                case Game::Resources::RT_BOW:
+                case Game::Resources::RT_CROSSBOW:
+                case Game::Resources::RT_SPEAR:
+                case Game::Resources::RT_PIKE:
+                case Game::Resources::RT_MACE:
+                case Game::Resources::RT_SWORD:
+                case Game::Resources::RT_LEATHERARMOR:
+                case Game::Resources::RT_IRONARMOR:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WEAPON_OR_ARMOUR;
                     break;
-                case 6:
+                case Game::Resources::RT_BREAD:
+                case Game::Resources::RT_CHEESE:
+                case Game::Resources::RT_MEAT:
+                case Game::Resources::RT_APPLE:
+                    this->objectiveGoodsScore[this->objectiveGoodsCount]
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
+                    break;
+                case Game::Resources::RT_IRON:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_IRON;
                     break;
@@ -191,26 +201,29 @@ namespace Map {
                           .currentResources[this->objectiveGoodsType[index]]
                     - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[7].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
-                case 2:
-                case 10:
-                case 11:
-                case 12:
-                case 13:
+                case Game::Resources::RT_WOOD:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
                     break;
-                case 17:
-                case 18:
-                case 19:
-                case 20:
-                case 21:
-                case 22:
-                case 23:
-                case 24:
+                case Game::Resources::RT_BOW:
+                case Game::Resources::RT_CROSSBOW:
+                case Game::Resources::RT_SPEAR:
+                case Game::Resources::RT_PIKE:
+                case Game::Resources::RT_MACE:
+                case Game::Resources::RT_SWORD:
+                case Game::Resources::RT_LEATHERARMOR:
+                case Game::Resources::RT_IRONARMOR:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WEAPON_OR_ARMOUR;
                     break;
-                case 6:
+                case Game::Resources::RT_BREAD:
+                case Game::Resources::RT_CHEESE:
+                case Game::Resources::RT_MEAT:
+                case Game::Resources::RT_APPLE:
+                    this->objectiveGoodsScore[this->objectiveGoodsCount]
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
+                    break;
+                case Game::Resources::RT_IRON:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_IRON;
                     break;
@@ -265,7 +278,7 @@ namespace Map {
         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION
             || (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP && (int)DAT_MapPropertiesState.SEC_U3_MapType2_1 < 2)) {
             int surviving = 0;
-            for (int i = 1; i < 2500; i++) {
+            for (int i = 1; i < OPENSHC_MAX_UNITS; i++) {
                 if (DAT_UnitsState.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState.units[i].owner == DAT_GameSynchronyState.currentPlayerSlotID
                     && DAT_UnitsState.units[i].isSelectable_OR_matchTime != 0) {
@@ -283,7 +296,7 @@ namespace Map {
         }
         if (DAT_GameCore.mapU4Int1) {
             int surviving = 0;
-            for (int i = 1; i < 2500; i++) {
+            for (int i = 1; i < OPENSHC_MAX_UNITS; i++) {
                 if (DAT_UnitsState.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState.units[i].owner == 1 && DAT_UnitsState.units[i].isSelectable_OR_matchTime != 0) {
                     surviving += DAT_TroopValueState.getValueOfTroopType(

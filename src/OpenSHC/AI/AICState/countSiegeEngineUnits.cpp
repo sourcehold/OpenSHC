@@ -12,7 +12,7 @@ namespace AI {
     int AICState::countSiegeEngineUnits(int playerID)
     {
         int count = 0;
-        for (int unitID = 1; unitID < 2500; unitID++) {
+        for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; unitID++) {
             if (DAT_UnitsState.units[unitID].logicalState == OpenSHC::Map::Units::ULS_INVISIBLE)
                 continue;
             if (DAT_UnitsState.units[unitID].owner != playerID)
@@ -22,12 +22,19 @@ namespace AI {
             if (DAT_UnitsState.units[unitID].aiUnitBehaviourType == 21)
                 continue;
 
-            if (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT
-                || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET
-                || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TOWER
-                || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM
-                || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_FBALLISTA)
+            // One arm per engine type: the arms are still separate blocks when registers are given out, which
+            // puts the unit pointer behind the unit type (edx / ecx); the late merge leaves one increment
+            if (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
                 count++;
+            } else if (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
+                count++;
+            } else if (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TOWER) {
+                count++;
+            } else if (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM) {
+                count++;
+            } else if (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_FBALLISTA) {
+                count++;
+            }
         }
         return count;
     }

@@ -21,8 +21,8 @@ namespace Synchrony {
         // No sizeof fits: GameCommand::parameters is typed as a single undefined1
         // followed by padding_0xb[1261], so neither the field nor the struct gives the
         // 1260 bytes the original clears. Needs the parameter block typed in Ghidra.
-        DAT_LowLevelMemory.fillMemory_ByteValue(
-            1260, '\0', &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
+        DAT_LowLevelMemory.fillMemory_ByteValue(OPENSHC_GAME_COMMAND_PARAMETERS_SIZE, '\0',
+            &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
         this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].processingState = Synchrony::GCS_UNPROCESSED;
         this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].senderPlayerHandle = this->DPLAYX_PlayerHandle;
         this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType = commandType;

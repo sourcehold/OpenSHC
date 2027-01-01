@@ -86,6 +86,8 @@ namespace Map {
 
         void __cdecl VersionUpgradeFirst25Entities();
 
+        void __cdecl UpdateEntityType16();
+
     } // namespace Entities
 } // namespace Map
 } // namespace OpenSHC

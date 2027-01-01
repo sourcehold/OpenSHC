@@ -3,7 +3,7 @@
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/BOOLEnum_00ee0fd0.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -32,7 +32,7 @@ namespace Map {
                 && DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_GRANARY
                 && DAT_BuildingsState.buildings[buildingID].owner == currentPlayer) {
                 // "The granary is full my lord"
-                DAT_SFXState.playWAVSFX(s_placement_warning10_wav_005abbd8);
+                DAT_SFXState.playWAVSFX(S_PLACEMENT_WARNING10_WAV_005ABBD8);
                 DWORD_00ee0fcc = timeGetTime() - SEC_RNG.currentNumber2 % 5000;
                 return;
             }

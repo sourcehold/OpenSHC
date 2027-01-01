@@ -8,7 +8,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -51,7 +51,7 @@ namespace AI {
                 DAT_GameSynchronyState.addChatMessageToDisplayList(targetPlayer, 0);
 
                 // "Gold"
-                OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__d__s___005a7674, goldPerPlayer,
+                OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S___005A7674, goldPerPlayer,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         DE::SHCDE::TEXT_GOODS, Game::Resources::RT_GOLD));
                 DAT_GameSynchronyState.addChatMessageToDisplayList(targetPlayer, playerID);

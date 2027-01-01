@@ -17,7 +17,7 @@ namespace Map {
         for (int buildingID = 0; buildingID < 2000; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_STABLES) {
                 DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount = 0;
-                for (int unitID = 0; unitID < 2500; ++unitID) {
+                for (int unitID = 0; unitID < OPENSHC_MAX_UNITS; ++unitID) {
                     if (DAT_UnitsState.units[unitID].unitType == Units::UT_E_KNIGHT
                         && DAT_UnitsState.units[unitID].supplyBuildingID == buildingID
                         && DAT_UnitsState.units[unitID].supplyBuildingUID

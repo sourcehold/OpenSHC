@@ -1,0 +1,17 @@
+/**
+  THIS FILE IS AUTO GENERATED
+  Communicate changes to the dev team (e.g. via a Pull Request).
+  Changes get lost otherwise.
+
+  path: 'OpenSHC/Globals/UNK_Unused_00b95b20.hpp'
+*/
+
+#pragma once
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95B20
+// OpenSHC::UNK_Unused_00b95b20
+
+namespace OpenSHC {
+
+extern byte UNK_Unused_00b95b20[8];
+} // namespace OpenSHC

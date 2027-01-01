@@ -17,7 +17,7 @@
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/CHAR_ARRAY_00eb0ab0.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -29,6 +29,7 @@
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
 #include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -157,16 +158,16 @@ namespace UI {
                 multiplier = 3;
             }
             DAT_TextManagerObject.renderNumberWithShadow(
-                DAT_RenderingDefinedData.field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
-                                                           + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
+                DAT_RenderingDefinedData2.field_0x8[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
+                                                        + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                         * 2
                     + 12]
                     * multiplier,
                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 280, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
             DAT_TextManagerObject.renderNumberWithShadow(
-                DAT_RenderingDefinedData.field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
-                                                           + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
+                DAT_RenderingDefinedData2.field_0x8[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
+                                                        + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                         * 2
                     + 13]
                     * multiplier,
@@ -200,7 +201,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, FALSE, 0);
                     // "."
-                    DAT_TextManagerObject.renderInGameTextWithShadow(s___005ab5d4,
+                    DAT_TextManagerObject.renderInGameTextWithShadow(S___005AB5D4,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 31,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, TRUE, 0);
@@ -219,7 +220,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, FALSE, 0);
                     // "."
-                    DAT_TextManagerObject.renderInGameTextWithShadow(s___005ab5d4,
+                    DAT_TextManagerObject.renderInGameTextWithShadow(S___005AB5D4,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 31,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, TRUE, 0);
@@ -245,7 +246,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, FALSE, 0);
                     // "."
-                    DAT_TextManagerObject.renderInGameTextWithShadow(s___005ab5d4,
+                    DAT_TextManagerObject.renderInGameTextWithShadow(S___005AB5D4,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 31,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, TRUE, 0);
@@ -263,7 +264,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, FALSE, 0);
                     // "."
-                    DAT_TextManagerObject.renderInGameTextWithShadow(s___005ab5d4,
+                    DAT_TextManagerObject.renderInGameTextWithShadow(S___005AB5D4,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 31,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, TRUE, 0);
@@ -288,7 +289,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, FALSE, 0);
                     // "."
-                    DAT_TextManagerObject.renderInGameTextWithShadow(s___005ab5d4,
+                    DAT_TextManagerObject.renderInGameTextWithShadow(S___005AB5D4,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 31,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, TRUE, 0);
@@ -306,7 +307,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, FALSE, 0);
                     // "."
-                    DAT_TextManagerObject.renderInGameTextWithShadow(s___005ab5d4,
+                    DAT_TextManagerObject.renderInGameTextWithShadow(S___005AB5D4,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 31,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, TRUE, 0);

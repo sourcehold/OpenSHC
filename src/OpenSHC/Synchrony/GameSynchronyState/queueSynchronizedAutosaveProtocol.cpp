@@ -30,8 +30,6 @@ namespace Synchrony {
                 if (_elapsed > this->skirmishAutoSaveEveryMinutes * 60000) {
                     this->lastAutoSaveTime = _now;
                     this->timeSkirmishGameStart = _now;
-                    // The macro expands to the literal, so this keeps the match that the
-                    // s_autosave_005a74b4 *global* from string-literals.hpp costs (100% -> 62.2%).
                     strcpy(DAT_GameSynchronyState.shortMapName, S_AUTOSAVE_005A74B4);
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameCore.mapTimeInTicks;
                     DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.computeUnitsHash();

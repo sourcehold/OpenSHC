@@ -15,5 +15,5 @@
 
 namespace OpenSHC {
 
-extern _GUID GUID_DPAID_INet;
+extern _GUID const GUID_DPAID_INet;
 } // namespace OpenSHC

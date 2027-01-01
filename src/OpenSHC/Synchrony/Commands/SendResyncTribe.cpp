@@ -16,7 +16,7 @@ namespace Synchrony {
     void Commands::SendResyncTribe()
     {
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
-        DAT_GameSynchronyState.DAT_CommandSize = 824;
+        DAT_GameSynchronyState.DAT_CommandSize = 4 + sizeof(DAT_TribesState.tribes[0]);
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             // the tribe goes out with its time cleared
             int const savedTime

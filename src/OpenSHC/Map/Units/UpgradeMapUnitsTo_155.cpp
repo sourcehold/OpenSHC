@@ -16,7 +16,7 @@ namespace Map {
     void Units::UpgradeMapUnitsTo_155()
     {
         DAT_CurrentUnitSlotID = 1;
-        for (int unitID = 1; unitID < 2500; ++unitID) {
+        for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
             DAT_CurrentUnitSlotID += 1;
             if (DAT_UnitsState.units[unitID].logicalState != Units::ULS_INVISIBLE) {
                 DAT_UnitsState.units[unitID].skipLossStatistic = 0;

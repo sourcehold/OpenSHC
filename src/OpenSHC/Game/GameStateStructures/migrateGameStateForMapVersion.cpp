@@ -28,11 +28,14 @@ namespace Game {
     void GameStateStructures::migrateGameStateForMapVersion(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
     {
+#ifndef OPENSHC_EXTREME
+        // the original has no Extreme trail and plays a save of one as a plain skirmish
         if (DAT_GameCore.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER && DAT_GameCore.isSkirmishTrail == TRUE
             && DAT_GameCore.currentTrailType == TT_EXTREME) {
             DAT_GameCore.isSkirmishTrail = FALSE;
             DAT_GameCore.currentTrailType = TT_FIRST_EDITION;
         }
+#endif
         OpenSHC::Game::VersionUpgradeValidateLadyAndJesterUnitRefs();
         this->recountStablesAndHorses();
         if (receivedMapVersion >= 154) {
@@ -61,7 +64,7 @@ namespace Game {
                 DAT_GameState.mapAndTime.isJesterEnabled = 0;
             }
             if (receivedMapVersion < 133) {
-                for (int unitID = 1; unitID < 2500; ++unitID) {
+                for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
                     if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
                         && DAT_UnitsState.units[unitID].unitType != (UnitType)0) {
                         DAT_UnitsState.assignNameToUnit(unitID);
@@ -94,7 +97,7 @@ namespace Game {
                     int cowCount = 0;
                     DAT_GameState.playerDataArray[playerID].availableCows = 0;
                     int siegeEngineCount = 0;
-                    for (int unitID = 1; unitID < 2500; ++unitID) {
+                    for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
                         if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
                             && DAT_UnitsState.units[unitID].unitType != (UnitType)0
                             && DAT_UnitsState.units[unitID].owner == playerID) {
@@ -123,7 +126,7 @@ namespace Game {
                 }
             }
             if (receivedMapVersion < 143 && DAT_GameCore.gameMode_2 == GM_CAMPAIGN_MISSION) {
-                for (int unitID = 1; unitID < 2500; ++unitID) {
+                for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
                     if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
                         && ((DAT_UnitsState.units[unitID].unitType == Map::Units::UT_JESTER
                                 && DAT_GameState.mapAndTime.isJesterEnabled == 0)

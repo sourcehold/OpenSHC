@@ -11,7 +11,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00523EB0
         void Tribes::UpgradeMapTribesStateRefreshHasUnitsFlags()
         {
-            for (int tribeID = 1; tribeID < 1250; ++tribeID) {
+            for (int tribeID = 1; tribeID < OPENSHC_MAX_TRIBES; ++tribeID) {
                 if (DAT_TribesState.tribes[tribeID].tribeState != 0) {
                     DAT_TribesState.setWhetherTribeContainsAnyUnits(tribeID);
                 }

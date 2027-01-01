@@ -68,18 +68,18 @@ namespace UI {
                                 18, FALSE, 0);
                         }
                         if (DAT_GameSynchronyState.countPlayersInSameTeam(player) > 1) {
-                            // a small bar in the colour of every player of the team
-                            int offsetX = 0;
+                            // a small bar in the colour of every player of the team, 7 pixels apart
+                            int barCount = 0;
                             for (int teammate = 1; teammate < countof(DAT_GameState.mapAndTime.playerTeams);
                                 ++teammate) {
                                 if (DAT_GameState.mapAndTime.playerTeams[teammate]
                                     == DAT_GameState.mapAndTime.playerTeams[player]) {
-                                    int const left = DAT_ButtonX + offsetX;
+                                    int const left = DAT_ButtonX + barCount * 7;
                                     DAT_PencilRenderCore.drawColorBox(left + 4, DAT_ButtonY + 4, left + 12,
                                         DAT_ButtonY + 6,
                                         DAT_TextureRenderCoreObject.transformBGR24ToScreenColor(DAT_RenderingDefinedData
                                                 .ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[teammate]]));
-                                    offsetX += 7;
+                                    ++barCount;
                                 }
                             }
                         }
@@ -89,15 +89,18 @@ namespace UI {
                     }
                 } else {
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    int const textX = DAT_ButtonX + DAT_ButtonW / 2;
-                    int const textY = DAT_ButtonY + 7;
+                    // each state works out the label's position itself and differs only in the colour
                     if (!DAT_ButtonCurrentlyInteracting) {
+                        int const textX = DAT_ButtonX + DAT_ButtonW / 2;
+                        int const textY = DAT_ButtonY + 7;
                         DAT_TextManagerObject.renderTextToScreen(
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, buttonID),
                             textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
                             0);
                     } else {
+                        int const textX = DAT_ButtonX + DAT_ButtonW / 2;
+                        int const textY = DAT_ButtonY + 7;
                         DAT_TextManagerObject.renderTextToScreen(
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, buttonID),

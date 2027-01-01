@@ -3,7 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVPlacementFit.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
@@ -18,7 +18,7 @@ namespace UI {
         {
             x += 20;
             // "Village Placement Success"
-            DAT_TextManagerObject.renderInGameTextWithShadow(s_Village_Placement_Success_005a7760, x, y + 10,
+            DAT_TextManagerObject.renderInGameTextWithShadow(S_VILLAGE_PLACEMENT_SUCCESS_005A7760, x, y + 10,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 18, FALSE, 0);
             y += 20;
             for (int aivIndex = 1; aivIndex < countof(DAT_AIVPlacementFit); ++aivIndex) {
@@ -40,21 +40,21 @@ namespace UI {
                 if (placementFit == -3) {
                     // "File missing"
                     DAT_TextManagerObject.renderInGameTextWithShadow(
-                        s_File_missing_005a7750, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
+                        S_FILE_MISSING_005A7750, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
                 } else if (placementFit == -2) {
                     // "Can't place keep"
                     DAT_TextManagerObject.renderInGameTextWithShadow(
-                        s_Can_t_place_keep_005a773c, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
+                        S_CAN_T_PLACE_KEEP_005A773C, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
                 } else if (placementFit == 100) {
                     // "Total Success"
                     DAT_TextManagerObject.renderInGameTextWithShadow(
-                        s_Total_Success_005a772c, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
+                        S_TOTAL_SUCCESS_005A772C, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
                 } else {
                     DAT_TextManagerObject.renderNumberWithShadow(
                         placementFit, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
                     // "% Success"
                     DAT_TextManagerObject.renderInGameTextWithShadow(
-                        s___Success_005a7720, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, TRUE, 0);
+                        S___SUCCESS_005A7720, x + 20, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, TRUE, 0);
                 }
             }
         }

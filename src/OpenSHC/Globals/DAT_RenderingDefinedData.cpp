@@ -86,7 +86,14 @@
 #include "OpenSHC/UI/MenuItems/UnusedWinCondition.hpp"
 #include "OpenSHC/UI/MenuItems/VideoOptions.hpp"
 #include "OpenSHC/UI/MenuItems/WaitingForHost.hpp"
+#include "OpenSHC/string-macros.hpp"
 
+#include "OpenSHC/Globals/DAT_AIAdvantageArray.hpp"
+#include "OpenSHC/Globals/DAT_HumanAdvantageArray.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
+#include "OpenSHC/Globals/DAT_StartGold.hpp"
+#include "OpenSHC/Globals/DAT_StartGoods.hpp"
+#include "OpenSHC/Globals/DAT_StartingTroops.hpp"
 #include "OpenSHC/Globals/Menu_BuildMenu.hpp"
 #include "OpenSHC/Globals/Menu_BuildingAndStatusMenu.hpp"
 #include "OpenSHC/Globals/Menu_Credits.hpp"
@@ -130,12 +137,18 @@
 #include "OpenSHC/Globals/Menu_UnusedOldTitleMenu.hpp"
 #include "OpenSHC/Globals/Menu_UnusedSelectRandomNumberOfEnemies.hpp"
 #include "OpenSHC/Globals/Menu_UnusedSomeMissionStartUnk.hpp"
+#include "OpenSHC/Globals/PTR_005c2a68.hpp"
 
 namespace OpenSHC {
 
-// The original's initial values, taken from its .data.
-OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
-    { 2000, 2000, 10000 }, // StartGold
+// The original's initial values, taken from its .data, in its order. The pointer in front is the header static that
+// each of the original's translation units holds in front of its own data.
+// Matching note: the macro, since the s_ pointer moves it behind the tables (offset 0 -> 349288)
+__declspec(selectany) __declspec(align(8)) pointer PTR_005c2a68 = (pointer)S_BAD_ALLOCATION_0059E830;
+
+__declspec(selectany) int DAT_StartGold[3] = { 2000, 2000, 10000 };
+
+__declspec(selectany) RenderingDefinedData DAT_RenderingDefinedData = {
     { "Null.wav", "Peasant_Male1.wav", "Peasant_Male2.wav", "Peasant_Male3.wav", "Peasant_Male4.wav",
         "Peasant_Male5.wav", "Peasant_Male6.wav", "Peasant_Male7.wav", "Peasant_Male8.wav", "Peasant_Male9.wav",
         "Peasant_Male10.wav", "Peasant_Male11.wav", "Peasant_Male12.wav", "Peasant_Male13.wav", "Peasant_Male14.wav",
@@ -2592,6 +2605,21 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 102 } }, // MenuItems_IntroLogos
     { { 102 } }, // MenuItems_IntroVideo
     { { 102 } }, // MenuItems_StartEnterName
+#ifdef OPENSHC_EXTREME
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
+        { 3, { { 155, 490 } }, 335, 85,
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MainMenu::MenuItemActionHandler_MainMenu_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MainMenu::MenuItemRenderFunction_MainMenu_Main } },
+        { 33554435, { { 141, 187 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742175 }, 3, 0, { 417 } },
+        { 33554435, { { 141, 257 } }, 0, 0, { 0 }, { 4 }, { 0 }, { 1073742177 }, 3, 0, { 418 } },
+        { 33554435, { { 141, 327 } }, 0, 0, { 0 }, { 9 }, { 0 }, { 1073742183 }, 3, 0, { 419 } },
+        { 33554435, { { 21, 500 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742178 }, 3, 0, { 420 } },
+        { 33554435, { { 698, 519 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073742349 }, 3, 0, { 319 } },
+        { 33554435, { { 509, 507 } }, 0, 0, { 0 }, { 8 }, { 0 }, { 1073742348 }, 3, 0, { 355 } },
+        { 102 } }, // MenuItems_MainMenu
+#else
     { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 155, 490 } }, 335, 85,
             { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
@@ -2608,6 +2636,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 698, 519 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073742349 }, 3, 0, { 319 } },
         { 33554435, { { 509, 507 } }, 0, 0, { 0 }, { 8 }, { 0 }, { 1073742348 }, 3, 0, { 355 } },
         { 102 } }, // MenuItems_MainMenu
+#endif
     { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 155, 414 } }, 500, 85,
             { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
@@ -2637,6 +2666,19 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 472, 128 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 1073742186 }, 3, 0, { 271 } },
         { 33554435, { { 10, 430 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742193 }, 3, 0, { 277 } },
         { 102 } }, // MenuItems_UnusedEconomicGametypeSelect
+#ifdef OPENSHC_EXTREME
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
+        { 3, { { 155, 414 } }, 500, 85,
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
+        { 16777216, { { 0 } }, 0, 0,
+            { &OpenSHC::UI::MenuItems::CustomScenarios::MenuItemActionHandler_CustomScenarios_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::CustomScenarios::MenuItemRenderFunction_CustomScenarios_Main } },
+        { 33554435, { { 141, 182 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 1073742175 }, 3, 0, { 273 } },
+        { 33554435, { { 141, 252 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742176 }, 3, 0, { 274 } },
+        { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742173 }, 3, 0, { 277 } },
+        { 102 } }, // MenuItems_CustomScenarios
+#else
     { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 155, 414 } }, 500, 85,
             { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
@@ -2649,6 +2691,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 141, 217 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742176 }, 3, 0, { 274 } },
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742173 }, 3, 0, { 277 } },
         { 102 } }, // MenuItems_CustomScenarios
+#endif
     { { 16777216, { { 0 } }, 0, 0,
           { &OpenSHC::UI::MenuItems::UnusedSomeMissionStartUnk::MenuItemActionHandler_UnusedStartMission_Buttons },
           { 0 },
@@ -2844,6 +2887,21 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 29, 120 } }, 350, 30, { 0 }, { 94 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 99, 160 } }, 210, 27, { 0 }, { -1000 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_SkirmishConnectionOptions
+#ifdef OPENSHC_EXTREME
+    { { 16777216, { { 0 } }, 0, 0,
+          { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_AdvancedGameOptions }, { 0 },
+          { &OpenSHC::UI::MenuItems::General::MenuItemRenderFunction_General_AdvancedGameOptions } },
+        { 33554435, { { 29, 90 } }, 350, 30, { 0 }, { 99 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 29, 120 } }, 350, 30, { 0 }, { -10 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 29, 150 } }, 350, 30, { 0 }, { -11 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 29, 180 } }, 350, 30, { 0 }, { -12 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 29, 210 } }, 350, 30, { 0 }, { -13 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 29, 240 } }, 350, 30, { 0 }, { -14 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 29, 270 } }, 350, 30, { 0 }, { 82 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 29, 300 } }, 350, 30, { 0 }, { 94 }, { 0 }, { 0 }, 1 },
+        { 33554435, { { 99, 340 } }, 210, 27, { 0 }, { -1000 }, { 0 }, { 0 }, 1 },
+        { 102 } }, // MenuItems_SkirmishPlayOptions
+#else
     { { 16777216, { { 0 } }, 0, 0,
           { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_AdvancedGameOptions }, { 0 },
           { &OpenSHC::UI::MenuItems::General::MenuItemRenderFunction_General_AdvancedGameOptions } },
@@ -2855,6 +2913,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 29, 300 } }, 350, 30, { 0 }, { 94 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 99, 340 } }, 210, 27, { 0 }, { -1000 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_SkirmishPlayOptions
+#endif
     { { 16777216, { { 0 } }, 0, 0,
           { &OpenSHC::UI::MenuItems::SendReceiveMap::MenuItemActionHandler_SendReceiveMap_Main }, { 0 },
           { &OpenSHC::UI::MenuItems::SendReceiveMap::MenuItemRenderFunction_SendReceiveMap_Main } },
@@ -2897,12 +2956,20 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 550, 25 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 570 }, 3 },
         { 102 } }, // MenuItems_ChooseRandomNumberOfEnemies
+#ifdef OPENSHC_EXTREME
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::SelectCrusade::MenuItemRenderFunction_SelectCrusade_Main } },
+        { 33554435, { { 10, 484 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
+        { 33554435, { { 140, 242 } }, 0, 0, { 0 }, { 4 }, { 0 }, { 526 }, 3 },
+        { 33554435, { { 416, 201 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 527 }, 3 }, { 102 } }, // MenuItems_SelectCrusade
+#else
     { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main },
           { 0 }, { &OpenSHC::UI::MenuItems::SelectCrusade::MenuItemRenderFunction_SelectCrusade_Main } },
         { 33554435, { { 10, 484 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
         { 33554435, { { 140, 243 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 526 }, 3 },
         { 33554435, { { 193, 302 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 538 }, 3 },
         { 33554435, { { 416, 201 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 527 }, 3 }, { 102 } }, // MenuItems_SelectCrusade
+#endif
     { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::AiLordSelect::MenuItemActionHandler_AiLordSelect_Main },
           { 0 }, { &OpenSHC::UI::MenuItems::AiLordSelect::MenuItemRenderFunction_AiLordSelect_Main } },
         { 33554435, { { 22, 22 } }, 72, 72, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
@@ -4806,10 +4873,25 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 80, 103 } }, 100, 27, { 0 }, { 22 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 320, 103 } }, 100, 27, { 0 }, { 23 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_DeleteGameRecord
+#ifdef OPENSHC_EXTREME
+    { { 16777216, { { 0 } }, 0, 0,
+          { &OpenSHC::UI::MenuItems::TacticalPowerBar::MenuItemActionHandler_TacticalPowerBar_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::TacticalPowerBar::MenuItemRenderFunction_TacticalPowerBar_Main } },
+        { 33554435, { { 10, 66 } }, 27, 27, { 0 }, { 7 }, { 0 }, { 0 }, 1, 0, { 414 } },
+        { 33554435, { { 10, 94 } }, 27, 27, { 0 }, { 6 }, { 0 }, { 0 }, 1, 0, { 413 } },
+        { 33554435, { { 10, 122 } }, 27, 27, { 0 }, { 5 }, { 0 }, { 0 }, 1, 0, { 412 } },
+        { 33554435, { { 10, 150 } }, 27, 27, { 0 }, { 4 }, { 0 }, { 0 }, 1, 0, { 411 } },
+        { 33554435, { { 10, 178 } }, 27, 27, { 0 }, { 3 }, { 0 }, { 0 }, 1, 0, { 410 } },
+        { 33554435, { { 10, 206 } }, 27, 27, { 0 }, { 2 }, { 0 }, { 0 }, 1, 0, { 409 } },
+        { 33554435, { { 10, 234 } }, 27, 27, { 0 }, { 1 }, { 0 }, { 0 }, 1, 0, { 408 } },
+        { 33554435, { { 10, 262 } }, 27, 27, { 0 }, { 0 }, { 0 }, { 0 }, 1, 0, { 407 } },
+        { 102 } }, // MenuItems_TacticalPowerBar
+#else
     { { 16777216, { { 0 } }, 0, 0,
           { &OpenSHC::UI::MenuItems::TacticalPowerBar::MenuItemActionHandler_TacticalPowerBar_Main }, { 0 },
           { &OpenSHC::UI::MenuItems::TacticalPowerBar::MenuItemRenderFunction_TacticalPowerBar_Main } },
         { 102 } }, // MenuItems_TacticalPowerBar
+#endif
     { { 0, { { 0 } }, 0, 0,
           { &OpenSHC::UI::MenuItems::ProgressBarBox::
                   MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic } },
@@ -6002,52 +6084,52 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
     { 235, 234, 238, 240, 237, 239, 241, 236, 243, 256, 242, 293, 294, 295, 296, 297, 298, 299, 323, 324, 325, 326, 327,
         328, 329, 330, 331 }, // field_0x525a4
     { 16777215, 131780, 11539472, 418248, 50118, 9437328, 8421504, 12566793, 182274 }, // ColorTable1
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0,
-        0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 }, // padding_0x52634
+    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 }, // WeaponResourceFlags
     { 16777215, 131824, 16401980, 424186, 61680, 11796660, 9868950, 15790089, 195074 }, // ColorArray
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
-        0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 }, // padding_0x526bc
-    { { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 }, { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 },
-        { 0, 0, 150, 20, 150, 0, 25, 48, 0, 25, 200, 0, 0, 0, 10 } }, // StartGoods
-    { 100, 150, 125, 100, 75, 50 }, // HumanAdvantageArray
-    { 100, 50, 75, 100, 125, 150 }, // AIAdvantageArray
-    { 0 }, // padding_0x528e8
-    { { { 0 } }, { { 0, 0, 12 }, { 40, 0, 60 }, { 0, 0, 12 } },
-        { { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 }, { 40, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40 },
-            { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 } },
-        { { 0, 0, 0, 0, 12 }, { 0, 20, 0, 0, 40 }, { 0, 0, 0, 0, 12 } },
-        { { 0, 8, 0, 0, 0, 4 }, { 20, 10, 0, 6, 0, 10 }, { 0, 8, 0, 0, 0, 4 } },
-        { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 4 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 10 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 4 } },
-        { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 3, 3 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 3, 3 } },
-        { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 4 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 0, 0, 20 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 4 } },
-        { { 6, 0, 0, 0, 0, 6 }, { 40, 0, 0, 0, 0, 10, 4 }, { 6, 0, 0, 0, 0, 6 } },
-        { { 0, 6, 0, 0, 0, 6 }, { 20, 20, 0, 0, 0, 10 }, { 0, 6, 0, 0, 0, 6 } },
-        { { 8, 0, 0, 0, 0, 0, 4 }, { 30, 0, 0, 0, 0, 0, 20 }, { 8, 0, 0, 0, 0, 0, 4 } },
-        { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 2 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 6, 10 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 2 } },
-        { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 2 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 5 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 2 } },
-        { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 4 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 0, 0, 20 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 4 } },
-        { { 0, 4, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 },
-            { 0, 30, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10 },
-            { 0, 4, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 } },
-        { { 8, 0, 0, 0, 0, 0, 6 }, { 50, 0, 0, 0, 0, 0, 20 }, { 8, 0, 0, 0, 0, 0, 6 } },
-        { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 12 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 100 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 12 } },
-        { { 6, 0, 6 }, { 40, 0, 0, 0, 0, 10, 4 }, { 6, 0, 6 } },
-        { { 5, 0, 7 }, { 40, 0, 0, 0, 0, 10, 4 }, { 5, 0, 7 } },
-        { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 10 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6 } } }, // StartingTroops
-    { 0 }, // padding_0x53bac
-    { 0, 1, 2, 0, 3, 4, 0, 5, 6, 7, 8, 9, 10, 0, 0, 11, 12, 13, 14, 15, 16, 17, 18, 19 }, // field_0x53bb4
+    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0 }, // FoodResourceFlags
+    { 0 }, // padding_0x52714
+    { 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, // RawResourceFlags
+    { 0 }, // padding_0x5277c
+};
+
+__declspec(selectany) StartingResourceStructureInt DAT_StartGoods[3] = { { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 },
+    { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 }, { 0, 0, 150, 20, 150, 0, 25, 48, 0, 25, 200, 0, 0, 0, 10 } };
+
+__declspec(selectany) int DAT_HumanAdvantageArray[6] = { 100, 150, 125, 100, 75, 50 };
+
+__declspec(selectany) int DAT_AIAdvantageArray[6] = { 100, 50, 75, 100, 125, 150 };
+
+__declspec(selectany) int DAT_StartingTroops[20][3][20] = { { { 0 } }, { { 0, 0, 12 }, { 40, 0, 60 }, { 0, 0, 12 } },
+    { { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 }, { 40, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40 },
+        { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 } },
+    { { 0, 0, 0, 0, 12 }, { 0, 20, 0, 0, 40 }, { 0, 0, 0, 0, 12 } },
+    { { 0, 8, 0, 0, 0, 4 }, { 20, 10, 0, 6, 0, 10 }, { 0, 8, 0, 0, 0, 4 } },
+    { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 4 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 10 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 4 } },
+    { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 3, 3 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 3, 3 } },
+    { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 4 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 0, 0, 20 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 4 } },
+    { { 6, 0, 0, 0, 0, 6 }, { 40, 0, 0, 0, 0, 10, 4 }, { 6, 0, 0, 0, 0, 6 } },
+    { { 0, 6, 0, 0, 0, 6 }, { 20, 20, 0, 0, 0, 10 }, { 0, 6, 0, 0, 0, 6 } },
+    { { 8, 0, 0, 0, 0, 0, 4 }, { 30, 0, 0, 0, 0, 0, 20 }, { 8, 0, 0, 0, 0, 0, 4 } },
+    { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 2 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 6, 10 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 2 } },
+    { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 2 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 5 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 2 } },
+    { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 4 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 0, 0, 20 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 4 } },
+    { { 0, 4, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 }, { 0, 30, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10 },
+        { 0, 4, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 } },
+    { { 8, 0, 0, 0, 0, 0, 6 }, { 50, 0, 0, 0, 0, 0, 20 }, { 8, 0, 0, 0, 0, 0, 6 } },
+    { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 12 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 100 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 12 } },
+    { { 6, 0, 6 }, { 40, 0, 0, 0, 0, 10, 4 }, { 6, 0, 6 } }, { { 5, 0, 7 }, { 40, 0, 0, 0, 0, 10, 4 }, { 5, 0, 7 } },
+    { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 10 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6 } } };
+
+__declspec(selectany) RenderingDefinedData2 DAT_RenderingDefinedData2 = {
+    { 0 }, // padding_0x0
+    { 0, 1, 2, 0, 3, 4, 0, 5, 6, 7, 8, 9, 10, 0, 0, 11, 12, 13, 14, 15, 16, 17, 18, 19 }, // field_0x8
     { { { 8000, 2000 }, { 4000, 2000 }, { 2000, 2000 }, { 2000, 4000 }, { 2000, 8000 } },
         { { 8000, 2000 }, { 4000, 2000 }, { 2000, 2000 }, { 2000, 4000 }, { 2000, 8000 } },
         { { 40000, 3000 }, { 20000, 7000 }, { 10000, 10000 }, { 7000, 20000 },
@@ -6074,8 +6156,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0,
         0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0,
         0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 10, 0, 0, 0,
-        30, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0,
-        10 }, // padding_0x542cc
+        30, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 10 }, // padding_0x720
     { { 2, 0, 2 }, { 0 }, { 2, 0, 2 }, { 0 }, { 2, 0, 2 }, { 3, 0, 3 }, { 0 }, { 3, 0, 3 }, { 0 },
         { 8, 4, 0, 6, 0, 4, 4, 0, 3, 4 }, { 6, 0, 6, 0, 0, 0, 0, 0, 1 }, { 0 }, { 8, 0, 8, 0, 4, 0, 0, 0, 3 }, { 0 },
         { 10, 6, 0, 8, 0, 6, 6, 0, 5, 6 }, { 2, 3, 4, 6, 8, 9, 10, 11, 12, 13 }, { 14, 17, 18, 19, 20, 21, 22, 23, 24 },
@@ -6088,7 +6169,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
     144000, // TroopTypeValuesPart
     { 0, 0, 0, 0, 244, 1, 0, 0, 100, 0, 0, 0, 244, 1, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100,
         0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100,
-        0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100 }, // padding_0x54838
+        0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100 }, // padding_0xc8c
     5, // ARCHER
     10, // CROSSBOW
     4, // SPEARMAN
@@ -6109,30 +6190,30 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
     16, // FIRETHROWER
     25, // S_FBALLISTA
     25, // CATAPULT
-    167, // field_0x548dc
-    100, // field_0x548e0
-    75, // field_0x548e4
-    50, // field_0x548e8
-    91, // field_0x548ec
-    92, // field_0x548f0
-    93, // field_0x548f4
-    94, // field_0x548f8
-    95, // field_0x548fc
-    96, // field_0x54900
-    97, // field_0x54904
-    98, // field_0x54908
-    99, // field_0x5490c
-    162, // field_0x54910
-    170, // field_0x54914
-    213, // field_0x54918
-    214, // field_0x5491c
-    215, // field_0x54920
-    216, // field_0x54924
-    217, // field_0x54928
-    218, // field_0x5492c
-    219, // field_0x54930
-    220, // field_0x54934
-    0, // field_0x54938
+    167, // siegeSlotBudgetPercentages
+    100, // field_0xd34
+    75, // field_0xd38
+    50, // field_0xd3c
+    91, // field_0xd40
+    92, // field_0xd44
+    93, // field_0xd48
+    94, // field_0xd4c
+    95, // field_0xd50
+    96, // field_0xd54
+    97, // field_0xd58
+    98, // field_0xd5c
+    99, // field_0xd60
+    162, // field_0xd64
+    170, // field_0xd68
+    213, // field_0xd6c
+    214, // field_0xd70
+    215, // field_0xd74
+    216, // field_0xd78
+    217, // field_0xd7c
+    218, // field_0xd80
+    219, // field_0xd84
+    220, // field_0xd88
+    0, // field_0xd8c
     { 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 19, 16,
         13 }, // ScribeAnimationFrames1
     { 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 30, 27,

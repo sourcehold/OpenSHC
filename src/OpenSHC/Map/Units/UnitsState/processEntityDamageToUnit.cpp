@@ -36,8 +36,8 @@ namespace Map {
 
         {
             /*
-              removes health from a unit hit by an entity: projectiles of every kind, and the
-               disease cloud of a poisoned cow
+              removes health from a unit hit by an entity: projectiles of every kind, and
+              the disease cloud of a poisoned cow
              */
 
             int _damage;
@@ -106,39 +106,38 @@ namespace Map {
                   if the unit is of a type that is invulnerable to disease clouds, return 0
                  */
 
-                if (DAT_UnitPropertiesDefinedData.UnitClimbStateFlags[0][DAT_UnitsState.units[unitID].unitType] == 0) {
-                    return FALSE;
+                if (DAT_UnitPropertiesDefinedData.UnitClimbStateFlags[0][DAT_UnitsState.units[unitID].unitType] != 0) {
+                    if (tileDistance == 0) {
+                        _damage = PCD_SAME_TILE;
+                    } else if (tileDistance == 1) {
+                        _damage = PCD_ADJACENT_TILE;
+                    } else {
+                        _damage = PCD_FURTHER_AWAY;
+                    }
+                    int const _unitOwner = this->units[unitID].owner;
+                    if (DAT_GameState.playerDataArray[_unitOwner].healerCount >= 3) {
+                        /* * 40 */
+                        _damage = (_damage * PCHP_THREE_OR_MORE_HEALERS) / 100;
+                    } else if (DAT_GameState.playerDataArray[_unitOwner].healerCount == 2) {
+                        /* * 60 */
+                        _damage = (_damage * PCHP_TWO_HEALERS) / 100;
+                    } else if (DAT_GameState.playerDataArray[_unitOwner].healerCount == 1) {
+                        /* * 80 */
+                        _damage = (_damage * PCHP_ONE_HEALER) / 100;
+                    }
+                    this->units[unitID].health -= _damage;
+                    if (this->units[unitID].health <= 0) {
+                        this->units[unitID].health = 0;
+                        this->units[unitID].dying = 1;
+                        this->units[unitID].animationCycleNumber = 0;
+                        this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_02;
+                        this->units[unitID].movementStatus = 1;
+                    }
+                    _healthPercentage = DAT_DirectionAlgorithmState.computeHealthPercentage(
+                        this->units[unitID].health, this->units[unitID].maxHealth);
+                    this->units[unitID].healthPercentage = _healthPercentage;
+                    this->units[unitID].healthbar = (short)_healthPercentage / 10;
                 }
-                if (tileDistance == 0) {
-                    _damage = PCD_SAME_TILE;
-                } else if (tileDistance == 1) {
-                    _damage = PCD_ADJACENT_TILE;
-                } else {
-                    _damage = PCD_FURTHER_AWAY;
-                }
-                int const _healerCount = DAT_GameState.playerDataArray[this->units[unitID].owner].healerCount;
-                if (_healerCount >= 3) {
-                    /* * 40 */
-                    _damage = (_damage * PCHP_THREE_OR_MORE_HEALERS) / 100;
-                } else if (_healerCount == 2) {
-                    /* * 60 */
-                    _damage = (_damage * PCHP_TWO_HEALERS) / 100;
-                } else if (_healerCount == 1) {
-                    /* * 80 */
-                    _damage = (_damage * PCHP_ONE_HEALER) / 100;
-                }
-                this->units[unitID].health -= _damage;
-                if (this->units[unitID].health <= 0) {
-                    this->units[unitID].health = 0;
-                    this->units[unitID].dying = 1;
-                    this->units[unitID].animationCycleNumber = 0;
-                    this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_02;
-                    this->units[unitID].movementStatus = 1;
-                }
-                _healthPercentage = DAT_DirectionAlgorithmState.computeHealthPercentage(
-                    this->units[unitID].health, this->units[unitID].maxHealth);
-                this->units[unitID].healthPercentage = _healthPercentage;
-                this->units[unitID].healthbar = (short)_healthPercentage / 10;
                 return FALSE;
             }
             int _unitHeight;
@@ -211,12 +210,14 @@ namespace Map {
             if (this->units[unitID].dying != 0) {
                 return FALSE;
             }
-            int const _unitAltitude = this->units[unitID].terrainOrClimbHeight + this->units[unitID].buildingHeight;
-            int const _entityHeight = DAT_EntityState.entityArray[entityID].height;
-            if (_unitAltitude > _entityHeight) {
+            // both tests on the fields, no locals: the original loads the building height
+            // first and takes its scratch registers from the rotation
+            if (this->units[unitID].terrainOrClimbHeight + this->units[unitID].buildingHeight
+                > DAT_EntityState.entityArray[entityID].height) {
                 return FALSE;
             }
-            if (_unitAltitude + _unitHeight < _entityHeight) {
+            if (this->units[unitID].terrainOrClimbHeight + this->units[unitID].buildingHeight + _unitHeight
+                < DAT_EntityState.entityArray[entityID].height) {
                 return FALSE;
             }
             if (_entityPlayerID != 0 && _entityPlayerID != this->units[unitID].owner) {
@@ -242,7 +243,8 @@ namespace Map {
                 } else {
                     _damage = DAT_UnitPropertiesDefinedData.BOLT_DAMAGE[this->units[unitID].unitType];
                 }
-                _damage = this->computeDamageFearFactorBonus(_damage, DAT_EntityState.entityArray[entityID].owner);
+                int const _attackerOwner = DAT_EntityState.entityArray[entityID].owner;
+                _damage = this->computeDamageFearFactorBonus(_damage, _attackerOwner);
                 if (_unitIsSiegeEngine) {
                     _damage /= MDD_SIEGE_ENGINE;
                 }
@@ -511,6 +513,6 @@ namespace Map {
             return TRUE;
         }
 
-    }
-}
-}
+    } // namespace Units
+} // namespace Map
+} // namespace OpenSHC

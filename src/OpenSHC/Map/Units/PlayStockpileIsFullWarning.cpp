@@ -1,7 +1,7 @@
 #include "../Units.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/BOOLEnum_00ee0fd8.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
@@ -23,7 +23,7 @@ namespace Map {
             return;
         }
         // "The stockpile is full my lord"
-        DAT_SFXState.playWAVSFX(s_placement_warning11_wav_005abbf0);
+        DAT_SFXState.playWAVSFX(S_PLACEMENT_WARNING11_WAV_005ABBF0);
         DWORD_00ee0fd4 = timeGetTime() - SEC_RNG.currentNumber2 % 5000;
     }
 

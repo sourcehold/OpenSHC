@@ -22,7 +22,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BD10
         void TroopValueState::exitSiegeEquipmentForWave(int wave)
         {
-            for (int _tribeID = 1; _tribeID < 1250; ++_tribeID) {
+            for (int _tribeID = 1; _tribeID < OPENSHC_MAX_TRIBES; ++_tribeID) {
                 if (DAT_TribesState.tribes[_tribeID].tribeState && DAT_TribesState.tribes[_tribeID].attackWave == wave
                     && (DAT_TribesState.tribes[_tribeID].tribeType == (AITribeType)0x13
                         || DAT_TribesState.tribes[_tribeID].tribeType == (AITribeType)0x14

@@ -17,7 +17,8 @@ namespace Synchrony {
         using OpenSHC::Synchrony::Networking::Packet;
 
 #pragma pack(push, 1)
-        // SIZE: 0x0000EE48
+        // SIZE: 0x0000EE48 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+        // limit's too
         typedef struct PrefixedPacket {
 
             byte prefix; // 0x00000000 length: 1
@@ -26,7 +27,7 @@ namespace Synchrony {
         } PrefixedPacket;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(PrefixedPacket) == 61000, PrefixedPacket);
+        static_assert_cpp98_obj(!OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(PrefixedPacket) == 61000, PrefixedPacket);
     } // namespace Networking
 } // namespace Synchrony
 } // namespace OpenSHC

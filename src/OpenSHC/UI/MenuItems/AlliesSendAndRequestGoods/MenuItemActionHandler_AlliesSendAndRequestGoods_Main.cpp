@@ -11,7 +11,7 @@
 #include "OpenSHC/Game/Resources/ResourceTypeMin1.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00df4284.hpp"
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -127,19 +127,19 @@ namespace UI {
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_STOCKPILE) {
                                 // "No stockpile built"
-                                DAT_SFXState.playWAVSFX(s_space_warning2_wav_005a5950);
+                                DAT_SFXState.playWAVSFX(S_SPACE_WARNING2_WAV_005A5950);
                             }
                             if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_GRANARY) {
                                 // "No granary built"
-                                DAT_SFXState.playWAVSFX(s_space_warning1_wav_005a593c);
+                                DAT_SFXState.playWAVSFX(S_SPACE_WARNING1_WAV_005A593C);
                             }
                             if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_ARMORY) {
                                 // "No armory built"
-                                DAT_SFXState.playWAVSFX(s_space_warning3_wav_005a5928);
+                                DAT_SFXState.playWAVSFX(S_SPACE_WARNING3_WAV_005A5928);
                             }
                         } else if (space < DAT_SentOrRequestedGoodsAmount) {
                             // not enough room in it
@@ -150,19 +150,19 @@ namespace UI {
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_STOCKPILE) {
                                 // "No space in the stockpile"
-                                DAT_SFXState.playWAVSFX(s_space_warning5_wav_005a50b0);
+                                DAT_SFXState.playWAVSFX(S_SPACE_WARNING5_WAV_005A50B0);
                             }
                             if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_GRANARY) {
                                 // "No space in the granary"
-                                DAT_SFXState.playWAVSFX(s_space_warning4_wav_005a5914);
+                                DAT_SFXState.playWAVSFX(S_SPACE_WARNING4_WAV_005A5914);
                             }
                             if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_ARMORY) {
                                 // "No space in the armory"
-                                DAT_SFXState.playWAVSFX(s_space_warning6_wav_005a5900);
+                                DAT_SFXState.playWAVSFX(S_SPACE_WARNING6_WAV_005A5900);
                             }
                         } else if (!DAT_AICState.isResourceLargerOrEqualThanMinimumGoodsRequiredAfterTrade(playerID,
                                        (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray[0] + 1),

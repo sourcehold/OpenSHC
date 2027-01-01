@@ -116,8 +116,8 @@ namespace Map {
                 case OpenSHC::Map::Units::States::USB_WAITING_FOR_FLOUR:
                     // fixme: reads the flour of DAT_CurrentUnitSlotID's workplace, not unitID's. This runs while the
                     // fixme: status panel renders, when the counter holds whatever unit the last loop over the units
-                    // fixme: stopped at (2500, one past the array, after updateUnits), so the "no flour" comment of a
-                    // fixme: selected baker depends on an unrelated unit.
+                    // fixme: stopped at (the unit limit, one past the array, after updateUnits), so the "no flour"
+                    // fixme: comment of a selected baker depends on an unrelated unit.
                     if (DAT_BuildingsState.getBuildingResourceAmountByUid(
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1,
                             DAT_BuildingsState

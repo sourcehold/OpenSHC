@@ -26,8 +26,8 @@ namespace AI {
 
         BOOLEnum allowFletchers = TRUE;
         BOOLEnum allowFarms = TRUE;
-        BOOLEnum allowIronMines = TRUE;
         BOOLEnum allowQuarries = TRUE;
+        BOOLEnum allowIronMines = TRUE;
         BOOLEnum allowPitchRigs = TRUE;
         BOOLEnum allowWoodcutters = TRUE;
         BOOLEnum allowPoleturners = TRUE;

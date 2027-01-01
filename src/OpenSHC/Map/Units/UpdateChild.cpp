@@ -60,7 +60,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 255;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -1;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.child
                     = OpenSHC::Map::Units::States::USCI_CHOOSING_NEXT_GAME;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
@@ -1057,8 +1057,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
                 // the original tests each sign with a branch of its own
-                if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0
-                    || (char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0
+                    || DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk = 0;
                     }

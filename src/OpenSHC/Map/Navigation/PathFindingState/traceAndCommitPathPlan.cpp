@@ -1,7 +1,6 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -16,39 +15,32 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        /*
-          WARNING: Enum "MappersEnum": Some values do not have unique names
-         */
-        /*
-          decompilerscript: committed: 2025-01-30 21:57:43.216000
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x004A97D0
         void PathFindingState::traceAndCommitPathPlan(uint ySpace, uint y, uint x2, uint y2, int param_5)
         {
             if (DAT_ViewportRenderState.xyAreValid(ySpace, y) && DAT_ViewportRenderState.xyAreValid(x2, y2)) {
                 int curY = y2;
-                int next = 0;
                 int tileUnk = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;
-                int generation = DAT_TileMapState.WalkLayer[tileUnk];
-                int distance = DAT_TileMapState.CertainPathLayer[tileUnk];
                 int start = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;
+                int distance = DAT_TileMapState.CertainPathLayer[tileUnk];
+                int next = 0;
+                int generation = DAT_TileMapState.WalkLayer[tileUnk];
                 DAT_PathFindingState.pathWallTileCount = 0;
                 if (tileUnk != start) {
                     do {
                         uint logic = DAT_TileMapState.LogicLayer[tileUnk];
-                        uint isWalkableArea = logic & LogicHelpers::L_WALL_OR_GATEHOUSE;
-                        int best = 8;
+                        // the tile's linkage and building as locals; the compiler reads them again at each use
+                        uchar linkage = DAT_TileMapState.PathLinkageLayer[tileUnk];
+                        int tileBuilding = DAT_TileMapState.BuildingLayer[tileUnk];
                         uint isClimbable = logic & LogicHelpers::L_MOAT;
-                        for (int dir = 0; dir < 8; dir++) {
+                        int best = 8;
+                        uint isWalkableArea = logic & LogicHelpers::L_WALL_OR_GATEHOUSE;
+                        for (int dir = 0; dir < countof(DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage); ++dir) {
                             if (param_5 == 1) {
-                                if ((DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[dir]
-                                        & DAT_TileMapState.PathLinkageLayer[tileUnk])
-                                    == 0)
+                                if ((DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[dir] & linkage) == 0)
                                     continue;
                             } else if (param_5 == 2) {
-                                if ((DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[dir]
-                                        & DAT_TileMapState.PathLinkageLayer[tileUnk])
-                                    == 0) {
+                                if ((DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[dir] & linkage) == 0) {
                                     int n = DAT_TileMapState.directionTranslationMatrix[curY][dir] + tileUnk;
                                     if (isClimbable != 0) {
                                         if ((DAT_TileMapState.LogicLayer[n]
@@ -71,16 +63,13 @@ namespace Map {
                                     }
                                 }
                             } else if (param_5 == 3) {
-                                if ((DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[dir]
-                                        & DAT_TileMapState.PathLinkageLayer[tileUnk])
-                                    == 0) {
+                                if ((DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[dir] & linkage) == 0) {
                                     if ((dir & 1) != 0)
                                         continue;
                                     int n = DAT_TileMapState.directionTranslationMatrix[curY][dir] + tileUnk;
-                                    int const building = DAT_TileMapState.BuildingLayer[tileUnk];
-                                    if (building != 0)
+                                    if (tileBuilding != 0)
                                         continue;
-                                    if (DAT_TileMapState.BuildingLayer[n] != building)
+                                    if (DAT_TileMapState.BuildingLayer[n] != 0)
                                         continue;
                                     if (isWalkableArea == 0) {
                                         if ((DAT_TileMapState.LogicLayer[n] & LogicHelpers::L_WALL_OR_GATEHOUSE) == 0)
@@ -115,16 +104,21 @@ namespace Map {
                         }
                         tileUnk = next;
                         curY += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
-                        int const building = DAT_TileMapState.BuildingLayer[tileUnk];
-                        if ((DAT_TileMapState.LogicLayer[tileUnk]
-                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
-                                != 0
-                            && (DAT_TileMapState.LogicLayer[tileUnk] & LogicHelpers::L_STOCKPILE) == 0
-                            && (building == 0
-                                || DAT_BuildingDefinedData.BuildingIsGateHouseArray
-                                        [(short)DAT_BuildingsState.buildings[building].buildingType]
-                                    == 0)) {
-                            DAT_PathFindingState.pathWallTileCount++;
+                        uint const nextLogic = DAT_TileMapState.LogicLayer[tileUnk];
+                        if ((nextLogic & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
+                            != 0) {
+                            int const building = DAT_TileMapState.BuildingLayer[tileUnk];
+                            if ((nextLogic & LogicHelpers::L_STOCKPILE) == 0) {
+                                // the increment in both arms (merged again after allocation): one more use
+                                // of the constant 1, which then keeps a register from the loop latch on
+                                if (building == 0) {
+                                    DAT_PathFindingState.pathWallTileCount++;
+                                } else if (DAT_BuildingDefinedData.BuildingIsGateHouseArray
+                                               [(short)DAT_BuildingsState.buildings[building].buildingType]
+                                    == 0) {
+                                    DAT_PathFindingState.pathWallTileCount++;
+                                }
+                            }
                         }
                         best += 4;
                         if (best > 7) {

@@ -34,7 +34,7 @@ namespace IO {
 
         // FIXME?: This one can leak memory, but it could also mean that the game is broken in this case anyway.
 
-        this->tempMem = OS::_malloc(6000000); // 0x5B8D80
+        this->tempMem = OS::_malloc(OPENSHC_FILE_BUFFER_SIZE);
         if (!this->tempMem) {
             return;
         }

@@ -3,3 +3,6 @@ targets:
   STRONGHOLDCRUSADER:
     path: ../../build-RelWithDebInfo/EXE/OpenSHC.exe
     pdb: ../../build-RelWithDebInfo/EXE/OpenSHC.pdb
+  STRONGHOLDCRUSADEREXTREME:
+    path: ../../build-Extreme/EXE/OpenSHC.exe
+    pdb: ../../build-Extreme/EXE/OpenSHC.pdb

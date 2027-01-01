@@ -12,7 +12,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B800
     void Units::UpgradeMapUnitsTo_170()
     {
-        for (int unitID = 1; unitID < 2500; ++unitID) {
+        for (int unitID = 1; unitID < OPENSHC_MAX_UNITS; ++unitID) {
             if (DAT_UnitsState.units[unitID].unitType == Units::UT_S_CATAPULT
                 || DAT_UnitsState.units[unitID].unitType == Units::UT_S_TREBUCHET
                 || DAT_UnitsState.units[unitID].unitType == Units::UT_S_MANGONEL

@@ -1,6 +1,7 @@
 """Write the resources of OpenSHC.exe into a .res file for its linker.
 
     python cmake/make-exe-resources.py OUT_RES ICON [ORIGINAL_EXE]
+    python cmake/make-exe-resources.py OUT_RES --original ORIGINAL_EXE
 
 Called by CMakeLists.txt when OpenSHC.exe is built. ICON (an .ico file) becomes the icon group 101, which Explorer shows
 for the exe and WinMain gives the game window. The game loads other resources from its own module too, for example the
@@ -8,9 +9,10 @@ static cursors 104, 105 and 114 in MouseState::loadAndSetCursor, so when ORIGINA
 as well. They are read from the original executable in _original at build time instead of being committed.
 
 Of the original's resources all are copied but its icons, which ICON replaces, and its manifest, which the linker
-writes for us. The .res file has the layout rc.exe writes: an empty first entry, then per resource a header (data
-size, header size, type, name, flags, language) and the data, each padded to a DWORD. OUT_RES is only rewritten when
-its contents change.
+writes for us (with the same contents). --original keeps the original's icons too, so that the .rsrc section becomes the
+original's; the Original preset uses it. The .res file has the layout rc.exe writes: an empty first entry, then per
+resource a header (data size, header size, type, name, flags, language) and the data, each padded to a DWORD. OUT_RES is
+only rewritten when its contents change.
 """
 import os
 import struct
@@ -113,13 +115,20 @@ def icon_entries(path):
 def main(argv):
     if len(argv) not in (3, 4):
         sys.exit(__doc__)
-    entries = icon_entries(argv[2])
+    skipped = [RT_MANIFEST]
+    if argv[2] == '--original':
+        if len(argv) != 4:
+            sys.exit(__doc__)
+        entries = []
+    else:
+        entries = icon_entries(argv[2])
+        skipped += [RT_ICON, RT_GROUP_ICON]
     copied = 0
     if len(argv) == 4:
         for type_id, name, language, payload in resources(Image(argv[3])):
-            if type_id in (RT_ICON, RT_GROUP_ICON, RT_MANIFEST):
+            if type_id in skipped:
                 continue
-            flags = FLAGS_IMAGE if type_id == RT_CURSOR else FLAGS_DEFAULT
+            flags = FLAGS_IMAGE if type_id in (RT_CURSOR, RT_ICON) else FLAGS_DEFAULT
             entries.append(entry(type_id, name, language, flags, payload))
             copied += 1
     blob = entry(0, 0, 0, 0, b'') + b''.join(entries)
@@ -129,8 +138,10 @@ def main(argv):
                 return
     with open(argv[1], 'wb') as f:
         f.write(blob)
-    origin = ' and %d resources from %s' % (copied, argv[3]) if copied else ''
-    print('make-exe-resources: the icon from %s%s' % (argv[2], origin))
+    sources = ['the icon from %s' % argv[2]] if argv[2] != '--original' else []
+    if copied:
+        sources.append('%d resources from %s' % (copied, argv[3]))
+    print('make-exe-resources: ' + ' and '.join(sources))
 
 
 if __name__ == '__main__':

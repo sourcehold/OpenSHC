@@ -24,7 +24,7 @@ num off the baseline table), or `#<hex>` for a constant. A split candidate count
 any of its pieces has that register. The variants are ranked by target hits, then structure.
 
 --auto generates the variants itself from source_variants.py's catalogue of behaviour-preserving
-rewrites (swap, hoist, cache, inline, commute, bound, widen - see that file), scores every one,
+rewrites (swap, hoist, cache, inline, commute, bound, widen, arms, orjoin, orsplit - see that file), scores every one,
 keeps the best strict improvement and repeats from it for up to N rounds (default 5; K variants
 per round, default 200). The score is (target hits, kind, -delta, raw quick_diff ratio), so
 structure is never traded for a register. Without --target the probe is skipped and only

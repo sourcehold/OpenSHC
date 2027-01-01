@@ -13,6 +13,9 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuModals/ProgressBarBox.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#ifdef OPENSHC_EXTREME
+#include "OpenSHC/UI/MenuItems/NewMapMaptype.func.hpp"
+#endif
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
@@ -22,7 +25,7 @@
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960f4.hpp"
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -80,7 +83,18 @@ namespace UI {
             case 4:
                 // new map
                 INT_00b960e4 = FALSE;
+#ifdef OPENSHC_EXTREME
+                // Crusader Extreme makes the new map the way of the multiplayer map, as in the custom scenarios
+                OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap();
+                DAT_GameCore.U2_mapType_singleOrMulti = 1;
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
+                for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {
+                    DAT_BlendingDefinedData.PlayerSlotUnitColor[i]
+                        = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[i];
+                }
+#else
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPTYPE, 0);
+#endif
                 return;
             case 5:
                 // "Main Menu": through the quit dialog once editing has started
@@ -131,7 +145,7 @@ namespace UI {
                 DAT_MenuModalComposition1.renderMenuModal();
                 DAT_WindowAndDirectDraw.renderBltAndFlip(0);
                 // "auto_backup_map.map"
-                DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, STR_AutoBackupMap);
+                DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, STR_AUTOBACKUPMAP);
                 FilePackagerObj.loadAndSaveBarFunc = OpenSHC::UI::MenuModals::ProgressBarBox::RenderLoadAndSaveBar;
                 FilePackagerObj.writeMapOrSaveFile(DAT_MapDefinedData.MapSectionAddressArray);
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
