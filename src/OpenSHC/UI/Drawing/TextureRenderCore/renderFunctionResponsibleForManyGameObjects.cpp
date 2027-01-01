@@ -8,6 +8,10 @@
 #include "OpenSHC/Globals/TGX_RepeatRunHandlers.hpp"
 #include "OpenSHC/Globals/TGX_StreamRunHandlers.hpp"
 
+#ifdef OPENSHC_PERFORMANCE
+#include "HalfSprites.hpp"
+#endif
+
 namespace OpenSHC {
 namespace UI {
     namespace Drawing {
@@ -30,6 +34,13 @@ namespace UI {
         void TextureRenderCore::renderFunctionResponsibleForManyGameObjects(
             int drawX, int drawY, int imageWidth, int imageHeight, ushort* imageAddress)
         {
+#ifdef OPENSHC_PERFORMANCE
+            if (DAT_TextureRenderCoreObject.isZoom2
+                && HalfSprites<ColourPixels>::draw(
+                    ColourPixels(), (byte const*)imageAddress, drawX, drawY, imageHeight, 0)) {
+                return;
+            }
+#endif
             // Declared up front because the switch assigns them; declaration order (and names) decide the frame slots.
             int oddColumn;
             int lineStride;

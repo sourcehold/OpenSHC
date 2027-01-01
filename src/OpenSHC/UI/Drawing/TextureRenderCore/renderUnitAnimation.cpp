@@ -11,6 +11,10 @@
 #include "OpenSHC/Globals/PTR_ARRAY_00c9a490.hpp"
 #include "OpenSHC/Globals/PTR_ARRAY_Unknown_UnitGMHeights.hpp"
 
+#ifdef OPENSHC_PERFORMANCE
+#include "HalfSprites.hpp"
+#endif
+
 namespace OpenSHC {
 namespace UI {
     namespace Drawing {
@@ -55,6 +59,16 @@ namespace UI {
             if (this->colorPaletteOverride != 0) {
                 playerPalette = (short*)this->colorPaletteOverride;
             }
+#ifdef OPENSHC_PERFORMANCE
+            if (DAT_TextureRenderCoreObject.isZoom2) {
+                PalettePixels pixels;
+                pixels.palette = (ushort const*)playerPalette;
+                if (HalfSprites<PalettePixels>::draw(
+                        pixels, imageAddress, xPosition, yPosition, height, xPosition & 1)) {
+                    return;
+                }
+            }
+#endif
             if (!DAT_TextureRenderCoreObject.isZoom2) {
                 if (this->drawBufferChoiceValue != OpenSHC::Rendering::Enums::RT_SCREEN_MENU) {
                     DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
