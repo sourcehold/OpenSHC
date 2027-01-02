@@ -33,12 +33,7 @@ namespace UI {
             } else {
                 TCHAR fileName[1000];
                 // "screen_capture_%03d.bmp"
-#ifdef UNICODE
-                OpenSHC::Global::PrintToDestination(
-                    fileName, TEXT(S_SCREEN_CAPTURE__03D_BMP_005A6520), screenshotNumber);
-#else
-                OpenSHC::OS::_sprintf(fileName, S_SCREEN_CAPTURE__03D_BMP_005A6520, screenshotNumber);
-#endif
+                _stprintf(fileName, TEXT(S_SCREEN_CAPTURE__03D_BMP_005A6520), screenshotNumber);
                 _tcscat(path, fileName);
             }
 

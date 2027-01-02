@@ -23,11 +23,7 @@ namespace IO {
 #ifdef OPENSHC_EXTREME
         this->discoverMapFiles(TEXT(S_MAPSEXTREME_MAP_005A649C));
 #else
-#ifdef UNICODE
         this->discoverMapFiles(TEXT(S_MAPS_MAP_005A64B0));
-#else
-        this->discoverMapFiles(S_MAPS_MAP_005A64B0);
-#endif
 #endif
         this->loadedMapsCount = this->mapFileCounter;
 
@@ -37,11 +33,7 @@ namespace IO {
 
             TCHAR resourceFileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
             _tcscpy(resourceFileName, mapName);
-#ifdef UNICODE
             _tcscat(resourceFileName, TEXT(S__MAP_005A2294));
-#else
-            strcat(resourceFileName, S__MAP_005A2294);
-#endif
             DAT_ResourceManager.resolveResourceFileName(FRT_MAPS, resourceFileName);
             FilePackagerObj.readMapHeader(FALSE);
 

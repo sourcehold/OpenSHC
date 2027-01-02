@@ -72,13 +72,8 @@ namespace UI {
                     DAT_MapPropertiesState.indexStored = 20;
                     DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_VALUE);
                     // "%d"
-#ifdef UNICODE
-                    OpenSHC::Global::PrintToDestination(text, TEXT(S__D_005AA7F0),
+                    _stprintf(text, TEXT(S__D_005AA7F0),
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]);
-#else
-                    OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
-                        DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]);
-#endif
                     DAT_UserTextHandlerState.copyIntoTextArray(text);
                     DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
                     DAT_MapPropertiesState.DAT_MapEditorUnitPointsSum = DAT_MapPropertiesState.sumUnitPoints();
@@ -89,15 +84,9 @@ namespace UI {
                 DAT_MapPropertiesState.indexStored = 0;
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_VALUE);
                 // "%d"
-#ifdef UNICODE
-                OpenSHC::Global::PrintToDestination(text, TEXT(S__D_005AA7F0),
+                _stprintf(text, TEXT(S__D_005AA7F0),
                     DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
                             .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]);
-#else
-                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
-                    DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
-                            .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]);
-#endif
                 DAT_UserTextHandlerState.copyIntoTextArray(text);
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_START_GOODS, FALSE);
@@ -148,13 +137,8 @@ namespace UI {
                 DAT_UserTextHandlerState.copyIntoTextArray(TEXT(S__005A5339));
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_EVENT_YEAR);
                 // "%d"
-#ifdef UNICODE
-                OpenSHC::Global::PrintToDestination(text, TEXT(S__D_005AA7F0),
+                _stprintf(text, TEXT(S__D_005AA7F0),
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
-#else
-                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
-                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
-#endif
                 DAT_UserTextHandlerState.copyIntoTextArray(text);
                 DAT_MapPropertiesState.field_0x1356c = 0;
                 DAT_MapPropertiesState.offset = 0;
@@ -204,13 +188,8 @@ namespace UI {
                 DAT_MapPropertiesState.flag = TRUE;
                 // fixme: the formatted year is not used (the original does the same, 0x004B86E5)
                 // "%d"
-#ifdef UNICODE
-                OpenSHC::Global::PrintToDestination(text, TEXT(S__D_005AA7F0),
+                _stprintf(text, TEXT(S__D_005AA7F0),
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
-#else
-                OpenSHC::OS::_sprintf(text, S__D_005AA7F0,
-                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
-#endif
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NEW_EVENT, FALSE);
                 return;
             }

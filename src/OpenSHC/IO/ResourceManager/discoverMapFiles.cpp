@@ -31,19 +31,11 @@ namespace IO {
         BOOLEnum _originalMaps = FALSE;
         BOOLEnum originalMapsScanned = FALSE;
 
-#ifdef UNICODE
         if (!_tcsicmp(param_1, TEXT(S_MAPS_MAP_005A64B0))) {
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
         if (!_tcsicmp(param_1, TEXT(S_MAPSEXTREME_MAP_005A649C))) {
-#else
-        if (!OS::__stricmp(param_1, S_MAPS_MAP_005A64B0)) {
-            _missionMaps = TRUE;
-            _originalMaps = TRUE;
-        }
-        if (!OS::__stricmp(param_1, S_MAPSEXTREME_MAP_005A649C)) {
-#endif
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
@@ -92,12 +84,7 @@ namespace IO {
             // since all strings are of type ptr, I can not get the length of the string during runtime via sizeof
             // "magic numbers" here consider the length of "mission" and in relation to that
 
-#ifdef UNICODE
-            // the old name: OLDNAMES.lib takes it to _wcsnicmp, so the runtime's object comes behind the unicows thunks
-            if (_missionMaps && !wcsnicmp(this->loadedMapNames[this->mapFileCounter], TEXT(S_MISSION_005A6494), 7)
-#else
-            if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], S_MISSION_005A6494, 7)
-#endif
+            if (_missionMaps && !_tcsnicmp(this->loadedMapNames[this->mapFileCounter], TEXT(S_MISSION_005A6494), 7)
                 && this->loadedMapNames[this->mapFileCounter][7] >= '0'
                 && this->loadedMapNames[this->mapFileCounter][7] <= '9') {
 
@@ -144,11 +131,7 @@ namespace IO {
 
             // required, otherwise copy elision will not work
             TSTRING path(this->paths_getDocumentsMapsFolderString(TRUE));
-#ifdef UNICODE
             path += TEXT(S__MAP_005A648C);
-#else
-            path += S__MAP_005A648C;
-#endif
 
             // the first handle is overwritten without a FindClose: a leak in the original
             _handle = FindFirstFile(path.c_str(), &_win32FindData);

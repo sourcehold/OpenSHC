@@ -900,22 +900,12 @@ namespace Map {
                         DAT_GameSynchronyState.addChatMessageToDisplayList(
                             owner, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);
                         // "%s %d %s"
-#ifdef UNICODE
-                        OpenSHC::Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage,
-                            TEXT(S__S__D__S_005ABED0),
+                        _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__D__S_005ABED0),
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 41),
                             gold,
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 42));
-#else
-                        OpenSHC::OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__D__S_005ABED0,
-                            DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                                OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 41),
-                            gold,
-                            DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                                OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 42));
-#endif
                         DAT_GameSynchronyState.addChatMessageToDisplayList(owner, 0);
                         DAT_AICState.playPlayerKilledBiksFromKilledAndKillerPlayer(
                             owner, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);

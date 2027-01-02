@@ -264,6 +264,7 @@ namespace Synchrony {
         undefined1 padding_0x106eec[4]; // 0x00106EEC length: 4
         undefined4 skirmishWinCondition; // 0x00106EF0 length: 4
         undefined4 skirmishTroopsCostGold; // 0x00106EF4 length: 4
+        // a name's 1001 characters and the alignment of the int behind them, as the class is packed
 #ifdef UNICODE
         TCHAR mapNameToReceive[1002]; // 0x00106EF8 length: 1004
 #else

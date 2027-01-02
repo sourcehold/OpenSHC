@@ -38,13 +38,8 @@ namespace UI {
             TCHAR yearText[OPENSHC_YEAR_TEXT_LENGTH];
             // the game reads the year through currentEventID, not eventID
             // "%d"
-#ifdef UNICODE
-            OpenSHC::Global::PrintToDestination(yearText, TEXT(S__D_005AA7F0),
+            _stprintf(yearText, TEXT(S__D_005AA7F0),
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
-#else
-            OpenSHC::OS::_sprintf(yearText, S__D_005AA7F0,
-                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
-#endif
             DAT_UserTextHandlerState.copyIntoTextArray(yearText);
             switch (DAT_MapPropertiesState.editedEventType) {
             case 1:

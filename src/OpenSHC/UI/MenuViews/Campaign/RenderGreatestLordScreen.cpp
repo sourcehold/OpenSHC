@@ -535,11 +535,7 @@ namespace UI {
                             OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthEnd));
 #else
                     // "%s %d - %s %d": the first month and year, then the last
-#ifdef UNICODE
-                    Global::PrintToDestination(dateText, TEXT(S__S__D____S__D_005AAF3C),
-#else
-                    OpenSHC::OS::_sprintf(dateText, S__S__D____S__D_005AAF3C,
-#endif
+                    _stprintf(dateText, TEXT(S__S__D____S__D_005AAF3C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthStart),
                         DAT_GameSynchronyState.finalResults.tail.tail1.yearStart,
@@ -584,21 +580,11 @@ namespace UI {
             // Extreme: show the score and the save file to submit it with
             TCHAR scoreText[100];
             // " : %d        "
-#ifdef UNICODE
-            Global::PrintToDestination(scoreText, TEXT(S____D_005AAF2C),
-#else
-            OpenSHC::OS::_sprintf(scoreText, S____D_005AAF2C,
-#endif
+            _stprintf(scoreText, TEXT(S____D_005AAF2C),
                 OpenSHC::UI::MenuItems::RankingGames::ComputeSkMasterScore(DAT_GameSynchronyState.currentPlayerSlotID));
             TCHAR saveText[100];
             // " :   -M%d-%d.sav": the trail's next mission and DAT_00ed3118
-#ifdef UNICODE
-            Global::PrintToDestination(
-                saveText, TEXT(S____M_D_D_SAV_005AAF18), DAT_GameCore.extremeTrailProgress + 1, DAT_00ed3118);
-#else
-            OpenSHC::OS::_sprintf(
-                saveText, S____M_D_D_SAV_005AAF18, DAT_GameCore.extremeTrailProgress + 1, DAT_00ed3118);
-#endif
+            _stprintf(saveText, TEXT(S____M_D_D_SAV_005AAF18), DAT_GameCore.extremeTrailProgress + 1, DAT_00ed3118);
             int boxRight;
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                 // "Extreme Score"

@@ -36,8 +36,8 @@ namespace IO {
 
 #ifdef UNICODE
         // every character of the four addresses cleared one by one
-        for (int address = 0; address < 4; ++address) {
-            for (int i = 0; i < 20; ++i) {
+        for (int address = 0; address < countof(DAT_GameSynchronyState.recentIPAddresses); ++address) {
+            for (int i = 0; i < countof(DAT_GameSynchronyState.recentIPAddresses[address]); ++i) {
                 DAT_GameSynchronyState.recentIPAddresses[address][i] = 0;
             }
         }
@@ -84,27 +84,17 @@ namespace IO {
 #ifdef OPENSHC_EXTREME
         // Crusader Extreme keeps its settings apart from the original's
         _tcscat(configPath, TEXT(S_CRUSADEREXTREME_CFG_005A75F4));
-#elif defined(UNICODE)
+#else
         _tcscat(configPath, TEXT(S_CRUSADER_CFG_005A75BC));
-#else
-        strcat(configPath, S_CRUSADER_CFG_005A75BC);
 #endif
-#ifdef UNICODE
-        FILE* _File = OS::_wfopen(configPath, TEXT(S_RB_005A4E18));
-#else
-        FILE* _File = OS::_fopen(configPath, S_RB_005A4E18);
-#endif
+        FILE* _File = _tfopen(configPath, TEXT(S_RB_005A4E18));
 
         unsigned int configVersionUnk = 0xffffffff;
 
         // NOTE: Weird stack sizes. No idea if this were truly the sizes or if something is missing here, but the
         // function fits.
         WCHAR wideCharBuffer[266];
-#ifdef UNICODE
-        WCHAR charBuffer[512];
-#else
-        char charBuffer[512];
-#endif
+        TCHAR charBuffer[512];
         if (_File) {
             OS::_fseek(_File, 0, FILE_END);
             long _fileLength = OS::_ftell(_File);

@@ -40,11 +40,7 @@ namespace Map {
         DAT_UserTextHandlerState.resetToTextIndex(10);
         TCHAR yearText[OPENSHC_YEAR_TEXT_LENGTH];
         // "%d"
-#ifdef UNICODE
-        Global::PrintToDestination(yearText, TEXT(S__D_005AA7F0), DAT_MapPropertiesState.SEC_StartingYear);
-#else
-        OS::_sprintf(yearText, S__D_005AA7F0, DAT_MapPropertiesState.SEC_StartingYear);
-#endif
+        _stprintf(yearText, TEXT(S__D_005AA7F0), DAT_MapPropertiesState.SEC_StartingYear);
         DAT_UserTextHandlerState.copyIntoTextArray(yearText);
         DAT_MapPropertiesState.eventListSelection = -1;
         DAT_MapPropertiesState.eventListScrollOffset = 0;

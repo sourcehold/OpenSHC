@@ -649,11 +649,7 @@ __declspec(selectany) __declspec(align(8)) pointer PTR_00b601b8 = (pointer) "bad
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum DAT_RenderMiniMapOrBinkFlag;
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_02427470;
 __declspec(selectany) DWORD DWORD_0242746c;
-#ifdef UNICODE
-__declspec(selectany) __declspec(align(4)) byte UNK_UnusedTextLocation1[2004];
-#else
-__declspec(selectany) __declspec(align(4)) byte UNK_UnusedTextLocation1[1004];
-#endif
+__declspec(selectany) __declspec(align(4)) byte UNK_UnusedTextLocation1[TCHAR_BYTES(1001)];
 __declspec(selectany) uint TIME_ReceivedMessage_2;
 __declspec(selectany) uint TIME_ReceivedMessage_1;
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum FLAG_JokeAIMessageArray[17];
@@ -1071,11 +1067,7 @@ __declspec(selectany) int DAT_UnitTypeRelatedCounter[80];
 __declspec(selectany) int INT_00b95f6c;
 __declspec(selectany) int INT_00b95f68;
 __declspec(selectany) int INT_00b95f64;
-#ifdef UNICODE
-__declspec(selectany) TCHAR DAT_MapNameCache[1002];
-#else
-__declspec(selectany) TCHAR DAT_MapNameCache[1004];
-#endif
+__declspec(selectany) TCHAR DAT_MapNameCache[1001];
 __declspec(selectany) int INT_00b95b74;
 __declspec(selectany) undefined4 DAT_00b95b70;
 __declspec(selectany) undefined4 DAT_00b95b6c;

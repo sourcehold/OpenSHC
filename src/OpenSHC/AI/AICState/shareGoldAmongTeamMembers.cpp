@@ -55,16 +55,9 @@ namespace AI {
                 DAT_GameSynchronyState.addChatMessageToDisplayList(targetPlayer, 0);
 
                 // "Gold"
-#ifdef UNICODE
-                Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__D__S___005A7674),
-                    goldPerPlayer,
+                _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__D__S___005A7674), goldPerPlayer,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         DE::SHCDE::TEXT_GOODS, Game::Resources::RT_GOLD));
-#else
-                OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S___005A7674, goldPerPlayer,
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                        DE::SHCDE::TEXT_GOODS, Game::Resources::RT_GOLD));
-#endif
                 DAT_GameSynchronyState.addChatMessageToDisplayList(targetPlayer, playerID);
             }
 

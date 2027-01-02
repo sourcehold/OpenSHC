@@ -77,28 +77,16 @@ namespace UI {
                     _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 1));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
-#ifdef UNICODE
-                    OpenSHC::Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage,
-                        TEXT(S__D__S___005A7674), amount,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__D__S___005A7674), amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
-#else
-                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S___005A7674, amount,
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
-#endif
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, receiverPlayerID);
                 }
                 if (senderPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
                     _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 2));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
-#ifdef UNICODE
-                    OpenSHC::Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage,
-                        TEXT(S__D__S_005A766C), amount,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__D__S_005A766C), amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
-#else
-                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S_005A766C, amount,
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
-#endif
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
                 }
             }

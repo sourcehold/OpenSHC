@@ -8,11 +8,7 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C420
     BOOLEnum ResourceManager::doesFileExist(TCHAR* filename)
     {
-#ifdef UNICODE
-        int _fileHandle = OS::_ucrt_wopen(filename, _O_BINARY, 0);
-#else
-        int _fileHandle = OS::_ucrt_open(filename, _O_BINARY, 0);
-#endif
+        int _fileHandle = _topen(filename, _O_BINARY, 0);
         if (_fileHandle == -1) {
             return FALSE;
         }

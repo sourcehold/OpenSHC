@@ -73,7 +73,7 @@ Chinese and Japanese Crusader use the same layout files; only the language's con
   depends on where unused functions lie in the link and on how many there are (`icf-padding.txt`). One object of them was
   not enough for these versions, so the file can hold several, each with its own `before SOURCE` line. The linker's sort
   keys change with the places, not with the numbers: dump one link with the objects in place, then try the numbers in a
-  replay of the sort.
+  replay of the sort. The generated padding source overflows the object format at about 32640 functions (C1128).
 - **Empty functions.** The 40 empty destructors and nine empty constructors are one fold group each. All of a group lie
   where the version's exe keeps its copy, so nearly any choice of the linker is right.
 - **pklib.** `implode.obj` and `explode.obj` each have the copy function. The Russian and Ukrainian exes keep
@@ -91,26 +91,9 @@ the link, and the version then needs new numbers in its `icf-padding.txt`.
 Crusader have 60). So each target reads a data source instead: `reccmp/functions-<game>-<language>.csv`. It lists the
 original's address of each function, string, float, vtable and global, with the decorated name our build gives the
 same item. reccmp pairs those rows by symbol, and C functions also by plain name (`malloc`). `library` rows are paired
-but not scored. The rows come from the pairing of the scoring tools (see Tools): functions by their code, data by
-their bytes at or near the same address.
+but not scored. The rows were made by pairing the two exes: functions by their code, data by their bytes at or near
+the same address.
 
 The language presets link without `/debug`, so there is no pdb. Before running reccmp on a version,
 `python tools/versions/relink_pdb.py build-<preset>` links that build's objects again with `/debug /OPT:REF`, into
 `build-<preset>/reccmp/`, where `reccmp-build.yml` looks. Then `reccmp-reccmp --target <TARGET>` in `reccmp/exe`.
-
-## Tools
-
-The search tools are not in the repository. They are in `OpenSHC-worktrees/versions-tools` and assume the
-build worktree `match105`. Each script's docstring says how to use it; `VER` is one of
-`ru uk cn ja exr exu exc exj en ex`.
-
-- `versions/cycle.sh VER...` builds a version and checks it: `pair.py` (functions by code), `refs.py` (every address),
-  `order.py` (sources out of order), `rlay.py` (`.rdata`, `.data`). `same.sh VER...` compares the sections.
-- `versions/vt.py VER FUNC` compiles one unit and compares a function, with source variants (`-v`) or paddings (`-p`).
-- `versions/unitfit.py` and `versions/coords.py` find a unit's paddings. `coords.py` shows which symbol numbers each
-  function depends on, and `-pair` moves two of them at once.
-- `versions/solve.sh VER` finds the fold padding: rules from the original (`icfrules.py`), a dump of the linker's sort
-  (`imptoy/icf/exdump.py`), the search over two places and two numbers (`imptoy/icf/hunt.py`, `sim7.c`), the new
-  `icf-padding.txt` (`setpad.py`), a build and the comparison. It takes 5 to 30 minutes per version.
-- `versions/crossmatch.py` compares the original exes with each other.
-- The generated padding source overflows the object format at about 32640 functions (C1128).

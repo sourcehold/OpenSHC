@@ -130,11 +130,7 @@ namespace UI {
                 if (entry.score != 0) {
                     TCHAR* const trail = DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, entry.score);
-#ifdef UNICODE
-                    OpenSHC::Global::PrintToDestination(trailName, TEXT(S__S__005AB7A0), trail);
-#else
-                    OpenSHC::OS::_sprintf(trailName, S__S__005AB7A0, trail);
-#endif
+                    _stprintf(trailName, TEXT(S__S__005AB7A0), trail);
                     int const width = DAT_TextManagerObject.computeTextWidth(trailName, 18);
                     DAT_TextManagerObject.isSingleLineMode = TRUE;
                     if (width > 160) {
@@ -353,15 +349,9 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 176,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
-#ifdef UNICODE
-                    OpenSHC::Global::PrintToDestination(trailName, TEXT(S__S__005AB7A0),
+                    _stprintf(trailName, TEXT(S__S__005AB7A0),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, hovered.score));
-#else
-                    OpenSHC::OS::_sprintf(trailName, S__S__005AB7A0,
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                            OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, hovered.score));
-#endif
                     DAT_TextManagerObject.renderTextToScreen(trailName,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 225,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,

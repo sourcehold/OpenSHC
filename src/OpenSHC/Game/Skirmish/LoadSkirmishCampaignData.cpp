@@ -46,8 +46,9 @@ namespace Game {
         strcpy(CHAR_ARRAY_00eb0ab0, mission->mapNameAddress);
 #endif
 #ifdef UNICODE
-        // the language versions clear each name by its count of characters: its first half
-        for (int i = 0; i < 9; ++i) {
+        // fixme: memset takes bytes, but the language versions pass the count of characters, so only the first
+        // half of each name is cleared
+        for (int i = 0; i < countof(DAT_GameSynchronyState.DAT_PlayerNames); ++i) {
             OS::_memset(DAT_GameSynchronyState.DAT_PlayerNames[i], 0,
                 TCHAR_COUNT(sizeof(DAT_GameSynchronyState.DAT_PlayerNames[i])));
         }

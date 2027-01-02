@@ -13,10 +13,6 @@
 
 namespace OpenSHC {
 
-// 1000 bytes more in the language versions
-#ifdef UNICODE
-extern byte UNK_UnusedTextLocation1[2004];
-#else
-extern byte UNK_UnusedTextLocation1[1004];
-#endif
+// a name's 1001 characters
+extern byte UNK_UnusedTextLocation1[TCHAR_BYTES(1001)];
 } // namespace OpenSHC

@@ -74,19 +74,11 @@ namespace UI {
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                         + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset]));
             // ".map"
-#ifdef UNICODE
             _tcscat(mapFileName, TEXT(S__MAP_005A2294));
-#else
-            strcat(mapFileName, S__MAP_005A2294);
-#endif
         } else {
             _tcscpy(mapFileName, DAT_GameCore.standaloneFilename);
             // ".map"
-#ifdef UNICODE
             _tcscat(mapFileName, TEXT(S__MAP_005A2294));
-#else
-            strcat(mapFileName, S__MAP_005A2294);
-#endif
             // kept for behind the load, where it is written back to standaloneFilename
             _tcscpy(mapName, DAT_GameCore.standaloneFilename);
         }

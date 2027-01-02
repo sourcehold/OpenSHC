@@ -12,13 +12,11 @@ namespace IO {
     {
 #ifdef UNICODE
         TCHAR const* _resourceName = this->getWideFileNameOfCurrentActiveResource();
-        int basenameEnd = _tcslen(_resourceName);
-        _tcscpy(DAT_CurrentResourceCoreName, TEXT(""));
 #else
-        char const* _resourceName = this->getFileNameOfCurrentActiveResource();
-        int basenameEnd = strlen(_resourceName);
-        DAT_CurrentResourceCoreName[0] = '\0';
+        TCHAR const* _resourceName = this->getFileNameOfCurrentActiveResource();
 #endif
+        int basenameEnd = _tcslen(_resourceName);
+        TCHAR_CLEAR(DAT_CurrentResourceCoreName);
 
         for (int basenameStart = basenameEnd - 1; basenameStart >= 0; --basenameStart) {
             if (_resourceName[basenameStart] == '.') {

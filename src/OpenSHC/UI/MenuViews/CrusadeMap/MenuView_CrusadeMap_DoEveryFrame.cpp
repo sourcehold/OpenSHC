@@ -196,15 +196,16 @@ namespace UI {
                     nameX, nameY, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
 #ifdef OPENSHC_CJK
                 // the year the mission starts in, behind the era
-                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
-                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
-                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
+                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.skirmishTrailStartDateInMonths[DAT_GameCore.skirmishTrailProgress] / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 // the date reached so far: era, year, month
-                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
+                DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.skirmishTrailYearReached / 12,
@@ -224,7 +225,8 @@ namespace UI {
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 if (DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_GERMAN) {
-                    DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
+                    DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
@@ -245,7 +247,8 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), monthX,
                     monthY, OpenSHC::Text::TTA_RIGHT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 if (DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_GERMAN) {
-                    DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
+                    DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
@@ -344,15 +347,16 @@ namespace UI {
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
 #ifdef OPENSHC_CJK
                 // the year the mission starts in, behind the era (the original takes the skirmish trail's mission here)
-                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
-                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
-                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
+                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.warchestTrailStartDatesInMonths[DAT_GameCore.skirmishTrailProgress] / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 // the date reached so far: era, year, month
-                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
+                DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.warchestTrailYearReached / 12,
@@ -372,7 +376,8 @@ namespace UI {
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 if (DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_GERMAN) {
-                    DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
+                    DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
@@ -393,7 +398,8 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), monthX,
                     monthY, OpenSHC::Text::TTA_RIGHT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 if (DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_GERMAN) {
-                    DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
+                    DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
@@ -492,15 +498,16 @@ namespace UI {
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
 #ifdef OPENSHC_CJK
                 // the year the mission starts in, behind the era (the original takes the skirmish trail's mission here)
-                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
-                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
-                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
+                    OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.extremeTrailStartDatesInMonths[DAT_GameCore.skirmishTrailProgress] / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 // the date reached so far: era, year, month
-                DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
+                DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 600,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.extremeTrailYearReached / 12,
@@ -520,7 +527,8 @@ namespace UI {
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 if (DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_GERMAN) {
-                    DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
+                    DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 17,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
@@ -541,7 +549,8 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), monthX,
                     monthY, OpenSHC::Text::TTA_RIGHT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 if (DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_GERMAN) {
-                    DAT_TextManagerObject.renderTextToScreen(" A.D.", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
+                    DAT_TextManagerObject.renderTextToScreen(S_A_D__005AB5E4,
+                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 700,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {

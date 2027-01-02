@@ -40,7 +40,8 @@ namespace IO {
         byte unused_0x18[985]; // 0x00000018 length: 985
         char strFileTitle[1001]; // 0x000003F1 length: 1001
         bool isConfigPathLoaded; // 0x000007DA length: 1
-        // the language versions (UNICODE) keep the paths and the map names wide
+        // the language versions (UNICODE) keep the paths and the map names wide. The paddings are the alignment the
+        // compiler gives a wide array and the int behind it, written out as the class is packed
 #ifdef UNICODE
         undefined1 padding_0x7db;
         TCHAR configPath[1001];

@@ -139,9 +139,11 @@ namespace Game {
         BOOLEnum solitaryAltUDungeon; // 0x00000964 length: 4
         BOOLEnum descriptionUseStringTable; // 0x00000968 length: 4
         dword descriptionStringTableIndex; // 0x0000096C length: 4
-#ifdef UNICODE
         // the language versions (UNICODE) keep these texts wide: the buffer's 1000 bytes hold 500 characters, and the
-        // file name takes 1001 characters, with its narrow form for the map files behind it
+        // file name takes 1001 characters, with its narrow form for the map files behind it. The English versions have
+        // the room for that second name as well and do not use it. The bytes behind it align the next int (the class is
+        // packed)
+#ifdef UNICODE
         TCHAR temporaryTextBufferOfSize1000[500]; // 0x00000970 length: 1000
         TCHAR standaloneFilename[1001]; // 0x00000D58 length: 2002
         char standaloneFilenameMultiByte[1001]; // 0x0000152A length: 1001

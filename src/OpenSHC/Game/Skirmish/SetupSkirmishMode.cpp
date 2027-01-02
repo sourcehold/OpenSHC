@@ -53,8 +53,9 @@ namespace Game {
         DAT_GameSynchronyState.DPLAYX_ReceivedPlayerID = 1;
         DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
 #ifdef UNICODE
-        // the language versions clear each name by its count of characters: its first half
-        for (int i = 0; i < 9; ++i) {
+        // fixme: memset takes bytes, but the language versions pass the count of characters, so only the first
+        // half of each name is cleared
+        for (int i = 0; i < countof(DAT_GameSynchronyState.DAT_PlayerNames); ++i) {
             memset(DAT_GameSynchronyState.DAT_PlayerNames[i], 0,
                 TCHAR_COUNT(sizeof(DAT_GameSynchronyState.DAT_PlayerNames[i])));
         }

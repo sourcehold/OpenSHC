@@ -34,11 +34,8 @@ namespace UI {
             // cleared whole
             DAT_TextEditorState.customTextMaxLength = TCHAR_COUNT(sizeof(DAT_GameCore.temporaryTextBufferOfSize1000));
             DAT_TextEditorState.openMapDescriptionEditorDialog(0);
-#ifdef UNICODE
-            DAT_TextEditorState.setCustomHelpText(DAT_GameCore.temporaryTextBufferOfSize1000, 499);
-#else
-            DAT_TextEditorState.setCustomHelpText(DAT_GameCore.temporaryTextBufferOfSize1000, 999);
-#endif
+            DAT_TextEditorState.setCustomHelpText(
+                DAT_GameCore.temporaryTextBufferOfSize1000, OPENSHC_MAP_DESCRIPTION_MAX_LENGTH);
             OS::_memset(
                 DAT_GameCore.temporaryTextBufferOfSize1000, 0, sizeof(DAT_GameCore.temporaryTextBufferOfSize1000));
             DAT_GameCore.descriptionUseStringTable = FALSE;

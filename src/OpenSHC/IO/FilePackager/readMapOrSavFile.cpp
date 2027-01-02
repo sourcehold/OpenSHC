@@ -459,7 +459,7 @@ namespace IO {
         this->tempMem = NULL;
 #ifdef UNICODE
         if (DAT_GameSynchronyState.finalResults.finalGold[0] == OPENSHC_NO_WIDE_RESULTS_MARKER) {
-            for (int player = 0; player < 9; ++player) {
+            for (int player = 0; player < countof(DAT_GameSynchronyState.finalResults.names); ++player) {
                 DAT_WideCharMultiByteState.multiByteToWideCharacter(DAT_GameSynchronyState.finalResults.names[player],
                     DAT_GameSynchronyState.finalResultsMultiByte.names[player]);
                 DAT_GameSynchronyState.finalResults.active[player]
@@ -472,7 +472,8 @@ namespace IO {
                     = DAT_GameSynchronyState.finalResultsMultiByte.finalMaxGoodThings[player];
                 DAT_GameSynchronyState.finalResults.finalTimeAlive[player]
                     = DAT_GameSynchronyState.finalResultsMultiByte.finalTimeAlive[player];
-                for (int other = 0; other < 9; ++other) {
+                for (int other = 0; other < countof(DAT_GameSynchronyState.finalResults.finalKillMatrix[player]);
+                    ++other) {
                     DAT_GameSynchronyState.finalResults.finalKillMatrix[player][other]
                         = DAT_GameSynchronyState.finalResultsMultiByte.finalKillMatrix[player][other];
                 }

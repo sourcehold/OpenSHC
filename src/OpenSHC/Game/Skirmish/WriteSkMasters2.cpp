@@ -25,17 +25,11 @@ namespace Game {
         _tcscpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
 #ifdef OPENSHC_EXTREME
         _tcscat(path, TEXT(S_SKMASTERSEX_DAT_005AADD0));
-#elif defined(UNICODE)
-        _tcscat(path, TEXT(S_SKMASTERS2_DAT_005AAD80));
 #else
-        strcat(path, S_SKMASTERS2_DAT_005AAD80);
+        _tcscat(path, TEXT(S_SKMASTERS2_DAT_005AAD80));
 #endif
 
-#ifdef UNICODE
-        FILE* _File = OpenSHC::OS::_wfopen(path, TEXT(S_WB_005A5510));
-#else
-        FILE* _File = OpenSHC::OS::_fopen(path, S_WB_005A5510);
-#endif
+        FILE* _File = _tfopen(path, TEXT(S_WB_005A5510));
         if (!_File) {
             return;
         }

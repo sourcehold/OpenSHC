@@ -19,11 +19,7 @@ namespace UI {
                 style = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
             }
             style |= WS_VISIBLE;
-#ifdef UNICODE
-            SetWindowLongW(this->windowHandle, GWL_STYLE, style);
-#else
-            SetWindowLongA(this->windowHandle, GWL_STYLE, style);
-#endif
+            SetWindowLong(this->windowHandle, GWL_STYLE, style);
             RECT windowRect;
             SetRect(&windowRect, 0, 0, this->resolutionX, this->resolutionY);
             AdjustWindowRect(&windowRect, style, FALSE);

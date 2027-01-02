@@ -29,12 +29,8 @@ namespace UI {
             wndClass.hCursor = NULL;
             wndClass.hbrBackground = NULL;
             wndClass.lpszMenuName = NULL;
-#ifdef UNICODE
-            wndClass.lpszClassName = TEXT(S_FFWINCLASS_005A59C8);
-#else
             // "FFwinClass"
-            wndClass.lpszClassName = S_FFWINCLASS_005A59C8;
-#endif
+            wndClass.lpszClassName = TEXT(S_FFWINCLASS_005A59C8);
             if (!RegisterClass(&wndClass)) {
                 return FALSE;
             }

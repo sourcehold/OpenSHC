@@ -50,7 +50,7 @@ namespace IO {
         }
 #ifdef UNICODE
         // the file holds the statistics with narrow names, as the English versions write them
-        for (int player = 0; player < 9; ++player) {
+        for (int player = 0; player < countof(DAT_GameSynchronyState.finalResults.names); ++player) {
             DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
                 DAT_GameSynchronyState.finalResultsMultiByte.names[player],
                 DAT_GameSynchronyState.finalResults.names[player]);
@@ -64,7 +64,7 @@ namespace IO {
                 = DAT_GameSynchronyState.finalResults.finalMaxGoodThings[player];
             DAT_GameSynchronyState.finalResultsMultiByte.finalTimeAlive[player]
                 = DAT_GameSynchronyState.finalResults.finalTimeAlive[player];
-            for (int other = 0; other < 9; ++other) {
+            for (int other = 0; other < countof(DAT_GameSynchronyState.finalResults.finalKillMatrix[player]); ++other) {
                 DAT_GameSynchronyState.finalResultsMultiByte.finalKillMatrix[player][other]
                     = DAT_GameSynchronyState.finalResults.finalKillMatrix[player][other];
             }

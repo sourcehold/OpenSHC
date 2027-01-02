@@ -99,11 +99,7 @@ namespace UI {
         Game::GameModeInt const gameMode = DAT_GameSynchronyState.currentGameMode;
         DAT_GameCore.missionNumber1to20 = 1;
         _tcscpy(mapFileName, DAT_GameSynchronyState.mapName);
-#ifdef UNICODE
         _tcscat(mapFileName, TEXT(S__MAP_005A2294));
-#else
-        strcat(mapFileName, S__MAP_005A2294);
-#endif
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, mapFileName);
         DAT_TileMapState.setupAllMapSections();
 

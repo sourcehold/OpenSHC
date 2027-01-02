@@ -27,15 +27,9 @@ namespace UI {
             DAT_GameSynchronyState.field_0x1072e8 = -1;
             DAT_GameSynchronyState.field_0x1072ec = -1;
             // "Game Speed"
-#ifdef UNICODE
-            OpenSHC::Global::PrintToDestination(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__D_005A2284),
+            _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__D_005A2284),
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 82),
                 DAT_GameSynchronyState.skirmishGameSpeedLevel);
-#else
-            OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__D_005A2284,
-                DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 82),
-                DAT_GameSynchronyState.skirmishGameSpeedLevel);
-#endif
             DAT_UserTextHandlerState.copyIntoTextArray(DAT_GameSynchronyState.receivedChatMessage);
             // Tell everyone but the player who changed it.
             for (int receiver = 0; receiver < 9; ++receiver) {

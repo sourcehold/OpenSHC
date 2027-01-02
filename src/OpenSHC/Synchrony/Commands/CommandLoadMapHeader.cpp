@@ -20,7 +20,8 @@ namespace Synchrony {
     {
         dword mapChecksum;
 #ifdef UNICODE
-        TCHAR mapName[2006]; // the size of the original's buffer
+        // the name has 1000 characters; the original reserves room for this many on its stack
+        WCHAR mapName[2006];
 #else
         WCHAR wideMapName[1010];
 #endif

@@ -24,11 +24,7 @@ namespace IO {
 
             TCHAR mapFileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
             _tcscpy(mapFileName, mapName);
-#ifdef UNICODE
             _tcscat(mapFileName, TEXT(S__MAP_005A2294));
-#else
-            strcat(mapFileName, S__MAP_005A2294);
-#endif
             this->resolveResourceFileName(FRT_MAPS, mapFileName);
             FilePackagerObj.readMapHeader(FALSE);
             if (DAT_GameCore.savedMapLocked == Map::MLS_EDITABLE) {

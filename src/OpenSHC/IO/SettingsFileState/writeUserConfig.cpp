@@ -32,17 +32,11 @@ namespace IO {
 #ifdef OPENSHC_EXTREME
         // Crusader Extreme keeps its settings apart from the original's
         _tcscat(configPath, TEXT(S_CRUSADEREXTREME_CFG_005A75F4));
-#elif defined(UNICODE)
-        _tcscat(configPath, TEXT(S_CRUSADER_CFG_005A75BC));
 #else
-        strcat(configPath, S_CRUSADER_CFG_005A75BC);
+        _tcscat(configPath, TEXT(S_CRUSADER_CFG_005A75BC));
 #endif
 
-#ifdef UNICODE
-        FILE* _File = OS::_wfopen(configPath, TEXT(S_WB_005A5510));
-#else
-        FILE* _File = OS::_fopen(configPath, S_WB_005A5510);
-#endif
+        FILE* _File = _tfopen(configPath, TEXT(S_WB_005A5510));
         if (!_File) {
             return;
         }

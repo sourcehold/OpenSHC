@@ -39,6 +39,12 @@
 #define _tcscmp wcscmp
 #define _ttoi _wtoi
 #define _tcsicmp OpenSHC::OS::__wcsicmp
+// the old name: OLDNAMES.lib takes it to _wcsnicmp, so the runtime's object comes behind the unicows thunks
+#define _tcsnicmp wcsnicmp
+#define _tfopen OpenSHC::OS::_wfopen
+#define _topen OpenSHC::OS::_ucrt_wopen
+// the language versions print with the game's own function around vswprintf, which the English ones have as well
+#define _stprintf OpenSHC::Global::PrintToDestination
 #else
 #define _tcscpy strcpy
 #define _tcsncpy strncpy
@@ -47,6 +53,10 @@
 #define _tcscmp strcmp
 #define _ttoi atoi
 #define _tcsicmp OpenSHC::OS::__stricmp
+#define _tcsnicmp OpenSHC::OS::__strnicmp
+#define _tfopen OpenSHC::OS::_fopen
+#define _topen OpenSHC::OS::_ucrt_open
+#define _stprintf OpenSHC::OS::_sprintf
 #endif
 #endif
 
@@ -57,7 +67,7 @@
 #define OPENSHC_FONT_CHARSET SHIFTJIS_CHARSET
 #elif defined(OPENSHC_LANGUAGE_RUSSIAN)
 #define OPENSHC_FONT_CHARSET DEFAULT_CHARSET
-#else
+#else // Ukrainian and the English versions
 #define OPENSHC_FONT_CHARSET OEM_CHARSET
 #endif
 
@@ -171,6 +181,20 @@
 #define OPENSHC_SKMASTERS2_VERSION 3.01f
 #else
 #define OPENSHC_SKMASTERS2_VERSION 3.0
+#endif
+
+// The longest map description: the characters of GameCore::temporaryTextBufferOfSize1000 without the terminator
+#ifdef UNICODE
+#define OPENSHC_MAP_DESCRIPTION_MAX_LENGTH 499
+#else
+#define OPENSHC_MAP_DESCRIPTION_MAX_LENGTH 999
+#endif
+
+// The text of TEXT_SKIRMISH_MISC that the lobby's second extreme mode option announces itself with
+#ifdef UNICODE
+#define OPENSHC_EXTREME_MODE_2_TEXT 13
+#else
+#define OPENSHC_EXTREME_MODE_2_TEXT 14
 #endif
 
 // The font size of the construction menu's tooltips: the Chinese and Japanese versions write them one size larger

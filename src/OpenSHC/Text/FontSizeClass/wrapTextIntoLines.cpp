@@ -117,13 +117,8 @@ namespace Text {
                     currentIndexInLine = 0;
                 }
 
-#ifdef UNICODE
-                Global::PrintToDestination(&DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine],
-                    TEXT(S__S_005A5A08), _wordReceiver);
-#else
-                OpenSHC::OS::_sprintf(
-                    &DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine], S__S_005A5A08, _wordReceiver);
-#endif
+                _stprintf(&DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine], TEXT(S__S_005A5A08),
+                    _wordReceiver);
 
                 ++wordsInLine;
                 currentWidthOfLine += _wordWidth + whiteSpaceWidth; // printf adds "%s "
