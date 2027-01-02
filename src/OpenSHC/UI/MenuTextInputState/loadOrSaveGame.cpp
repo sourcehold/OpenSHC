@@ -10,6 +10,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
@@ -40,8 +41,8 @@ namespace UI {
         INT_00b95b64 = 1;
         if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
             && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
-            std::string savesPath(DAT_ResourceManager.paths_getSavesPath(true));
-            savesPath.append("*.msv", 5);
+            TSTRING savesPath(DAT_ResourceManager.paths_getSavesPath(true));
+            savesPath.append(TEXT(S__MSV_005A75D4), 5);
             DAT_ResourceManager.discoverMapFiles(savesPath.c_str());
             this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;
             for (int i = 0; i < DAT_ResourceManager.mapFileCounter; i++) {
@@ -55,8 +56,8 @@ namespace UI {
                 }
             }
         } else {
-            std::string savesPath(DAT_ResourceManager.paths_getSavesPath(true));
-            savesPath.append("*.sav", 5);
+            TSTRING savesPath(DAT_ResourceManager.paths_getSavesPath(true));
+            savesPath.append(TEXT(S__SAV_005A75CC), 5);
             DAT_ResourceManager.discoverMapFiles(savesPath.c_str());
             this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;
             for (int i = 0; i < DAT_ResourceManager.mapFileCounter; i++) {

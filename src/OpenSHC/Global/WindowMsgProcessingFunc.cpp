@@ -107,7 +107,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     BOOL _spaceIngameMenuCheck;
     uint _newMapRotation;
     BOOL _leftKeyIngameMenuCheck;
-    char* _pCurrentText;
+    TCHAR* _pCurrentText;
     BOOL _enterIngameMenuCheck;
     BOOL _escInIngameMenu;
     LRESULT result;
@@ -417,7 +417,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 || (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_LOBBY_MENU)) {
                 if (DAT_UserTextHandlerState.textArrayIndex == ((TextArrayIndexType)4)) {
                     _pCurrentText = DAT_UserTextHandlerState.getCurrentText();
-                    _textLength = strlen(_pCurrentText);
+                    _textLength = _tcslen(_pCurrentText);
                     for (_textIndex = 0; _textIndex < _textLength; _textIndex++) {
                         if (_pCurrentText[_textIndex] != ' ') {
                             DAT_GameSynchronyState.DAT_ChatTauntOrMessage = 0;
@@ -1720,9 +1720,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     case WM_MOUSEWHEEL:
         DAT_MouseState.updateMouseWheelStatus((int)(short)(wParam >> 0x10));
     }
-// unhandled keys and messages share the DefWindowProcA call, as in the original
+// unhandled keys and messages share the DefWindowProc call, as in the original
 defaultProc:
-    result = DefWindowProcA(windowHandle, message, wParam, lParam);
+    result = DefWindowProc(windowHandle, message, wParam, lParam);
     ;
     return result;
 }

@@ -13,6 +13,10 @@
 
 #include <fstream>
 
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
+
 namespace OpenSHC {
 namespace UI {
     namespace Drawing {
@@ -20,17 +24,17 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00479540
         void WindowAndDirectDraw::takeScreenshot(int screenshotNumber)
         {
-            char path[1000];
+            TCHAR path[1000];
             // NOTE: Requires direct, non-resolved call due to copy elision.
-            strcpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
+            _tcscpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
             if (screenshotNumber == -1) {
                 // "screen_capture.bmp"
-                strcat(path, S_SCREEN_CAPTURE_BMP_005A6538);
+                _tcscat(path, TEXT(S_SCREEN_CAPTURE_BMP_005A6538));
             } else {
-                char fileName[1000];
+                TCHAR fileName[1000];
                 // "screen_capture_%03d.bmp"
-                OpenSHC::OS::_sprintf(fileName, S_SCREEN_CAPTURE__03D_BMP_005A6520, screenshotNumber);
-                strcat(path, fileName);
+                _stprintf(fileName, TEXT(S_SCREEN_CAPTURE__03D_BMP_005A6520), screenshotNumber);
+                _tcscat(path, fileName);
             }
 
             // The game links its own copy of the VC8 library; this is the same std::ofstream from the compiler's

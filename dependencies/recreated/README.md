@@ -48,6 +48,10 @@ Visual C++ 2.0 chooses registers, operand order and the stack layout partly by h
 before a function, so the files declare unused `padN_*` externs in front of some functions. The game
 includes the same `pklib.h`, which declares no tables.
 
+`implode.c` and `explode.c` each have the copy function (`implode_memcpy`, `pk_memcpy`). The game's link folds the two.
+The English, Chinese and Japanese games keep `explode.obj`'s, the Russian and Ukrainian ones `implode.obj`'s, between
+`OutputBits` and `pk_memset`.
+
 Every function has the original's machine code, size and offset.
 
 `lib/pklib.lib` is built with:

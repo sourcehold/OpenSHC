@@ -4,7 +4,7 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00475E00
-    void TextManager::renderInGameTextWithShadow(char const* textAddress, int xParam, int yParam,
+    void TextManager::renderInGameTextWithShadow(TCHAR const* textAddress, int xParam, int yParam,
         TextAlignment alignment, uint foregroundColor, uint backgroundColor, int fontSize, BOOLEnum keepOffsetX,
         int blendStrength)
     {

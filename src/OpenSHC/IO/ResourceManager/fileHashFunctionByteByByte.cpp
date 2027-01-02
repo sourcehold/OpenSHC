@@ -5,13 +5,20 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046C8C0
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046C8C0
     // FUNCTION: STRONGHOLDCRUSADER 0x00472180
     int ResourceManager::fileHashFunctionByteByByte()
     {
         int _total = 0;
 
+#ifdef UNICODE
+        // the language versions open the wide name
+        int _fileHandle = OS::_ucrt_wopen(this->getWideFileNameOfCurrentActiveResource(), _O_BINARY, 0);
+#else
         char* _fileName = this->getFileNameOfCurrentActiveResource();
         int _fileHandle = OS::_ucrt_open(_fileName, _O_BINARY, 0);
+#endif
         if (_fileHandle == -1) {
             return -1;
         }

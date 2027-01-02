@@ -1,0 +1,7 @@
+# The numbers of unreferenced functions linked into OpenSHC.exe so that the linker keeps the copies icf-order.txt asks for
+# in the exe of Stronghold Crusader - Russian (see CMakeLists.txt), each in an object in front of the source below it. A replay of the
+# linker's sort found them (docs/wiki/versions.md).
+1594
+before src/OpenSHC/UI/MenuItems/HistoricCampaignSelect/MenuItemActionHandler_HistoricCampaignSelect_Main.cpp
+1195
+before src/OpenSHC/UI/MenuItems/General/MenuItemRenderFunction_General_MenuMiniMap.cpp

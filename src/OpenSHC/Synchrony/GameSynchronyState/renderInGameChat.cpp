@@ -57,7 +57,8 @@ namespace Synchrony {
                             + 6;
                     }
                     DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
-                    DAT_PencilRenderCore.drawBlendedBlackBox(x - 5, yPos - 4, width + x, yPos + 9, 16);
+                    DAT_PencilRenderCore.drawBlendedBlackBox(
+                        x - 5, yPos - OPENSHC_CHAT_BOX_ABOVE, width + x, yPos + OPENSHC_CHAT_BOX_BELOW, 16);
                     DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextManagerObject.renderInGameTextWithShadow(
                         this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], xPos, yPos,
@@ -69,11 +70,11 @@ namespace Synchrony {
                             || DAT_UnitsState.units[lordID].uid != DAT_GameState.playerDataArray[sender].lordUID
                             || DAT_UnitsState.units[lordID].logicalState != Map::Units::ULS_NORMAL)
                         && (int)(DAT_GameCore.mapTimeInTicks - DAT_GameCore.section1127) > 200) {
-                        xPos += 6;
                         DAT_TextManagerObject.renderInGameTextWithShadow(
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 44),
-                            xPos, yPos, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
+                            xPos + 6, yPos, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
+                        xPos += 6;
                     }
                     DAT_TextManagerObject.renderInGameTextWithShadow(
                         this->DAT_ChatMessageArray[this->chatMessageRenderIndex], xPos + 6, yPos, Text::TTA_LEFT,
@@ -92,7 +93,7 @@ namespace Synchrony {
             if (this->chatMessageRenderIndex < 0) {
                 this->chatMessageRenderIndex = 19;
             }
-            yPos -= 14;
+            yPos -= OPENSHC_CHAT_LINE_STEP;
         }
     }
 

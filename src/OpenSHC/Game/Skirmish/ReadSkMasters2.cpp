@@ -16,26 +16,26 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5010
     void Skirmish::ReadSkMasters2()
     {
-        DAT_SkMasters2Data.version = 3.0;
+        DAT_SkMasters2Data.version = OPENSHC_SKMASTERS2_VERSION;
         DAT_SkMasters2Data.count = 0;
 
-        char path[1000];
+        TCHAR path[1000];
         // NOTE: Direct use to support copy elision
-        strcpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
+        _tcscpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
 #ifdef OPENSHC_EXTREME
-        strcat(path, S_SKMASTERSEX_DAT_005AADD0);
+        _tcscat(path, TEXT(S_SKMASTERSEX_DAT_005AADD0));
 #else
-        strcat(path, S_SKMASTERS2_DAT_005AAD80);
+        _tcscat(path, TEXT(S_SKMASTERS2_DAT_005AAD80));
 #endif
 
-        FILE* file = OpenSHC::OS::_fopen(path, S_RB_005A4E18);
+        FILE* file = _tfopen(path, TEXT(S_RB_005A4E18));
         if (!file) {
             return;
         }
 
         float _version;
         OpenSHC::OS::_fread(&_version, sizeof(_version), 1, file);
-        if (_version != 3.0) {
+        if (_version != OPENSHC_SKMASTERS2_VERSION) {
             OpenSHC::OS::_fclose(file);
             return;
         }

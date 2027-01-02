@@ -20,6 +20,17 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // A group text, fetched and drawn: inlined, its coordinates and index are values of their own, read last to
+        // first
+        inline static void renderGroupText(OpenSHC::DE::SHCDE::eTextSections section, int index, int x, int y,
+            int alignment, unsigned int color, int fontSize, BOOL keepOffsetX, int blendStrength)
+        {
+            DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(section, index),
+                x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
+        }
+
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004B9320
+        // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004B9320
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8BF0
         void EditScenario::MenuItemRenderFunction_EditScenario_EventAndInvasionList(int row)
         {
@@ -40,6 +51,18 @@ namespace UI {
             } else {
                 color = OpenSHC::Rendering::Colors::COL_C2F0EB;
             }
+#ifdef OPENSHC_CJK
+            // the CJK versions write the year before the month, and move the rest of the row 25 pixels right
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row].header.year,
+                DAT_ButtonX + 8, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
+                FALSE, 0);
+            renderGroupText(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row].header.month,
+                DAT_ButtonX + 54, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
+                FALSE, 0);
+            DAT_ButtonX += 25;
+#else
             // the month in a local first (in the call: quick_diff 0.9831 -> 0.9155)
             int const month = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
                                   .header.month;
@@ -51,6 +74,7 @@ namespace UI {
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row].header.year,
                 DAT_ButtonX + 40, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                 FALSE, 0);
+#endif
             // "Month(s)" in each case, merged by MSVC (a flag and one if after the switch: quick_diff 0.9831 -> 0.7973)
             switch (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
                     .header.tl_type) {
@@ -83,6 +107,9 @@ namespace UI {
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 210,
                         DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                 } else {
+#ifdef OPENSHC_CJK
+                months:
+#endif
                     // "Months"
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 211,
                         DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
@@ -141,9 +168,14 @@ namespace UI {
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 210,
                         DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                 } else {
+#ifdef OPENSHC_CJK
+                    // Match-driven: one "Months" call for both cases, behind the invasion's code
+                    goto months;
+#else
                     // "Months"
                     DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 211,
                         DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
+#endif
                 }
                 break;
             }

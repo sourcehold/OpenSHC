@@ -46,7 +46,7 @@ namespace UI {
             int hardcodedMapGroup1;
             int hardcodedMapGroup2;
             char durationText[32];
-            char trailName[64];
+            TCHAR trailName[64];
             int const mouseX = DAT_MouseState.screenSpaceX;
             int const mouseY = DAT_MouseState.screenSpaceY;
             int hoveredRow = -1;
@@ -107,10 +107,10 @@ namespace UI {
                 SkMasterDataEntry& entry = DAT_SkMasters2Data.entries[INT_ARRAY_00eb96d8[INT_00ed3120 + row]];
                 x += 38;
                 if (entry.score == 0) {
-                    char* const name
+                    TCHAR* const name
                         = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup0);
                     if (DAT_TextManagerObject.computeTextWidth(name, 18) > 160) {
-                        char* const longName
+                        TCHAR* const longName
                             = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup2);
                         // field_0x30: the next multiline text stays on one line, cut by character
                         // (renderOrMeasureMultilineText and getWordStartingFromPos read it)
@@ -120,7 +120,7 @@ namespace UI {
                         DAT_TextManagerObject.renderTextToScreen(S___005AB7A8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     } else {
-                        char* const shortName
+                        TCHAR* const shortName
                             = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup1);
                         DAT_TextManagerObject.isSingleLineMode = TRUE;
                         DAT_TextManagerObject.renderMultilineText(
@@ -128,9 +128,9 @@ namespace UI {
                     }
                 }
                 if (entry.score != 0) {
-                    char* const trail = DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    TCHAR* const trail = DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, entry.score);
-                    OpenSHC::OS::_sprintf(trailName, S__S__005AB7A0, trail);
+                    _stprintf(trailName, TEXT(S__S__005AB7A0), trail);
                     int const width = DAT_TextManagerObject.computeTextWidth(trailName, 18);
                     DAT_TextManagerObject.isSingleLineMode = TRUE;
                     if (width > 160) {
@@ -143,14 +143,25 @@ namespace UI {
                             trailName, x, nameY, 155, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                     }
                 }
+#ifdef OPENSHC_CJK
+                // the Chinese and Japanese versions write the year first and the day last
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeYear, x, dateY,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
+#else
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeDay, x, dateY,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
+#endif
                 int const month = entry.localTimeMonth - 1;
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), x + 4,
                     dateY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
+#ifdef OPENSHC_CJK
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeDay, x + 8, dateY,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
+#else
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeYear, x + 8, dateY,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
+#endif
                 int const minutes = entry.gameDurationInMinutes % 60;
                 if (minutes < 10) {
                     OpenSHC::OS::_sprintf(durationText, S__D_0_D_005AB798, entry.gameDurationInMinutes / 60, minutes);
@@ -338,7 +349,7 @@ namespace UI {
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 176,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
-                    OpenSHC::OS::_sprintf(trailName, S__S__005AB7A0,
+                    _stprintf(trailName, TEXT(S__S__005AB7A0),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, hovered.score));
                     DAT_TextManagerObject.renderTextToScreen(trailName,

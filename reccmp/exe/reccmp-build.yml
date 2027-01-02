@@ -6,3 +6,27 @@ targets:
   STRONGHOLDCRUSADEREXTREME:
     path: ../../build-Extreme/EXE/OpenSHC.exe
     pdb: ../../build-Extreme/EXE/OpenSHC.pdb
+  STRONGHOLDCRUSADEREXTREME_RUSSIAN:
+    path: ../../build-ExtremeOriginalRussian/reccmp/OpenSHC.exe
+    pdb: ../../build-ExtremeOriginalRussian/reccmp/OpenSHC.pdb
+  STRONGHOLDCRUSADER_CHINESE:
+    path: ../../build-OriginalChinese/reccmp/OpenSHC.exe
+    pdb: ../../build-OriginalChinese/reccmp/OpenSHC.pdb
+  STRONGHOLDCRUSADER_JAPANESE:
+    path: ../../build-OriginalJapanese/reccmp/OpenSHC.exe
+    pdb: ../../build-OriginalJapanese/reccmp/OpenSHC.pdb
+  STRONGHOLDCRUSADER_RUSSIAN:
+    path: ../../build-OriginalRussian/reccmp/OpenSHC.exe
+    pdb: ../../build-OriginalRussian/reccmp/OpenSHC.pdb
+  STRONGHOLDCRUSADER_UKRAINIAN:
+    path: ../../build-OriginalUkrainian/reccmp/OpenSHC.exe
+    pdb: ../../build-OriginalUkrainian/reccmp/OpenSHC.pdb
+  STRONGHOLDCRUSADEREXTREME_CHINESE:
+    path: ../../build-ExtremeOriginalChinese/reccmp/OpenSHC.exe
+    pdb: ../../build-ExtremeOriginalChinese/reccmp/OpenSHC.pdb
+  STRONGHOLDCRUSADEREXTREME_JAPANESE:
+    path: ../../build-ExtremeOriginalJapanese/reccmp/OpenSHC.exe
+    pdb: ../../build-ExtremeOriginalJapanese/reccmp/OpenSHC.pdb
+  STRONGHOLDCRUSADEREXTREME_UKRAINIAN:
+    path: ../../build-ExtremeOriginalUkrainian/reccmp/OpenSHC.exe
+    pdb: ../../build-ExtremeOriginalUkrainian/reccmp/OpenSHC.pdb

@@ -13,5 +13,5 @@
 
 namespace OpenSHC {
 
-extern char CHAR_ARRAY_00eb0ab0[64];
+extern TCHAR CHAR_ARRAY_00eb0ab0[64];
 } // namespace OpenSHC

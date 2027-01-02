@@ -179,6 +179,12 @@
 #pragma comment(linker, "/alternatename:?_ucrt_open@OS@OpenSHC@@YAHPBDHH@Z=?_open@@YAHPBDHH@Z")
 #pragma comment(linker, "/include:?_open@@YAHPBDHH@Z")
 
+#ifdef UNICODE
+// and the wide one, for the language versions' file names
+#pragma comment(linker, "/alternatename:?_ucrt_wopen@OS@OpenSHC@@YAHPB_WHH@Z=?_wopen@@YAHPB_WHH@Z")
+#pragma comment(linker, "/include:?_wopen@@YAHPB_WHH@Z")
+#endif
+
 // LIBRARY: STRONGHOLDCRUSADER 0x005816EE
 // srand
 #pragma comment(linker, "/alternatename:?_srand@OS@OpenSHC@@YAXK@Z=_srand")
@@ -192,12 +198,22 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x005818EB
 // _strlwr
 #pragma comment(linker, "/alternatename:?__strlwr@OS@OpenSHC@@YAPADPAD@Z=__strlwr")
+#ifndef UNICODE
 #pragma comment(linker, "/include:__strlwr")
+#else
+// The language versions do not call it: their linker took its object here (for the _freea that the object brings) and
+// dropped the function (/OPT:REF). An unused function's call does the same: this object's references come behind its
+// /include directives and the command line's, and UnusedImports.cpp has the /include of _write behind them.
+extern "C" char* __cdecl _strlwr(char* string);
+char* unusedLowerCase(char* string) { return _strlwr(string); }
+#endif
 
 // LIBRARY: STRONGHOLDCRUSADER 0x00581F6F
 // _write
 #pragma comment(linker, "/alternatename:?_ucrt_write@OS@OpenSHC@@YAHHPBXI@Z=__write")
+#ifndef UNICODE
 #pragma comment(linker, "/include:__write")
+#endif
 
 #endif
 

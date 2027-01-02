@@ -1,0 +1,16 @@
+# The Russian version's groups: those of the Chinese version (cmake/versions/crusader-chinese/unit-groups.txt)
+# without its view Unknown60, which only the Chinese and Japanese versions have
+
+# The Chinese version defines General's PassClickThrough on its own between BuildingAvailability's TableRows and
+# Scrollbar (0x004BBB50), not among the status menus' functions of the menus' unit (English 0x00440410)
+OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
+    - OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough
+
+# The wide overload of setCustomHelpText (0x004624D0) is in the help dialogs' unit, in front of the narrow one
+OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
+    src/OpenSHC/Text/TextEditorState/setCustomHelpTextWide.cpp
+
+# General's DefaultMainMenuStructure lies behind NewMapMapsize's Prepare (0x0042F530), in the unit of LaunchSkirmishGame, as
+# in Crusader Extreme
+OpenSHC::UI::Actions::LaunchSkirmishGame
+    OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure

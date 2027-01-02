@@ -3,6 +3,17 @@
 
 #ifdef OPEN_SHC_EXE
 
+#ifdef OPENSHC_LINK_SYMBOLS_BEHIND_WRITE
+// the runtime functions the layout's link-symbol-order.txt lists behind _write
+#include "link-symbol-order-behind-write.inc"
+#endif
+
+#ifdef UNICODE
+// _wfopen, which the language versions' file names use
+#pragma comment(linker, "/alternatename:?_wfopen@OS@OpenSHC@@YAPAU_iobuf@@PB_W0@Z=__wfopen")
+#pragma comment(linker, "/include:__wfopen")
+#endif
+
 // LIBRARY: STRONGHOLDCRUSADER 0x00582050
 // memcpy
 #pragma comment(linker, "/alternatename:?_memcpy@OS@OpenSHC@@YAPAXPAX0I@Z=_memcpy")
@@ -61,7 +72,10 @@
 
 #pragma comment(linker, "/include:_atol")
 
+// not in the language versions
+#ifndef UNICODE
 #pragma comment(linker, "/include:_strncpy")
+#endif
 
 // LIBRARY: STRONGHOLDCRUSADER 0x00583760
 // memmove

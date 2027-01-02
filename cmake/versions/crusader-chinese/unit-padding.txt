@@ -1,0 +1,46 @@
+# The Chinese version's cmake/unit-padding.txt (same syntax): its UNICODE headers give the translation units other
+# symbol counts, so a function that needs padding has its own count here. Found with a sweep of the wrapper against
+# the Chinese exe; the lines the sweep did not change are the original's.
+src/OpenSHC/UI/MenuItems/InGameMenu/SetTribesPatrolButtonPressed.cpp 29
+src/OpenSHC/UI/BuildingMenus/RenderBuildingMenu_RenderTowerAndGateHealth.cpp 26
+src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp 67
+src/OpenSHC/Map/MapPropertiesState/spawnInvasionEventAttackWave.cpp 82
+src/OpenSHC/UI/Credits/AddCreditsImageOrBoxElement.cpp 50
+src/OpenSHC/Map/Buildings/BuildingsState/convertCommandBuildingTypeToBuildingType.cpp 4
+src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp 34
+src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp 17
+src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 113
+src/OpenSHC/Map/Buildings/UpdateStockpile.cpp 16
+src/OpenSHC/Synchrony/GameSynchronyState/setDPlaySessionNameValue.cpp 56
+src/OpenSHC/UI/MenuItems/GameplayOptions/MenuItemRenderFunction_GameplayOptions_SpeedSlider.cpp 69
+src/OpenSHC/UI/MenuItems/SoundOptions/MenuItemRenderFunction_SoundOptions_VolumeSlider.cpp 59
+src/OpenSHC/UI/MenuItems/UnusedChooseAvailableKeeps/MenuItemActionHandler_UnusedChooseAvailableKeeps_Main.cpp 16
+src/OpenSHC/UI/Actions/LaunchSinglePlayerMapGame.cpp 3
+src/OpenSHC/Synchrony/Commands/CommandChangeMapSelection.cpp 7
+src/OpenSHC/AI/AICState/getCurrentDesiredAttackRaidUnitCount.cpp 31
+src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp 40
+src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 1
+src/OpenSHC/Rendering/ViewportRenderState/computeTileXOffset.cpp 57
+src/OpenSHC/UI/MenuItems/LobbyMenu/GetPlayerPosition.cpp 21
+src/OpenSHC/UI/MenuItems/LobbyMenu/DisplayMapDescriptionAndAllocatePlayersToSlots.cpp 10
+src/OpenSHC/Audio/SFX/SFXState/scheduleSFX.cpp 5
+src/OpenSHC/OS/isEqualGUID.cpp 57
+src/OpenSHC/UI/MenuItems/NetworkSessions/MenuItemRenderFunction_NetworkSessions_Buttons.cpp 25
+src/OpenSHC/UI/MenuItems/Campaign/TrimStoredMenuString.cpp 40
+# placeDefensiveStructureTile (0x00503CF0) keeps the crenel arms apart only with 4 symbols fewer in front of it, which
+# the 0x800 wrap of the symbol numbers gives; the padding must come before this member, the last one where it works
+src/OpenSHC/Map/TileMapState/updateLogicAndMiscDisplayLayers.cpp 2044
+src/OpenSHC/Map/Buildings/BuildingsState/displayPopularityAndGoldPopups.cpp 17
+src/OpenSHC/UI/MenuItems/SinglePlayerMapChoice/MenuItemActionHandler_SingleplayerMapChoice_ButtonsAndHands.cpp 41
+src/OpenSHC/UI/MenuItems/ProgressBarBox/MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic.cpp 26
+src/OpenSHC/Map/Navigation/PathFindingState/tracePathPlanToDestinationViaUnoccupiedTiles.cpp 33
+src/OpenSHC/UI/DisplayElements/RenderInGameChatDisplayElement.cpp 13
+src/OpenSHC/AI/AICState/planToBuyWhenLowOnResourceAndSnoozeBuildings.cpp 38
+src/OpenSHC/AI/AICState/aiRegisterTribeAndAssignTarget.cpp 5
+src/OpenSHC/Rendering/ViewportRenderState/scheduleUnitForBatchedRendering.cpp 7
+src/OpenSHC/Map/Units/UnitsState/checkUnitHasPropertyBasedOnUnitType.cpp 1
+src/OpenSHC/UI/MenuModals/LoadMap/ReadSelectedFileHeaderForPreview.cpp 52
+src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_ChatBox.cpp 30
+src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_NonBoxedButtons.cpp 24
+src/OpenSHC/UI/MenuItems/UnusedSelectRandomNumberOfEnemies/MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main.cpp 16
+src/OpenSHC/UI/MenuViews/Unknown33/MenuView_WaitForPlayersAfterLoad_DoEveryFrame.cpp 48

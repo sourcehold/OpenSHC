@@ -26,6 +26,10 @@ namespace IO {
     } SkMasters2Data;
 #pragma pack(pop)
 
+#ifdef UNICODE
+    static_assert_cpp98_obj(sizeof(SkMasters2Data) == 967008, SkMasters2Data);
+#else
     static_assert_cpp98_obj(sizeof(SkMasters2Data) == 764008, SkMasters2Data);
+#endif
 } // namespace IO
 } // namespace OpenSHC

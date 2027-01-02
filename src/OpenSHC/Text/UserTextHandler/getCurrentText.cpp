@@ -4,7 +4,7 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004697C0
-    char* UserTextHandler::getCurrentText()
+    TCHAR* UserTextHandler::getCurrentText()
     {
         if (this->isTextEntryActive == 0) {
             return NULL;

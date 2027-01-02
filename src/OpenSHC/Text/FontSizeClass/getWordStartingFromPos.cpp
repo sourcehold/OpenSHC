@@ -5,9 +5,12 @@
 namespace OpenSHC {
 namespace Text {
 
+    // The Chinese and Japanese versions have no copy of this (FontSizeClass.hpp); the Russian and Ukrainian ones cut
+    // their wide text into words the same way
+#ifndef OPENSHC_CJK
     // FUNCTION: STRONGHOLDCRUSADER 0x00469B90
     int FontSizeClass::getWordStartingFromPos(
-        char* text, int startAndRunIndex, char* wordReceiver, int maxWordBufferSize, int* wordStartIndexOutPtr)
+        TCHAR* text, int startAndRunIndex, TCHAR* wordReceiver, int maxWordBufferSize, int* wordStartIndexOutPtr)
     {
         if (!text || !wordReceiver || text[startAndRunIndex] == '\0') {
             return 0;
@@ -21,7 +24,7 @@ namespace Text {
         }
 
         int wordStartIndex = -1;
-        char _charHolder;
+        TCHAR _charHolder;
         do {
             _charHolder = text[startAndRunIndex];
             ++startAndRunIndex;
@@ -35,7 +38,7 @@ namespace Text {
 
         int wordIndexAndLength;
         for (wordIndexAndLength = 1; wordIndexAndLength < maxWordBufferSize; ++wordIndexAndLength) {
-            char currentChar = text[startAndRunIndex];
+            TCHAR currentChar = text[startAndRunIndex];
             ++startAndRunIndex;
             if (currentChar == '\0' || currentChar == ' ') {
                 break;
@@ -45,6 +48,7 @@ namespace Text {
         wordReceiver[wordIndexAndLength] = '\0';
         return wordIndexAndLength;
     }
+#endif
 
 }
 }

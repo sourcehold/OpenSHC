@@ -150,7 +150,13 @@ __declspec(selectany) __declspec(align(4)) OpenSHC::Map::MapDefinedData DAT_MapD
         { &OpenSHC::DAT_MapPropertiesState.SEC_MaceProducible_save, 0, 2, 0, 1112 },
         { &OpenSHC::DAT_MapPropertiesState.SEC_SpearProducible_save, 0, 2, 0, 1113 },
         { &OpenSHC::DAT_MapPropertiesState, 0, 128, 1, 1089 },
+#ifdef UNICODE
+        // the language versions save the statistics twice: with narrow names as before, and with the wide names
+        { &OpenSHC::DAT_GameSynchronyState.finalResultsMultiByte, 0, 1912, 1, 1125 },
+        { &OpenSHC::DAT_GameSynchronyState.finalResults, 0, 2724, 1, 1128 },
+#else
         { &OpenSHC::DAT_GameSynchronyState.finalResults, 0, 1912, 1, 1125 },
+#endif
         { &OpenSHC::DAT_GameSynchronyState.currentAIArray, 0, 36, 1, 1100 },
         { &OpenSHC::DAT_GameSynchronyState.aiVariationArray, 0, 36, 1, 1101 },
         { &OpenSHC::DAT_GameSynchronyState.currentGameModeCopy_SEC_Section1106, 0, 4, 0, 1106 },

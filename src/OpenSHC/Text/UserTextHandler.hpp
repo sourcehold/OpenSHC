@@ -31,7 +31,8 @@ namespace Text {
         int textContentLengthArray[16]; // 0x00000090 length: 64
         int textCursorIndexArray[16]; // 0x000000D0 length: 64
         int textBoxMaxTextWidthDimensionArray[16]; // 0x00000110 length: 64
-        char textArray[16][250]; // 0x00000150 length: 4000
+        // wide in the language versions (UNICODE), which moves everything behind it
+        TCHAR textArray[16][250]; // 0x00000150 length: 4000
         byte inputBuffer[30]; // 0x000010F0 length: 30
         undefined1 padding_0x110e[2]; // 0x0000110E length: 2
         int inputBufferIndex; // 0x00001110 length: 4
@@ -47,11 +48,11 @@ namespace Text {
 
         void resetToTextIndex(int textIndex);
 
-        char* getCurrentText();
+        TCHAR* getCurrentText();
 
-        char* getTextArrayPointer(int param_1);
+        TCHAR* getTextArrayPointer(int param_1);
 
-        void setTextEntryAndUpdateCursor(int textIndex, char* text);
+        void setTextEntryAndUpdateCursor(int textIndex, TCHAR* text);
 
         int getCurrentFontSize();
 
@@ -81,7 +82,7 @@ namespace Text {
 
         void clearEntry(int param_1);
 
-        void copyIntoTextArray(char const* param_1);
+        void copyIntoTextArray(TCHAR const* param_1);
 
         TextInputCapacity isTextInputAtCapacity();
 
@@ -90,7 +91,11 @@ namespace Text {
         void handleCharacterCode(ushort characterCode);
     };
 
+#ifdef OPENSHC_LOCALIZED
+    static_assert_cpp98_obj(sizeof(UserTextHandler) == 8372, UserTextHandler);
+#else
     static_assert_cpp98_obj(sizeof(UserTextHandler) == 4372, UserTextHandler);
+#endif
 
 #pragma pack(pop)
 

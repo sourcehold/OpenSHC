@@ -14,6 +14,10 @@
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
+
 namespace OpenSHC {
 namespace AI {
 
@@ -46,12 +50,12 @@ namespace AI {
             int const targetPlayer = candidates[j];
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[targetPlayer] != -1) {
                 // "Goods received from ally"
-                strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 1));
                 DAT_GameSynchronyState.addChatMessageToDisplayList(targetPlayer, 0);
 
                 // "Gold"
-                OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S___005A7674, goldPerPlayer,
+                _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__D__S___005A7674), goldPerPlayer,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         DE::SHCDE::TEXT_GOODS, Game::Resources::RT_GOLD));
                 DAT_GameSynchronyState.addChatMessageToDisplayList(targetPlayer, playerID);

@@ -21,19 +21,19 @@ namespace IO {
     void ResourceManager::loadMapHeaders(BOOLEnum drawLoadingBar)
     {
 #ifdef OPENSHC_EXTREME
-        this->discoverMapFiles(S_MAPSEXTREME_MAP_005A649C);
+        this->discoverMapFiles(TEXT(S_MAPSEXTREME_MAP_005A649C));
 #else
-        this->discoverMapFiles(S_MAPS_MAP_005A64B0);
+        this->discoverMapFiles(TEXT(S_MAPS_MAP_005A64B0));
 #endif
         this->loadedMapsCount = this->mapFileCounter;
 
         for (int mapIndex = 0; mapIndex < this->mapFileCounter; ++mapIndex) {
-            char* mapName = this->mapNames_getLoadedMapNameForIndex(mapIndex);
-            strcpy(this->mapNames[mapIndex], mapName);
+            TCHAR* mapName = this->mapNames_getLoadedMapNameForIndex(mapIndex);
+            _tcscpy(this->mapNames[mapIndex], mapName);
 
-            char resourceFileName[1008];
-            strcpy(resourceFileName, mapName);
-            strcat(resourceFileName, S__MAP_005A2294);
+            TCHAR resourceFileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
+            _tcscpy(resourceFileName, mapName);
+            _tcscat(resourceFileName, TEXT(S__MAP_005A2294));
             DAT_ResourceManager.resolveResourceFileName(FRT_MAPS, resourceFileName);
             FilePackagerObj.readMapHeader(FALSE);
 

@@ -25,8 +25,12 @@ namespace Text {
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, S_CRUSADER_HELP_HLP_005A5620);
 #endif
 
+#ifdef UNICODE
+        FILE* _File = OS::_fopen(DAT_ResourceManager.getFileNameOfCurrentActiveResource(), S_RB_005A4E18);
+#else
         char const* const _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
         FILE* _File = OS::_fopen(_Filename, S_RB_005A4E18);
+#endif
         if (_File) {
             OS::_fseek(_File, 2, FILE_BEGIN); // Skip BOM?
 

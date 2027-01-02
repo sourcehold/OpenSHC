@@ -10,10 +10,16 @@
 #include "OpenSHC/Globals/DAT_MenuModalComposition1.hpp"
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004B9240
+        // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004B9240
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8B10
         void EditScenario::MenuItemActionHandler_EditScenario_EventAndInvasionList(int row)
         {
@@ -29,10 +35,10 @@ namespace UI {
             DAT_MapPropertiesState.editedEventType = DAT_MapPropertiesState.scenarioEvents[eventID].header.tl_type;
             // text slot 11 is the year box: it gets the event's year
             DAT_UserTextHandlerState.resetToTextIndex(11);
-            char yearText[12];
+            TCHAR yearText[OPENSHC_YEAR_TEXT_LENGTH];
             // the game reads the year through currentEventID, not eventID
             // "%d"
-            OpenSHC::OS::_sprintf(yearText, S__D_005AA7F0,
+            _stprintf(yearText, TEXT(S__D_005AA7F0),
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
             DAT_UserTextHandlerState.copyIntoTextArray(yearText);
             switch (DAT_MapPropertiesState.editedEventType) {

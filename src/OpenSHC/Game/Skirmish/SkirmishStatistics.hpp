@@ -54,6 +54,48 @@ namespace Game {
 #pragma pack(pop)
 
         static_assert_cpp98_obj(sizeof(SkirmishStatistics) == 1912, SkirmishStatistics);
+
+#ifdef UNICODE
+#pragma pack(push, 1)
+        // the language versions keep the statistics of the running game with wide names, and these (narrow) for the
+        // saved ones
+        typedef struct SkirmishStatisticsWide {
+
+            TCHAR names[9][90];
+            byte active[9];
+            byte padding0[3];
+            int finalGold[9];
+            short finalMaxPopulation[9];
+            char finalMaxGoodThings[9];
+            byte padding1;
+            int finalTimeAlive[9];
+            int finalKillMatrix[9][9];
+            int finalBuildingsBurned[9];
+            int finalFoodProduced[9];
+            int finalIronProduced[9];
+            int finalStoneProduced[9];
+            int finalWoodProduced[9];
+            int finalPitchProduced[9];
+            char finalMaxBadThings[9];
+            char finalKilledLords[9];
+            byte padding2[2];
+            int finalWeaponsProduced[9];
+            int finalBuidingsDestroyed[9];
+            int finalTroopsKilledWeighted[9];
+            int finalBuildingsDestroyedWeighted[9];
+            int finalTroopsProduced[9];
+            int finalGoodsRecieved[9];
+            int finalGoodsSent[9];
+            short unknownShortArray1[9];
+            short unknownShortArray2[9];
+            int finalDateOfDeathInMonths[9];
+            SkirmishStatisticsTailUnion tail;
+
+        } SkirmishStatisticsWide;
+#pragma pack(pop)
+
+        static_assert_cpp98_obj(sizeof(SkirmishStatisticsWide) == 2724, SkirmishStatisticsWide);
+#endif
     } // namespace Skirmish
 } // namespace Game
 } // namespace OpenSHC

@@ -6,9 +6,9 @@ namespace OpenSHC {
 namespace IO {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C420
-    BOOLEnum ResourceManager::doesFileExist(char* filename)
+    BOOLEnum ResourceManager::doesFileExist(TCHAR* filename)
     {
-        int _fileHandle = OS::_ucrt_open(filename, _O_BINARY, 0);
+        int _fileHandle = _topen(filename, _O_BINARY, 0);
         if (_fileHandle == -1) {
             return FALSE;
         }

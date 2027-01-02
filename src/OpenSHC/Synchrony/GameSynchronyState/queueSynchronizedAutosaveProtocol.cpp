@@ -30,7 +30,7 @@ namespace Synchrony {
                 if (_elapsed > this->skirmishAutoSaveEveryMinutes * 60000) {
                     this->lastAutoSaveTime = _now;
                     this->timeSkirmishGameStart = _now;
-                    strcpy(DAT_GameSynchronyState.shortMapName, S_AUTOSAVE_005A74B4);
+                    _tcscpy(DAT_GameSynchronyState.shortMapName, TEXT(S_AUTOSAVE_005A74B4));
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameCore.mapTimeInTicks;
                     DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.computeUnitsHash();
                     DAT_GameSynchronyState.DAT_GameCommandParam2 = 1;

@@ -89,7 +89,9 @@ __declspec(selectany) __declspec(align(4)) OpenSHC::Synchrony::ProtocolDefinedDa
         &OpenSHC::Synchrony::Commands::ActiveTacticalPowers }, // commandFunctions
     { 0, 1, 2, 3, 4, 5, 6, 7, 7, 7, 6, 5, 4, 3, 2, 1, 8, 9, 10, 11, 12, 13, 14, 15, 15, 15, 14, 13, 12, 11, 10,
         9 }, // field_0x474
+#ifndef UNICODE
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+$", // field_0x4f4
+#endif
 };
 
 } // namespace OpenSHC

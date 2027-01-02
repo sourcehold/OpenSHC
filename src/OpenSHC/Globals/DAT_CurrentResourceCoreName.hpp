@@ -13,5 +13,5 @@
 
 namespace OpenSHC {
 
-extern char DAT_CurrentResourceCoreName[1000];
+extern TCHAR DAT_CurrentResourceCoreName[1000];
 } // namespace OpenSHC

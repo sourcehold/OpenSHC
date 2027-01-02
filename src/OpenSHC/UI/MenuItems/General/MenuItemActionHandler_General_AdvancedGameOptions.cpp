@@ -3,6 +3,7 @@
 #include "../General.func.hpp"
 
 #include "OpenSHC/Game/Skirmish.func.hpp"
+#include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/Commands.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
@@ -25,7 +26,9 @@
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 #include "OpenSHC/Globals/INT_00b960cc.hpp"
 
-#include <stdio.h>
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
 
 namespace OpenSHC {
 namespace UI {
@@ -117,22 +120,22 @@ namespace UI {
                 }
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes == 0) {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
                 }
                 if (DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes == 5) {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 96));
                 }
                 if (DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes == 10) {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 97));
                 }
                 if (DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes == 20) {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 94),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 98));
                 }
@@ -147,7 +150,7 @@ namespace UI {
             } else if (param_1 == 99) {
                 DAT_GameSynchronyState.skirmishStrongWalls ^= 1;
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)52);
-                sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 99),
                     DAT_GameSynchronyState.skirmishStrongWalls != 0
                         ? DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13)
@@ -177,7 +180,7 @@ namespace UI {
             } else if (param_1 == -10) {
                 DAT_GameSynchronyState.skirmishNoCowThrowing ^= 1;
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)52);
-                sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 5),
                     DAT_GameSynchronyState.skirmishNoCowThrowing != 0
                         ? DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13)
@@ -194,11 +197,11 @@ namespace UI {
                 DAT_GameSynchronyState.skirmishNoDogs ^= 1;
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState.skirmishNoDogs != 0) {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 6),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
                 } else {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 6),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
                 }
@@ -214,11 +217,11 @@ namespace UI {
                 DAT_GameSynchronyState.skirmishExtremeMode ^= 1;
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState.skirmishExtremeMode != 0) {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
                 } else {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 13),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
                 }
@@ -234,12 +237,14 @@ namespace UI {
                 DAT_GameSynchronyState.skirmishExtremeMode2 ^= 1;
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState.skirmishExtremeMode != 0) {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 14),
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                            DE::SHCDE::TEXT_SKIRMISH_MISC, OPENSHC_EXTREME_MODE_2_TEXT),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GAME_OPTIONS, 13));
                 } else {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
-                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 14),
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                            DE::SHCDE::TEXT_SKIRMISH_MISC, OPENSHC_EXTREME_MODE_2_TEXT),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
                 }
                 DAT_UserTextHandlerState.copyIntoTextArray(DAT_GameSynchronyState.receivedChatMessage);
@@ -294,37 +299,37 @@ namespace UI {
                 }
                 switch (DAT_GameSynchronyState.skirmishNoRushSetting) {
                 case 0: {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95));
                     break;
                 }
                 case 1: {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 96));
                     break;
                 }
                 case 2: {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 97));
                     break;
                 }
                 case 3: {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 98));
                     break;
                 }
                 case 4: {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 8));
                     break;
                 }
                 case 5: {
-                    sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__S_005A228C,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__S_005A228C),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 7),
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKIRMISH_MISC, 9));
                     break;

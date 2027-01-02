@@ -16,8 +16,10 @@ namespace IO {
         FILETIME ft_struct;
     } FILETIME_UNION;
 
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00478890
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00478890
     // FUNCTION: STRONGHOLDCRUSADER 0x00477EE0
-    void ResourceManager::discoverMapFiles(char const* param_1)
+    void ResourceManager::discoverMapFiles(TCHAR const* param_1)
     {
         BOOLEnum _hasSwapped = TRUE;
         int _mapIndex = 0;
@@ -29,11 +31,11 @@ namespace IO {
         BOOLEnum _originalMaps = FALSE;
         BOOLEnum originalMapsScanned = FALSE;
 
-        if (!OS::__stricmp(param_1, S_MAPS_MAP_005A64B0)) {
+        if (!_tcsicmp(param_1, TEXT(S_MAPS_MAP_005A64B0))) {
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
-        if (!OS::__stricmp(param_1, S_MAPSEXTREME_MAP_005A649C)) {
+        if (!_tcsicmp(param_1, TEXT(S_MAPSEXTREME_MAP_005A649C))) {
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
@@ -51,12 +53,12 @@ namespace IO {
         filetimeBias.ft_scalar *= 600000000; // transform into filetime ticks
 
         this->mapFileCounter = 0;
-        DAT_LowLevelMemory.fillMemory_ByteValue(500000, 0, this->loadedMapNames);
+        DAT_LowLevelMemory.fillMemory_ByteValue(TCHAR_BYTES(500000), 0, this->loadedMapNames);
 
         HANDLE _handle;
 
-        WIN32_FIND_DATAA _win32FindData;
-        _handle = FindFirstFileA(param_1, &_win32FindData);
+        WIN32_FIND_DATA _win32FindData;
+        _handle = FindFirstFile(param_1, &_win32FindData);
         if (_handle == INVALID_HANDLE_VALUE) {
             return;
         }
@@ -82,7 +84,7 @@ namespace IO {
             // since all strings are of type ptr, I can not get the length of the string during runtime via sizeof
             // "magic numbers" here consider the length of "mission" and in relation to that
 
-            if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], S_MISSION_005A6494, 7)
+            if (_missionMaps && !_tcsnicmp(this->loadedMapNames[this->mapFileCounter], TEXT(S_MISSION_005A6494), 7)
                 && this->loadedMapNames[this->mapFileCounter][7] >= '0'
                 && this->loadedMapNames[this->mapFileCounter][7] <= '9') {
 
@@ -112,13 +114,14 @@ namespace IO {
                     isMissionMap = true;
                 }
                 if (isMissionMap) {
-                    DAT_LowLevelMemory.fillMemory_ByteValue(1000, 0, this->loadedMapNames[this->mapFileCounter]);
+                    DAT_LowLevelMemory.fillMemory_ByteValue(
+                        TCHAR_BYTES(1000), 0, this->loadedMapNames[this->mapFileCounter]);
                     --this->mapFileCounter;
                 }
             }
 
             ++this->mapFileCounter;
-            if (FindNextFileA(_handle, &_win32FindData)) {
+            if (FindNextFile(_handle, &_win32FindData)) {
                 continue;
             }
             if (!_originalMaps || originalMapsScanned) {
@@ -127,11 +130,11 @@ namespace IO {
             originalMapsScanned = TRUE;
 
             // required, otherwise copy elision will not work
-            std::string path(this->paths_getDocumentsMapsFolderString(TRUE));
-            path += S__MAP_005A648C;
+            TSTRING path(this->paths_getDocumentsMapsFolderString(TRUE));
+            path += TEXT(S__MAP_005A648C);
 
             // the first handle is overwritten without a FindClose: a leak in the original
-            _handle = FindFirstFileA(path.c_str(), &_win32FindData);
+            _handle = FindFirstFile(path.c_str(), &_win32FindData);
             if (_handle == INVALID_HANDLE_VALUE) {
                 break;
             }
@@ -153,12 +156,12 @@ namespace IO {
 
                     // both groups are ignored; one variable for the two calls moves the stack slots
                     int nextMapDescriptionGroup;
-                    char* _Str2 = Global::GetStringBasedOnHardcodedMaps(
+                    TCHAR* _Str2 = Global::GetStringBasedOnHardcodedMaps(
                         this->loadedMapNames[_currentMapIndex + 1], &nextMapDescriptionGroup);
                     int mapDescriptionGroup;
-                    char* _Str1 = Global::GetStringBasedOnHardcodedMaps(
+                    TCHAR* _Str1 = Global::GetStringBasedOnHardcodedMaps(
                         this->loadedMapNames[_currentMapIndex], &mapDescriptionGroup);
-                    if (OS::__stricmp(_Str1, _Str2) > 0) {
+                    if (_tcsicmp(_Str1, _Str2) > 0) {
                         this->swapMapDataWithNextMap(_currentMapIndex);
                         _hasSwapped = TRUE;
                     }
@@ -179,8 +182,7 @@ namespace IO {
                         break;
                     }
 
-                    if (OS::__stricmp(
-                            this->loadedMapNames[_currentMapIndex], this->loadedMapNames[_currentMapIndex + 1])
+                    if (_tcsicmp(this->loadedMapNames[_currentMapIndex], this->loadedMapNames[_currentMapIndex + 1])
                         > 0) {
                         this->swapMapDataWithNextMap(_currentMapIndex);
                         _hasSwapped = TRUE;

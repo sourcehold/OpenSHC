@@ -141,7 +141,8 @@
 // Rich header counts as id 0 (three of them), and of the compilers from 2.0 to 8.0 only 2.0 gives crc32_pklib, explode,
 // DecodeDist and GenDecodeTabs as the original has them. dependencies/recreated/lib/pklib.lib is built from
 // dependencies/pklib by that compiler (dependencies/recreated/README.md). Each object has its functions in
-// definition order, the public one first; implode.obj calls explode.obj's pk_memcpy.
+// definition order, the public one first. implode.obj has explode.obj's pk_memcpy too (implode_memcpy); the linker
+// folds the two, and the Russian and Ukrainian exes keep implode.obj's.
 // crc32.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057CFC0 SYMBOL
 // _crc32_pklib

@@ -205,6 +205,9 @@
 #include "OpenSHC/Globals/DAT_MarketStonksOrder.hpp"
 #include "OpenSHC/Globals/DAT_MenuViewStackTop.hpp"
 #include "OpenSHC/Globals/DAT_MenuView_TriggerPrepare.hpp"
+#ifdef OPENSHC_CJK
+#include "OpenSHC/Globals/DAT_Unknown60CheckTime.hpp"
+#endif
 #include "OpenSHC/Globals/DAT_MillisecCarry.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapColorByLogicBit.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapNeutralColors.hpp"
@@ -646,7 +649,7 @@ __declspec(selectany) __declspec(align(8)) pointer PTR_00b601b8 = (pointer) "bad
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum DAT_RenderMiniMapOrBinkFlag;
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_02427470;
 __declspec(selectany) DWORD DWORD_0242746c;
-__declspec(selectany) __declspec(align(4)) byte UNK_UnusedTextLocation1[1004];
+__declspec(selectany) __declspec(align(4)) byte UNK_UnusedTextLocation1[TCHAR_BYTES(1001)];
 __declspec(selectany) uint TIME_ReceivedMessage_2;
 __declspec(selectany) uint TIME_ReceivedMessage_1;
 __declspec(selectany) OpenSHC::WindowsHelper::Enums::BOOLEnum FLAG_JokeAIMessageArray[17];
@@ -816,7 +819,7 @@ __declspec(selectany) char CHAR_ARRAY_00eb9ac8[32];
 __declspec(selectany) dword DWORD_00eb9ac4;
 __declspec(selectany) int INT_00eb9ac0;
 __declspec(selectany) int INT_ARRAY_00eb96d8[250];
-__declspec(selectany) char DAT_ArrayOfStoredMenuStrings[33][1024];
+__declspec(selectany) TCHAR DAT_ArrayOfStoredMenuStrings[33][1024];
 __declspec(selectany) int INT_ARRAY_00eb1238[40];
 __declspec(selectany) undefined4 DAT_00eb1234;
 __declspec(selectany) int INT_00eb1230;
@@ -838,7 +841,7 @@ __declspec(selectany) char DAT_ExtremeTrailCsvField[1000];
 __declspec(selectany) DWORD TIME_LastThanksBikPlaybackTime;
 __declspec(selectany) byte UNK_Unused_00eb0b14[4];
 __declspec(selectany) int INT_ARRAY_00eb0af0[9];
-__declspec(selectany) char CHAR_ARRAY_00eb0ab0[64];
+__declspec(selectany) TCHAR CHAR_ARRAY_00eb0ab0[64];
 __declspec(selectany) OpenSHC::IO::SkMasters2Data DAT_SkMasters2Data;
 __declspec(selectany) OpenSHC::IO::SkMasterDataEntry DAT_SkMasterDataEntry;
 __declspec(selectany) int INT_00df5654;
@@ -920,7 +923,7 @@ __declspec(selectany) IDirectPlay4* DPLAY_InterfacePointer;
 __declspec(selectany) OpenSHC::Game::Skirmish::SkirmishLobbySetupStructureLongName
     DAT_SkirmishLobbySetupStructureLongMapName;
 __declspec(selectany) OpenSHC::Audio::SoundEffectsHelperData1 DAT_SoundEffectsHelperData1;
-__declspec(selectany) char DAT_CurrentResourceCoreName[1000];
+__declspec(selectany) TCHAR DAT_CurrentResourceCoreName[1000];
 __declspec(selectany) OpenSHC::IO::Helpers::ColorUnion COL_LIGHT_GREY;
 __declspec(selectany) _LARGE_INTEGER DAT_PerformanceCounterFrequency;
 __declspec(selectany) OpenSHC::IO::Helpers::ColorUnion COL_DARK_GREEN;
@@ -1064,7 +1067,7 @@ __declspec(selectany) int DAT_UnitTypeRelatedCounter[80];
 __declspec(selectany) int INT_00b95f6c;
 __declspec(selectany) int INT_00b95f68;
 __declspec(selectany) int INT_00b95f64;
-__declspec(selectany) char DAT_MapNameCache[1004];
+__declspec(selectany) TCHAR DAT_MapNameCache[1001];
 __declspec(selectany) int INT_00b95b74;
 __declspec(selectany) undefined4 DAT_00b95b70;
 __declspec(selectany) undefined4 DAT_00b95b6c;
@@ -1097,5 +1100,19 @@ __declspec(selectany) __declspec(align(4)) byte UNK_Unused_00b9578c[444];
 __declspec(selectany) int DAT_CurrentBuildingID;
 __declspec(selectany) byte UNK_Unused_00b95784[4];
 __declspec(selectany) int DAT_CurrentEntityID;
+#ifdef OPENSHC_CJK
+__declspec(selectany) int DAT_Unknown60CheckTime;
+// Space the Chinese and Japanese versions have among the colours and the resource name, which nothing uses (named by
+// their address there; GLOBAL markers STRONGHOLDCRUSADER_CHINESE and _JAPANESE)
+__declspec(selectany) __declspec(align(4)) byte UNK_Unused_00df5534[260];
+__declspec(selectany) __declspec(align(4)) byte UNK_Unused_00df563c[132];
+__declspec(selectany) byte UNK_Unused_00df56c4[4];
+__declspec(selectany) byte UNK_Unused_00df56e8[4];
+__declspec(selectany) byte UNK_Unused_00df5714[4];
+#endif
+#ifdef UNICODE
+// and between the two resource names, which every language version has
+__declspec(selectany) __declspec(align(4)) byte UNK_Unused_00df5b00[16];
+#endif
 
 } // namespace OpenSHC

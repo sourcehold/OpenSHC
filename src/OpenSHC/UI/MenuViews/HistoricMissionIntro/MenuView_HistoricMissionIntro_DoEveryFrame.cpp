@@ -77,8 +77,8 @@ namespace UI {
             if (DAT_00ed2780 == UI::Enums::MFP_FADING_OUT) {
                 int const textY = DAT_00eb9b34;
                 int const textX = DAT_00eb9b30;
-                int const borderW = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
                 int const borderH = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+                int const borderW = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
                 DAT_TextManagerObject.renderMultilineText(DAT_ArrayOfStoredMenuStrings[DAT_00eb9b2c], textX + borderW,
                     textY + borderH, DAT_00eb9b38, DAT_00eb9b3c, DAT_00eb9b40, blendStrength);
             } else if (DAT_00ed2780 == UI::Enums::MFP_SHOWING) {

@@ -10,11 +10,50 @@
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Text {
 
+#ifdef UNICODE
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00469F30
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00469F30
+    int FontSizeClass::renderText(TCHAR const* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
+    {
+        yPos += this->yOffset;
+        HDC const dc = DAT_WindowAndDirectDraw.getSurfaceDC(DAT_TextManagerObject.textSurfaceTarget);
+        if (DAT_TextManagerObject.isGlyphBoxHidden) {
+            SetBkMode(dc, TRANSPARENT);
+        } else {
+            SetBkMode(dc, OPAQUE);
+        }
+        SetTextColor(dc, color);
+        SelectObject(dc, this->hgdiobj);
+        SIZE size;
+        GetTextExtentPoint32(dc, text, textLength, &size);
+        RECT clip;
+        if (DAT_TextManagerObject.textSurfaceTarget != 0) {
+            clip.top = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start;
+            clip.bottom = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end;
+            clip.left = 0;
+            clip.right = 8112;
+        } else {
+            clip.top = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.start;
+            clip.bottom = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.end;
+            clip.left = DAT_TextManagerObject.textClipMin;
+            clip.right = DAT_TextManagerObject.textClipMax;
+        }
+        ExtTextOut(dc, xPos, yPos, ETO_CLIPPED, &clip, text, textLength, NULL);
+        DAT_WindowAndDirectDraw.releaseSurfaceDC(dc, DAT_TextManagerObject.textSurfaceTarget);
+        return size.cx;
+    }
+#else
     // FUNCTION: STRONGHOLDCRUSADER 0x00472D60
-    int FontSizeClass::renderText(char const* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
+    int FontSizeClass::renderText(TCHAR const* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
     {
         int _xPos = xPos;
         int _yPos = yPos;
@@ -74,6 +113,7 @@ namespace Text {
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = _drawBufferTempUnk;
         return _xPos;
     }
+#endif
 
 }
 }

@@ -109,21 +109,22 @@ inline static void renderCurrentMenu(Menu* menu)
 // FUNCTION: STRONGHOLDCRUSADER 0x0057BE10
 int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)
 {
-    CHAR executablePath[260];
+    TCHAR executablePath[260];
 
-    GetModuleFileNameA(NULL, executablePath, 260);
+    GetModuleFileName(NULL, executablePath, 260);
     // Cut the executable name off, leaving the directory
-    for (int separatorIndex = (int)(strlen(executablePath) - 1); separatorIndex >= 0; separatorIndex--) {
+    for (int separatorIndex = (int)(_tcslen(executablePath) - 1); separatorIndex >= 0; separatorIndex--) {
         if (executablePath[separatorIndex] == '\\') {
             executablePath[separatorIndex] = '\0';
             break;
         }
     }
-#ifdef OPENSHC_EXTREME
-    // Crusader Extreme runs in the directory of the executable, which the original only works out
-    SetCurrentDirectoryA(executablePath);
+#if (defined(OPENSHC_EXTREME) || defined(UNICODE)) && !(defined(OPENSHC_EXTREME) && defined(OPENSHC_LANGUAGE_CHINESE))
+    // Crusader Extreme and the language versions run in the directory of the executable, which the original only works
+    // out; Extreme's Chinese version does not
+    SetCurrentDirectory(executablePath);
 #endif
-    DAT_ResourceManager.loadConfigPathTxt();
+    IDENTICAL_ARMS_2((int)hInstance > (int)lpCmdLine, DAT_ResourceManager.loadConfigPathTxt());
     if (DAT_TextureRenderCoreObject.allocationFailure_0x0) {
         return -1;
     }
@@ -230,11 +231,11 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
               game loop start
              */
             tagMSG windowMessage;
-            if (PeekMessageA(&windowMessage, NULL, 0, 0, 0)) {
-                if (!GetMessageA(&windowMessage, NULL, 0, 0))
+            if (PeekMessage(&windowMessage, NULL, 0, 0, 0)) {
+                if (!GetMessage(&windowMessage, NULL, 0, 0))
                     break; // Break the game loop
                 TranslateMessage(&windowMessage);
-                DispatchMessageA(&windowMessage);
+                DispatchMessage(&windowMessage);
             } else {
                 if ((!DAT_WindowAndDirectDraw.isNotProcessingInputEvents && DAT_WindowAndDirectDraw.gameFocused)
                     || (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
@@ -401,7 +402,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                 }
             }
             if (DAT_WindowAndDirectDraw.postWindowCloseMessage == 1) {
-                PostMessageA(DAT_WindowAndDirectDraw.windowHandle, WM_CLOSE, 0, 0);
+                PostMessage(DAT_WindowAndDirectDraw.windowHandle, WM_CLOSE, 0, 0);
                 DAT_WindowAndDirectDraw.postWindowCloseMessage = 0;
             }
         }

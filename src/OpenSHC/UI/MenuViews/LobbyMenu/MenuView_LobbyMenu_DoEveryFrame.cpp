@@ -189,21 +189,21 @@ namespace UI {
                     DAT_GameSynchronyState.reparseMaps = FALSE;
                     DAT_ResourceManager.mapNames_syncLoadedMapNames();
                     if (DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected != -1) {
-                        strcpy(DAT_MapNameCache,
+                        _tcscpy(DAT_MapNameCache,
                             DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                                     .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                         + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]));
                     } else {
-                        DAT_MapNameCache[0] = '\0';
+                        TCHAR_CLEAR(DAT_MapNameCache);
                     }
 
                     // every map a skirmish can use goes into the list, and to the other players when hosting
                     int mapCount = 0;
                     for (int mapID = 0; mapID < DAT_ResourceManager.mapFileCounter; ++mapID) {
-                        char fileName[1008];
-                        strcpy(fileName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapID));
+                        TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH];
+                        _tcscpy(fileName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapID));
                         // ".map"
-                        strcat(fileName, S__MAP_005A2294);
+                        _tcscat(fileName, TEXT(S__MAP_005A2294));
                         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                         DAT_ResourceManager.loadMapMetaByID(mapID);
                         INT_00b95b74 = 0;
@@ -315,10 +315,12 @@ namespace UI {
 
             // the box of the players' faces
             INT_00b95f6c = 0;
-            int const left = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 383;
-            int const top = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 350;
-            int const right = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 548;
-            int const bottom = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 425;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const left = borderWidth + 383;
+            int const top = borderHeight + 350;
+            int const right = borderWidth + 548;
+            int const bottom = borderHeight + 425;
             DAT_PencilRenderCore.drawBlendedBlackBox(
                 left, top, right, bottom, (DAT_ButtonBackgroundBlendStrength - 32) * 16 / 32 + 32);
             if (DAT_00b960dc == 0) {

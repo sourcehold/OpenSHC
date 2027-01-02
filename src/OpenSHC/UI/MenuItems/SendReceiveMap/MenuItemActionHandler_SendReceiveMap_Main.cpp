@@ -30,13 +30,13 @@ namespace UI {
                 }
                 DAT_GameSynchronyState.DAT_MapFileReceivingState = 1;
                 // The original copies the name and appends the extension inline, so the macro is used here.
-                char fileName[1008]; // the size of the original's buffer
-                strcpy(fileName,
+                TCHAR fileName[OPENSHC_FILE_NAME_BUFFER_LENGTH]; // the size of the original's buffer
+                _tcscpy(fileName,
                     DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                         DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                             + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]));
                 // ".map"
-                strcat(fileName, S__MAP_005A2294);
+                _tcscat(fileName, TEXT(S__MAP_005A2294));
                 DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                 DAT_GameSynchronyState.mapSendingFileSize = DAT_ResourceManager.getCurrentResourceSize();
                 DAT_GameSynchronyState.FILEPTR_ReceivedMapFile = NULL;
@@ -46,16 +46,21 @@ namespace UI {
                     DAT_GameSynchronyState.mapSendingByteBufferAddress[player] = 0;
                     DAT_GameSynchronyState.mapTransferTicksPerPlayer[player] = 0;
                     if (DAT_GameSynchronyState.mapTransferStatePerPlayer[player] == 1) {
-                        char* const resourceFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                         // "rb"
+#ifdef UNICODE
+                        DAT_GameSynchronyState.mapSendingFileHandles[player] = OpenSHC::OS::_fopen(
+                            DAT_ResourceManager.getFileNameOfCurrentActiveResource(), S_RB_005A4E18);
+#else
+                        char* const resourceFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                         DAT_GameSynchronyState.mapSendingFileHandles[player]
                             = OpenSHC::OS::_fopen(resourceFileName, S_RB_005A4E18);
+#endif
                         DAT_GameSynchronyState.DAT_GameCommandParam0
                             = DAT_MenuTextInputState
                                   .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                       + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected];
-                        DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_GameSynchronyState.mapSendingFileSize;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = player;
+                        DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_GameSynchronyState.mapSendingFileSize;
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_RECEIVING_MAP_FILE);
                     }
                 }

@@ -1,0 +1,42 @@
+# Groups of cmake/function-visibility.txt's syntax that only the Crusader Extreme layout has: its translation units hold
+# functions that the original's do not. cmake/function-visibility-units.py reads this file after the shared one.
+
+# Extreme has General's DefaultMainMenuStructure behind NewMapMapsize's Prepare, in the unit of LaunchSkirmishGame;
+# the original has it elsewhere (0x004276F0). Extreme's FirstGfxCentered, which Crusader Extreme has there as well,
+# is where the original has it (0x00427470 in the Extreme Chinese exe)
+OpenSHC::UI::Actions::LaunchSkirmishGame
+    OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure
+
+# The Chinese version's groups (cmake/versions/crusader-chinese/unit-groups.txt), but for its own PassClickThrough:
+# Extreme Chinese has General's PassClickThrough where the original has it (0x004409F0)
+# Extreme Chinese has General's OnlySetMenuXY in the menus' unit, between UnusedHelpTextEditor's Prepare and
+# DoEveryFrame (0x004409B0)
+OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
+    src/OpenSHC/UI/MenuViews/EditScenario/MenuView_General_DoInitial_OnlySetMenuXY.cpp
+
+# The Chinese version's view Unknown60 (0x004408D0) is in the menus' unit, between SetCursorDependingOnProgramState
+# and GameStartEnterName's Prepare
+OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
+    src/OpenSHC/UI/MenuViews/Unknown60/MenuView_Unknown60_DoEveryFrame.cpp
+
+# The wide overload of setCustomHelpText (0x004624D0) is in the help dialogs' unit, in front of the narrow one
+OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
+    src/OpenSHC/Text/TextEditorState/setCustomHelpTextWide.cpp
+
+# The linker folds the empty destructors, and this version keeps one that lies in this unit, behind
+# removeOwnFlagsAndBraziersNearby (0x00501DA0)
+OpenSHC::Map::TileMapState::setupLogicalMapBorders
+    src/OpenSHC/Game/GameStateStructures/Destructor_GameStateStructures.cpp
+    src/OpenSHC/IO/LowLevelMemory/Destructor_LowLevelMemory.cpp
+    src/OpenSHC/Map/Buildings/BuildingsState/Destructor_BuildingsState.cpp
+    src/OpenSHC/Map/Entities/EntityState/Destructor_EntityState.cpp
+    src/OpenSHC/Map/LandscapeState/Destructor_LandscapeState.cpp
+    src/OpenSHC/Map/MapPropertiesState/Destructor_MapPropertiesState.cpp
+    src/OpenSHC/Map/Navigation/DirectionAlgorithmState/Destructor_DirectionAlgorithmState.cpp
+    src/OpenSHC/Map/Navigation/PathFindingState/Destructor_PathFindingState.cpp
+    src/OpenSHC/Map/TileMapState/Destructor_TileMapState.cpp
+    src/OpenSHC/Map/Units/UnitsState/Destructor_UnitsState.cpp
+    src/OpenSHC/Random/RNG/Destructor_RNG.cpp
+    src/OpenSHC/Rendering/ViewportRenderState/Destructor_ViewportRenderState.cpp
+    src/OpenSHC/Synchrony/GameSynchronyState/Destructor_GameSynchronyState.cpp
+    src/OpenSHC/UI/MinimapViewState/Destructor_MinimapViewState.cpp

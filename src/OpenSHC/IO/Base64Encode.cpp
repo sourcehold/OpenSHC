@@ -4,6 +4,8 @@
 
 namespace OpenSHC {
 
+// The language versions have no Base64 encoding (ProtocolDefinedData)
+#ifndef UNICODE
 // FUNCTION: STRONGHOLDCRUSADER 0x00487090
 char IO::Base64Encode_CharacterLookup(char param_1)
 {
@@ -72,4 +74,5 @@ int IO::Base64Encode(char* input, int length, char* output, Base64State* state)
     return 0;
 }
 
+#endif
 }

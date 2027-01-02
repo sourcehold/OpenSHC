@@ -1,0 +1,16 @@
+# Groups of cmake/function-visibility.txt's syntax that only the layout of Stronghold Crusader - Chinese.exe has
+# (cmake/function-visibility-units.py reads this file after the shared one; `- NAME` takes a shared pair out).
+
+# The Chinese version defines General's PassClickThrough on its own between BuildingAvailability's TableRows and
+# Scrollbar (0x004BBB50), not among the status menus' functions of the menus' unit (English 0x00440410)
+OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
+    - OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough
+
+# The Chinese version's view Unknown60 (0x004408D0) is in the menus' unit, between SetCursorDependingOnProgramState
+# and GameStartEnterName's Prepare
+OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
+    src/OpenSHC/UI/MenuViews/Unknown60/MenuView_Unknown60_DoEveryFrame.cpp
+
+# The wide overload of setCustomHelpText (0x004624D0) is in the help dialogs' unit, in front of the narrow one
+OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
+    src/OpenSHC/Text/TextEditorState/setCustomHelpTextWide.cpp

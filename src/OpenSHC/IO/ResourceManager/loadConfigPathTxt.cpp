@@ -6,6 +6,12 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/string-macros.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace IO {
 
@@ -41,7 +47,11 @@ namespace IO {
                 _configPathBufferUnk[index - 1] = '\0';
             }
             this->isConfigPathLoaded = true;
+#ifdef UNICODE
+            DAT_WideCharMultiByteState.multiByteToWideCharacter(this->configPath, _configPathBufferUnk);
+#else
             strcpy(this->configPath, _configPathBufferUnk);
+#endif
         }
 
         OS::_fclose(_File);

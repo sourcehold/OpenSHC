@@ -3,6 +3,8 @@
 namespace OpenSHC {
 namespace Text {
 
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00469EB0
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00469EB0
     // FUNCTION: STRONGHOLDCRUSADER 0x00469A30
     void FontSizeClass::setupFontSizeClassObject(GmID fontGmID, int numberOfFontStartInGm, FontRenderType renderType,
         int baselineOffset, int lineHeight, int letterSpacing, int whiteSpaceWidth)

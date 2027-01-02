@@ -27,10 +27,10 @@ namespace UI {
         DAT_ResourceManager.discoverMapFiles(
 #ifdef OPENSHC_EXTREME
             // Crusader Extreme lists the maps of its own folder
-            S_MAPSEXTREME_MAP_005A649C);
+            TEXT(S_MAPSEXTREME_MAP_005A649C));
 #else
             // "maps\\*.map"
-            S_MAPS_MAP_005A64B0);
+            TEXT(S_MAPS_MAP_005A64B0));
 #endif
         DAT_ResourceManager.mapNames_filterMapsIfMapLock();
         this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;

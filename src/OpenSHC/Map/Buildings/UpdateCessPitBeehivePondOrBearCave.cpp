@@ -6,6 +6,8 @@
 namespace OpenSHC {
 namespace Map {
 
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x004196B0
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x004196B0
     // FUNCTION: STRONGHOLDCRUSADER 0x00418F70
     void Buildings::UpdateCessPitBeehivePondOrBearCave()
     {

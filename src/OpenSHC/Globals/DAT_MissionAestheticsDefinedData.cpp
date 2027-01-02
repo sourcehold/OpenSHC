@@ -20,14 +20,14 @@ __declspec(align(4)) OpenSHC::Game::MissionAestheticsDefinedData DAT_MissionAest
     "action_jester.bik", // RandomEvent13VideoName
     "action_steal_bread.bik", // RandomEvent14VideoName
     "action_fire.bik", // RandomEvent15VideoName
-    { { "crusaders_mission1a.map", "crusaders_mission1b.map", "crusaders_mission1c.map", "crusaders_mission1d.map",
-          "crusaders_mission1e.map" },
-        { "crusaders_mission2a.map", "crusaders_mission2b.map", "crusaders_mission2c.map", "crusaders_mission2d.map",
-            "crusaders_mission2e.map" },
-        { "crusaders_mission3a.map", "crusaders_mission3b.map", "crusaders_mission3c.map", "crusaders_mission3d.map",
-            "crusaders_mission3e.map" },
-        { "crusaders_mission4a.map", "crusaders_mission4b.map", "crusaders_mission4c.map", "crusaders_mission4d.map",
-            "crusaders_mission4e.map" } }, // missionMapNames
+    { { TEXT("crusaders_mission1a.map"), TEXT("crusaders_mission1b.map"), TEXT("crusaders_mission1c.map"),
+          TEXT("crusaders_mission1d.map"), TEXT("crusaders_mission1e.map") },
+        { TEXT("crusaders_mission2a.map"), TEXT("crusaders_mission2b.map"), TEXT("crusaders_mission2c.map"),
+            TEXT("crusaders_mission2d.map"), TEXT("crusaders_mission2e.map") },
+        { TEXT("crusaders_mission3a.map"), TEXT("crusaders_mission3b.map"), TEXT("crusaders_mission3c.map"),
+            TEXT("crusaders_mission3d.map"), TEXT("crusaders_mission3e.map") },
+        { TEXT("crusaders_mission4a.map"), TEXT("crusaders_mission4b.map"), TEXT("crusaders_mission4c.map"),
+            TEXT("crusaders_mission4d.map"), TEXT("crusaders_mission4e.map") } }, // missionMapNames
     "", // field_0x8c
     "tutor", // field_0x90
     "titles", // field_0x94

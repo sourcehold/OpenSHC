@@ -5,12 +5,18 @@
 namespace OpenSHC {
 namespace IO {
 
+    // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x0046C5F0
+    // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x0046C5F0
     // FUNCTION: STRONGHOLDCRUSADER 0x00471D30
-    char* ResourceManager::getCurrentResourceBaseName()
+    TCHAR* ResourceManager::getCurrentResourceBaseName()
     {
-        char const* _resourceName = this->getFileNameOfCurrentActiveResource();
-        int basenameEnd = strlen(_resourceName);
-        DAT_CurrentResourceCoreName[0] = '\0';
+#ifdef UNICODE
+        TCHAR const* _resourceName = this->getWideFileNameOfCurrentActiveResource();
+#else
+        TCHAR const* _resourceName = this->getFileNameOfCurrentActiveResource();
+#endif
+        int basenameEnd = _tcslen(_resourceName);
+        TCHAR_CLEAR(DAT_CurrentResourceCoreName);
 
         for (int basenameStart = basenameEnd - 1; basenameStart >= 0; --basenameStart) {
             if (_resourceName[basenameStart] == '.') {
@@ -21,7 +27,12 @@ namespace IO {
             }
             int basenameLength = 0;
             for (int i = basenameStart + 1; i < basenameEnd; ++i) {
+#ifdef UNICODE
+                // the language versions read the name from its start, by the length so far
+                DAT_CurrentResourceCoreName[basenameLength] = _resourceName[basenameStart + 1 + basenameLength];
+#else
                 DAT_CurrentResourceCoreName[basenameLength] = _resourceName[i];
+#endif
                 ++basenameLength;
             }
             DAT_CurrentResourceCoreName[basenameLength] = '\0';

@@ -16,6 +16,10 @@
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
@@ -70,18 +74,18 @@ namespace UI {
             if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
                 && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
                 if (receiverPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 1));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
-                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S___005A7674, amount,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__D__S___005A7674), amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, receiverPlayerID);
                 }
                 if (senderPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 2));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
-                    OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__D__S_005A766C, amount,
+                    _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__D__S_005A766C), amount,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_GOODS, requestedResource));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(senderPlayerID, 0);
                 }

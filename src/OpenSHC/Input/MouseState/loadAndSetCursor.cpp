@@ -14,21 +14,21 @@ namespace Input {
         int notAniDeleteNotCursorRef, int unused1, int unused2, int unused3, int unused4, int notAniUnknownCursorRef)
     {
         this->notAniDefaultCursor_0x24c
-            = LoadCursorA(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
+            = LoadCursor(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
 
         this->notAniDeleteCursor_0x250
-            = LoadCursorA(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDeleteCursorRef));
+            = LoadCursor(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDeleteCursorRef));
 
-        this->notAniWaitCursor_0x258 = LoadCursorA(NULL, IDC_WAIT);
+        this->notAniWaitCursor_0x258 = LoadCursor(NULL, IDC_WAIT);
 
         this->notAniHandCursor_0x25c
-            = LoadCursorA(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
+            = LoadCursor(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
 
         this->notAniDeleteNotCursor_0x260
-            = LoadCursorA(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDeleteNotCursorRef));
+            = LoadCursor(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDeleteNotCursorRef));
 
         this->notAniDefaultArabCursor_0x264
-            = LoadCursorA(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
+            = LoadCursor(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
 
         this->swordCursor_0x224 = LoadCursorFromFileA(S_SWORD_ANI_005A625C);
         this->deleteCursor_0x228 = LoadCursorFromFileA(S_DELETE_ANI_005A6250);
@@ -48,11 +48,11 @@ namespace Input {
 
         if (notAniDeleteNotCursorRef) {
             this->unknownNotAniDeleteNotCursor_0x204
-                = LoadCursorA(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDeleteNotCursorRef));
+                = LoadCursor(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniDeleteNotCursorRef));
         }
         if (notAniUnknownCursorRef) {
             this->unknownNotAniCursor_0x218
-                = LoadCursorA(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniUnknownCursorRef));
+                = LoadCursor(DAT_WindowAndDirectDraw.hInstance_0xa8, MAKEINTRESOURCE(notAniUnknownCursorRef));
         }
     }
 

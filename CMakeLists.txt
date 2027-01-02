@@ -46,6 +46,16 @@ set(CRUSADER_DIR "${CMAKE_SOURCE_DIR}/_original")
 
 # Use static runtime
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+# The static runtime is that of the security update KB2538218 (MSVC1400-SP1/README.md), as Stronghold Crusader has it.
+# The two Russian versions were linked without that update, with SP1's own runtime: OPENSHC_RUNTIME SP1 puts its folder
+# first on the library path. Every other version uses the default.
+set(OPENSHC_RUNTIME "" CACHE STRING "The static runtime: empty for KB2538218's, SP1 for SP1's own")
+set_property(CACHE OPENSHC_RUNTIME PROPERTY STRINGS "" SP1)
+if(OPENSHC_RUNTIME STREQUAL "SP1")
+    link_directories(BEFORE ${CMAKE_SOURCE_DIR}/MSVC1400-SP1/VC/lib/sp1)
+elseif(OPENSHC_RUNTIME)
+    message(FATAL_ERROR "OPENSHC_RUNTIME: ${OPENSHC_RUNTIME} is not a runtime of the toolchain")
+endif()
 
 set(CMAKE_CXX_FLAGS "/W3 /EHsc /D \"WIN32\" /D \"_WINDOWS\"")
 set(CMAKE_CXX_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")
@@ -107,25 +117,69 @@ option(OPENSHC_EXTREME "Build Stronghold Crusader Extreme instead of Stronghold 
 if(OPENSHC_EXTREME)
     add_compile_definitions(OPENSHC_EXTREME)
 endif()
-# Extreme's layout files are in cmake/extreme; ExtremeOriginal is its Original preset
-if(OPENSHC_EXTREME)
-    set(OPENSHC_LAYOUT_DIR "${CMAKE_SOURCE_DIR}/cmake/extreme")
-    set(OPENSHC_LAYOUT_OPTION --extreme)
-    set(ORIGINAL_EXE_NAME "Stronghold_Crusader_Extreme.exe")
-else()
-    set(OPENSHC_LAYOUT_DIR "${CMAKE_SOURCE_DIR}/cmake")
-    set(OPENSHC_LAYOUT_OPTION)
-    set(ORIGINAL_EXE_NAME "Stronghold Crusader.exe")
+# The language versions of both games (docs/wiki/versions.md): the same code with OPENSHC_LANGUAGE_<LANGUAGE> and
+# OPENSHC_LOCALIZED defined, and OPENSHC_CJK for the Chinese and Japanese ones, which write double-byte text.
+set(OPENSHC_LANGUAGE "" CACHE STRING "A language version: CHINESE, JAPANESE, RUSSIAN or UKRAINIAN (empty: English)")
+set_property(CACHE OPENSHC_LANGUAGE PROPERTY STRINGS "" CHINESE JAPANESE RUSSIAN UKRAINIAN)
+if(OPENSHC_LANGUAGE)
+    if(NOT OPENSHC_LANGUAGE MATCHES "^(CHINESE|JAPANESE|RUSSIAN|UKRAINIAN)$")
+        message(FATAL_ERROR "OPENSHC_LANGUAGE: ${OPENSHC_LANGUAGE} is not a language version of the game")
+    endif()
+    # The language versions are built with UNICODE: the game's text is wide, and the Windows functions that take text
+    # are the wide ones, which the Microsoft Layer for Unicode provides (unicows.lib, below)
+    add_compile_definitions(OPENSHC_LANGUAGE_${OPENSHC_LANGUAGE} OPENSHC_LOCALIZED UNICODE _UNICODE)
+    if(OPENSHC_LANGUAGE MATCHES "^(CHINESE|JAPANESE)$")
+        add_compile_definitions(OPENSHC_CJK)
+    endif()
 endif()
+# The files that lay the exe out like the original (cmake/data-order.txt, cmake/icf-order.txt and cmake/icf-padding.txt
+# below) have Extreme's versions in cmake/extreme, and those of a language version in cmake/versions/<game>-<language>.
+# Each is taken from the first folder of OPENSHC_LAYOUT_DIRS that has it: the version's, Extreme's, then cmake's. The
+# original executable is Stronghold_Crusader_Extreme.exe for Extreme, and the ExtremeOriginal preset is Extreme's
+# Original preset.
+set(OPENSHC_LAYOUT_DIRS "${CMAKE_SOURCE_DIR}/cmake")
+set(OPENSHC_LAYOUT_OPTION)
+if(OPENSHC_EXTREME)
+    list(PREPEND OPENSHC_LAYOUT_DIRS "${CMAKE_SOURCE_DIR}/cmake/extreme")
+    list(APPEND OPENSHC_LAYOUT_OPTION --extreme)
+    set(ORIGINAL_EXE_NAME "Stronghold_Crusader_Extreme.exe")
+    set(OPENSHC_VERSION_GAME extreme)
+else()
+    set(ORIGINAL_EXE_NAME "Stronghold Crusader.exe")
+    set(OPENSHC_VERSION_GAME crusader)
+endif()
+if(OPENSHC_LANGUAGE)
+    string(TOLOWER "${OPENSHC_LANGUAGE}" OPENSHC_VERSION_LANGUAGE)
+    string(SUBSTRING "${OPENSHC_VERSION_LANGUAGE}" 0 1 OPENSHC_VERSION_INITIAL)
+    string(TOUPPER "${OPENSHC_VERSION_INITIAL}" OPENSHC_VERSION_INITIAL)
+    string(SUBSTRING "${OPENSHC_VERSION_LANGUAGE}" 1 -1 OPENSHC_VERSION_REST)
+    set(OPENSHC_VERSION_DIR "cmake/versions/${OPENSHC_VERSION_GAME}-${OPENSHC_VERSION_LANGUAGE}")
+    list(PREPEND OPENSHC_LAYOUT_DIRS "${CMAKE_SOURCE_DIR}/${OPENSHC_VERSION_DIR}")
+    # The other language versions are laid out like the Chinese ones: the files their folder does not have are the
+    # Chinese folder's
+    if(NOT OPENSHC_VERSION_LANGUAGE STREQUAL "chinese")
+        list(INSERT OPENSHC_LAYOUT_DIRS 1 "${CMAKE_SOURCE_DIR}/cmake/versions/${OPENSHC_VERSION_GAME}-chinese")
+    endif()
+    list(APPEND OPENSHC_LAYOUT_OPTION --layout "${OPENSHC_VERSION_DIR}")
+    string(REPLACE ".exe" " - ${OPENSHC_VERSION_INITIAL}${OPENSHC_VERSION_REST}.exe" ORIGINAL_EXE_NAME
+        "${ORIGINAL_EXE_NAME}")
+endif()
+# openshc_layout_file(VARIABLE NAME): the path of the layout file NAME in the first folder of OPENSHC_LAYOUT_DIRS that
+# has it (that of cmake when none has it)
+function(openshc_layout_file VARIABLE NAME)
+    foreach(DIR IN LISTS OPENSHC_LAYOUT_DIRS)
+        if(EXISTS "${DIR}/${NAME}")
+            set(${VARIABLE} "${DIR}/${NAME}" PARENT_SCOPE)
+            return()
+        endif()
+    endforeach()
+    set(${VARIABLE} "${CMAKE_SOURCE_DIR}/cmake/${NAME}" PARENT_SCOPE)
+endfunction()
 
 # Include openshc source files or local alternative
-# The list is in link order, which is the original's address order (docs/wiki/initialization-order.md); Extreme's is
-# cmake/extreme/openshc-sources.txt (cmake/generate-openshc-sources.py --extreme)
-if(OPENSHC_EXTREME)
-    set(OPENSHC_SOURCES_FILE "${CMAKE_SOURCE_DIR}/cmake/extreme/openshc-sources.txt")
-else()
-    set(OPENSHC_SOURCES_FILE "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt")
-endif()
+# The list is in link order, which is the original's address order (docs/wiki/initialization-order.md); cmake/generate-openshc-sources.py
+# writes it, and with --extreme or --layout those of the other layouts
+openshc_layout_file(OPENSHC_SOURCES_FILE openshc-sources.txt)
 set(OPENSHC_SOURCES_FILE_LOCAL "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt.local")
 if(EXISTS "${OPENSHC_SOURCES_FILE_LOCAL}")
     message(STATUS "WARNING: Found and using openshc-sources.txt.local")
@@ -163,23 +217,22 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt")
     # a layout whose units read their members in another order than the original's has a unit-order.txt of its own
-    set(VISIBILITY_UNIT_ORDER "${CMAKE_SOURCE_DIR}/cmake/unit-order.txt")
-    if(EXISTS "${OPENSHC_LAYOUT_DIR}/unit-order.txt")
-        set(VISIBILITY_UNIT_ORDER "${OPENSHC_LAYOUT_DIR}/unit-order.txt")
-    endif()
+    openshc_layout_file(VISIBILITY_UNIT_ORDER unit-order.txt)
     file_add_depends("${VISIBILITY_UNIT_ORDER}")
-    file_add_depends("${OPENSHC_LAYOUT_DIR}/unit-padding.txt")
+    openshc_layout_file(VISIBILITY_UNIT_PADDING unit-padding.txt)
+    file_add_depends("${VISIBILITY_UNIT_PADDING}")
     # groups that only one layout has (Crusader Extreme's translation units hold functions the original's do not)
     set(VISIBILITY_LAYOUT_GROUPS "")
-    if(EXISTS "${OPENSHC_LAYOUT_DIR}/unit-groups.txt")
-        set(VISIBILITY_LAYOUT_GROUPS "${OPENSHC_LAYOUT_DIR}/unit-groups.txt")
+    openshc_layout_file(VISIBILITY_LAYOUT_GROUPS_FILE unit-groups.txt)
+    if(EXISTS "${VISIBILITY_LAYOUT_GROUPS_FILE}")
+        set(VISIBILITY_LAYOUT_GROUPS "${VISIBILITY_LAYOUT_GROUPS_FILE}")
         file_add_depends("${VISIBILITY_LAYOUT_GROUPS}")
     endif()
     execute_process(
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py"
             "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt"
             "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}" "${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt"
-            "${VISIBILITY_UNIT_ORDER}" "${OPENSHC_LAYOUT_DIR}/unit-padding.txt"
+            "${VISIBILITY_UNIT_ORDER}" "${VISIBILITY_UNIT_PADDING}"
             ${VISIBILITY_LAYOUT_GROUPS}
         RESULT_VARIABLE VISIBILITY_RESULT
     )
@@ -235,23 +288,39 @@ if(NOT OPENSHC_MAX_NOTICED_ENEMIES STREQUAL "")
 endif()
 
 # The unused functions of icf-padding.txt (see below at icf-order.txt) can go anywhere in the link: a `before SOURCE`
-# line puts them in front of that source, which moves the functions in the linker's sort as well.
+# line behind a number puts them in front of that source, which moves the functions in the linker's sort as well.
+# Several numbers give an object each.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-file_add_depends("${OPENSHC_LAYOUT_DIR}/icf-padding.txt")
-file(STRINGS "${OPENSHC_LAYOUT_DIR}/icf-padding.txt" ICF_PADDING REGEX "^[0-9]+$" LIMIT_COUNT 1)
-file(STRINGS "${OPENSHC_LAYOUT_DIR}/icf-padding.txt" ICF_PADDING_BEFORE REGEX "^before " LIMIT_COUNT 1)
-set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
-execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py" --write-source
-    "${ICF_PADDING_SOURCE}" "${ICF_PADDING}")
+openshc_layout_file(ICF_PADDING_FILE icf-padding.txt)
+file_add_depends("${ICF_PADDING_FILE}")
+file(STRINGS "${ICF_PADDING_FILE}" ICF_PADDING_LINES REGEX "^([0-9]+$|before )")
 set(OPENSHC_EXE_SOURCES ${OPENSHC_SOURCES})
-if(ICF_PADDING_BEFORE)
-    string(REGEX REPLACE "^before +" "" ICF_PADDING_BEFORE "${ICF_PADDING_BEFORE}")
-    list(FIND OPENSHC_EXE_SOURCES "${ICF_PADDING_BEFORE}" ICF_PADDING_INDEX)
-    if(ICF_PADDING_INDEX EQUAL -1)
-        message(FATAL_ERROR "icf-padding.txt: ${ICF_PADDING_BEFORE} is not a source of OpenSHC.exe of its own")
+set(ICF_PADDING_SOURCES)
+set(ICF_PADDING_LAST)
+set(ICF_PADDING_FIRST 0)
+foreach(ICF_PADDING_LINE IN LISTS ICF_PADDING_LINES)
+    if(ICF_PADDING_LINE MATCHES "^before +(.*)$")
+        set(ICF_PADDING_BEFORE "${CMAKE_MATCH_1}")
+        list(FIND OPENSHC_EXE_SOURCES "${ICF_PADDING_BEFORE}" ICF_PADDING_INDEX)
+        if(ICF_PADDING_INDEX EQUAL -1)
+            message(FATAL_ERROR "icf-padding.txt: ${ICF_PADDING_BEFORE} is not a source of OpenSHC.exe of its own")
+        endif()
+        list(INSERT OPENSHC_EXE_SOURCES ${ICF_PADDING_INDEX} "${ICF_PADDING_SOURCE}")
+        list(REMOVE_ITEM ICF_PADDING_LAST "${ICF_PADDING_SOURCE}")
+    else()
+        list(LENGTH ICF_PADDING_SOURCES ICF_PADDING_INDEX)
+        if(ICF_PADDING_INDEX EQUAL 0)
+            set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
+        else()
+            set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding-${ICF_PADDING_INDEX}.cpp")
+        endif()
+        execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py" --write-source
+            "${ICF_PADDING_SOURCE}" "${ICF_PADDING_LINE}" "${ICF_PADDING_FIRST}")
+        math(EXPR ICF_PADDING_FIRST "${ICF_PADDING_FIRST} + ${ICF_PADDING_LINE}")
+        list(APPEND ICF_PADDING_SOURCES "${ICF_PADDING_SOURCE}")
+        list(APPEND ICF_PADDING_LAST "${ICF_PADDING_SOURCE}")
     endif()
-    list(INSERT OPENSHC_EXE_SOURCES ${ICF_PADDING_INDEX} "${ICF_PADDING_SOURCE}")
-endif()
+endforeach()
 
 # Create the OpenSHC.exe target, should not require the game
 add_executable(OpenSHC.exe WIN32 src/entry.cpp ${OPENSHC_EXE_SOURCES})
@@ -272,6 +341,10 @@ target_precompile_headers(mssauto PRIVATE ${PCH_FILE})
 # system libraries, as its documentation asks. CMake's own standard libraries are all in the list, so they change nothing.
 target_link_libraries(OpenSHC.exe PRIVATE unicows shfolder wsock32 winmm ddraw dplayx pklib kernel32 user32 gdi32
     winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid binkw32 Mss32 mssauto)
+# The language versions' originals align the thunks' pointers to 16 bytes (src/OpenSHC/OS/UnicowsPointerAlignment.asm)
+if(OPENSHC_LANGUAGE)
+    target_sources(OpenSHC.exe PRIVATE src/OpenSHC/OS/UnicowsPointerAlignment.asm)
+endif()
 
 # The globals must be initialized in the original's order (docs/wiki/initialization-order.md): this fails the build, and
 # deletes the exe, when two of them are not.
@@ -286,25 +359,39 @@ add_custom_command(TARGET OpenSHC.exe POST_BUILD
 # Put the globals in the original's address order (cmake/data-order.txt; Debug builds keep the linker's order).
 # /OPT:REF would drop globals that no function uses, so the generated data-order.cpp asks for each with /include.
 if(CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
-    target_link_options(OpenSHC.exe PRIVATE "/ORDER:@${OPENSHC_LAYOUT_DIR}/data-order.txt")
-    set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS "${OPENSHC_LAYOUT_DIR}/data-order.txt")
-    file_add_depends("${OPENSHC_LAYOUT_DIR}/data-order.txt")
-    file(STRINGS "${OPENSHC_LAYOUT_DIR}/data-order.txt" DATA_ORDER REGEX "^[?].*@OpenSHC@@3")
+    openshc_layout_file(DATA_ORDER_FILE data-order.txt)
+    target_link_options(OpenSHC.exe PRIVATE "/ORDER:@${DATA_ORDER_FILE}")
+    set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS "${DATA_ORDER_FILE}")
+    file_add_depends("${DATA_ORDER_FILE}")
+    file(STRINGS "${DATA_ORDER_FILE}" DATA_ORDER REGEX "^[?].*@OpenSHC@@3")
     list(TRANSFORM DATA_ORDER REPLACE "^(.+)$" "#pragma comment(linker, \"/include:\\1\")")
     list(JOIN DATA_ORDER "\n" DATA_ORDER)
     file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/data-order.cpp" CONTENT
-        "// Generated by CMakeLists.txt from ${OPENSHC_LAYOUT_DIR}/data-order.txt. Do not edit.\n@DATA_ORDER@\n" @ONLY)
+        "// Generated by CMakeLists.txt from ${DATA_ORDER_FILE}. Do not edit.\n@DATA_ORDER@\n" @ONLY)
     target_sources(OpenSHC.exe PRIVATE "${CMAKE_BINARY_DIR}/data-order.cpp")
     set_source_files_properties("${CMAKE_BINARY_DIR}/data-order.cpp" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
-    # Ask for the runtime's symbols in the original's order (cmake/link-symbol-order.txt, or the layout's own): it places
-    # the security cookie
-    set(LINK_SYMBOL_ORDER_FILE "${CMAKE_SOURCE_DIR}/cmake/link-symbol-order.txt")
-    if(EXISTS "${OPENSHC_LAYOUT_DIR}/link-symbol-order.txt")
-        set(LINK_SYMBOL_ORDER_FILE "${OPENSHC_LAYOUT_DIR}/link-symbol-order.txt")
-    endif()
+    # Ask for the runtime's symbols in the original's order (the layout's link-symbol-order.txt): it places the security
+    # cookie
+    openshc_layout_file(LINK_SYMBOL_ORDER_FILE link-symbol-order.txt)
     file_add_depends("${LINK_SYMBOL_ORDER_FILE}")
-    file(STRINGS "${LINK_SYMBOL_ORDER_FILE}" LINK_SYMBOL_ORDER REGEX "^[^#]")
+    file(STRINGS "${LINK_SYMBOL_ORDER_FILE}" LINK_SYMBOL_ORDER REGEX "^([^#]|# behind _write)")
+    # The symbols behind the line "# behind _write" are looked up behind UnusedImports.cpp's _chdir: OSAfterWrite.cpp
+    # includes them (link-symbol-order-behind-write.inc), in front of its own
+    list(FIND LINK_SYMBOL_ORDER "# behind _write" LINK_SYMBOL_ORDER_SPLIT)
+    if(LINK_SYMBOL_ORDER_SPLIT GREATER -1)
+        list(SUBLIST LINK_SYMBOL_ORDER ${LINK_SYMBOL_ORDER_SPLIT} -1 LINK_SYMBOL_ORDER_BEHIND_WRITE)
+        list(SUBLIST LINK_SYMBOL_ORDER 0 ${LINK_SYMBOL_ORDER_SPLIT} LINK_SYMBOL_ORDER)
+        list(REMOVE_AT LINK_SYMBOL_ORDER_BEHIND_WRITE 0)
+        list(TRANSFORM LINK_SYMBOL_ORDER_BEHIND_WRITE REPLACE "^(.+)$" "#pragma comment(linker, \"/include:\\1\")")
+        list(JOIN LINK_SYMBOL_ORDER_BEHIND_WRITE "\n" LINK_SYMBOL_ORDER_BEHIND_WRITE)
+        file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/link-symbol-order-behind-write.inc" CONTENT
+            "// Generated by CMakeLists.txt from ${LINK_SYMBOL_ORDER_FILE}. Do not edit.\n@LINK_SYMBOL_ORDER_BEHIND_WRITE@\n"
+            @ONLY)
+        set_source_files_properties(src/OpenSHC/OS/OSAfterWrite.cpp PROPERTIES
+            COMPILE_DEFINITIONS OPENSHC_LINK_SYMBOLS_BEHIND_WRITE INCLUDE_DIRECTORIES "${CMAKE_BINARY_DIR}"
+            OBJECT_DEPENDS "${CMAKE_BINARY_DIR}/link-symbol-order-behind-write.inc")
+    endif()
     list(TRANSFORM LINK_SYMBOL_ORDER PREPEND "/include:")
     list(JOIN LINK_SYMBOL_ORDER "\n" LINK_SYMBOL_ORDER)
     file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/link-symbol-order.rsp" CONTENT "@LINK_SYMBOL_ORDER@\n" @ONLY)
@@ -316,12 +403,11 @@ endif()
 # unused ones to add that makes it keep the same ones as the original, in the Original preset; the check after the link
 # is cmake/check-icf-order.py. The padding is written before OpenSHC.exe is created (see there), and linked last unless
 # icf-padding.txt says where.
-if(NOT ICF_PADDING_BEFORE)
-    target_sources(OpenSHC.exe PRIVATE "${ICF_PADDING_SOURCE}")
-endif()
-set_source_files_properties("${ICF_PADDING_SOURCE}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+target_sources(OpenSHC.exe PRIVATE ${ICF_PADDING_LAST})
+set_source_files_properties(${ICF_PADDING_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+openshc_layout_file(ICF_ORDER_FILE icf-order.txt)
 set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS
-    "${OPENSHC_LAYOUT_DIR}/icf-order.txt" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py")
+    "${ICF_ORDER_FILE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py")
 if(CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT OPENSHC_COMPATIBILITY)
     # The original has a checksum in its header.
     target_link_options(OpenSHC.exe PRIVATE "/RELEASE")

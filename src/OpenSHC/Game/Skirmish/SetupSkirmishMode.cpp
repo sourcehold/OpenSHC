@@ -22,6 +22,12 @@
 #include "OpenSHC/Globals/DAT_SkirmishDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
+
+#include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Game {
 
@@ -46,14 +52,23 @@ namespace Game {
         DAT_GameSynchronyState.currentGameMode = Game::GM_SKIRMISH_SINGLE_PLAYER;
         DAT_GameSynchronyState.DPLAYX_ReceivedPlayerID = 1;
         DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
+#ifdef UNICODE
+        // fixme: memset takes bytes, but the language versions pass the count of characters, so only the first
+        // half of each name is cleared
+        for (int i = 0; i < countof(DAT_GameSynchronyState.DAT_PlayerNames); ++i) {
+            memset(DAT_GameSynchronyState.DAT_PlayerNames[i], 0,
+                TCHAR_COUNT(sizeof(DAT_GameSynchronyState.DAT_PlayerNames[i])));
+        }
+#else
         memset(DAT_GameSynchronyState.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState.DAT_PlayerNames));
+#endif
         int i = 0;
         for (; i < 9; i++) {
             DAT_GameSynchronyState.currentPlayerFullIDArray[i] = -1;
             DAT_GameSynchronyState.currentAIArray[i] = 0;
             DAT_GameSynchronyState.aiVariationArray[i] = -1;
         }
-        strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
+        _tcscpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
         DAT_GameSynchronyState.queueCommand(Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
         for (i = 0; i < 9; i++) {
             DAT_GameSynchronyState.isPlayerReady[i] = 1;
@@ -78,7 +93,12 @@ namespace Game {
                 DAT_GameSynchronyState.DAT_PlayerGroupArray[i + 1] = -1;
             }
         }
+#ifdef UNICODE
+        DAT_WideCharMultiByteState.multiByteToWideCharacter(
+            DAT_GameSynchronyState.mapName, (char*)mission->mapNameAddress);
+#else
         strcpy(DAT_GameSynchronyState.mapName, (char*)mission->mapNameAddress);
+#endif
         DAT_GameSynchronyState.skirmishCurrentAdvantageBalance = mission->fairness;
         DAT_GameSynchronyState.skirmishGameIntensityType = mission->startLevels;
         DAT_GameCore.isSkirmishTrail = TRUE;

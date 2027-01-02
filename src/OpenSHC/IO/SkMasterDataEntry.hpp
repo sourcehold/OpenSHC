@@ -32,11 +32,20 @@ namespace IO {
         uint localTimeYear; // 0x0000046C length: 4
         int gameDurationInMinutes; // 0x00000470 length: 4
         int mapTimeInTicks; // 0x00000474 length: 4
+#ifdef UNICODE
+        // the language versions keep the players' names wide here too
+        OpenSHC::Game::Skirmish::SkirmishStatisticsWide results;
+#else
         SkirmishStatistics results; // 0x00000478 length: 1912
+#endif
 
     } SkMasterDataEntry;
 #pragma pack(pop)
 
+#ifdef UNICODE
+    static_assert_cpp98_obj(sizeof(SkMasterDataEntry) == 3868, SkMasterDataEntry);
+#else
     static_assert_cpp98_obj(sizeof(SkMasterDataEntry) == 3056, SkMasterDataEntry);
+#endif
 } // namespace IO
 } // namespace OpenSHC

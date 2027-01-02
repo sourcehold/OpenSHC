@@ -1,7 +1,7 @@
-# The number of unreferenced functions linked into OpenSHC.exe so that the linker keeps the copies
-# cmake/extreme/icf-order.txt asks for in the ExtremeOriginal preset (see CMakeLists.txt).
-# cmake/check-icf-order.py --extreme --search finds it and writes it here.
-20402
-# Where their object goes in the link. No number of them gives every copy of Crusader Extreme with the object last, so
-# it goes in front of this source, the place a replay of the linker's sort found for the number above.
-before src/OpenSHC/UI/MenuTextInputState/activateModalDialogAndClearText.cpp
+# The numbers of unreferenced functions linked into OpenSHC.exe so that the linker keeps the copies
+# cmake/extreme/icf-order.txt asks for in the ExtremeOriginal preset (see CMakeLists.txt), each in an object in front of the source
+# below it. A replay of the linker's sort found them (docs/wiki/versions.md).
+1212
+before src/OpenSHC/UI/MenuViews/IntroLogos/MenuView_IntroLogos_DoInitial.cpp
+1854
+before src/OpenSHC/Game/GameStateStructures/spawnMotherOrChild.cpp

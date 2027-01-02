@@ -22,6 +22,8 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
+        // FUNCTION: STRONGHOLDCRUSADER_JAPANESE 0x00493240
+        // FUNCTION: STRONGHOLDCRUSADER_CHINESE 0x00493240
         // FUNCTION: STRONGHOLDCRUSADER 0x00492C90
         void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableContent(int row)
         {
@@ -52,13 +54,19 @@ namespace UI {
             // the game reads the position and the name before it sets field_0x30
             int const textY = DAT_ButtonY + 3;
             int const textX = DAT_ButtonX + 8;
-            char* const mapName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapIndex);
+            TCHAR* const mapName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapIndex);
             DAT_TextManagerObject.isSingleLineMode = 1;
             DAT_TextManagerObject.renderMultilineText(mapName, textX, textY, 195, color, 18, 0);
             char dateText[32];
             // "%02d/%02d/%02d %02d:%02d"
+#ifdef OPENSHC_CJK
+            // the CJK versions write the year first
+            OpenSHC::OS::_sprintf(dateText, S__02D_02D_02D__02D_02D_005A229C, (fileTime >> 25) - 20,
+                (fileTime >> 21) & 15, (fileTime >> 16) & 31, (fileTime >> 11) & 31, (fileTime >> 5) & 63);
+#else
             OpenSHC::OS::_sprintf(dateText, S__02D_02D_02D__02D_02D_005A229C, (fileTime >> 16) & 31,
                 (fileTime >> 21) & 15, (fileTime >> 25) - 20, (fileTime >> 11) & 31, (fileTime >> 5) & 63);
+#endif
             DAT_TextManagerObject.renderTextToScreen(
                 dateText, DAT_ButtonX + 208, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
         }

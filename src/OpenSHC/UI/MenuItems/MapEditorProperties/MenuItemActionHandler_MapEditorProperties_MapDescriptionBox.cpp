@@ -30,9 +30,12 @@ namespace UI {
                 return;
             }
             DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_NINE__FILTER_B);
-            DAT_TextEditorState.customTextMaxLength = 1000;
+            // the maximum and the length the editor gets count the characters of the 1000-byte buffer, which is
+            // cleared whole
+            DAT_TextEditorState.customTextMaxLength = TCHAR_COUNT(sizeof(DAT_GameCore.temporaryTextBufferOfSize1000));
             DAT_TextEditorState.openMapDescriptionEditorDialog(0);
-            DAT_TextEditorState.setCustomHelpText(DAT_GameCore.temporaryTextBufferOfSize1000, 999);
+            DAT_TextEditorState.setCustomHelpText(
+                DAT_GameCore.temporaryTextBufferOfSize1000, OPENSHC_MAP_DESCRIPTION_MAX_LENGTH);
             OS::_memset(
                 DAT_GameCore.temporaryTextBufferOfSize1000, 0, sizeof(DAT_GameCore.temporaryTextBufferOfSize1000));
             DAT_GameCore.descriptionUseStringTable = FALSE;

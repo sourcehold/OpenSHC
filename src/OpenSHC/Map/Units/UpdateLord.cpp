@@ -55,6 +55,10 @@
 #include "OpenSHC/Globals/DWORD_00ee105c.hpp"
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 
+#ifdef UNICODE
+#include "OpenSHC/Global.func.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Map {
 
@@ -890,13 +894,13 @@ namespace Map {
                     if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CAMPAIGN_MISSION
                         || ((DAT_GameCore.missionNumber1to20 != 19 || victim != 3)
                             && (DAT_GameCore.missionNumber1to20 != 17 || victim != 2))) {
-                        strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                        _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 40));
                         DAT_GameSynchronyState.addChatMessageToDisplayList(
                             owner, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);
                         // "%s %d %s"
-                        OpenSHC::OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, S__S__D__S_005ABED0,
+                        _stprintf(DAT_GameSynchronyState.receivedChatMessage, TEXT(S__S__D__S_005ABED0),
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 41),
                             gold,

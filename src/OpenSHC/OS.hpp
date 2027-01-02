@@ -67,7 +67,7 @@ namespace OS {
 
     wchar_t* __cdecl _wcsncpy(wchar_t* _Dest, wchar_t* _Source, size_t _Count);
 
-    int __cdecl __wcsicmp(wchar_t const* _Str1, wchar_t const* _Str2);
+    int __cdecl __wcsicmp(wchar_t const* _Str1, wchar_t const* _Str2) throw();
 
     long __cdecl __wtol(wchar_t const* wideStr);
 
@@ -82,6 +82,12 @@ namespace OS {
     int __cdecl _ucrt_read(int fileDescriptor, void* destination, size_t size);
 
     int __cdecl _ucrt_open(char const* _Filename, int _OpenFlag, int _PMode);
+
+#ifdef UNICODE
+    int __cdecl _ucrt_wopen(wchar_t const* _Filename, int _OpenFlag, int _PMode);
+
+    FILE* __cdecl _wfopen(wchar_t const* _Filename, wchar_t const* _Mode);
+#endif
 
     void __cdecl _srand(ulong param_1);
 

@@ -13,5 +13,6 @@
 
 namespace OpenSHC {
 
-extern byte UNK_UnusedTextLocation1[1004];
+// a name's 1001 characters
+extern byte UNK_UnusedTextLocation1[TCHAR_BYTES(1001)];
 } // namespace OpenSHC

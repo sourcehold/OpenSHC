@@ -47,7 +47,7 @@ namespace Synchrony {
             }
             if (DAT_GameSynchronyState.DAT_GameCommandParam0 == 1) {
                 // "No"
-                strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 23));
                 DAT_GameSynchronyState.addChatMessageToDisplayList(voter, 0);
             }
@@ -70,7 +70,7 @@ namespace Synchrony {
         }
         if (DAT_GameSynchronyState.DAT_GameCommandParam0 == 0) {
             // "Yes"
-            strcpy(DAT_GameSynchronyState.receivedChatMessage,
+            _tcscpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 22));
             DAT_GameSynchronyState.addChatMessageToDisplayList(voter, 0);
         }

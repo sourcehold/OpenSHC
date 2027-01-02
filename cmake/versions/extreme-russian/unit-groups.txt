@@ -1,0 +1,30 @@
+# The Extreme Russian version's groups: those of the Extreme Chinese version
+# (cmake/versions/extreme-chinese/unit-groups.txt) without its view Unknown60, which only the Chinese and Japanese
+# versions have. cmake/function-visibility-units.py reads this file after the shared one.
+
+# Extreme has General's DefaultMainMenuStructure behind NewMapMapsize's Prepare, in the unit of LaunchSkirmishGame;
+# the original has it elsewhere (0x004276F0). Extreme's FirstGfxCentered, which Crusader Extreme has there as well,
+# is where the original has it (0x00427470 in the Extreme Chinese exe)
+OpenSHC::UI::Actions::LaunchSkirmishGame
+    OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_DefaultMainMenuStructure
+
+# The Chinese version's groups (cmake/versions/crusader-chinese/unit-groups.txt), but for its own PassClickThrough:
+# Extreme Chinese has General's PassClickThrough where the original has it (0x004409F0)
+# Extreme Chinese has General's OnlySetMenuXY in the menus' unit, between UnusedHelpTextEditor's Prepare and
+# DoEveryFrame (0x004409B0)
+OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
+    src/OpenSHC/UI/MenuViews/EditScenario/MenuView_General_DoInitial_OnlySetMenuXY.cpp
+
+# The wide overload of setCustomHelpText (0x004624D0) is in the help dialogs' unit, in front of the narrow one
+OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
+    src/OpenSHC/Text/TextEditorState/setCustomHelpTextWide.cpp
+
+# The Russian version's TileMapState::noop1 is not in the unit of setupLogicalMapBorders: the copy of the fold group of
+# basic_streambuf::imbue that the original keeps lies right in front of markAllTilesAndSectionsChanged (0x004F7840)
+OpenSHC::Map::TileMapState::setupLogicalMapBorders
+    - OpenSHC::Map::TileMapState::noop1
+
+# EditScenario's General_Scrollbar lies behind the network providers' scrollbar (0x0047D8A0), in the unit of the
+# game's synchrony; the other versions have it elsewhere
+OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
+    src/OpenSHC/UI/MenuItems/EditScenario/MenuItemRenderFunction_General_Scrollbar.cpp

@@ -46,5 +46,6 @@ also the ones `/OPT:REF` drops, by whether they are referenced, their number of 
 and keeps the first of the identical ones. Which copy that is decides where the code lies.
 
 Again every function in the link has an influence, so any change of the code can change the choice. The build prints a
-list of wrong copies when that happens. `cmake/icf-padding.txt` holds the number of unused functions that brings the
-original's choice back, and `cmake/check-icf-order.py --search` finds a new one.
+list of wrong copies when that happens. `cmake/icf-padding.txt` holds the numbers of unused functions that bring the
+original's choice back and where they go in the link. `cmake/check-icf-order.py --search` tries other numbers for the
+first place; [versions.md](versions.md) describes the search that finds places and numbers by replaying the sort.

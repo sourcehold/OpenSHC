@@ -7,6 +7,8 @@
 namespace OpenSHC {
 namespace Text {
 
+    // The language versions have wide text and no copy of this (FontSizeClass.hpp)
+#ifndef UNICODE
     // FUNCTION: STRONGHOLDCRUSADER 0x004737B0
     int FontSizeClass::renderWideText(
         LPWSTR wideText, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
@@ -15,6 +17,7 @@ namespace Text {
         DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(_text, wideText, textLength);
         return this->renderText(_text, textLength, xPos, yPos, color, blendStrength);
     }
+#endif
 
 }
 }

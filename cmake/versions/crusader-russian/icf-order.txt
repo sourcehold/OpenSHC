@@ -1,0 +1,339 @@
+# cmake/icf-order.txt for Stronghold Crusader - Russian: where its exe keeps the code of functions that the linker folds with an
+# identical one, each between the functions around it. Written by comparing the exe with this version's build; checked by
+# cmake/check-icf-order.py after the link. Syntax: SYMBOL after|before SYMBOL.
+
+# ?RenderBuildingMenu_RecruitingBuilding@MenuView_BuildingAndStatusMenu_DoEveryFrame@MatchAlias@@YAXXZ (2 names), kept at 0x0043AA70
+?RenderBuildingMenu_RecruitingBuilding@MenuView_BuildingAndStatusMenu_DoEveryFrame@MatchAlias@@YAXXZ after ?MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText@BuildingAndStatusPanel@MenuItems@UI@OpenSHC@@YAXH@Z
+?RenderBuildingMenu_RecruitingBuilding@MenuView_BuildingAndStatusMenu_DoEveryFrame@MatchAlias@@YAXXZ before ?MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight@BuildingAndStatusPanel@MenuItems@UI@OpenSHC@@YAXH@Z
+
+# ?playSFXAtLocation@SFXState@processDamageToBuilding@MatchAlias@@QAEXHHW4eSFX@SHCDE@DE@OpenSHC@@@Z (2 names), kept at 0x00449FC0
+?playSFXAtLocation@SFXState@processDamageToBuilding@MatchAlias@@QAEXHHW4eSFX@SHCDE@DE@OpenSHC@@@Z after ?scheduleSFXVariation@SFXState@SFX@Audio@OpenSHC@@QAEXHH@Z
+?playSFXAtLocation@SFXState@processDamageToBuilding@MatchAlias@@QAEXHHW4eSFX@SHCDE@DE@OpenSHC@@@Z before ?playSFXAtLocationFullVolume@SFXState@SFX@Audio@OpenSHC@@QAEXHHH@Z
+
+# ??1TextEditorState@Text@OpenSHC@@QAE@XZ (2 names), kept at 0x0045D290
+??1TextEditorState@Text@OpenSHC@@QAE@XZ after ?setHelpWindowBounds@TextEditorState@Text@OpenSHC@@QAEXHHHH@Z
+??1TextEditorState@Text@OpenSHC@@QAE@XZ before ?resetHelpStateFields@TextEditorState@Text@OpenSHC@@QAEXXZ
+
+# ??_Gbad_alloc@std@@UAEPAXI@Z (2 names), kept at 0x00467870
+??_Gbad_alloc@std@@UAEPAXI@Z after ?MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits@BuildingAndStatusMenu@MenuItems@UI@OpenSHC@@YAXH@Z
+??_Gbad_alloc@std@@UAEPAXI@Z before ?_Incref@facet@locale@std@@QAEXXZ
+
+# ??1codecvt_base@std@@UAE@XZ (3 names), kept at 0x00467960
+??1codecvt_base@std@@UAE@XZ after ??1locale@std@@QAE@XZ
+??1codecvt_base@std@@UAE@XZ before ?getloc@ios_base@std@@QBE?AVlocale@2@XZ
+
+# ?do_encoding@codecvt_base@std@@MBEHXZ (2 names), kept at 0x00467980
+?do_encoding@codecvt_base@std@@MBEHXZ after ??1locale@std@@QAE@XZ
+?do_encoding@codecvt_base@std@@MBEHXZ before ?getloc@ios_base@std@@QBE?AVlocale@2@XZ
+
+# ??_G?$basic_ios@DU?$char_traits@D@std@@@std@@UAEPAXI@Z (4 names), kept at 0x004679D0
+??_G?$basic_ios@DU?$char_traits@D@std@@@std@@UAEPAXI@Z after ?getloc@ios_base@std@@QBE?AVlocale@2@XZ
+??_G?$basic_ios@DU?$char_traits@D@std@@@std@@UAEPAXI@Z before ?stopMusicPlayback@SoundSystem@MSS@Audio@OpenSHC@@QAEXXZ
+
+# ?resetToTextIndex@UserTextHandler@Text@OpenSHC@@QAEXH@Z (2 names), kept at 0x00469A00
+?resetToTextIndex@UserTextHandler@Text@OpenSHC@@QAEXH@Z after ??0UserTextHandler@Text@OpenSHC@@QAE@XZ
+?resetToTextIndex@UserTextHandler@Text@OpenSHC@@QAEXH@Z before ?getCurrentText@UserTextHandler@Text@OpenSHC@@QAEPA_WXZ
+
+# ??0DirectionAlgorithmState@Navigation@Map@OpenSHC@@QAE@XZ (9 names), kept at 0x0046A9F0
+??0DirectionAlgorithmState@Navigation@Map@OpenSHC@@QAE@XZ after ?calcRenderedNumberWidth@TextManager@Text@OpenSHC@@QAEHHH@Z
+??0DirectionAlgorithmState@Navigation@Map@OpenSHC@@QAE@XZ before ?setTimeBasedSeed@RNG@Random@OpenSHC@@QAEXXZ
+
+# ??1AIVState@AI@OpenSHC@@QAE@XZ (40 names), kept at 0x0046AA00
+??1AIVState@AI@OpenSHC@@QAE@XZ after ?calcRenderedNumberWidth@TextManager@Text@OpenSHC@@QAEHHH@Z
+??1AIVState@AI@OpenSHC@@QAE@XZ before ?setTimeBasedSeed@RNG@Random@OpenSHC@@QAEXXZ
+
+# ?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ (5 names), kept at 0x0046C6F0
+?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ after ?getCurrentResourceSize@ResourceManager@IO@OpenSHC@@QAEHXZ
+?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ before ?fileHashFunctionByteByByte@ResourceManager@IO@OpenSHC@@QAEHXZ
+
+# ?renderTextToScreen@TextManager@Text@OpenSHC@@QAEXPB_WHHHIHHH@Z (2 names), kept at 0x00472160
+?renderTextToScreen@TextManager@Text@OpenSHC@@QAEXPB_WHHHIHHH@Z after ?getMultiByteCharWidth@FontSizeClass@Text@OpenSHC@@QAEHD@Z
+?renderTextToScreen@TextManager@Text@OpenSHC@@QAEXPB_WHHHIHHH@Z before ?trimText@TextManager@Text@OpenSHC@@QAEXPA_WHH@Z
+
+# ?pbackfail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z (2 names), kept at 0x00472F50
+?pbackfail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z after ??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+?pbackfail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z before ?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHPADH@Z
+
+# ??_G?$basic_ostream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z (2 names), kept at 0x00473030
+??_G?$basic_ostream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z after ?seekpos@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@V32@H@Z
+??_G?$basic_ostream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z before ??D?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEAADXZ
+
+# ??_G?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z (2 names), kept at 0x00473070
+??_G?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z after ?seekpos@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@V32@H@Z
+??_G?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z before ??D?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEAADXZ
+
+# ??1failure@ios_base@std@@UAE@XZ (2 names), kept at 0x004766E0
+??1failure@ios_base@std@@UAE@XZ after ?append@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QAEAAV12@ABV12@II@Z
+??1failure@ios_base@std@@UAE@XZ before ??1_Locinfo@std@@QAE@XZ
+
+# ??_Gruntime_error@std@@UAEPAXI@Z (4 names), kept at 0x00476730
+??_Gruntime_error@std@@UAEPAXI@Z after ?append@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QAEAAV12@ABV12@II@Z
+??_Gruntime_error@std@@UAEPAXI@Z before ??1_Locinfo@std@@QAE@XZ
+
+# ??_G?$ctype@D@std@@MAEPAXI@Z (2 names), kept at 0x00477F00
+??_G?$ctype@D@std@@MAEPAXI@Z after ?_Do_narrow_s@?$ctype@D@std@@MBEPBDPBD0DPADI@Z
+??_G?$ctype@D@std@@MAEPAXI@Z before ?_Getcat@?$ctype@D@std@@SAIPAPBVfacet@locale@2@@Z
+
+# ??_G?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z (2 names), kept at 0x004786E0
+??_G?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z after ??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+??_G?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z before ??0?$codecvt@DDH@std@@QAE@I@Z
+
+# ?do_in@?$codecvt@DDH@std@@MBEHAAHPBD1AAPBDPAD3AAPAD@Z (2 names), kept at 0x004788C0
+?do_in@?$codecvt@DDH@std@@MBEHAAHPBD1AAPBDPAD3AAPAD@Z after ??0?$codecvt@DDH@std@@QAE@I@Z
+?do_in@?$codecvt@DDH@std@@MBEHAAHPBD1AAPBDPAD3AAPAD@Z before ?do_unshift@?$codecvt@DDH@std@@MBEHAAHPAD1AAPAD@Z
+
+# ??_G?$codecvt@DDH@std@@MAEPAXI@Z (4 names), kept at 0x00478920
+??_G?$codecvt@DDH@std@@MAEPAXI@Z after ?do_length@?$codecvt@DDH@std@@MBEHABHPBD1I@Z
+??_G?$codecvt@DDH@std@@MAEPAXI@Z before ?discoverMapFiles@ResourceManager@IO@OpenSHC@@QAEXPB_W@Z
+
+# ??_G?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z (2 names), kept at 0x00479910
+??_G?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z after ?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ
+??_G?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z before ??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z
+
+# ?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEXABVlocale@2@@Z (2 names), kept at 0x004F7A80
+?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEXABVlocale@2@@Z after ?toggleFlatView@TileMapState@Map@OpenSHC@@QAEXH@Z
+?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEXABVlocale@2@@Z before ?setMapRotation@TileMapState@Map@OpenSHC@@QAEXI@Z
+
+# ?getTotalHeightAtTile@TileMapState@Map@OpenSHC@@QAEHH@Z (2 names), kept at 0x005004C0
+?getTotalHeightAtTile@TileMapState@Map@OpenSHC@@QAEHH@Z after ?getTileHeightIncludingObstacles@TileMapState@Map@OpenSHC@@QAEIHH@Z
+?getTotalHeightAtTile@TileMapState@Map@OpenSHC@@QAEHH@Z before ?getTotalHeightAt@TileMapState@Map@OpenSHC@@QAEHHH@Z
+
+# ?markTribeAsAnimalTribe@TribesState@Units@Map@OpenSHC@@QAEXH@Z (2 names), kept at 0x005240F0
+?markTribeAsAnimalTribe@TribesState@Units@Map@OpenSHC@@QAEXH@Z after ?countDeerEfficiently@TribesState@Units@Map@OpenSHC@@QAEXXZ
+?markTribeAsAnimalTribe@TribesState@Units@Map@OpenSHC@@QAEXH@Z before ?flagTribesOfType@TribesState@Units@Map@OpenSHC@@QAEXH@Z
+
+# ?showOpenHelpFileDialog@ResourceManager@IO@OpenSHC@@QAEHPBD@Z (2 names), kept at 0x00533A50
+?showOpenHelpFileDialog@ResourceManager@IO@OpenSHC@@QAEHPBD@Z after ?computeDistanceToNearestEnemyForLegacyMissions@UnitsState@Units@Map@OpenSHC@@QAEHH@Z
+?showOpenHelpFileDialog@ResourceManager@IO@OpenSHC@@QAEHPBD@Z before ?setRandomShootLocation@UnitsState@Units@Map@OpenSHC@@QAEXHHHH@Z
+
+# ?WinMain@Global@OpenSHC@@YGHPAUHINSTANCE__@@0PADH@Z (2 names), kept at 0x0057C7E0
+?WinMain@Global@OpenSHC@@YGHPAUHINSTANCE__@@0PADH@Z after ?PlayJokeVideoBasedOnCurrentTimeAndPlayTime@Global@OpenSHC@@YAXXZ
+?WinMain@Global@OpenSHC@@YGHPAUHINSTANCE__@@0PADH@Z before _GetOrdinal@20
+
+# _GodotFailLCMapStringW@24 (2 names), kept at 0x0057DA5C
+_GodotFailLCMapStringW@24 after _ResolveThunk@20
+_GodotFailLCMapStringW@24 before _GodotFailCreateFileW@28
+
+# _GodotFailWriteConsoleW@20 (2 names), kept at 0x0057DBC0
+_GodotFailWriteConsoleW@20 after _GodotFailMultiByteToWideChar@24
+_GodotFailWriteConsoleW@20 before _GodotFailCreateWindowExW@48
+
+# _GodotFailGetLocaleInfoW@16 (5 names), kept at 0x0057DBDA
+_GodotFailGetLocaleInfoW@16 after _GodotFailCreateWindowExW@48
+_GodotFailGetLocaleInfoW@16 before _GodotFailRegisterClassW@4
+
+# _GodotFailSetCurrentDirectoryW@4 (4 names), kept at 0x0057DBE7
+_GodotFailSetCurrentDirectoryW@4 after _GodotFailCreateWindowExW@48
+_GodotFailSetCurrentDirectoryW@4 before _GodotFailRegisterClassW@4
+
+# _GodotFailLoadIconW@8 (4 names), kept at 0x0057DBF4
+_GodotFailLoadIconW@8 after _GodotFailCreateWindowExW@48
+_GodotFailLoadIconW@8 before _GodotFailRegisterClassW@4
+
+# _GodotFailSetWindowLongW@12 (2 names), kept at 0x0057DC0F
+_GodotFailSetWindowLongW@12 after _GodotFailRegisterClassW@4
+_GodotFailSetWindowLongW@12 before _GodotFailGetTextExtentPoint32W@16
+
+# _implode_memcpy (2 names), kept at 0x0057E5D0
+_implode_memcpy after _OutputBits
+_implode_memcpy before _pk_memset
+
+# ??_G_Locimp@locale@std@@MAEPAXI@Z (2 names), kept at 0x0057F260
+??_G_Locimp@locale@std@@MAEPAXI@Z after ??1_Locimp@locale@std@@MAE@XZ
+??_G_Locimp@locale@std@@MAEPAXI@Z before ?_Init@locale@std@@CAPAV_Locimp@12@XZ
+
+# ??_Glogic_error@std@@UAEPAXI@Z (2 names), kept at 0x0057F4A5
+??_Glogic_error@std@@UAEPAXI@Z after ??1logic_error@std@@UAE@XZ
+??_Glogic_error@std@@UAEPAXI@Z before ??0logic_error@std@@QAE@ABV01@@Z
+
+# ??_Glength_error@std@@UAEPAXI@Z (2 names), kept at 0x0057F4CC
+??_Glength_error@std@@UAEPAXI@Z after ??1logic_error@std@@UAE@XZ
+??_Glength_error@std@@UAEPAXI@Z before ??0logic_error@std@@QAE@ABV01@@Z
+
+# ??_Gout_of_range@std@@UAEPAXI@Z (2 names), kept at 0x0057F4F9
+??_Gout_of_range@std@@UAEPAXI@Z after ??1logic_error@std@@UAE@XZ
+??_Gout_of_range@std@@UAEPAXI@Z before ??0logic_error@std@@QAE@ABV01@@Z
+
+# __vswprintf (2 names), kept at 0x00580060
+__vswprintf after __vswprintf_l
+__vswprintf before __localtime64_s
+
+# __localtime64 (2 names), kept at 0x0058033C
+__localtime64 after __localtime64_s
+__localtime64 before @__security_check_cookie@4
+
+# __time64 (2 names), kept at 0x00580360
+__time64 after __localtime64_s
+__time64 before @__security_check_cookie@4
+
+# _memset (2 names), kept at 0x005803A0
+_memset after __localtime64_s
+_memset before @__security_check_cookie@4
+
+# ?_sprintf@OS@OpenSHC@@YAHPADPBDZZ (2 names), kept at 0x0058041A
+?_sprintf@OS@OpenSHC@@YAHPADPBDZZ after __localtime64_s
+?_sprintf@OS@OpenSHC@@YAHPADPBDZZ before @__security_check_cookie@4
+
+# __chkstk (2 names), kept at 0x005804B0
+__chkstk after @__security_check_cookie@4
+__chkstk before __onexit_nolock
+
+# ?_atexit@OS@OpenSHC@@YAHP6AXXZ@Z (2 names), kept at 0x005805FF
+?_atexit@OS@OpenSHC@@YAHP6AXXZ@Z after __onexit
+?_atexit@OS@OpenSHC@@YAHP6AXXZ@Z before ??0_LocaleUpdate@@QAE@PAUlocaleinfo_struct@@@Z
+
+# _free (2 names), kept at 0x00580611
+_free after __onexit
+_free before ??0_LocaleUpdate@@QAE@PAUlocaleinfo_struct@@@Z
+
+# ?__stricmp@OS@OpenSHC@@YAHPBD0@Z (2 names), kept at 0x00580829
+?__stricmp@OS@OpenSHC@@YAHPBD0@Z after __stricmp_l
+?__stricmp@OS@OpenSHC@@YAHPBD0@Z before __tolower_l
+
+# ?__tolower@OS@OpenSHC@@YAHH@Z (2 names), kept at 0x00580990
+?__tolower@OS@OpenSHC@@YAHH@Z after __tolower_l
+?__tolower@OS@OpenSHC@@YAHH@Z before __fclose_nolock
+
+# _fclose (2 names), kept at 0x00580A29
+_fclose after __fclose_nolock
+_fclose before __fread_nolock_s
+
+# _fread (2 names), kept at 0x00580D41
+_fread after _fread_s
+_fread before _V6_HeapAlloc
+
+# ?_malloc@OS@OpenSHC@@YAPAXI@Z (2 names), kept at 0x00580DAB
+?_malloc@OS@OpenSHC@@YAPAXI@Z after _V6_HeapAlloc
+?_malloc@OS@OpenSHC@@YAPAXI@Z before __ftell_nolock
+
+# ?_ftell@OS@OpenSHC@@YAJPAU_iobuf@@@Z (2 names), kept at 0x00581006
+?_ftell@OS@OpenSHC@@YAJPAU_iobuf@@@Z after __ftell_nolock
+?_ftell@OS@OpenSHC@@YAJPAU_iobuf@@@Z before __fseek_nolock
+
+# ?_fseek@OS@OpenSHC@@YAHPAU_iobuf@@JK@Z (2 names), kept at 0x005810FB
+?_fseek@OS@OpenSHC@@YAHPAU_iobuf@@JK@Z after __fseek_nolock
+?_fseek@OS@OpenSHC@@YAHPAU_iobuf@@JK@Z before __fsopen
+
+# ?_fopen@OS@OpenSHC@@YAPAU_iobuf@@PBD0@Z (2 names), kept at 0x00581244
+?_fopen@OS@OpenSHC@@YAPAU_iobuf@@PBD0@Z after __fsopen
+?_fopen@OS@OpenSHC@@YAPAU_iobuf@@PBD0@Z before __fgetwc_nolock
+
+# ?_fgetwc@OS@OpenSHC@@YAGPAU_iobuf@@@Z (2 names), kept at 0x005813FE
+?_fgetwc@OS@OpenSHC@@YAGPAU_iobuf@@@Z after __fgetwc_nolock
+?_fgetwc@OS@OpenSHC@@YAGPAU_iobuf@@@Z before __fwrite_nolock
+
+# _fwprintf (2 names), kept at 0x00581471
+_fwprintf after __fgetwc_nolock
+_fwprintf before __fwrite_nolock
+
+# _fwrite (2 names), kept at 0x00581664
+_fwrite after __fwrite_nolock
+_fwrite before __wcsicmp_l
+
+# _wcsncpy (2 names), kept at 0x005816E6
+_wcsncpy after __fwrite_nolock
+_wcsncpy before __wcsicmp_l
+
+# __wcsicmp (2 names), kept at 0x00581832
+__wcsicmp after __wcsicmp_l
+__wcsicmp before _memcpy_s
+
+# __wtoi (2 names), kept at 0x005818D4
+__wtoi after __wcsicmp_l
+__wtoi before _memcpy_s
+
+# ??_Gexception@std@@UAEPAXI@Z (2 names), kept at 0x00581ADD
+??_Gexception@std@@UAEPAXI@Z after ??0bad_cast@std@@QAE@PBD@Z
+??_Gexception@std@@UAEPAXI@Z before ??8type_info@@QBE_NABV0@@Z
+
+# ??_Gbad_cast@std@@UAEPAXI@Z (2 names), kept at 0x00581AF9
+??_Gbad_cast@std@@UAEPAXI@Z after ??0bad_cast@std@@QAE@PBD@Z
+??_Gbad_cast@std@@UAEPAXI@Z before ??8type_info@@QBE_NABV0@@Z
+
+# ??_Gtype_info@@UAEPAXI@Z (2 names), kept at 0x00581B29
+??_Gtype_info@@UAEPAXI@Z after ??0bad_cast@std@@QAE@PBD@Z
+??_Gtype_info@@UAEPAXI@Z before ??8type_info@@QBE_NABV0@@Z
+
+# __close (2 names), kept at 0x00581CBF
+__close after __close_nolock
+__close before __read_nolock
+
+# ?_ucrt_read@OS@OpenSHC@@YAHHPAXI@Z (2 names), kept at 0x0058234D
+?_ucrt_read@OS@OpenSHC@@YAHHPAXI@Z after __read_nolock
+?_ucrt_read@OS@OpenSHC@@YAHHPAXI@Z before __freea
+
+# ?_open@@YAHPBDHH@Z (2 names), kept at 0x0058244A
+?_open@@YAHPBDHH@Z after __read_nolock
+?_open@@YAHPBDHH@Z before __freea
+
+# ?_wopen@@YAHPB_WHH@Z (2 names), kept at 0x00582475
+?_wopen@@YAHPB_WHH@Z after __read_nolock
+?_wopen@@YAHPB_WHH@Z before __freea
+
+# ?_srand@OS@OpenSHC@@YAXK@Z (2 names), kept at 0x005824A0
+?_srand@OS@OpenSHC@@YAXK@Z after __read_nolock
+?_srand@OS@OpenSHC@@YAXK@Z before __freea
+
+# _rand (2 names), kept at 0x005824AD
+_rand after __read_nolock
+_rand before __freea
+
+# ?_ucrt_write@OS@OpenSHC@@YAHHPBXI@Z (2 names), kept at 0x00582AB0
+?_ucrt_write@OS@OpenSHC@@YAHHPBXI@Z after __write_nolock
+?_ucrt_write@OS@OpenSHC@@YAHHPBXI@Z before __lseek_nolock
+
+# __tell (2 names), kept at 0x00582B8C
+__tell after __write_nolock
+__tell before __lseek_nolock
+
+# ?_ucrt_lseek@OS@OpenSHC@@YAHHJK@Z (2 names), kept at 0x00582C0F
+?_ucrt_lseek@OS@OpenSHC@@YAHHJK@Z after __lseek_nolock
+?_ucrt_lseek@OS@OpenSHC@@YAHHJK@Z before __toupper_l
+
+# ?_memcpy@OS@OpenSHC@@YAPAXPAX0I@Z (2 names), kept at 0x00582CF0
+?_memcpy@OS@OpenSHC@@YAPAXPAX0I@Z after __lseek_nolock
+?_memcpy@OS@OpenSHC@@YAPAXPAX0I@Z before __toupper_l
+
+# ?__toupper@OS@OpenSHC@@YAHH@Z (2 names), kept at 0x0058316D
+?__toupper@OS@OpenSHC@@YAHH@Z after __toupper_l
+?__toupper@OS@OpenSHC@@YAHH@Z before __invoke_watson
+
+# ?_CallMemberFunction1@@YGXPAX00@Z (3 names), kept at 0x005833CB
+?_CallMemberFunction1@@YGXPAX00@Z after ?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z
+?_CallMemberFunction1@@YGXPAX00@Z before ?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z
+
+# ?_wfopen@OS@OpenSHC@@YAPAU_iobuf@@PB_W0@Z (2 names), kept at 0x005840BB
+?_wfopen@OS@OpenSHC@@YAPAU_iobuf@@PB_W0@Z after __wfsopen
+?_wfopen@OS@OpenSHC@@YAPAU_iobuf@@PB_W0@Z before __amsg_exit
+
+# _memmove (2 names), kept at 0x005840D0
+_memmove after __wfsopen
+_memmove before __amsg_exit
+
+# ?_exit@OS@OpenSHC@@YAXH@Z (2 names), kept at 0x005846C5
+?_exit@OS@OpenSHC@@YAXH@Z after _doexit
+?_exit@OS@OpenSHC@@YAXH@Z before __exit
+
+# ___init_dummy (3 names), kept at 0x005858A5
+___init_dummy after _sync_legacy_variables_lk
+___init_dummy before __strcats
+
+# ??_Gbad_exception@std@@UAEPAXI@Z (2 names), kept at 0x00586713
+??_Gbad_exception@std@@UAEPAXI@Z after __wcstombs_s_l
+??_Gbad_exception@std@@UAEPAXI@Z before ___TypeMatch
+
+# __fpclear (2 names), kept at 0x00590D6B
+__fpclear after __IsNonwritableInCurrentImage
+__fpclear before __XcptFilter
+
+# ?_ValidateRead@@YAHPBXI@Z (3 names), kept at 0x00594C46
+?_ValidateRead@@YAHPBXI@Z after _wcslen
+?_ValidateRead@@YAHPBXI@Z before _strrchr
+
+# __NLG_Dispatch (2 names), kept at 0x00596240
+__NLG_Dispatch after __NLG_Notify
+__NLG_Dispatch before ?__crtLCMapStringW_stat@@YAHPAUlocaleinfo_struct@@KKPB_WHPA_WHH@Z
+
+# _wcsnicmp (2 names), kept at 0x0059A11E
+_wcsnicmp after __wcsnicmp_l
+_wcsnicmp before __unwindfunclet$??1_Locinfo@std@@QAE@XZ$2

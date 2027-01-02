@@ -59,3 +59,7 @@ ___init_collate before _strcat_s
 # between InsertKeyState's constructor and PencilRenderCore::setupPencilSurface (0x00468E70).
 ??0PencilRenderCore@Drawing@UI@OpenSHC@@QAE@XZ after ??0InsertKeyState@Input@OpenSHC@@QAE@XZ
 ??0PencilRenderCore@Drawing@UI@OpenSHC@@QAE@XZ before ?setupPencilSurface@PencilRenderCore@Drawing@UI@OpenSHC@@QAEXXZ
+
+# pklib's copy function is in implode.obj (implode_memcpy) and in explode.obj (pk_memcpy); the English games keep
+# explode.obj's, at its end.
+_pk_memcpy after _GenAscTabs
