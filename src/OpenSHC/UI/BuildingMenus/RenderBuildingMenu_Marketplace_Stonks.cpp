@@ -11,6 +11,7 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -105,8 +106,9 @@ namespace UI {
                     int price = DAT_GameState.getBuyPriceForOneUnit(resourceType);
                     DAT_TextManagerObject.renderNumberWithShadow(price, fontSizeOrPriceX, blendStrengthOrPriceY,
                         OpenSHC::Text::TTA_LEFT, color, 0, 19, FALSE, 0);
-                    DAT_TextManagerObject.renderInGameTextWithShadow("/", DAT_MenuHandlerState.x + 69 + yOrColumnX,
-                        DAT_MenuHandlerState.y + 485 + xOrRowY, OpenSHC::Text::TTA_LEFT, color, 0, 19, TRUE, 0);
+                    DAT_TextManagerObject.renderInGameTextWithShadow(S_SLASH_FORWARD_005A277C,
+                        DAT_MenuHandlerState.x + 69 + yOrColumnX, DAT_MenuHandlerState.y + 485 + xOrRowY,
+                        OpenSHC::Text::TTA_LEFT, color, 0, 19, TRUE, 0);
                     blendStrengthOrPriceY = DAT_MenuHandlerState.y + xOrRowY + 485;
                     fontSizeOrPriceX = DAT_MenuHandlerState.x + yOrColumnX + 68;
                     price = DAT_GameState.getSalePriceOfGood(resourceType);
@@ -116,8 +118,9 @@ namespace UI {
                     int price = DAT_GameState.getBuyPriceForOneUnit(resourceType);
                     DAT_TextManagerObject.renderNumberWithShadow(price, fontSizeOrPriceX, blendStrengthOrPriceY,
                         OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, FALSE, 0);
-                    DAT_TextManagerObject.renderInGameTextWithShadow("/", DAT_MenuHandlerState.x + 70 + yOrColumnX,
-                        DAT_MenuHandlerState.y + 485 + xOrRowY, OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, TRUE, 0);
+                    DAT_TextManagerObject.renderInGameTextWithShadow(S_SLASH_FORWARD_005A277C,
+                        DAT_MenuHandlerState.x + 70 + yOrColumnX, DAT_MenuHandlerState.y + 485 + xOrRowY,
+                        OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, TRUE, 0);
                     blendStrengthOrPriceY = DAT_MenuHandlerState.y + xOrRowY + 485;
                     fontSizeOrPriceX = DAT_MenuHandlerState.x + yOrColumnX + 70;
                     price = DAT_GameState.getSalePriceOfGood(resourceType);

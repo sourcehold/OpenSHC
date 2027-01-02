@@ -35,7 +35,7 @@ namespace Text {
     {
 #ifdef OPENSHC_CJK
         this->codePage = (WindowsHelper::Enums::CodePage)932;
-        setlocale(LC_ALL, ".932");
+        setlocale(LC_ALL, S__932_005A79B0);
 #else
         this->codePage = WindowsHelper::Enums::CP_WINDOWS_1252;
 #endif
@@ -74,7 +74,7 @@ namespace Text {
             this->gameLanguage = GL_FRENCH;
         } else if (OS::__stricmp(S_ITALIAN_005A6300, LANGUAGE_NAME) == 0) {
             this->gameLanguage = GL_ITALIAN;
-        } else if (OS::__stricmp("SPANISH", LANGUAGE_NAME) == 0) {
+        } else if (OS::__stricmp(S_SPANISH_005A62F8, LANGUAGE_NAME) == 0) {
             this->gameLanguage = GL_SPANISH;
         }
         OS::_ucrt_close(file);

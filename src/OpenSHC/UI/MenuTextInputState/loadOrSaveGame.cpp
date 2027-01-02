@@ -10,6 +10,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
@@ -41,7 +42,7 @@ namespace UI {
         if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
             && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
             TSTRING savesPath(DAT_ResourceManager.paths_getSavesPath(true));
-            savesPath.append(TEXT("*.msv"), 5);
+            savesPath.append(TEXT(S__MSV_005A75D4), 5);
             DAT_ResourceManager.discoverMapFiles(savesPath.c_str());
             this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;
             for (int i = 0; i < DAT_ResourceManager.mapFileCounter; i++) {
@@ -56,7 +57,7 @@ namespace UI {
             }
         } else {
             TSTRING savesPath(DAT_ResourceManager.paths_getSavesPath(true));
-            savesPath.append(TEXT("*.sav"), 5);
+            savesPath.append(TEXT(S__SAV_005A75CC), 5);
             DAT_ResourceManager.discoverMapFiles(savesPath.c_str());
             this->fileListEntryCount = DAT_ResourceManager.mapFileCounter;
             for (int i = 0; i < DAT_ResourceManager.mapFileCounter; i++) {

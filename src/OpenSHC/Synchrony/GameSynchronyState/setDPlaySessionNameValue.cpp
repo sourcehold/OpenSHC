@@ -23,7 +23,7 @@ namespace Synchrony {
         }
 #ifdef UNICODE
         // "Crusader-%s", the player's name already wide
-        Global::PrintToDestination(
+        _stprintf(
             this->DPLAYX_SessionName, TEXT(S_CRUSADER_S_005A8680), DAT_UserTextHandlerState.getTextArrayPointer(0));
 #else
         char sessionName[250];

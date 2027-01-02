@@ -526,7 +526,7 @@ namespace UI {
 #endif
 #ifdef OPENSHC_CJK
                     // "%d %s - %d %s": the first year and month, then the last
-                    Global::PrintToDestination(dateText, TEXT("%d %s - %d %s"),
+                    _stprintf(dateText, TEXT(S__D__S____D__S_005ACAEC),
                         DAT_GameSynchronyState.finalResults.tail.tail1.yearStart,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthStart),

@@ -86,14 +86,14 @@ cd OpenSHC
 
 > The `--recursive` flag is required because the repository depends on submodules, including the compiler.
 
-The compiler is the submodule `MSVC1400-SP1`. After a pull that moves it, run `git submodule update`. Its branches differ
-only in the static runtime they have, and this repository decides which commit is used:
+The compiler is the submodule `MSVC1400-SP1`. After a pull that moves it, run `git submodule update`. Its versions differ
+only in the static runtime they have:
 
-| branch | static runtime |
+| version | static runtime |
 | --- | --- |
-| `version/iso` | that of SP1 (8.0.50727.762), as on the original disc image |
-| `version/8.0.50727.6195` | that of the security update KB2538218, which most versions of the game were linked with |
-| `version/sp1-kb-combined` | both: KB2538218's by default, SP1's in `VC/lib/sp1` for the Russian versions. Used here |
+| tag `sp1-8.0.50727.762` | that of SP1, as on the original disc image |
+| tag `kb2538218-8.0.50727.6195` | that of the security update KB2538218, which most versions of the game were linked with |
+| `main`, used here | both: KB2538218's by default, SP1's in `VC/lib/sp1` for the Russian versions |
 
 ---
 
